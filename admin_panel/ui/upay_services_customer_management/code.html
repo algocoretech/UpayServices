@@ -1,0 +1,1572 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="shell-type" content="web_dashboard">
+  <title>UPAY SERVICES — Customer Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container": "#eaedff",
+            "secondary-fixed": "#89fb8c",
+            "on-primary-fixed": "#001b3e",
+            "tertiary-container": "#843300",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-container": "#007523",
+            "outline-variant": "#c2c6d3",
+            "inverse-surface": "#283044",
+            "on-tertiary-fixed": "#351000",
+            "inverse-on-surface": "#eef0ff",
+            "inverse-primary": "#a9c7ff",
+            "on-surface": "#131b2e",
+            "surface-container-highest": "#dae2fd",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#ffb694",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#a9c7ff",
+            "tertiary": "#5f2300",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "outline": "#737782",
+            "surface-variant": "#dae2fd",
+            "surface-container-high": "#e2e7ff",
+            "secondary-container": "#89fb8c",
+            "primary": "#00356d",
+            "surface-tint": "#255eaa",
+            "background": "#faf8ff",
+            "on-tertiary-container": "#ffa87f",
+            "secondary": "#006e20",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#6dde73",
+            "on-secondary-fixed": "#002105",
+            "surface": "#faf8ff",
+            "primary-container": "#014b96",
+            "on-background": "#131b2e",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "surface-container-low": "#f2f3ff",
+            "tertiary-fixed": "#ffdbcc",
+            "surface-dim": "#d2d9f4",
+            "on-primary-container": "#99beff",
+            "on-error-container": "#93000a",
+            "surface-bright": "#faf8ff",
+            "on-primary-fixed-variant": "#00468c",
+            "on-secondary-fixed-variant": "#005316",
+            "on-primary": "#ffffff"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xxs": "0.125rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-2xl": "3rem"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Inter", "sans-serif"],
+            headline: ["Inter", "sans-serif"],
+            title: ["Inter", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+            label: ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "display-md": ["2.25rem", { lineHeight: "2.75rem", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-lg": ["2rem", { lineHeight: "2.5rem", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "headline-md": ["1.5rem", { lineHeight: "2rem", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-sm": ["1.25rem", { lineHeight: "1.75rem", letterSpacing: "0em", fontWeight: "600" }],
+            "title-md": ["1rem", { lineHeight: "1.5rem", letterSpacing: "0em", fontWeight: "600" }],
+            "body-md": ["0.875rem", { lineHeight: "1.375rem", letterSpacing: "0em", fontWeight: "400" }],
+            "body-sm": ["0.75rem", { lineHeight: "1.125rem", letterSpacing: "0.01em", fontWeight: "400" }],
+            "label-md": ["0.875rem", { lineHeight: "1.25rem", letterSpacing: "0.01em", fontWeight: "500" }],
+            "label-sm": ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.02em", fontWeight: "600" }],
+            "caption": ["0.6875rem", { lineHeight: "0.875rem", letterSpacing: "0.03em", fontWeight: "500" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body text-body-md text-on-surface antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-inverse-surface/50 z-40 hidden lg:hidden"></div>
+
+  <!-- Admin Sidebar -->
+  <aside id="admin-sidebar" class="fixed left-0 top-0 min-h-[1024px] w-72 bg-primary text-on-primary z-50 flex flex-col shadow-[0_1px_8px_rgba(0,0,0,0.08)] -translate-x-full lg:translate-x-0 transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-16 flex items-center justify-between px-6 bg-primary-container/40">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary font-bold shadow-sm flex-shrink-0">
+          <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-title-md font-bold tracking-tight text-on-primary leading-tight">UPAY SERVICES</span>
+          <span class="text-caption text-primary-fixed-dim uppercase tracking-wider font-semibold">Enterprise Portal</span>
+        </div>
+      </div>
+      <button id="btn-close-sidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-primary-fixed hover:bg-primary-container/50" aria-label="Close navigation">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-space-sm py-space-md">
+      <nav class="space-y-space-xs">
+        <div class="px-3 pb-1 pt-2 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Main</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="dashboard" href="#">
+          <span class="material-symbols-outlined text-xl">dashboard</span>
+          <span class="flex-1">Dashboard</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Platform Operations</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="website-management" href="#">
+          <span class="material-symbols-outlined text-xl">web</span>
+          <span class="flex-1">Website Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="hero-faq-management" href="#">
+          <span class="material-symbols-outlined text-xl">view_carousel</span>
+          <span class="flex-1">Hero &amp; FAQ Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="announcement-management" href="#">
+          <span class="material-symbols-outlined text-xl">campaign</span>
+          <span class="flex-1">Announcement Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="offers-management" href="#">
+          <span class="material-symbols-outlined text-xl">local_offer</span>
+          <span class="flex-1">Offers Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="testimonials-management" href="#">
+          <span class="material-symbols-outlined text-xl">reviews</span>
+          <span class="flex-1">Testimonials Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="leadership-team-management" href="#">
+          <span class="material-symbols-outlined text-xl">diversity_3</span>
+          <span class="flex-1">Leadership &amp; Team</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="gallery-management" href="#">
+          <span class="material-symbols-outlined text-xl">photo_library</span>
+          <span class="flex-1">Gallery Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="branch-management" href="#">
+          <span class="material-symbols-outlined text-xl">store</span>
+          <span class="flex-1">Branch Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="employee-management" href="#">
+          <span class="material-symbols-outlined text-xl">badge</span>
+          <span class="flex-1">Employee Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="intern-management" href="#">
+          <span class="material-symbols-outlined text-xl">school</span>
+          <span class="flex-1">Intern Management</span>
+        </a>
+        <a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary font-semibold shadow-sm rounded-lg text-label-md" data-path="customer-management" href="#">
+          <span class="material-symbols-outlined text-xl">group</span>
+          <span class="flex-1">Customer Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="certificate-management" href="#">
+          <span class="material-symbols-outlined text-xl">verified_user</span>
+          <span class="flex-1">Certificate Management</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Governance &amp; Controls</div>
+        <a class="flex items-center justify-between gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="user-and-access-roles" href="#">
+          <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+          <span class="flex-1">User &amp; Access Roles</span>
+          <span class="px-1.5 py-0.5 rounded text-caption uppercase tracking-wider font-semibold bg-tertiary-container text-on-primary">Super Admin</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="administrative-control" href="#">
+          <span class="material-symbols-outlined text-xl">tune</span>
+          <span class="flex-1">Administrative Control</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-space-sm bg-primary-container/30">
+      <div class="flex items-center justify-between px-3 py-2 text-primary-fixed-dim text-caption">
+        <span>Node: PROD-IND-01</span>
+        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-caption text-on-secondary font-semibold bg-secondary">ACTIVE</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Shell Wrapper -->
+  <div class="lg:pl-72">
+    <!-- Top Fixed Header -->
+    <header class="fixed top-0 left-0 lg:left-72 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-4 sm:px-space-xl flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-1 max-w-md">
+        <button id="btn-open-sidebar" type="button" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" aria-label="Open navigation">
+          <span class="material-symbols-outlined text-xl">menu</span>
+        </button>
+        <div class="relative w-full hidden sm:block">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+          <input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary/30 placeholder:text-outline transition-colors" placeholder="Search transactions, users, certificates..." type="text">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-space-md">
+        <div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded bg-secondary-fixed/30 text-on-secondary-container text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          <span>Core Banking API: 99.98%</span>
+        </div>
+        <button aria-label="Notifications" class="relative p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" type="button">
+          <span class="material-symbols-outlined text-xl">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-tertiary-container rounded-full"></span>
+        </button>
+        <div class="h-6 w-px bg-outline-variant/60"></div>
+        <div class="flex items-center gap-3 pl-1">
+          <div class="flex flex-col text-right hidden sm:flex">
+            <div class="flex items-center justify-end gap-1.5">
+              <span class="text-label-md text-on-surface font-semibold leading-tight" id="header-role-label">Super Admin</span>
+              <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary text-caption uppercase tracking-wider font-semibold" id="header-role-badge">Admin</span>
+            </div>
+            <span class="text-caption text-on-surface-variant leading-none">admin@upayservices.com</span>
+          </div>
+          <div class="relative group">
+            <button class="flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full" type="button">
+              <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary text-label-sm font-bold flex items-center justify-center ring-2 ring-primary/20">SA</div>
+              <span class="material-symbols-outlined text-on-surface-variant text-lg group-hover:text-on-surface transition-colors">expand_more</span>
+            </button>
+            <div class="absolute right-0 mt-2 w-56 bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.08)] py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+              <div class="px-4 py-2 border-b border-surface-container-low">
+                <div class="flex items-center justify-between mb-0.5">
+                  <p class="text-label-md font-semibold text-on-surface">UPAY Administrator</p>
+                  <span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-primary text-caption font-semibold">Super Admin</span>
+                </div>
+                <p class="text-caption text-on-surface-variant truncate">admin@upayservices.com</p>
+              </div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="profile-settings" href="#">
+                <span class="material-symbols-outlined text-base">manage_accounts</span>Profile Settings
+              </a>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="user-and-access-roles" href="#">
+                <span class="material-symbols-outlined text-base">security</span>Security Audit &amp; Roles
+              </a>
+              <div class="h-px bg-surface-container-high my-1"></div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-error hover:bg-error-container/30" data-path="login" href="#">
+                <span class="material-symbols-outlined text-base">logout</span>Sign Out
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative pt-16 bg-surface min-h-[1024px] px-4 sm:px-space-xl py-space-lg pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col w-full space-y-space-md">
+
+        <!-- Breadcrumb & RBAC Access Bar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-surface-container-low px-space-md py-space-sm rounded-xl">
+          <nav class="flex items-center gap-2 text-caption text-on-surface-variant">
+            <span class="hover:text-primary cursor-pointer transition-colors">Portal</span>
+            <span class="material-symbols-outlined text-xs">chevron_right</span>
+            <span class="hover:text-primary cursor-pointer transition-colors">Platform Operations</span>
+            <span class="material-symbols-outlined text-xs">chevron_right</span>
+            <span class="text-primary font-semibold">Customer Management</span>
+          </nav>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Role Permission Preview Switcher -->
+            <div class="inline-flex items-center gap-1.5 bg-surface-container-lowest px-2.5 py-1 rounded-lg shadow-sm">
+              <span class="material-symbols-outlined text-xs text-primary">shield_person</span>
+              <span class="text-caption font-semibold text-on-surface-variant">Role View:</span>
+              <select id="rbac-role-select" aria-label="Preview Access Role" class="bg-transparent border-0 py-0 pl-1 pr-6 text-caption font-bold text-primary focus:ring-0 cursor-pointer">
+                <option value="super_admin">Super Admin (Full Access)</option>
+                <option value="admin">Admin (Dept. Records)</option>
+                <option value="staff">Staff (Assigned Only)</option>
+              </select>
+            </div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-caption font-semibold bg-surface-container-highest text-on-surface-variant">
+              <span class="material-symbols-outlined text-xs text-primary">verified_user</span>
+              Protected Customer Data
+            </span>
+          </div>
+        </div>
+
+        <!-- Page Header & Actions -->
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+          <div class="space-y-1 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-headline-md font-bold tracking-tight text-on-surface">Customer Management</h1>
+              <span class="px-2 py-0.5 rounded text-caption font-semibold bg-primary/10 text-primary uppercase tracking-wider">Inquiry Ledger</span>
+            </div>
+            <p class="text-body-md text-on-surface-variant text-pretty">
+              Track customer service inquiries, assign staff consultations, monitor follow-up schedules, and maintain protected contact records.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+            <button id="btn-simulate-loading" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-label-sm font-semibold text-on-surface-variant bg-surface-container-low hover:bg-surface-container transition-colors whitespace-nowrap" title="Preview loading state">
+              <span class="material-symbols-outlined text-base">sync</span>
+              Refresh
+            </button>
+            <button id="btn-export-inquiries" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-label-md font-semibold text-on-surface bg-surface-container-low hover:bg-surface-container transition-colors shadow-sm whitespace-nowrap">
+              <span class="material-symbols-outlined text-base text-secondary">file_download</span>
+              Export CSV
+            </button>
+            <button id="btn-open-add-inquiry" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-label-md font-semibold text-on-primary bg-primary hover:bg-primary-container transition-colors shadow-sm whitespace-nowrap">
+              <span class="material-symbols-outlined text-base">add_circle</span>
+              Add Inquiry
+            </button>
+          </div>
+        </div>
+
+        <!-- Error / Alert State Banner (Hidden by default, toggleable) -->
+        <div id="error-state-banner" class="hidden flex items-center justify-between gap-3 bg-error-container text-on-error-container px-space-md py-3 rounded-xl shadow-sm">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-xl">error</span>
+            <div>
+              <p class="text-label-md font-semibold">Unable to sync inquiry follow-up reminder</p>
+              <p class="text-caption">Please verify the customer mobile number and follow-up date before saving.</p>
+            </div>
+          </div>
+          <button id="btn-dismiss-error" type="button" class="p-1 rounded-lg hover:bg-error/10 transition-colors" aria-label="Dismiss error">
+            <span class="material-symbols-outlined text-lg">close</span>
+          </button>
+        </div>
+
+        <!-- 1. Customer Inquiry Summary Cards (5 Cards) -->
+        <section aria-label="Inquiry Summary Metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-sm">
+          <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-caption font-semibold uppercase tracking-wider text-on-surface-variant">Total Inquiries</p>
+              <h2 class="text-headline-md font-bold text-on-surface mt-0.5 tabular-nums" id="kpi-total">248</h2>
+              <span class="text-caption text-secondary font-medium inline-flex items-center gap-1 mt-1">
+                <span class="material-symbols-outlined text-xs">trending_up</span> +18 this week
+              </span>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-2xl">support_agent</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-caption font-semibold uppercase tracking-wider text-on-surface-variant">New Inquiries</p>
+              <h2 class="text-headline-md font-bold text-primary mt-0.5 tabular-nums" id="kpi-new">34</h2>
+              <span class="text-caption text-primary font-medium inline-flex items-center gap-1 mt-1">
+                <span class="material-symbols-outlined text-xs">fiber_new</span> Awaiting triage
+              </span>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-primary-fixed/60 text-primary flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-2xl">mark_chat_unread</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-caption font-semibold uppercase tracking-wider text-on-surface-variant">Pending Follow-ups</p>
+              <h2 class="text-headline-md font-bold text-tertiary-container mt-0.5 tabular-nums" id="kpi-pending">52</h2>
+              <span class="text-caption text-tertiary-container font-medium inline-flex items-center gap-1 mt-1">
+                <span class="material-symbols-outlined text-xs">schedule</span> 4 overdue
+              </span>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-tertiary-fixed/70 text-tertiary-container flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-2xl">pending_actions</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-caption font-semibold uppercase tracking-wider text-on-surface-variant">Completed Inquiries</p>
+              <h2 class="text-headline-md font-bold text-secondary mt-0.5 tabular-nums" id="kpi-completed">146</h2>
+              <span class="text-caption text-secondary font-medium inline-flex items-center gap-1 mt-1">
+                <span class="material-symbols-outlined text-xs">check_circle</span> 58.9% conversion
+              </span>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-secondary-fixed/50 text-on-secondary-container flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-2xl">task_alt</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-caption font-semibold uppercase tracking-wider text-on-surface-variant">Cancelled Inquiries</p>
+              <h2 class="text-headline-md font-bold text-error mt-0.5 tabular-nums" id="kpi-cancelled">16</h2>
+              <span class="text-caption text-on-surface-variant font-medium inline-flex items-center gap-1 mt-1">
+                <span class="material-symbols-outlined text-xs text-error">cancel</span> Closed / Dropped
+              </span>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-error-container/60 text-error flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-2xl">event_busy</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Search & Filter Controls -->
+        <section aria-label="Search and Filter Inquiries" class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-2.5 items-center">
+            <div class="xl:col-span-2 relative">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+              <input id="inquiry-search-input" type="text" placeholder="Search by customer name, mobile, or INQ ID..." class="w-full pl-9 pr-3 py-2 bg-surface-container-low text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary placeholder:text-outline transition-colors">
+            </div>
+
+            <div class="relative">
+              <select id="filter-status" class="w-full py-2 pl-3 pr-8 bg-surface-container-low text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary appearance-none cursor-pointer">
+                <option value>All Statuses</option>
+                <option value="New">New</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+              <span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-base">expand_more</span>
+            </div>
+
+            <div class="relative">
+              <select id="filter-source" class="w-full py-2 pl-3 pr-8 bg-surface-container-low text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary appearance-none cursor-pointer">
+                <option value>All Sources</option>
+                <option value="Online">Online</option>
+                <option value="Offline">Offline</option>
+                <option value="Reference">Reference</option>
+              </select>
+              <span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-base">expand_more</span>
+            </div>
+
+            <div class="relative">
+              <input id="filter-date-from" type="date" aria-label="Inquiry Date From" class="w-full py-2 px-3 bg-surface-container-low text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+
+            <div class="flex items-center gap-2">
+              <input id="filter-date-to" type="date" aria-label="Inquiry Date To" class="w-full py-2 px-3 bg-surface-container-low text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2.5 text-body-sm text-on-surface-variant">
+              <span>Showing <strong class="text-on-surface" id="inquiry-match-count">8</strong> of <strong class="text-on-surface" id="inquiry-total-count">8</strong> inquiries</span>
+              <span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+              <button id="btn-reset-filters" type="button" class="text-label-sm text-primary hover:underline font-semibold inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-xs">restart_alt</span> Reset Filters
+              </button>
+            </div>
+            <div class="flex items-center gap-2 text-caption text-on-surface-variant">
+              <span class="material-symbols-outlined text-sm text-primary">lock</span>
+              <span>Mobile numbers masked by default for customer privacy</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Customer Inquiry Listing Table -->
+        <section aria-label="Customer Inquiry Listing" class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+          <!-- Loading Skeleton State (Hidden by default) -->
+          <div id="table-loading-state" class="hidden p-space-lg space-y-3">
+            <div class="flex items-center gap-3 text-primary text-label-md font-semibold">
+              <span class="material-symbols-outlined animate-spin text-xl">progress_activity</span>
+              <span>Loading encrypted customer inquiry records...</span>
+            </div>
+            <div class="space-y-2.5 animate-pulse">
+              <div class="h-10 bg-surface-container-low rounded-lg w-full"></div>
+              <div class="h-12 bg-surface-container-low/70 rounded-lg w-full"></div>
+              <div class="h-12 bg-surface-container-low/70 rounded-lg w-full"></div>
+              <div class="h-12 bg-surface-container-low/70 rounded-lg w-full"></div>
+            </div>
+          </div>
+
+          <!-- Table Wrapper -->
+          <div id="table-container" class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse" id="inquiries-table">
+              <thead class="bg-surface-container-low text-on-surface-variant text-[11px] uppercase font-semibold tracking-wider">
+                <tr>
+                  <th class="py-3 px-2 whitespace-nowrap">Inquiry ID</th>
+                  <th class="py-3 px-2">Customer Name</th>
+                  <th class="py-3 px-2 whitespace-nowrap">Mobile Number</th>
+                  <th class="py-3 px-2">Selected Course / Service</th>
+                  <th class="py-3 px-2 whitespace-nowrap">Inquiry Date</th>
+                  <th class="py-3 px-2 whitespace-nowrap">Source</th>
+                  <th class="py-3 px-2">Assigned Staff</th>
+                  <th class="py-3 px-2 whitespace-nowrap">Follow-up Date</th>
+                  <th class="py-3 px-2 text-center whitespace-nowrap">Status</th>
+                  <th class="py-3 px-2 text-right whitespace-nowrap">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inquiry-table-body" class="divide-y divide-surface-container-low">
+                <!-- Populated & managed by JS for full search/filter/pagination/RBAC -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State (Hidden unless 0 matches) -->
+          <div id="table-empty-state" class="hidden py-12 px-6 text-center flex flex-col items-center justify-center">
+            <div class="w-14 h-14 rounded-full bg-surface-container-low text-primary flex items-center justify-center mb-3">
+              <span class="material-symbols-outlined text-3xl">search_off</span>
+            </div>
+            <h3 class="text-title-md font-semibold text-on-surface">No matching inquiries found</h3>
+            <p class="text-body-sm text-on-surface-variant max-w-md mt-1">
+              Try adjusting your search query, status filter, or date range—or add a new customer inquiry directly.
+            </p>
+            <button id="btn-empty-reset" type="button" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary text-label-sm font-semibold hover:bg-primary-container transition-colors">
+              <span class="material-symbols-outlined text-base">restart_alt</span> Clear All Filters
+            </button>
+          </div>
+
+          <!-- Pagination Footbar -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 px-space-md py-3 bg-surface-container-low text-on-surface-variant text-body-sm border-t border-surface-container">
+            <span class="text-caption" id="pagination-summary">Showing <strong class="text-on-surface">1 to 6</strong> of <strong class="text-on-surface">8</strong> entries</span>
+            <div class="flex items-center gap-1" id="pagination-controls">
+              <button id="btn-prev-page" type="button" class="px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface-variant text-label-sm font-medium shadow-sm hover:bg-surface-container transition-colors">Previous</button>
+              <button data-page="1" type="button" class="page-btn w-8 h-8 rounded bg-primary text-on-primary text-label-sm font-semibold flex items-center justify-center shadow-sm">1</button>
+              <button data-page="2" type="button" class="page-btn w-8 h-8 rounded bg-surface-container-lowest text-on-surface text-label-sm hover:bg-surface-container flex items-center justify-center shadow-sm transition-colors">2</button>
+              <button id="btn-next-page" type="button" class="px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface text-label-sm font-medium shadow-sm hover:bg-surface-container transition-colors">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Dedicated Follow-up Management Section -->
+        <section aria-label="Follow-up Management" class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg space-y-space-md">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-xl">event_repeat</span>
+                <h2 class="text-headline-sm font-bold text-on-surface">Follow-up Management</h2>
+              </div>
+              <p class="text-body-sm text-on-surface-variant mt-0.5">Monitor scheduled customer callbacks, highlight overdue follow-ups, and log quick status remarks.</p>
+            </div>
+
+            <!-- Follow-up Filter Tabs -->
+            <div class="inline-flex flex-wrap p-1 bg-surface-container-low rounded-lg gap-1 flex-shrink-0" role="tablist">
+              <button type="button" data-followup-tab="today" class="followup-tab px-2.5 py-1.5 rounded-md text-caption font-semibold bg-primary text-on-primary shadow-sm transition-colors whitespace-nowrap">
+                Today&#39;s Follow-ups <span class="ml-1 px-1.5 py-0.2 rounded-full bg-on-primary/20 text-[10px]">2</span>
+              </button>
+              <button type="button" data-followup-tab="upcoming" class="followup-tab px-2.5 py-1.5 rounded-md text-caption font-medium text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">
+                Upcoming <span class="ml-1 px-1.5 py-0.2 rounded-full bg-surface-container-high text-[10px]">3</span>
+              </button>
+              <button type="button" data-followup-tab="overdue" class="followup-tab px-2.5 py-1.5 rounded-md text-caption font-semibold text-error hover:bg-error-container/40 transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                Overdue <span class="ml-0.5 px-1.5 py-0.2 rounded-full bg-error text-on-error text-[10px]">2</span>
+              </button>
+              <button type="button" data-followup-tab="completed" class="followup-tab px-2.5 py-1.5 rounded-md text-caption font-medium text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">
+                Completed <span class="ml-1 px-1.5 py-0.2 rounded-full bg-surface-container-high text-[10px]">1</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Follow-up Cards Grid -->
+          <div id="followup-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- 7. Super Admin Administrative Activity Logs (Visible only to Super Admin) -->
+        <section id="super-admin-audit-section" aria-label="Administrative Activity Logs" class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-tertiary-container text-xl">history_edu</span>
+              <h2 class="text-title-md font-bold text-on-surface">Administrative Activity Logs</h2>
+              <span class="px-2 py-0.5 rounded text-caption font-semibold bg-tertiary-container text-on-primary uppercase">Super Admin Only</span>
+            </div>
+            <span class="text-caption text-on-surface-variant">Immutable audit trail of inquiry assignments, status changes, and data reveals</span>
+          </div>
+          <div class="divide-y divide-surface-container-low text-body-sm" id="audit-log-list">
+            <div class="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span class="font-semibold text-on-surface">Super Admin</span>
+                <span class="text-on-surface-variant">assigned <strong class="text-primary">INQ-4092</strong> (Udyam MSME Registration) to <strong>Rajesh Sharma</strong></span>
+              </div>
+              <span class="text-caption text-on-surface-variant tabular-nums">Today, 10:14 AM</span>
+            </div>
+            <div class="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+                <span class="font-semibold text-on-surface">Priya Nair</span>
+                <span class="text-on-surface-variant">updated follow-up remark on <strong class="text-primary">INQ-4088</strong> — status set to <strong>In Progress</strong></span>
+              </div>
+              <span class="text-caption text-on-surface-variant tabular-nums">Today, 09:32 AM</span>
+            </div>
+            <div class="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-error"></span>
+                <span class="font-semibold text-on-surface">Super Admin</span>
+                <span class="text-on-surface-variant">marked <strong class="text-primary">INQ-4079</strong> as <strong>Cancelled</strong> (Duplicate request confirmed)</span>
+              </div>
+              <span class="text-caption text-on-surface-variant tabular-nums">Yesterday, 05:45 PM</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Restricted Role Notice for Non-Super-Admin -->
+        <section id="restricted-audit-notice" class="hidden bg-surface-container-low rounded-xl p-space-md flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 text-on-surface-variant">
+            <span class="material-symbols-outlined text-xl text-primary">lock</span>
+            <span class="text-body-sm"><strong>Administrative Activity Logs</strong> are restricted to Super Admin. Your current role view shows only inquiry records permitted by your assigned access level.</span>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- 3. Centered Add / Edit Inquiry Popup Modal -->
+  <div id="modal-add-edit-inquiry" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse-surface/60 backdrop-blur-xs hidden">
+    <div class="w-full max-w-3xl bg-surface-container-lowest rounded-xl shadow-xl overflow-hidden flex flex-col max-h-[921px]" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between px-space-lg py-4 bg-surface-container-low border-b border-surface-container">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-lg">person_add</span>
+          </div>
+          <div>
+            <h3 id="inquiry-modal-title" class="text-headline-sm font-bold text-on-surface">Add New Customer Inquiry</h3>
+            <span class="text-caption text-primary font-semibold uppercase tracking-wider">UPAY Services CRM Intake</span>
+          </div>
+        </div>
+        <button id="btn-close-add-modal" type="button" class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container flex items-center justify-center transition-colors" aria-label="Close modal">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+
+      <form id="form-inquiry" class="p-space-lg overflow-y-auto space-y-4">
+        <input type="hidden" id="edit-inquiry-id" value>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="sm:col-span-2 lg:col-span-1">
+            <label for="inq-name" class="block text-label-sm font-semibold text-on-surface mb-1">Customer Name <span class="text-error">*</span></label>
+            <input id="inq-name" type="text" required placeholder="e.g. Rohan Kulkarni" class="w-full px-3 py-2 bg-surface-container-low text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div>
+            <label for="inq-age" class="block text-label-sm font-semibold text-on-surface mb-1">Age <span class="text-error">*</span></label>
+            <input id="inq-age" type="number" min="16" max="100" required placeholder="e.g. 29" class="w-full px-3 py-2 bg-surface-container-low text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div>
+            <label for="inq-gender" class="block text-label-sm font-semibold text-on-surface mb-1">Gender <span class="text-error">*</span></label>
+            <select id="inq-gender" required class="w-full px-3 py-2 bg-surface-container-low text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="inq-mobile" class="block text-label-sm font-semibold text-on-surface mb-1">Mobile Number <span class="text-error">*</span></label>
+            <input id="inq-mobile" type="tel" required placeholder="+91 98201 00000" class="w-full px-3 py-2 bg-surface-container-low text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div class="sm:col-span-2">
+            <label for="inq-email" class="block text-label-sm font-semibold text-on-surface mb-1">Email Address <span class="text-caption text-on-surface-variant font-normal">(Optional)</span></label>
+            <input id="inq-email" type="email" placeholder="customer@email.com" class="w-full px-3 py-2 bg-surface-container-low text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div>
+            <label for="inq-education" class="block text-label-sm font-semibold text-on-surface mb-1">Educational Status</label>
+            <select id="inq-education" class="w-full px-3 py-2 bg-surface-container-low text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Graduate">Graduate</option>
+              <option value="Post Graduate">Post Graduate</option>
+              <option value="Diploma / ITI">Diploma / ITI</option>
+              <option value="Higher Secondary">Higher Secondary (12th)</option>
+              <option value="Secondary">Secondary (10th)</option>
+            </select>
+          </div>
+          <div>
+            <label for="inq-occupation" class="block text-label-sm font-semibold text-on-surface mb-1">Occupation</label>
+            <input id="inq-occupation" type="text" placeholder="e.g. MSME Owner, Student" class="w-full px-3 py-2 bg-surface-container-low text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div>
+            <label for="inq-course" class="block text-label-sm font-semibold text-on-surface mb-1">Select Course / Service <span class="text-error">*</span></label>
+            <select id="inq-course" required class="w-full px-3 py-2 bg-surface-container-low text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Udyam MSME Registration">Udyam MSME Registration</option>
+              <option value="PAN &amp; Tax Portal Services">PAN &amp; Tax Portal Services</option>
+              <option value="Digital Certificate &amp; Attestation">Digital Certificate &amp; Attestation</option>
+              <option value="FinTech &amp; E-Gov Training">FinTech &amp; E-Gov Training</option>
+              <option value="GST Filing &amp; Compliance">GST Filing &amp; Compliance</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="inq-source" class="block text-label-sm font-semibold text-on-surface mb-1">Inquiry Source <span class="text-error">*</span></label>
+            <select id="inq-source" required class="w-full px-3 py-2 bg-surface-container-low text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Online">Online</option>
+              <option value="Offline">Offline</option>
+              <option value="Reference">Reference</option>
+            </select>
+          </div>
+          <div>
+            <label for="inq-followup" class="block text-label-sm font-semibold text-on-surface mb-1">Follow-up Date <span class="text-error">*</span></label>
+            <input id="inq-followup" type="date" required class="w-full px-3 py-2 bg-surface-container-low text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div>
+            <label for="inq-staff" class="block text-label-sm font-semibold text-on-surface mb-1">Assigned Staff <span class="text-error">*</span></label>
+            <select id="inq-staff" required class="w-full px-3 py-2 bg-surface-container-low text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Rajesh Sharma">Rajesh Sharma</option>
+              <option value="Priya Nair">Priya Nair</option>
+              <option value="Amitav Sengupta">Amitav Sengupta</option>
+              <option value="Sunita Verma">Sunita Verma</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="inq-status" class="block text-label-sm font-semibold text-on-surface mb-1">Inquiry Status <span class="text-error">*</span></label>
+            <select id="inq-status" required class="w-full px-3 py-2 bg-surface-container-low text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="New">New</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="inq-message" class="block text-label-sm font-semibold text-on-surface mb-1">Description / Message</label>
+            <textarea id="inq-message" rows="2" placeholder="Customer inquiry notes, service requirements, or reference details..." class="w-full px-3 py-2 bg-surface-container-low text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-surface-container">
+          <button id="btn-cancel-add-modal" type="button" class="px-4 py-2 rounded-lg bg-surface-container-low text-on-surface text-label-md font-semibold hover:bg-surface-container transition-colors">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-primary text-on-primary text-label-md font-semibold hover:bg-primary-container transition-colors shadow-sm">Save Inquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Centered Customer Inquiry Details (View) Modal -->
+  <div id="modal-view-inquiry" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse-surface/60 backdrop-blur-xs hidden">
+    <div class="w-full max-w-2xl bg-surface-container-lowest rounded-xl shadow-xl overflow-hidden flex flex-col max-h-[921px]" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between px-space-lg py-4 bg-primary text-on-primary">
+        <div class="flex items-center gap-3">
+          <div id="view-avatar" class="w-10 h-10 rounded-full bg-surface-container-lowest text-primary font-bold flex items-center justify-center text-label-md">RK</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 id="view-customer-name" class="text-title-md font-bold">Customer Name</h3>
+              <span id="view-inquiry-id" class="px-2 py-0.5 rounded bg-primary-container text-on-primary text-caption font-mono font-semibold">INQ-4092</span>
+            </div>
+            <p id="view-course-subtitle" class="text-caption text-primary-fixed-dim">Selected Service • Submission Date</p>
+          </div>
+        </div>
+        <button id="btn-close-view-modal" type="button" class="w-8 h-8 rounded-lg text-primary-fixed hover:bg-primary-container flex items-center justify-center transition-colors" aria-label="Close details">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+
+      <div class="p-space-lg overflow-y-auto space-y-4">
+        <!-- Customer Profile & Inquiry Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-surface-container-low p-4 rounded-xl text-body-sm">
+          <div>
+            <span class="text-caption text-on-surface-variant block">Mobile Number</span>
+            <span id="view-mobile" class="font-semibold text-on-surface tabular-nums">+91 98201 45210</span>
+          </div>
+          <div>
+            <span class="text-caption text-on-surface-variant block">Email</span>
+            <span id="view-email" class="font-semibold text-on-surface truncate block">rohan.k@example.in</span>
+          </div>
+          <div>
+            <span class="text-caption text-on-surface-variant block">Age / Gender</span>
+            <span id="view-demographics" class="font-semibold text-on-surface">29 yrs • Male</span>
+          </div>
+          <div>
+            <span class="text-caption text-on-surface-variant block">Education / Occupation</span>
+            <span id="view-edu-occ" class="font-semibold text-on-surface">Graduate • MSME Owner</span>
+          </div>
+          <div>
+            <span class="text-caption text-on-surface-variant block">Inquiry Source</span>
+            <span id="view-source" class="font-semibold text-primary">Online</span>
+          </div>
+          <div>
+            <span class="text-caption text-on-surface-variant block">Assigned Staff</span>
+            <span id="view-staff" class="font-semibold text-on-surface">Rajesh Sharma</span>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-low/60 p-3.5 rounded-xl">
+          <span class="text-caption uppercase tracking-wider font-semibold text-on-surface-variant block mb-1">Inquiry Message</span>
+          <p id="view-message" class="text-body-sm text-on-surface leading-relaxed">Looking for Udyam MSME registration and GST compliance consultation for a new textile unit.</p>
+        </div>
+
+        <!-- Current Status & Next Follow-up -->
+        <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-primary-fixed/30">
+          <div class="flex items-center gap-2">
+            <span class="text-caption font-semibold text-on-surface-variant">Current Status:</span>
+            <span id="view-status-badge" class="px-2.5 py-0.5 rounded-full text-caption font-bold bg-secondary/15 text-secondary">In Progress</span>
+          </div>
+          <div class="flex items-center gap-2 text-body-sm">
+            <span class="material-symbols-outlined text-base text-primary">event</span>
+            <span class="text-on-surface-variant">Next Follow-up:</span>
+            <strong id="view-next-followup" class="text-on-surface tabular-nums">2026-12-03</strong>
+          </div>
+        </div>
+
+        <!-- Previous Follow-up Records & Staff Remarks -->
+        <div>
+          <h4 class="text-label-md font-bold text-on-surface mb-2">Previous Follow-up Records &amp; Staff Remarks</h4>
+          <div id="view-remarks-list" class="space-y-2 max-h-36 overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Add Follow-up Remark & Update Status -->
+        <form id="form-add-remark" class="bg-surface-container-low p-4 rounded-xl space-y-3">
+          <h4 class="text-label-sm font-bold text-on-surface uppercase tracking-wider">Add Follow-up Remark &amp; Update Status</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="remark-new-status" class="block text-caption font-semibold text-on-surface-variant mb-1">Update Status</label>
+              <select id="remark-new-status" class="w-full px-3 py-1.5 bg-surface-container-lowest text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="New">New</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div>
+              <label for="remark-next-date" class="block text-caption font-semibold text-on-surface-variant mb-1">Next Follow-up Date</label>
+              <input id="remark-next-date" type="date" class="w-full px-3 py-1.5 bg-surface-container-lowest text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+          </div>
+          <div>
+            <label for="remark-text" class="block text-caption font-semibold text-on-surface-variant mb-1">Staff Remark</label>
+            <textarea id="remark-text" rows="2" required placeholder="Log call outcome, documents requested, or next steps..." class="w-full px-3 py-1.5 bg-surface-container-lowest text-on-surface text-body-sm rounded-lg border-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button id="btn-dismiss-view" type="button" class="px-3.5 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface text-label-sm font-semibold hover:bg-surface-container transition-colors">Close</button>
+            <button type="submit" class="px-4 py-1.5 rounded-lg bg-primary text-on-primary text-label-sm font-semibold hover:bg-primary-container transition-colors">Save Remark &amp; Update</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Modal -->
+  <div id="modal-confirm-action" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse-surface/60 backdrop-blur-xs hidden">
+    <div class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-xl p-space-lg space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-xl">warning</span>
+        </div>
+        <div>
+          <h3 id="confirm-title" class="text-title-md font-bold text-on-surface">Confirm Inquiry Action</h3>
+          <p id="confirm-message" class="text-body-sm text-on-surface-variant mt-1">Are you sure you want to update this customer inquiry status?</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="btn-confirm-cancel" type="button" class="px-4 py-2 rounded-lg bg-surface-container-low text-on-surface text-label-sm font-semibold hover:bg-surface-container transition-colors">Cancel</button>
+        <button id="btn-confirm-proceed" type="button" class="px-4 py-2 rounded-lg bg-error text-on-error text-label-sm font-semibold hover:opacity-90 transition-opacity">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl hidden">
+    <span id="toast-icon" class="material-symbols-outlined text-secondary text-xl">check_circle</span>
+    <span id="toast-message" class="text-body-sm font-medium">Action completed successfully.</span>
+  </div>
+
+  <script>
+    (function () {
+      const TODAY = "2026-12-02";
+
+      let inquiries = [
+        {
+          id: "INQ-4092",
+          name: "Rohan Kulkarni",
+          age: 29,
+          gender: "Male",
+          mobile: "+91 98201 45210",
+          email: "rohan.kulkarni@example.in",
+          education: "Graduate",
+          occupation: "MSME Owner",
+          course: "Udyam MSME Registration",
+          date: "2026-12-01",
+          source: "Online",
+          staff: "Rajesh Sharma",
+          followupDate: "2026-12-02",
+          status: "New",
+          message: "Needs Udyam registration and GST compliance onboarding for a new textile unit.",
+          remarks: [
+            { date: "2026-12-01 04:15 PM", staff: "System", note: "Inquiry submitted via UPAY Services web portal." }
+          ]
+        },
+        {
+          id: "INQ-4091",
+          name: "Meera Deshpande",
+          age: 24,
+          gender: "Female",
+          mobile: "+91 97654 11209",
+          email: "meera.d@example.in",
+          education: "Post Graduate",
+          occupation: "Accountant",
+          course: "PAN & Tax Portal Services",
+          date: "2026-11-30",
+          source: "Reference",
+          staff: "Priya Nair",
+          followupDate: "2026-12-02",
+          status: "Pending",
+          message: "Referred by existing client for corporate TAN/PAN correction and e-filing.",
+          remarks: [
+            { date: "2026-12-01 11:00 AM", staff: "Priya Nair", note: "Called customer; requested Aadhaar & incorporation copy." }
+          ]
+        },
+        {
+          id: "INQ-4088",
+          name: "Arjun Malhotra",
+          age: 34,
+          gender: "Male",
+          mobile: "+91 98112 77341",
+          email: "arjun.m@example.in",
+          education: "Graduate",
+          occupation: "Retail Merchant",
+          course: "GST Filing & Compliance",
+          date: "2026-11-28",
+          source: "Offline",
+          staff: "Rajesh Sharma",
+          followupDate: "2026-11-30",
+          status: "In Progress",
+          message: "Walk-in consultation at Pune branch for quarterly GST return filing.",
+          remarks: [
+            { date: "2026-11-29 02:30 PM", staff: "Rajesh Sharma", note: "Verified GSTIN details; awaiting Q3 invoices." }
+          ]
+        },
+        {
+          id: "INQ-4085",
+          name: "Kavita Iyer",
+          age: 22,
+          gender: "Female",
+          mobile: "+91 94451 90812",
+          email: "kavita.iyer@example.in",
+          education: "Graduate",
+          occupation: "Student",
+          course: "FinTech & E-Gov Training",
+          date: "2026-11-27",
+          source: "Online",
+          staff: "Amitav Sengupta",
+          followupDate: "2026-11-29",
+          status: "Pending",
+          message: "Interested in upcoming NSDL & Citizen Services certification batch.",
+          remarks: [
+            { date: "2026-11-28 05:10 PM", staff: "Amitav Sengupta", note: "Sent brochure; follow-up overdue for fee confirmation." }
+          ]
+        },
+        {
+          id: "INQ-4083",
+          name: "Suresh Nair",
+          age: 41,
+          gender: "Male",
+          mobile: "+91 99204 66120",
+          email: "suresh.nair@example.in",
+          education: "Post Graduate",
+          occupation: "Consultant",
+          course: "Digital Certificate & Attestation",
+          date: "2026-11-26",
+          source: "Online",
+          staff: "Sunita Verma",
+          followupDate: "2026-12-05",
+          status: "In Progress",
+          message: "Class-3 DSC token renewal and document attestation inquiry.",
+          remarks: [
+            { date: "2026-11-27 10:20 AM", staff: "Sunita Verma", note: "Video KYC link shared with customer." }
+          ]
+        },
+        {
+          id: "INQ-4081",
+          name: "Neha Gupta",
+          age: 27,
+          gender: "Female",
+          mobile: "+91 98330 54321",
+          email: "neha.gupta@example.in",
+          education: "Graduate",
+          occupation: "Entrepreneur",
+          course: "Udyam MSME Registration",
+          date: "2026-11-24",
+          source: "Reference",
+          staff: "Rajesh Sharma",
+          followupDate: "2026-12-06",
+          status: "Completed",
+          message: "Udyam certificate issued and delivered to customer email.",
+          remarks: [
+            { date: "2026-11-26 03:45 PM", staff: "Rajesh Sharma", note: "Certificate generated and verified by customer." }
+          ]
+        },
+        {
+          id: "INQ-4079",
+          name: "Vikram Singh",
+          age: 31,
+          gender: "Male",
+          mobile: "+91 91673 88412",
+          email: "",
+          education: "Diploma / ITI",
+          occupation: "Shop Owner",
+          course: "PAN & Tax Portal Services",
+          date: "2026-11-22",
+          source: "Offline",
+          staff: "Priya Nair",
+          followupDate: "2026-12-04",
+          status: "Cancelled",
+          message: "Customer requested cancellation due to duplicate application.",
+          remarks: [
+            { date: "2026-11-23 01:15 PM", staff: "Priya Nair", note: "Confirmed duplicate; marked cancelled." }
+          ]
+        },
+        {
+          id: "INQ-4076",
+          name: "Anjali Verma",
+          age: 26,
+          gender: "Female",
+          mobile: "+91 98401 33910",
+          email: "anjali.v@example.in",
+          education: "Post Graduate",
+          occupation: "HR Executive",
+          course: "Digital Certificate & Attestation",
+          date: "2026-11-20",
+          source: "Online",
+          staff: "Sunita Verma",
+          followupDate: "2026-12-07",
+          status: "New",
+          message: "Bulk employee background & certificate verification inquiry.",
+          remarks: [
+            { date: "2026-11-21 11:30 AM", staff: "System", note: "Assigned to Verification & Attestation desk." }
+          ]
+        }
+      ];
+
+      let currentRole = "super_admin";
+      let currentPage = 1;
+      const pageSize = 6;
+      let currentFollowupTab = "today";
+      let activeViewId = null;
+      let pendingConfirmCallback = null;
+      const revealedMobiles = new Set();
+
+      // DOM refs
+      const tbody = document.getElementById("inquiry-table-body");
+      const emptyState = document.getElementById("table-empty-state");
+      const tableContainer = document.getElementById("table-container");
+      const loadingState = document.getElementById("table-loading-state");
+      const matchCountEl = document.getElementById("inquiry-match-count");
+      const totalCountEl = document.getElementById("inquiry-total-count");
+      const paginationSummary = document.getElementById("pagination-summary");
+
+      const searchInput = document.getElementById("inquiry-search-input");
+      const filterStatus = document.getElementById("filter-status");
+      const filterSource = document.getElementById("filter-source");
+      const filterFrom = document.getElementById("filter-date-from");
+      const filterTo = document.getElementById("filter-date-to");
+
+      function maskMobile(mobile, id) {
+        if (revealedMobiles.has(id)) return mobile;
+        return mobile.replace(/(\+91\s)\d{5}(\s\d{5})/, "$1•••••$2");
+      }
+
+      function statusBadge(status) {
+        const map = {
+          "New": "bg-primary-fixed text-on-primary-fixed-variant",
+          "Pending": "bg-tertiary-fixed text-on-tertiary-fixed-variant",
+          "In Progress": "bg-surface-container-highest text-primary",
+          "Completed": "bg-secondary-fixed text-on-secondary-fixed-variant",
+          "Cancelled": "bg-error-container text-on-error-container"
+        };
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${map[status] || 'bg-surface-container text-on-surface'}">${status}</span>`;
+      }
+
+      function sourceBadge(source) {
+        const map = {
+          "Online": "bg-primary/10 text-primary",
+          "Offline": "bg-surface-container-high text-on-surface-variant",
+          "Reference": "bg-secondary/10 text-secondary"
+        };
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold ${map[source] || ''}">${source}</span>`;
+      }
+
+      function getRoleScopedInquiries() {
+        if (currentRole === "staff") {
+          return inquiries.filter(i => i.staff === "Rajesh Sharma");
+        }
+        if (currentRole === "admin") {
+          return inquiries.filter(i => i.status !== "Cancelled");
+        }
+        return inquiries;
+      }
+
+      function getFilteredInquiries() {
+        const q = searchInput.value.trim().toLowerCase();
+        const st = filterStatus.value;
+        const src = filterSource.value;
+        const from = filterFrom.value;
+        const to = filterTo.value;
+
+        return getRoleScopedInquiries().filter(item => {
+          const matchesQ = !q || item.id.toLowerCase().includes(q) || item.name.toLowerCase().includes(q) || item.mobile.toLowerCase().includes(q);
+          const matchesSt = !st || item.status === st;
+          const matchesSrc = !src || item.source === src;
+          const matchesFrom = !from || item.date >= from;
+          const matchesTo = !to || item.date <= to;
+          return matchesQ && matchesSt && matchesSrc && matchesFrom && matchesTo;
+        });
+      }
+
+      function renderTable() {
+        const scoped = getRoleScopedInquiries();
+        const filtered = getFilteredInquiries();
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const startIdx = (currentPage - 1) * pageSize;
+        const pageItems = filtered.slice(startIdx, startIdx + pageSize);
+
+        matchCountEl.textContent = filtered.length;
+        totalCountEl.textContent = scoped.length;
+
+        if (filtered.length === 0) {
+          tableContainer.classList.add("hidden");
+          emptyState.classList.remove("hidden");
+          paginationSummary.innerHTML = `Showing <strong class="text-on-surface">0</strong> of <strong class="text-on-surface">${scoped.length}</strong> entries`;
+        } else {
+          tableContainer.classList.remove("hidden");
+          emptyState.classList.add("hidden");
+          const endIdx = Math.min(startIdx + pageSize, filtered.length);
+          paginationSummary.innerHTML = `Showing <strong class="text-on-surface">${startIdx + 1} to ${endIdx}</strong> of <strong class="text-on-surface">${filtered.length}</strong> entries`;
+        }
+
+        tbody.innerHTML = pageItems.map(item => {
+          const isOverdue = item.followupDate < TODAY && item.status !== "Completed" && item.status !== "Cancelled";
+          const isRevealed = revealedMobiles.has(item.id);
+          return `
+            <tr class="hover:bg-surface-container-low/50 transition-colors">
+              <td class="py-2.5 px-1.5 font-mono font-semibold text-primary whitespace-nowrap">
+                <span class="px-1.5 py-0.5 bg-primary/10 rounded">${item.id}</span>
+              </td>
+              <td class="py-2.5 px-1.5">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-semibold text-on-surface truncate">${item.name}</span>
+                  <span class="text-[11px] text-on-surface-variant truncate">${item.email || 'No email provided'}</span>
+                </div>
+              </td>
+              <td class="py-2.5 px-1.5 tabular-nums whitespace-nowrap">
+                <div class="inline-flex items-center gap-1">
+                  <span class="text-on-surface">${maskMobile(item.mobile, item.id)}</span>
+                  <button type="button" class="btn-toggle-mobile p-0.5 rounded text-on-surface-variant hover:text-primary" data-id="${item.id}" title="${isRevealed ? 'Hide number' : 'Reveal number'}">
+                    <span class="material-symbols-outlined text-sm">${isRevealed ? 'visibility_off' : 'visibility'}</span>
+                  </button>
+                </div>
+              </td>
+              <td class="py-2.5 px-1.5 font-medium text-on-surface">${item.course}</td>
+              <td class="py-2.5 px-1.5 tabular-nums text-on-surface-variant whitespace-nowrap">${item.date}</td>
+              <td class="py-2.5 px-1.5 whitespace-nowrap">${sourceBadge(item.source)}</td>
+              <td class="py-2.5 px-1.5 text-on-surface">${item.staff}</td>
+              <td class="py-2.5 px-1.5 tabular-nums whitespace-nowrap">
+                <span class="${isOverdue ? 'text-error font-bold' : 'text-on-surface-variant'}">${item.followupDate}</span>
+                ${isOverdue ? '<span class="block text-[10px] font-bold text-error uppercase">Overdue</span>' : ''}
+              </td>
+              <td class="py-2.5 px-1.5 text-center whitespace-nowrap">${statusBadge(item.status)}</td>
+              <td class="py-2.5 px-1.5 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-0.5">
+                  <button type="button" class="btn-view-inquiry p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" data-id="${item.id}" title="View Inquiry Details">
+                    <span class="material-symbols-outlined text-base">visibility</span>
+                  </button>
+                  <button type="button" class="btn-edit-inquiry p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" data-id="${item.id}" title="Edit Inquiry">
+                    <span class="material-symbols-outlined text-base">edit</span>
+                  </button>
+                  <button type="button" class="btn-cancel-inquiry p-1 rounded hover:bg-error-container/40 text-on-surface-variant hover:text-error transition-colors" data-id="${item.id}" title="Cancel Inquiry">
+                    <span class="material-symbols-outlined text-base">cancel</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        // Update pagination active button
+        document.querySelectorAll(".page-btn").forEach(btn => {
+          const p = Number(btn.dataset.page);
+          if (p === currentPage) {
+            btn.className = "page-btn w-8 h-8 rounded bg-primary text-on-primary text-label-sm font-semibold flex items-center justify-center shadow-sm";
+          } else {
+            btn.className = "page-btn w-8 h-8 rounded bg-surface-container-lowest text-on-surface text-label-sm hover:bg-surface-container flex items-center justify-center shadow-sm transition-colors";
+          }
+        });
+      }
+
+      function renderFollowups() {
+        const scoped = getRoleScopedInquiries();
+        let list = [];
+        if (currentFollowupTab === "today") {
+          list = scoped.filter(i => i.followupDate === TODAY && i.status !== "Completed" && i.status !== "Cancelled");
+        } else if (currentFollowupTab === "upcoming") {
+          list = scoped.filter(i => i.followupDate > TODAY && i.status !== "Completed" && i.status !== "Cancelled");
+        } else if (currentFollowupTab === "overdue") {
+          list = scoped.filter(i => i.followupDate < TODAY && i.status !== "Completed" && i.status !== "Cancelled");
+        } else {
+          list = scoped.filter(i => i.status === "Completed");
+        }
+
+        const grid = document.getElementById("followup-cards-grid");
+        if (list.length === 0) {
+          grid.innerHTML = `<div class="col-span-full py-6 text-center text-body-sm text-on-surface-variant bg-surface-container-low rounded-xl">No follow-ups in this category for your current role view.</div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(item => {
+          const isOverdue = currentFollowupTab === "overdue";
+          return `
+            <div class="p-4 rounded-xl ${isOverdue ? 'bg-error-container/35 border border-error/30' : 'bg-surface-container-low'} flex flex-col justify-between gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-caption font-bold text-primary">${item.id}</span>
+                    <span class="text-label-md font-bold text-on-surface">${item.name}</span>
+                    ${isOverdue ? '<span class="px-2 py-0.5 rounded-full bg-error text-on-error text-[10px] font-bold uppercase">Overdue</span>' : ''}
+                  </div>
+                  <p class="text-caption text-on-surface-variant mt-0.5">${item.course} • Assigned to <strong>${item.staff}</strong></p>
+                </div>
+                ${statusBadge(item.status)}
+              </div>
+              <p class="text-body-sm text-on-surface-variant">${item.remarks[item.remarks.length - 1]?.note || item.message}</p>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant/30">
+                <span class="text-caption font-semibold ${isOverdue ? 'text-error' : 'text-on-surface-variant'} inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-sm">event</span> Follow-up: ${item.followupDate}
+                </span>
+                <div class="flex items-center gap-2">
+                  <button type="button" class="btn-view-inquiry px-2.5 py-1 rounded-lg bg-surface-container-lowest text-primary text-caption font-semibold hover:bg-surface-container shadow-sm" data-id="${item.id}">
+                    Update Date / Remark
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function showToast(msg, isError = false) {
+        const toast = document.getElementById("toast-notification");
+        const icon = document.getElementById("toast-icon");
+        const text = document.getElementById("toast-message");
+        text.textContent = msg;
+        icon.textContent = isError ? "error" : "check_circle";
+        icon.className = `material-symbols-outlined text-xl ${isError ? 'text-error' : 'text-secondary'}`;
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 3800);
+      }
+
+      function openConfirm(title, message, onConfirm) {
+        document.getElementById("confirm-title").textContent = title;
+        document.getElementById("confirm-message").textContent = message;
+        pendingConfirmCallback = onConfirm;
+        document.getElementById("modal-confirm-action").classList.remove("hidden");
+      }
+
+      // Event Delegation for Table & Follow-up Actions
+      document.addEventListener("click", (e) => {
+        const toggleBtn = e.target.closest(".btn-toggle-mobile");
+        if (toggleBtn) {
+          const id = toggleBtn.dataset.id;
+          if (revealedMobiles.has(id)) revealedMobiles.delete(id);
+          else revealedMobiles.add(id);
+          renderTable();
+          return;
+        }
+
+        const viewBtn = e.target.closest(".btn-view-inquiry");
+        if (viewBtn) {
+          const item = inquiries.find(i => i.id === viewBtn.dataset.id);
+          if (!item) return;
+          activeViewId = item.id;
+          document.getElementById("view-avatar").textContent = item.name.split(" ").map(n => n[0]).join("").slice(0, 2);
+          document.getElementById("view-customer-name").textContent = item.name;
+          document.getElementById("view-inquiry-id").textContent = item.id;
+          document.getElementById("view-course-subtitle").textContent = `${item.course} • Submitted ${item.date}`;
+          document.getElementById("view-mobile").textContent = item.mobile;
+          document.getElementById("view-email").textContent = item.email || "Not provided";
+          document.getElementById("view-demographics").textContent = `${item.age} yrs • ${item.gender}`;
+          document.getElementById("view-edu-occ").textContent = `${item.education} • ${item.occupation}`;
+          document.getElementById("view-source").textContent = item.source;
+          document.getElementById("view-staff").textContent = item.staff;
+          document.getElementById("view-message").textContent = item.message;
+          document.getElementById("view-next-followup").textContent = item.followupDate;
+          document.getElementById("view-status-badge").outerHTML = `<span id="view-status-badge">${statusBadge(item.status)}</span>`;
+          document.getElementById("remark-new-status").value = item.status;
+          document.getElementById("remark-next-date").value = item.followupDate;
+          document.getElementById("remark-text").value = "";
+
+          document.getElementById("view-remarks-list").innerHTML = item.remarks.map(r => `
+            <div class="p-2.5 rounded-lg bg-surface-container-low text-body-sm">
+              <div class="flex items-center justify-between text-caption text-on-surface-variant mb-0.5">
+                <strong class="text-on-surface">${r.staff}</strong>
+                <span>${r.date}</span>
+              </div>
+              <p class="text-on-surface">${r.note}</p>
+            </div>
+          `).join("");
+
+          document.getElementById("modal-view-inquiry").classList.remove("hidden");
+          return;
+        }
+
+        const editBtn = e.target.closest(".btn-edit-inquiry");
+        if (editBtn) {
+          const item = inquiries.find(i => i.id === editBtn.dataset.id);
+          if (!item) return;
+          document.getElementById("inquiry-modal-title").textContent = `Edit Inquiry (${item.id})`;
+          document.getElementById("edit-inquiry-id").value = item.id;
+          document.getElementById("inq-name").value = item.name;
+          document.getElementById("inq-age").value = item.age;
+          document.getElementById("inq-gender").value = item.gender;
+          document.getElementById("inq-mobile").value = item.mobile;
+          document.getElementById("inq-email").value = item.email;
+          document.getElementById("inq-education").value = item.education;
+          document.getElementById("inq-occupation").value = item.occupation;
+          document.getElementById("inq-course").value = item.course;
+          document.getElementById("inq-source").value = item.source;
+          document.getElementById("inq-followup").value = item.followupDate;
+          document.getElementById("inq-staff").value = item.staff;
+          document.getElementById("inq-status").value = item.status;
+          document.getElementById("inq-message").value = item.message;
+          document.getElementById("modal-add-edit-inquiry").classList.remove("hidden");
+          return;
+        }
+
+        const cancelBtn = e.target.closest(".btn-cancel-inquiry");
+        if (cancelBtn) {
+          const id = cancelBtn.dataset.id;
+          openConfirm(
+            `Cancel Inquiry ${id}?`,
+            `This will mark inquiry ${id} as Cancelled and stop pending follow-up reminders.`,
+            () => {
+              const target = inquiries.find(i => i.id === id);
+              if (target) {
+                target.status = "Cancelled";
+                renderTable();
+                renderFollowups();
+                showToast(`Inquiry ${id} marked as Cancelled.`);
+              }
+            }
+          );
+        }
+      });
+
+      // Add Inquiry Modal open/close
+      document.getElementById("btn-open-add-inquiry").addEventListener("click", () => {
+        document.getElementById("inquiry-modal-title").textContent = "Add New Customer Inquiry";
+        document.getElementById("edit-inquiry-id").value = "";
+        document.getElementById("form-inquiry").reset();
+        document.getElementById("inq-followup").value = TODAY;
+        document.getElementById("modal-add-edit-inquiry").classList.remove("hidden");
+      });
+
+      const closeAddModal = () => document.getElementById("modal-add-edit-inquiry").classList.add("hidden");
+      document.getElementById("btn-close-add-modal").addEventListener("click", closeAddModal);
+      document.getElementById("btn-cancel-add-modal").addEventListener("click", closeAddModal);
+
+      document.getElementById("form-inquiry").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const editId = document.getElementById("edit-inquiry-id").value;
+        const payload = {
+          name: document.getElementById("inq-name").value.trim(),
+          age: Number(document.getElementById("inq-age").value) || 25,
+          gender: document.getElementById("inq-gender").value,
+          mobile: document.getElementById("inq-mobile").value.trim(),
+          email: document.getElementById("inq-email").value.trim(),
+          education: document.getElementById("inq-education").value,
+          occupation: document.getElementById("inq-occupation").value.trim() || "Self-Employed",
+          course: document.getElementById("inq-course").value,
+          source: document.getElementById("inq-source").value,
+          followupDate: document.getElementById("inq-followup").value,
+          staff: document.getElementById("inq-staff").value,
+          status: document.getElementById("inq-status").value,
+          message: document.getElementById("inq-message").value.trim() || "General service inquiry."
+        };
+
+        if (editId) {
+          const idx = inquiries.findIndex(i => i.id === editId);
+          if (idx !== -1) {
+            inquiries[idx] = { ...inquiries[idx], ...payload };
+            showToast(`Inquiry ${editId} updated successfully.`);
+          }
+        } else {
+          const newId = `INQ-${4093 + inquiries.length}`;
+          inquiries.unshift({
+            id: newId,
+            date: TODAY,
+            remarks: [{ date: `${TODAY} Now`, staff: "Super Admin", note: "New inquiry created." }],
+            ...payload
+          });
+          showToast(`New inquiry ${newId} added to ledger.`);
+        }
+        closeAddModal();
+        renderTable();
+        renderFollowups();
+      });
+
+      // View Modal close & remark submit
+      const closeViewModal = () => document.getElementById("modal-view-inquiry").classList.add("hidden");
+      document.getElementById("btn-close-view-modal").addEventListener("click", closeViewModal);
+      document.getElementById("btn-dismiss-view").addEventListener("click", closeViewModal);
+
+      document.getElementById("form-add-remark").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const item = inquiries.find(i => i.id === activeViewId);
+        if (!item) return;
+        const newStatus = document.getElementById("remark-new-status").value;
+        const nextDate = document.getElementById("remark-next-date").value;
+        const note = document.getElementById("remark-text").value.trim();
+
+        const applyUpdate = () => {
+          item.status = newStatus;
+          if (nextDate) item.followupDate = nextDate;
+          if (note) {
+            item.remarks.push({ date: `${TODAY} Just now`, staff: "Super Admin", note });
+          }
+          closeViewModal();
+          renderTable();
+          renderFollowups();
+          showToast(`Follow-up remark saved for ${item.id}.`);
+        };
+
+        if (newStatus === "Cancelled" || newStatus === "Completed") {
+          openConfirm(`Mark ${item.id} as ${newStatus}?`, `Confirm updating status of ${item.name}'s inquiry to ${newStatus}.`, applyUpdate);
+        } else {
+          applyUpdate();
+        }
+      });
+
+      // Confirmation modal controls
+      document.getElementById("btn-confirm-cancel").addEventListener("click", () => {
+        pendingConfirmCallback = null;
+        document.getElementById("modal-confirm-action").classList.add("hidden");
+      });
+      document.getElementById("btn-confirm-proceed").addEventListener("click", () => {
+        document.getElementById("modal-confirm-action").classList.add("hidden");
+        if (pendingConfirmCallback) {
+          pendingConfirmCallback();
+          pendingConfirmCallback = null;
+        }
+      });
+
+      // Follow-up tabs
+      document.querySelectorAll(".followup-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          currentFollowupTab = tab.dataset.followupTab;
+          document.querySelectorAll(".followup-tab").forEach(t => {
+            if (t === tab) {
+              t.className = "followup-tab px-3 py-1.5 rounded-md text-label-sm font-semibold bg-primary text-on-primary shadow-sm transition-colors";
+            } else {
+              t.className = "followup-tab px-3 py-1.5 rounded-md text-label-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors";
+            }
+          });
+          renderFollowups();
+        });
+      });
+
+      // Search & Filters
+      [searchInput, filterStatus, filterSource, filterFrom, filterTo].forEach(el => {
+        el.addEventListener("input", () => { currentPage = 1; renderTable(); });
+        el.addEventListener("change", () => { currentPage = 1; renderTable(); });
+      });
+
+      const resetFilters = () => {
+        searchInput.value = "";
+        filterStatus.value = "";
+        filterSource.value = "";
+        filterFrom.value = "";
+        filterTo.value = "";
+        currentPage = 1;
+        renderTable();
+      };
+      document.getElementById("btn-reset-filters").addEventListener("click", resetFilters);
+      document.getElementById("btn-empty-reset").addEventListener("click", resetFilters);
+
+      // Pagination
+      document.querySelectorAll(".page-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentPage = Number(btn.dataset.page);
+          renderTable();
+        });
+      });
+      document.getElementById("btn-prev-page").addEventListener("click", () => {
+        if (currentPage > 1) { currentPage--; renderTable(); }
+      });
+      document.getElementById("btn-next-page").addEventListener("click", () => {
+        const maxPage = Math.max(1, Math.ceil(getFilteredInquiries().length / pageSize));
+        if (currentPage < maxPage) { currentPage++; renderTable(); }
+      });
+
+      // RBAC Switcher
+      document.getElementById("rbac-role-select").addEventListener("change", (e) => {
+        currentRole = e.target.value;
+        const auditSection = document.getElementById("super-admin-audit-section");
+        const restrictedNotice = document.getElementById("restricted-audit-notice");
+        const headerLabel = document.getElementById("header-role-label");
+        const headerBadge = document.getElementById("header-role-badge");
+
+        if (currentRole === "super_admin") {
+          auditSection.classList.remove("hidden");
+          restrictedNotice.classList.add("hidden");
+          headerLabel.textContent = "Super Admin";
+          headerBadge.textContent = "Admin";
+        } else if (currentRole === "admin") {
+          auditSection.classList.add("hidden");
+          restrictedNotice.classList.remove("hidden");
+          headerLabel.textContent = "Operations Admin";
+          headerBadge.textContent = "Dept";
+        } else {
+          auditSection.classList.add("hidden");
+          restrictedNotice.classList.remove("hidden");
+          headerLabel.textContent = "Rajesh Sharma";
+          headerBadge.textContent = "Staff";
+        }
+        currentPage = 1;
+        renderTable();
+        renderFollowups();
+        showToast(`Switched preview to ${headerLabel.textContent} permissions.`);
+      });
+
+      // Loading simulation & Export & Error banner
+      document.getElementById("btn-simulate-loading").addEventListener("click", () => {
+        tableContainer.classList.add("hidden");
+        emptyState.classList.add("hidden");
+        loadingState.classList.remove("hidden");
+        setTimeout(() => {
+          loadingState.classList.add("hidden");
+          renderTable();
+          showToast("Customer inquiry ledger synced.");
+        }, 700);
+      });
+
+      document.getElementById("btn-export-inquiries").addEventListener("click", () => {
+        showToast("Exporting filtered customer inquiries to CSV...");
+      });
+
+      document.getElementById("btn-dismiss-error").addEventListener("click", () => {
+        document.getElementById("error-state-banner").classList.add("hidden");
+      });
+
+      // Mobile Sidebar Toggle
+      const sidebar = document.getElementById("admin-sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      const openSidebar = () => { sidebar.classList.remove("-translate-x-full"); backdrop.classList.remove("hidden"); };
+      const closeSidebar = () => { sidebar.classList.add("-translate-x-full"); backdrop.classList.add("hidden"); };
+      document.getElementById("btn-open-sidebar").addEventListener("click", openSidebar);
+      document.getElementById("btn-close-sidebar").addEventListener("click", closeSidebar);
+      backdrop.addEventListener("click", closeSidebar);
+
+      // Initial Render
+      renderTable();
+      renderFollowups();
+    })();
+  </script>
+
+
+</body></html>

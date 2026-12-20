@@ -1,0 +1,113 @@
+<style>
+  @keyframes upaySpinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes upaySpinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+  .upay-spin-slow { animation: upaySpinSlow 2.2s linear infinite; }
+  .upay-spin-reverse { animation: upaySpinReverse 3.4s linear infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .upay-spin-slow, .upay-spin-reverse { animation: none !important; }
+  }
+  .upay-loading-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(248, 250, 252, 0.92);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .upay-loading-backdrop[hidden] { display: none !important; }
+  .upay-loading-card {
+    width: 100%;
+    max-width: 400px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+  }
+</style>
+
+<div id="upayCommonLoadingOverlay" class="upay-loading-backdrop" role="status" aria-live="polite" aria-busy="true" hidden>
+  <section class="upay-loading-card">
+    <div style="position:relative;width:88px;height:88px;display:flex;align-items:center;justify-content:center;" aria-hidden="true">
+      <svg class="upay-spin-slow" style="width:88px;height:88px;" viewBox="0 0 96 96" fill="none">
+        <circle cx="48" cy="48" r="42" stroke="#e2e8f0" stroke-width="5"></circle>
+        <path d="M48 6 A42 42 0 0 1 90 48" stroke="#014b96" stroke-width="5" stroke-linecap="round"></path>
+      </svg>
+      <svg class="upay-spin-reverse" style="width:60px;height:60px;position:absolute;" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="26" stroke="#f1f5f9" stroke-width="4"></circle>
+        <path d="M32 6 A26 26 0 0 1 58 32" stroke="#006e20" stroke-width="4" stroke-linecap="round"></path>
+      </svg>
+      <div style="width:40px;height:40px;border-radius:9999px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;color:#014b96;position:absolute;">
+        <span class="material-symbols-outlined" style="font-size:20px;font-variation-settings:'FILL' 1;">sync</span>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+      <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;background:#f1f5f9;color:#014b96;font-size:12px;font-weight:600;">
+        <span style="width:8px;height:8px;border-radius:9999px;background:#014b96;"></span>
+        <span>Processing</span>
+      </span>
+      <h2 id="upayLoadingTitle" style="margin:4px 0 0;font-size:20px;font-weight:700;color:#0f172a;">Please Wait...</h2>
+      <p id="upayLoadingSubtitle" style="margin:0;font-size:14px;color:#475569;">We are processing your request. This will only take a moment.</p>
+    </div>
+
+    <div style="width:100%;display:flex;flex-direction:column;gap:6px;text-align:left;">
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:500;">
+        <span style="color:#475569;">Loading</span>
+        <span id="upayLoadingPercent" style="color:#014b96;font-variant-numeric:tabular-nums;">35%</span>
+      </div>
+      <div style="width:100%;height:8px;border-radius:9999px;background:#f1f5f9;overflow:hidden;">
+        <div id="upayLoadingBar" style="height:100%;background:#014b96;border-radius:9999px;transform-origin:left;transform:scaleX(0.35);transition:transform 0.28s ease;"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  window.UpayLoadingOverlay = (function () {
+    let timer = null;
+    let progress = 35;
+
+    function renderProgress(val) {
+      const pct = document.getElementById("upayLoadingPercent");
+      const bar = document.getElementById("upayLoadingBar");
+      if (pct) pct.textContent = val + "%";
+      if (bar) bar.style.transform = "scaleX(" + (val / 100) + ")";
+    }
+
+    return {
+      show: function (title, subtitle) {
+        const el = document.getElementById("upayCommonLoadingOverlay");
+        if (!el) return;
+        const titleEl = document.getElementById("upayLoadingTitle");
+        const subEl = document.getElementById("upayLoadingSubtitle");
+        if (titleEl && title) titleEl.textContent = title;
+        if (subEl && subtitle) subEl.textContent = subtitle;
+        progress = 35;
+        renderProgress(progress);
+        el.hidden = false;
+        if (timer) clearInterval(timer);
+        timer = setInterval(function () {
+          progress = progress >= 94 ? 35 : progress + 5;
+          renderProgress(progress);
+        }, 450);
+      },
+      hide: function () {
+        const el = document.getElementById("upayCommonLoadingOverlay");
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        if (el) el.hidden = true;
+      }
+    };
+  })();
+</script>

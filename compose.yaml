@@ -1,0 +1,128 @@
+# UPAY SERVICES Production Docker Compose Stack
+# Designed for Ubuntu Server + aaPanel (host Nginx reverse proxy + Cloudflare Tunnel).
+# Prerequisites before running `docker compose up -d`:
+#   1. Create .env.mysql, public_website/.env.production, tools/.env.production, admin_panel/.env.production
+#   2. Place Firebase Admin SDK JSON outside the repo & webroot, e.g. /etc/upayservices/secrets/firebase-sa.json
+#      (chown 10001:10001 /etc/upayservices/secrets/firebase-sa.json && chmod 400 /etc/upayservices/secrets/firebase-sa.json)
+
+networks:
+  upay_internal:
+    driver: bridge
+    internal: true
+  upay_egress:
+    driver: bridge
+
+volumes:
+  mysql_data:
+    name: upay_mysql_data
+  tools_storage:
+    name: upay_tools_storage
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: upay_mysql
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    env_file:
+      - ./.env.mysql
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./deploy/mysql/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - upay_internal
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  tools:
+    build:
+      context: ./tools
+      dockerfile: Dockerfile
+    image: upayservices/tools:latest
+    container_name: upay_tools
+    restart: unless-stopped
+    env_file:
+      - ./tools/.env.production
+    ports:
+      - "127.0.0.1:${TOOLS_HOST_PORT:-8001}:8001"
+    volumes:
+      - tools_storage:/var/lib/upayservices/tools_storage
+      - ${FIREBASE_SERVICE_ACCOUNT_HOST_PATH:-/etc/upayservices/secrets/firebase-sa.json}:/etc/upayservices/secrets/firebase-sa.json:ro
+    networks:
+      - upay_internal
+      - upay_egress
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; req = urllib.request.Request('http://127.0.0.1:8001/healthz', headers={'Host': 'tools.upayservices.com', 'X-Forwarded-Proto': 'https'}); urllib.request.urlopen(req, timeout=5).read()",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  public_website:
+    build:
+      context: ./public_website
+      dockerfile: Dockerfile
+    image: upayservices/public_website:latest
+    container_name: upay_public_website
+    restart: unless-stopped
+    env_file:
+      - ./public_website/.env.production
+    ports:
+      - "127.0.0.1:${PUBLIC_WEBSITE_HOST_PORT:-8000}:8000"
+    volumes:
+      - ${FIREBASE_SERVICE_ACCOUNT_HOST_PATH:-/etc/upayservices/secrets/firebase-sa.json}:/etc/upayservices/secrets/firebase-sa.json:ro
+    networks:
+      - upay_internal
+      - upay_egress
+    depends_on:
+      mysql:
+        condition: service_healthy
+      tools:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; req = urllib.request.Request('http://127.0.0.1:8000/healthz', headers={'Host': 'upayservices.com', 'X-Forwarded-Proto': 'https'}); urllib.request.urlopen(req, timeout=5).read()",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  admin_panel:
+    build:
+      context: ./admin_panel
+      dockerfile: Dockerfile
+    image: upayservices/admin_panel:latest
+    container_name: upay_admin_panel
+    restart: unless-stopped
+    env_file:
+      - ./admin_panel/.env.production
+    ports:
+      - "127.0.0.1:${ADMIN_PANEL_HOST_PORT:-5500}:80"
+    networks:
+      - upay_internal
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/healthz >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s

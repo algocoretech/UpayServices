@@ -1,0 +1,100 @@
+<!-- Accessible Full-Screen Action Loading Overlay matching exported designs in loading/ -->
+<div
+  id="upayLoadingOverlay"
+  class="upay-loading-overlay hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="upayLoadingTitle"
+  aria-describedby="upayLoadingDesc"
+  aria-hidden="true"
+  hidden
+  tabindex="-1"
+>
+  <div class="upay-loading-backdrop"></div>
+  <div class="upay-loading-stage">
+    <section class="upay-loading-card">
+      <div class="upay-loading-header">
+        <div class="upay-loading-brand">
+          <div class="upay-loading-brand-icon" aria-hidden="true">
+            <span class="material-symbols-outlined">account_balance</span>
+          </div>
+          <div>
+            <div class="upay-loading-brand-title"><span>UPAY</span> <span class="is-green">SERVICES</span></div>
+            <div class="upay-loading-brand-sub">National Citizen &amp; Fin-Portal</div>
+          </div>
+        </div>
+        <div class="upay-loading-mode-pill">
+          <span id="upayLoadingHeaderIcon" class="material-symbols-outlined" aria-hidden="true">fact_check</span>
+          <span id="upayLoadingHeaderLabel">Application Tracking</span>
+        </div>
+      </div>
+
+      <div class="upay-loading-body" role="status" aria-live="polite" aria-atomic="true">
+        <div class="upay-loading-emblem" aria-hidden="true">
+          <svg class="upay-ring-outer upay-spin-slow" viewBox="0 0 96 96" fill="none">
+            <circle cx="48" cy="48" r="42" stroke="#e2e8f0" stroke-width="5"></circle>
+            <path d="M48 6 A42 42 0 0 1 90 48" stroke="#014b96" stroke-width="5" stroke-linecap="round"></path>
+          </svg>
+          <svg class="upay-ring-inner upay-spin-reverse" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="26" stroke="#f1f5f9" stroke-width="4"></circle>
+            <path d="M32 6 A26 26 0 0 1 58 32" stroke="#006e20" stroke-width="4" stroke-linecap="round"></path>
+          </svg>
+          <div class="upay-emblem-center">
+            <span id="upayLoadingCenterIcon" class="material-symbols-outlined">search_check</span>
+          </div>
+        </div>
+
+        <span class="upay-loading-badge">
+          <span class="upay-loading-dot" aria-hidden="true"></span>
+          <span id="upayLoadingBadgeText">Checking Application</span>
+        </span>
+
+        <h2 id="upayLoadingTitle" class="upay-loading-title">Checking &amp; Verifying Your Details</h2>
+        <p id="upayLoadingDesc" class="upay-loading-desc">Please wait a moment while we process your request.</p>
+
+        <div class="upay-loading-progress-wrap">
+          <div class="upay-loading-progress-head">
+            <span id="upayLoadingProgressLabel">Checking Progress</span>
+            <span id="upayLoadingPercent" class="upay-loading-percent">68%</span>
+          </div>
+          <div class="upay-loading-progress-track">
+            <div id="upayLoadingBar" class="upay-loading-progress-bar" style="transform: scaleX(0.68);"></div>
+          </div>
+        </div>
+
+        <div id="upayLoadingSteps" class="upay-loading-steps">
+          <div class="upay-step-row">
+            <div class="upay-step-left">
+              <span class="material-symbols-outlined is-done" aria-hidden="true">check_circle</span>
+              <span id="upayStep1Text">Checking your application ID</span>
+            </div>
+            <span class="upay-step-tag is-done">Done</span>
+          </div>
+          <div class="upay-step-row">
+            <div class="upay-step-left">
+              <span class="material-symbols-outlined is-active upay-spin-slow" aria-hidden="true">progress_activity</span>
+              <span id="upayStep2Text" class="is-strong">Verifying your details</span>
+            </div>
+            <span class="upay-step-tag is-active">Checking</span>
+          </div>
+          <div class="upay-step-row">
+            <div class="upay-step-left">
+              <span class="material-symbols-outlined is-muted" aria-hidden="true">radio_button_unchecked</span>
+              <span id="upayStep3Text">Loading application status</span>
+            </div>
+            <span class="upay-step-tag">Pending</span>
+          </div>
+        </div>
+
+        <div id="upayLoadingFooter" class="upay-loading-footer">
+          <div class="upay-loading-ref">
+            <span class="material-symbols-outlined" aria-hidden="true">tag</span>
+            <span id="upayLoadingRefText">Processing request</span>
+          </div>
+          <button id="upayLoadingCancelBtn" type="button" class="btn btn-outline btn-sm hidden">Cancel</button>
+        </div>
+      </div>
+    </section>
+    <p class="upay-loading-footnote">Please do not close or refresh this window.</p>
+  </div>
+</div>

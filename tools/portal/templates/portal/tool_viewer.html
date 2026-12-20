@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ tool.name }} — UPAY Tools</title>
+  {% include "portal/_brand_favicon.html" %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: "Inter", sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      text-decoration: none;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-danger { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+    .tool-meta h1 { margin: 0; font-size: 16px; font-weight: 700; color: #00356d; }
+    .tool-meta span { font-size: 12px; color: #64748b; }
+    .frame-wrap {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      background: #ffffff;
+    }
+    iframe#toolSandboxFrame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="left">
+      <a href="{% url 'portal:dashboard' %}" class="btn">
+        <span class="material-symbols-outlined" style="font-size:17px;">arrow_back</span>
+        <span>All Tools</span>
+      </a>
+      <img src="{% url 'portal:logo' %}" alt="UPAY SERVICES" style="height:36px;width:auto;display:block;object-fit:contain;">
+      <div class="tool-meta">
+        <h1>{{ tool.name }}</h1>
+        <span>Sandboxed Utility &bull; {{ profile.full_name|default:profile.email }}</span>
+      </div>
+    </div>
+    <div>
+      <button type="button" class="btn btn-danger" id="logoutBtn">
+        <span class="material-symbols-outlined" style="font-size:17px;">logout</span>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="frame-wrap">
+    <iframe
+      id="toolSandboxFrame"
+      title="{{ tool.name }}"
+      src="{{ iframe_url }}"
+      sandbox="allow-scripts allow-forms allow-downloads allow-modals allow-popups"
+      referrerpolicy="no-referrer"
+    ></iframe>
+  </main>
+
+  {% include "portal/_common_loading.html" %}
+
+  <script>
+    (function () {
+      function getCookie(name) {
+        const value = "; " + document.cookie;
+        const parts = value.split("; " + name + "=");
+        if (parts.length === 2) return parts.pop().split(";").shift();
+        return "";
+      }
+
+      const frame = document.getElementById("toolSandboxFrame");
+      window.UpayLoadingOverlay.show("Loading Tool...", "Starting isolated workspace for {{ tool.name|escapejs }}.");
+
+      frame.addEventListener("load", function () {
+        window.UpayLoadingOverlay.hide();
+      });
+
+      setTimeout(function () {
+        window.UpayLoadingOverlay.hide();
+      }, 8000);
+
+      document.getElementById("logoutBtn").addEventListener("click", async function () {
+        window.UpayLoadingOverlay.show("Signing Out...", "Ending your Tools session safely.");
+        try {
+          const resp = await fetch("{% url 'portal:auth_logout' %}", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "X-CSRFToken": getCookie("upay_tools_csrftoken") }
+          });
+          const data = await resp.json().catch(function () { return {}; });
+          window.location.href = data.redirect_url || "{% url 'portal:login' %}";
+        } catch (err) {
+          window.location.href = "{% url 'portal:login' %}";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

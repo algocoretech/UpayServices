@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Offline Rent Agreement Generator</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px 25px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 { text-align: center; margin-top: 0; }
+    fieldset { margin-bottom: 15px; border-radius: 6px; }
+    legend { font-weight: bold; padding: 0 5px; }
+    label { display: block; margin-top: 8px; font-size: 14px; }
+    input, textarea, select {
+      width: 100%; padding: 6px 8px; margin-top: 2px;
+      box-sizing: border-box; font-size: 14px;
+    }
+    .row { display: flex; gap: 10px; }
+    .row .col { flex: 1; }
+    button {
+      padding: 10px 18px; font-size: 16px; border: none;
+      border-radius: 5px; cursor: pointer;
+      background: #0078d4; color: #fff; margin-top: 10px;
+    }
+    button:hover { opacity: 0.9; }
+    .note { font-size: 12px; color: #555; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Offline Rent Agreement Generator</h1>
+
+    <!-- Agreement Header -->
+    <fieldset>
+      <legend>Agreement Details</legend>
+      <label>Place of Execution</label>
+      <input id="place" value="Gurgaon" />
+      <label>Date of Agreement (e.g. 03/09/2025)</label>
+      <!-- Value runtime pe aaj ki date se fill hogi -->
+      <input id="agreementDate" />
+    </fieldset>
+
+    <!-- Landlord Details -->
+    <fieldset>
+      <legend>Landlord Details</legend>
+      <label>Landlord Name</label>
+      <input id="landlordName" value="MR. GAJRAJ" />
+
+      <div class="row">
+        <div class="col">
+          <label>Landlord Gender</label>
+          <select id="landlordGender">
+            <option value="Male" selected>Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+        <div class="col">
+          <label>Relation (for Female)</label>
+          <select id="landlordRelation" disabled>
+            <option value="D/O.">D/o</option>
+            <option value="W/O.">W/o</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Landlord Father Name</label>
+      <input id="landlordFather" value="MOHAN LAL" />
+      <label>Landlord Address (R/o)</label>
+      <textarea id="landlordAddress">100 CARTARPURI  GURGAON, , GURGAON, HARYANA-122017</textarea>
+    </fieldset>
+
+    <!-- Tenant Details -->
+    <fieldset>
+      <legend>Tenant Details</legend>
+      <label>Tenant Name</label>
+      <input id="tenantName" value="MR. SUNIL" />
+
+      <div class="row">
+        <div class="col">
+          <label>Tenant Gender</label>
+          <select id="tenantGender">
+            <option value="Male" selected>Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+        <div class="col">
+          <label>Relation (for Female)</label>
+          <select id="tenantRelation" disabled>
+            <option value="D/O.">D/o</option>
+            <option value="W/O.">W/o</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Tenant Father Name</label>
+      <input id="tenantFather" value="OMKAR" />
+      <label>Tenant Permanent Address (R/o)</label>
+      <textarea id="tenantAddress">94 CARTARPURI MANA CHOK  GURGAON, HARYANA-122017</textarea>
+    </fieldset>
+
+    <!-- Rented (Demised) Premises -->
+    <fieldset>
+      <legend>Rented Premises</legend>
+      <label>Tented Current Address / Demised Premises</label>
+      <textarea id="premisesAddress">ROOM NO 10 PLOT NO 100 CARTARPURI  GURGAON, , GURGAON, HARYANA-122017</textarea>
+    </fieldset>
+
+    <!-- Rent & Security -->
+    <fieldset>
+      <legend>Rent & Security</legend>
+
+      <label>Monthly Rent Amount (only number)</label>
+      <input id="monthlyRentNum" type="number" value="4500" />
+      <label>Monthly Rent Preview (auto)</label>
+      <input id="monthlyRentText" readonly />
+
+      <label>Security Deposit Amount (only number)</label>
+      <input id="securityDepositNum" type="number" value="5000" />
+      <label>Security Deposit Preview (auto)</label>
+      <input id="securityDepositText" readonly />
+    </fieldset>
+
+    <!-- Tenancy Period -->
+    <fieldset>
+      <legend>Tenancy Period</legend>
+      <div class="row">
+        <div class="col">
+          <label>Tenancy Start Date (DD/MM/YYYY)</label>
+          <input id="tenancyStart" value="01/08/2025" />
+        </div>
+        <div class="col">
+          <label>Tenancy End Date (DD/MM/YYYY) – auto 11 months</label>
+          <input id="tenancyEnd" value="01/07/2026" readonly />
+        </div>
+      </div>
+      <div class="note">
+        Sirf start date dalo, script automatically <b>11 months</b> add karke end date bana dega.
+      </div>
+    </fieldset>
+
+    <button onclick="generateRentPDF()">Generate Rent Agreement PDF</button>
+  </div>
+
+  <script>
+    // --------- DATE HELPERS (DD/MM/YYYY) ---------
+    function parseDateDMY(str) {
+      const parts = str.split(/[\/\-]/);
+      if (parts.length < 3) return null;
+      const d = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      const y = parseInt(parts[2], 10);
+      if (!d || !m || !y) return null;
+      return { d, m, y };
+    }
+
+    function formatDMY(d, m, y) {
+      const dd = d < 10 ? "0" + d : "" + d;
+      const mm = m < 10 ? "0" + m : "" + m;
+      return dd + "/" + mm + "/" + y;
+    }
+
+    function addMonths11(startStr) {
+      const s = parseDateDMY(startStr);
+      if (!s) return "";
+      const jsDate = new Date(s.y, s.m - 1, s.d);
+      jsDate.setMonth(jsDate.getMonth() + 11);
+      return formatDMY(jsDate.getDate(), jsDate.getMonth() + 1, jsDate.getFullYear());
+    }
+
+    // --------- NUMBER TO WORDS (Indian style basic) ---------
+    function numberToWords(num) {
+      num = Math.floor(num);
+      if (isNaN(num) || num === 0) return "Zero";
+      const a = [
+        "", "One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten",
+        "Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"
+      ];
+      const b = ["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+
+      function twoDigits(n) {
+        if (n < 20) return a[n];
+        const tens = Math.floor(n/10);
+        const ones = n % 10;
+        return b[tens] + (ones ? " " + a[ones] : "");
+      }
+
+      function threeDigits(n) {
+        const hundred = Math.floor(n/100);
+        const rest = n % 100;
+        let str = "";
+        if (hundred) str += a[hundred] + " Hundred";
+        if (rest) str += (str ? " " : "") + twoDigits(rest);
+        return str;
+      }
+
+      let str = "";
+      let crore = Math.floor(num / 10000000);
+      num = num % 10000000;
+      if (crore) str += threeDigits(crore) + " Crore";
+
+      let lakh = Math.floor(num / 100000);
+      num = num % 100000;
+      if (lakh) str += (str ? " " : "") + threeDigits(lakh) + " Lakh";
+
+      let thousand = Math.floor(num / 1000);
+      num = num % 1000;
+      if (thousand) str += (str ? " " : "") + threeDigits(thousand) + " Thousand";
+
+      let rest = num;
+      if (rest) str += (str ? " " : "") + threeDigits(rest);
+
+      return str;
+    }
+
+    function updateRentPreview() {
+      const rentNum = parseInt(document.getElementById("monthlyRentNum").value, 10);
+      const out = document.getElementById("monthlyRentText");
+      if (!rentNum) {
+        out.value = "";
+        return;
+      }
+      const words = numberToWords(rentNum);
+      out.value = "Rs. " + rentNum + "/- (" + words + " Only)";
+    }
+
+    function updateSecurityPreview() {
+      const secNum = parseInt(document.getElementById("securityDepositNum").value, 10);
+      const out = document.getElementById("securityDepositText");
+      if (!secNum) {
+        out.value = "";
+        return;
+      }
+      const words = numberToWords(secNum);
+      out.value = "Rs. " + secNum + "/- (" + words + " Only)";
+    }
+
+    function updateEndDate() {
+      const start = document.getElementById("tenancyStart").value.trim();
+      const endInput = document.getElementById("tenancyEnd");
+      if (!start) return;
+      const endStr = addMonths11(start);
+      if (endStr) endInput.value = endStr;
+    }
+
+    // --------- Gender / Relation controls ----------
+    function setupGenderControls(prefix) {
+      const genderEl   = document.getElementById(prefix + "Gender");
+      const relationEl = document.getElementById(prefix + "Relation");
+      if (!genderEl || !relationEl) return;
+
+      function updateRelationState() {
+        if (genderEl.value === "Female") {
+          relationEl.disabled = false;
+        } else {
+          relationEl.disabled = true;
+        }
+      }
+
+      genderEl.addEventListener("change", updateRelationState);
+      updateRelationState();
+    }
+
+    // --------- INIT LISTENERS ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      // Agreement date ko default aaj ki date pe set karo (editable rahegi)
+      const agreementDateInput = document.getElementById("agreementDate");
+      if (agreementDateInput) {
+        const today = new Date();
+        const dd = String(today.getDate()).padStart(2, "0");
+        const mm = String(today.getMonth() + 1).padStart(2, "0");
+        const yyyy = today.getFullYear();
+        agreementDateInput.value = dd + "/" + mm + "/" + yyyy;
+      }
+
+      updateRentPreview();
+      updateSecurityPreview();
+      updateEndDate();
+
+      document.getElementById("monthlyRentNum").addEventListener("input", updateRentPreview);
+      document.getElementById("securityDepositNum").addEventListener("input", updateSecurityPreview);
+      document.getElementById("tenancyStart").addEventListener("change", updateEndDate);
+      document.getElementById("tenancyStart").addEventListener("blur", updateEndDate);
+
+      // Gender controls init
+      setupGenderControls("landlord");
+      setupGenderControls("tenant");
+    });
+
+    // ================== PDF GENERATOR ==================
+    function generateRentPDF() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert("jsPDF load nahi hua. Internet on karke page reload karo.");
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: "pt", format: "a4" });
+
+      // bigger base font
+      doc.setFont("Times", "Normal");
+      doc.setFontSize(13);
+
+      // ---------- Read form values ----------
+      const place   = document.getElementById("place").value.trim();
+      const agrDate = document.getElementById("agreementDate").value.trim();
+
+      const lName   = document.getElementById("landlordName").value.trim();
+      const lFather = document.getElementById("landlordFather").value.trim();
+      const lAddr   = document.getElementById("landlordAddress").value.trim();
+      const lGender = document.getElementById("landlordGender").value;
+      const lRelSel = document.getElementById("landlordRelation");
+      let lRelation = "S/O.";
+      if (lGender === "Female" && lRelSel && !lRelSel.disabled) {
+        lRelation = lRelSel.value || "D/O.";
+      }
+
+      const tName   = document.getElementById("tenantName").value.trim();
+      const tFather = document.getElementById("tenantFather").value.trim();
+      const tAddr   = document.getElementById("tenantAddress").value.trim();
+      const tGender = document.getElementById("tenantGender").value;
+      const tRelSel = document.getElementById("tenantRelation");
+      let tRelation = "S/O.";
+      if (tGender === "Female" && tRelSel && !tRelSel.disabled) {
+        tRelation = tRelSel.value || "D/O.";
+      }
+
+      const premAddr = document.getElementById("premisesAddress").value.trim();
+
+      const rentText = document.getElementById("monthlyRentText").value.trim();
+      const secText  = document.getElementById("securityDepositText").value.trim();
+
+      const startDate = document.getElementById("tenancyStart").value.trim();
+      const endDate   = document.getElementById("tenancyEnd").value.trim();
+      const monthsStr = "11"; // fixed 11 months
+
+      const marginX = 50;
+      const lineH   = 13;
+
+      function addRichParagraph(parts, startY) {
+        const maxWidth = doc.internal.pageSize.getWidth() - marginX * 2;
+        const maxX = marginX + maxWidth;
+        let x = marginX;
+        let y = startY;
+
+        for (const part of parts) {
+          const words = part.text.split(/\s+/);
+          doc.setFont("Times", part.bold ? "Bold" : "Normal");
+          doc.setFontSize(part.bold ? 13 : 13);
+          for (let i = 0; i < words.length; i++) {
+            if (!words[i]) continue;
+            let wordText = (x === marginX ? words[i] : " " + words[i]);
+            let w = doc.getTextWidth(wordText);
+            if (x + w > maxX) {
+              y += lineH;
+              x = marginX;
+              wordText = words[i];
+              w = doc.getTextWidth(wordText);
+            }
+            doc.text(wordText, x, y);
+            x += w;
+          }
+        }
+        doc.setFont("Times", "Normal");
+        doc.setFontSize(13);
+        return y + lineH;
+      }
+
+      function addParagraph(text, startY, bold = false) {
+        const maxWidth = doc.internal.pageSize.getWidth() - marginX * 2;
+        const lines = doc.splitTextToSize(text, maxWidth);
+        doc.setFont("Times", bold ? "Bold" : "Normal");
+        doc.setFontSize(13);
+        doc.text(lines, marginX, startY);
+        doc.setFont("Times", "Normal");
+        return startY + lines.length * lineH;
+      }
+
+      function addCenteredTitle(text, y) {
+        const pageWidth = doc.internal.pageSize.getWidth();
+        doc.setFont("Times", "Bold");
+        doc.setFontSize(18);
+        const w = doc.getTextWidth(text);
+        doc.text(text, (pageWidth - w) / 2, y);
+        doc.setFont("Times", "Normal");
+        doc.setFontSize(13);
+      }
+
+      // ========== PAGE 1 (top big blank) ==========
+      let y = 360;              // big space for stamp
+      addCenteredTitle("RENT AGREEMENT", y);
+      y += 32;
+
+      y = addRichParagraph([
+        { text: "This Rent Agreement is made and executed at", bold: false },
+        { text: " " + place, bold: true },
+        { text: " on", bold: false },
+        { text: " " + agrDate, bold: true },
+        { text: " between the following parties:-", bold: false }
+      ], y + 16);
+
+      y = addRichParagraph([
+        { text: "", bold: false },
+        { text: lName, bold: true },
+        { text: " " + lRelation, bold: false },
+        { text: " " + lFather + ",", bold: true },
+        { text: " R/O", bold: false },
+        { text: " " + lAddr, bold: true },
+        { text: " hereinafter called the First Party/ Landlord where the terms and conditions/ context so admit include its representatives, executors, administrators and assignees of the ONE PART", bold: false }
+      ], y + 22);
+
+      y = addParagraph("AND", y + 22, true);
+
+      y = addRichParagraph([
+        { text: "", bold: false },
+        { text: tName, bold: true },
+        { text: " " + tRelation, bold: false },
+        { text: " " + tFather + ",", bold: true },
+        { text: " R/O", bold: false },
+        { text: " " + tAddr, bold: true },
+        { text: " called the Second Party / Tenant where the terms and conditions so admits include its representatives, heirs, executors, administrators, successors and assigns) of the OTHER PART.", bold: false }
+      ], y + 16);
+
+      y = addRichParagraph([
+        { text: "Whereas the First Party/Landlord is the absolute R/O", bold: false },
+        { text: " " + premAddr, bold: true },
+        { text: " (Hereinafter called to as the “Demised Premises”).", bold: false }
+      ], y + 20);
+
+      y = addParagraph(
+        "Whereas the First Party/Landlord has agreed to give above said premises for Residential purpose on the following terms and conditions:-",
+        y + 12
+      );
+
+      y = addParagraph(
+        "And whereas the both the parties have agreed for it on the following terms and conditions:-",
+        y + 12
+      );
+
+      // Clause 1
+      y = addRichParagraph([
+        { text: "1. That the tenant shall pay the monthly rent of", bold: false },
+        { text: " " + rentText, bold: true },
+        { text: " to the First Party in advance per month.", bold: false }
+      ], y + 18);
+
+      // Clause 2
+      y = addRichParagraph([
+        { text: "2. That tenant has paid", bold: false },
+        { text: " " + secText, bold: true },
+        { text: " as advance as interest free security deposit, which is refundable at the time of termination of the agreement.", bold: false }
+      ], y + 12);
+
+      // ========== PAGE 2 (start from clause 3) ==========
+      doc.addPage();
+      y = 80;
+
+      // Clause 3 – tenancy dates
+      y = addRichParagraph([
+        { text: "3. That the tenancy shall commence from", bold: false },
+        { text: " " + startDate, bold: true },
+        { text: " to", bold: false },
+        { text: " " + endDate, bold: true },
+        { text: " for", bold: false },
+        { text: " " + monthsStr + " months.", bold: true }
+      ], y);
+
+      // Clause 4–6
+      y = addParagraph(
+        "4. That the monthly rent of the premises will be paid to the Landlord in advance every month on or before 7th day of each the English calendar month.",
+        y + 12
+      );
+
+      y = addParagraph(
+        "5. That tenant will pay the electricity and water charges, which is not included in the above rent.",
+        y + 12
+      );
+
+      y = addParagraph(
+        "6. The Tenant has been residing in the property from last one year.",
+        y + 12
+      );
+
+      // Clause 7–17 same as before
+      y = addParagraph(
+        "7. That the time during the terms and conditions of the premises to keep maintain clean, neat, tidy and healthy in all seasons.",
+        y + 12
+      );
+
+      y = addParagraph(
+        "8. That if the tenant wants to vacate the said premises before the tenancy period, he will have to serve one month prior notice of his intention to the Landlord and if the Landlord wants to get the above said premises vacated before the fixed period then he also will have to give one month’s prior notice of his intention to the Tenant.",
+        y + 12
+      );
+
+      y = addParagraph(
+        "9. That the tenant shall keep the property in good tenable condition day to day upkeep and repairs.",
+        y + 12
+      );
+
+      y = addParagraph(
+        "10. That the first party will be responsible for major repairs due to normal wear and tear.",
+        y + 12
+      );
+
+      y = addParagraph(
+        "11. That tenant shall not do any illegal thing or acts in the above premises.",
+        y + 12
+      );
+
+      y = addParagraph(
+        "12. That tenant shall not sub-let, assign or otherwise part with possession of the demised premises without the consent of the Landlord in writing.",
+        y + 12
+      );
+
+      y = addParagraph(
+        "13. That the tenant has taken the said premises only for use as Residential purpose and shall keep the interior/exterior demised premises in a tenable condition and shall not use the premises for any commercial, immoral, or nuisance purpose.",
+        y + 12
+      );
+
+      y = addParagraph(
+        "14. That the tenant will not make any kind of alteration/addition to the existing structure and fixture/fitting in the said property.",
+        y + 12
+      );
+
+      y = addParagraph(
+        "15. That tenant shall make the payment of the monthly maintenance charges as applicable.",
+        y + 12
+      );
+
+      y = addParagraph(
+        "16. That the Landlord shall have full right to visit and inspect the aforesaid premises at any reasonable time without any objection or disturbance of the tenant.",
+        y + 12
+      );
+
+      y = addParagraph(
+        "17. That rent shall be increase @ 10% after every 11 months if both parties mutually agree for the renewal of the agreement.",
+        y + 12
+      );
+
+      y = addParagraph(
+        "In Witness whereof both the parties have set their respective hands to this agreement on the date, month and year herein above written.",
+        y + 20
+      );
+
+      y += 40;
+      const marginX2 = marginX;
+      doc.text("Witnesses:", marginX2, y);
+
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const rightX = pageWidth - marginX2 - 200;
+
+      // bullet 1 + signature 1
+      y += 25;
+      doc.circle(marginX2 + 5, y - 3, 2, "F");  // bullet
+      doc.text("Signature of First Party/ Landlord", rightX, y);
+
+      // bullet 2 + signature 2
+      y += 30;
+      doc.circle(marginX2 + 5, y - 3, 2, "F");  // bullet
+      doc.text("Signature of Second Party/ Tenant", rightX, y);
+
+      const fileName =
+        "Rent_Agreement_" +
+        (lName || "Landlord").replace(/\s+/g, "_") +
+        "_" +
+        (tName || "Tenant").replace(/\s+/g, "_") +
+        ".pdf";
+
+      doc.save(fileName);
+    }
+  </script>
+</body>
+</html>

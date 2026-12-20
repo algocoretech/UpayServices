@@ -1,0 +1,56 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="breadcrumb-bar">
+  <div class="container">
+    <a href="{% url 'home' %}">Home</a> &rsaquo; Track Application
+  </div>
+</div>
+
+<section class="section">
+  <div class="container container-narrow">
+    <div class="card-elevated">
+      <div class="flex-row mb-4" style="justify-content:space-between;">
+        <span class="badge badge-primary">Application Tracking</span>
+      </div>
+      <h1 class="h1">Track Your Application</h1>
+      <p class="lead">Enter your Application Number and the 10-digit mobile number registered with your application to view its current status.</p>
+
+      <form id="trackingVerifyForm" data-flow="flow_b" class="mt-6" novalidate>
+        {% csrf_token %}
+        <div class="form-group">
+          <label class="form-label" for="trackAppNumberInput">Application Number *</label>
+          <input id="trackAppNumberInput" name="application_number" type="text" class="form-control" required placeholder="Enter Your Application Number">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="trackMobileInput">Registered Mobile Number *</label>
+          <div class="input-prefix-group">
+            <span class="input-prefix">+91</span>
+            <input id="trackMobileInput" name="mobile_number" type="tel" class="form-control" required maxlength="10" pattern="[6-9][0-9]{9}" placeholder="Enter 10-Digit Mobile Number">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-row">
+            <input id="trackConsentCheck" type="checkbox" required>
+            <span>I confirm that I am the applicant or an authorised representative.</span>
+          </label>
+        </div>
+
+        <div id="trackVerifyError" class="alert alert-error mb-4 hidden" role="alert"></div>
+
+        <div class="flex-row">
+          <button id="trackVerifySubmitBtn" type="submit" class="btn btn-primary">Verify and Track Application</button>
+          <a class="btn btn-outline" href="{% url 'home' %}">Return to Homepage</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/tracking.js' %}"></script>
+{% endblock %}

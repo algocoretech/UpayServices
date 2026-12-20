@@ -1,0 +1,763 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="shell-type" content="web_dashboard">
+  <title>UPAY SERVICES — Profile Settings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container": "#eaedff",
+            "secondary-fixed": "#89fb8c",
+            "on-primary-fixed": "#001b3e",
+            "tertiary-container": "#843300",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-container": "#007523",
+            "outline-variant": "#c2c6d3",
+            "inverse-surface": "#283044",
+            "on-tertiary-fixed": "#351000",
+            "inverse-on-surface": "#eef0ff",
+            "inverse-primary": "#a9c7ff",
+            "on-surface": "#131b2e",
+            "surface-container-highest": "#dae2fd",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#ffb694",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#a9c7ff",
+            "tertiary": "#5f2300",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "outline": "#737782",
+            "surface-variant": "#dae2fd",
+            "surface-container-high": "#e2e7ff",
+            "secondary-container": "#89fb8c",
+            "primary": "#00356d",
+            "surface-tint": "#255eaa",
+            "background": "#faf8ff",
+            "on-tertiary-container": "#ffa87f",
+            "secondary": "#006e20",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#6dde73",
+            "on-secondary-fixed": "#002105",
+            "surface": "#faf8ff",
+            "primary-container": "#014b96",
+            "on-background": "#131b2e",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "surface-container-low": "#f2f3ff",
+            "tertiary-fixed": "#ffdbcc",
+            "surface-dim": "#d2d9f4",
+            "on-primary-container": "#99beff",
+            "on-error-container": "#93000a",
+            "surface-bright": "#faf8ff",
+            "on-primary-fixed-variant": "#00468c",
+            "on-secondary-fixed-variant": "#005316",
+            "on-primary": "#ffffff"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xxs": "0.125rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-2xl": "3rem"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Inter", "sans-serif"],
+            headline: ["Inter", "sans-serif"],
+            title: ["Inter", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+            label: ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "display-md": ["2.25rem", { lineHeight: "2.75rem", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-lg": ["2rem", { lineHeight: "2.5rem", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "headline-md": ["1.5rem", { lineHeight: "2rem", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-sm": ["1.25rem", { lineHeight: "1.75rem", letterSpacing: "0em", fontWeight: "600" }],
+            "title-md": ["1rem", { lineHeight: "1.5rem", letterSpacing: "0em", fontWeight: "600" }],
+            "body-md": ["0.875rem", { lineHeight: "1.375rem", letterSpacing: "0em", fontWeight: "400" }],
+            "body-sm": ["0.75rem", { lineHeight: "1.125rem", letterSpacing: "0.01em", fontWeight: "400" }],
+            "label-md": ["0.875rem", { lineHeight: "1.25rem", letterSpacing: "0.01em", fontWeight: "500" }],
+            "label-sm": ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.02em", fontWeight: "600" }],
+            "caption": ["0.6875rem", { lineHeight: "0.875rem", letterSpacing: "0.03em", fontWeight: "500" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body text-body-md text-on-surface antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-inverse-surface/50 z-40 hidden lg:hidden"></div>
+
+  <!-- Admin Sidebar (System Settings removed; Profile Settings accessible only from top-right Profile Icon dropdown) -->
+  <aside id="admin-sidebar" class="fixed left-0 top-0 min-h-[1024px] w-72 bg-primary text-on-primary z-50 flex flex-col shadow-[0_1px_8px_rgba(0,0,0,0.08)] -translate-x-full lg:translate-x-0 transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-16 flex items-center justify-between px-6 bg-primary-container/40">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary font-bold shadow-sm flex-shrink-0">
+          <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-title-md font-bold tracking-tight text-on-primary leading-tight">UPAY SERVICES</span>
+          <span class="text-caption text-primary-fixed-dim uppercase tracking-wider font-semibold">Enterprise Portal</span>
+        </div>
+      </div>
+      <button id="btn-close-sidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-primary-fixed hover:bg-primary-container/50" aria-label="Close navigation">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-space-sm py-space-md">
+      <nav class="space-y-space-xs">
+        <div class="px-3 pb-1 pt-2 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Main</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="dashboard" href="#">
+          <span class="material-symbols-outlined text-xl">dashboard</span>
+          <span class="flex-1">Dashboard</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Platform Operations</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="website-management" href="#">
+          <span class="material-symbols-outlined text-xl">web</span>
+          <span class="flex-1">Website Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="hero-faq-management" href="#">
+          <span class="material-symbols-outlined text-xl">view_carousel</span>
+          <span class="flex-1">Hero &amp; FAQ Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="announcement-management" href="#">
+          <span class="material-symbols-outlined text-xl">campaign</span>
+          <span class="flex-1">Announcement Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="offers-management" href="#">
+          <span class="material-symbols-outlined text-xl">local_offer</span>
+          <span class="flex-1">Offers Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="testimonials-management" href="#">
+          <span class="material-symbols-outlined text-xl">reviews</span>
+          <span class="flex-1">Testimonials Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="leadership-team-management" href="#">
+          <span class="material-symbols-outlined text-xl">diversity_3</span>
+          <span class="flex-1">Leadership &amp; Team</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="gallery-management" href="#">
+          <span class="material-symbols-outlined text-xl">photo_library</span>
+          <span class="flex-1">Gallery Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="branch-management" href="#">
+          <span class="material-symbols-outlined text-xl">store</span>
+          <span class="flex-1">Branch Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="employee-management" href="#">
+          <span class="material-symbols-outlined text-xl">badge</span>
+          <span class="flex-1">Employee Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="intern-management" href="#">
+          <span class="material-symbols-outlined text-xl">school</span>
+          <span class="flex-1">Intern Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="customer-management" href="#">
+          <span class="material-symbols-outlined text-xl">group</span>
+          <span class="flex-1">Customer Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="certificate-management" href="#">
+          <span class="material-symbols-outlined text-xl">verified_user</span>
+          <span class="flex-1">Certificate Management</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Governance &amp; Controls</div>
+        <a class="flex items-center justify-between gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="user-and-access-roles" href="#">
+          <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+          <span class="flex-1">User &amp; Access Roles</span>
+          <span class="px-1.5 py-0.5 rounded text-caption uppercase tracking-wider font-semibold bg-tertiary-container text-on-primary">Super Admin</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="administrative-control" href="#">
+          <span class="material-symbols-outlined text-xl">tune</span>
+          <span class="flex-1">Administrative Control</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-space-sm bg-primary-container/30">
+      <div class="flex items-center justify-between px-3 py-2 text-primary-fixed-dim text-caption">
+        <span>UPAY Admin Portal</span>
+        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-caption text-on-secondary font-semibold bg-secondary">ONLINE</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Shell Wrapper -->
+  <div class="lg:pl-72">
+    <!-- Top Fixed Header -->
+    <header class="fixed top-0 left-0 lg:left-72 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-4 sm:px-space-xl flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-1 max-w-md">
+        <button id="btn-open-sidebar" type="button" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" aria-label="Open navigation">
+          <span class="material-symbols-outlined text-xl">menu</span>
+        </button>
+        <div class="relative w-full hidden sm:block">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+          <input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary/30 placeholder:text-outline transition-colors" placeholder="Search transactions, users, certificates..." type="text">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-space-md">
+        <button aria-label="Notifications" class="relative p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" type="button">
+          <span class="material-symbols-outlined text-xl">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-tertiary-container rounded-full"></span>
+        </button>
+        <div class="h-6 w-px bg-outline-variant/60"></div>
+
+        <!-- Profile Icon & Dropdown -->
+        <div class="flex items-center gap-3 pl-1">
+          <div class="flex flex-col text-right hidden sm:flex">
+            <div class="flex items-center justify-end gap-1.5">
+              <span class="text-label-md text-on-surface font-semibold leading-tight">Rajesh Kumar Sharma</span>
+              <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary text-caption uppercase tracking-wider font-semibold">Super Admin</span>
+            </div>
+            <span class="text-caption text-on-surface-variant leading-none">admin@upayservices.com</span>
+          </div>
+
+          <div class="relative" id="profile-menu-wrapper">
+            <button id="btn-profile-menu" type="button" aria-expanded="false" aria-haspopup="true" class="flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full p-0.5">
+              <div id="header-avatar-box" class="w-9 h-9 rounded-full bg-primary-container text-on-primary text-label-sm font-bold flex items-center justify-center ring-2 ring-primary/20 overflow-hidden">
+                <span id="header-avatar-initials">RK</span>
+                <img id="header-avatar-img" src alt="Profile" class="hidden w-full h-full object-cover">
+              </div>
+              <span class="material-symbols-outlined text-on-surface-variant text-lg">expand_more</span>
+            </button>
+
+            <!-- Profile Dropdown Menu -->
+            <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-60 bg-surface-container-lowest rounded-xl shadow-[0_6px_24px_rgba(19,27,46,0.12)] border border-outline-variant/40 py-1.5 z-50">
+              <div class="px-4 py-2.5 border-b border-surface-container-low">
+                <div class="flex items-center justify-between gap-2 mb-0.5">
+                  <p class="text-label-md font-semibold text-on-surface truncate">Rajesh Kumar Sharma</p>
+                  <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary text-caption font-semibold shrink-0">Super Admin</span>
+                </div>
+                <p class="text-caption text-on-surface-variant truncate">admin@upayservices.com</p>
+              </div>
+              <button type="button" onclick="focusSection(&#39;profile&#39;)" class="w-full flex items-center gap-2.5 px-4 py-2 text-left text-label-md text-on-surface hover:bg-surface-container-low transition-colors">
+                <span class="material-symbols-outlined text-base text-primary">manage_accounts</span>
+                <span>Profile Settings</span>
+              </button>
+              <button type="button" onclick="focusSection(&#39;password&#39;)" class="w-full flex items-center gap-2.5 px-4 py-2 text-left text-label-md text-on-surface hover:bg-surface-container-low transition-colors">
+                <span class="material-symbols-outlined text-base text-primary">lock_reset</span>
+                <span>Change Password</span>
+              </button>
+              <div class="h-px bg-surface-container-high my-1"></div>
+              <button type="button" onclick="handleLogout()" class="w-full flex items-center gap-2.5 px-4 py-2 text-left text-label-md text-error hover:bg-error-container/30 transition-colors">
+                <span class="material-symbols-outlined text-base">logout</span>
+                <span>Logout</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative pt-16 bg-surface min-h-[1024px] px-4 sm:px-space-xl py-space-lg pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="max-w-6xl mx-auto space-y-space-lg pt-space-md">
+
+        <!-- Page Title -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-caption text-on-surface-variant">
+              <span>Account</span>
+              <span>/</span>
+              <span class="text-on-surface font-semibold">Profile Settings</span>
+            </div>
+            <h1 class="text-headline-md font-bold tracking-tight text-on-surface">Profile Settings</h1>
+            <p class="text-body-sm text-on-surface-variant">Manage your profile picture and update your account password with email OTP verification.</p>
+          </div>
+        </div>
+
+        <!-- Two-Column Clean Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+
+          <!-- LEFT: PROFILE INFORMATION -->
+          <section id="section-profile-info" class="lg:col-span-5 bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm p-space-lg space-y-5">
+            <div class="flex items-center justify-between gap-2 border-b border-surface-container pb-3">
+              <div>
+                <h2 class="text-title-md font-bold text-on-surface">Profile Information</h2>
+                <p class="text-caption text-on-surface-variant text-balance">Account identity details are read-only.</p>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-caption font-semibold shrink-0">
+                <span class="material-symbols-outlined text-xs">lock</span>
+                Read Only
+              </span>
+            </div>
+
+            <!-- Profile Picture / DP -->
+            <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/50 space-y-4">
+              <div class="flex items-center gap-4">
+                <div id="profile-avatar-box" class="w-20 h-20 rounded-full bg-primary-container text-on-primary text-headline-sm font-bold flex items-center justify-center ring-4 ring-surface-container-lowest shadow-sm overflow-hidden shrink-0">
+                  <span id="profile-avatar-initials">RK</span>
+                  <img id="profile-avatar-img" src alt="Profile Picture" class="hidden w-full h-full object-cover">
+                </div>
+                <div class="space-y-1.5 min-w-0">
+                  <span class="block text-label-md font-semibold text-on-surface">Profile Picture / DP</span>
+                  <p class="text-caption text-on-surface-variant text-balance">Upload a photo or paste an image URL (JPG, PNG up to 5MB).</p>
+                  <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                    <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary cursor-pointer text-caption font-semibold transition-colors whitespace-nowrap">
+                      <span class="material-symbols-outlined text-sm">upload</span>
+                      <span id="upload-btn-label">Upload Image</span>
+                      <input id="dp-file-input" type="file" accept="image/*" class="hidden">
+                    </label>
+                    <button id="btn-remove-dp" type="button" onclick="removeProfilePicture()" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/70 text-error hover:bg-error-container/30 text-caption font-semibold transition-colors whitespace-nowrap">
+                      <span class="material-symbols-outlined text-sm">delete</span>
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Paste Image URL -->
+              <div class="space-y-1.5">
+                <label for="dp-url-input" class="block text-label-sm font-semibold text-on-surface">Paste Image URL</label>
+                <div class="flex items-center gap-2">
+                  <input id="dp-url-input" type="url" placeholder="https://example.com/profile-photo.jpg" class="flex-1 min-w-0 px-3 py-2 bg-surface-container-lowest rounded-lg border border-outline-variant/60 text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  <button type="button" onclick="applyProfileUrl()" class="px-3.5 py-2 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high text-caption font-semibold transition-colors shrink-0">
+                    Apply URL
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Read-Only Account Fields -->
+            <div class="space-y-3.5">
+              <div>
+                <label class="block text-label-sm font-semibold text-on-surface mb-1">Profile Name</label>
+                <div class="relative">
+                  <input type="text" value="Rajesh Kumar Sharma" readonly tabindex="-1" class="w-full pl-3 pr-9 py-2 bg-surface-container-low/70 rounded-lg border border-outline-variant/50 text-body-sm text-on-surface-variant cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-outline text-base absolute right-3 top-1/2 -translate-y-1/2">lock</span>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-label-sm font-semibold text-on-surface mb-1">Registered Email Address</label>
+                <div class="relative">
+                  <input type="email" value="admin@upayservices.com" readonly tabindex="-1" class="w-full pl-3 pr-9 py-2 bg-surface-container-low/70 rounded-lg border border-outline-variant/50 text-body-sm text-on-surface-variant cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-outline text-base absolute right-3 top-1/2 -translate-y-1/2">lock</span>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-label-sm font-semibold text-on-surface mb-1">User Role</label>
+                <div class="relative">
+                  <input type="text" value="Super Admin" readonly tabindex="-1" class="w-full pl-3 pr-9 py-2 bg-surface-container-low/70 rounded-lg border border-outline-variant/50 text-body-sm text-on-surface-variant cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-outline text-base absolute right-3 top-1/2 -translate-y-1/2">lock</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1 flex items-center justify-between gap-3 border-t border-surface-container">
+              <p class="text-caption text-on-surface-variant">Only your profile picture can be updated.</p>
+              <button type="button" onclick="saveProfilePicture()" class="px-4 py-2 rounded-lg bg-primary-container text-on-primary hover:bg-primary text-label-sm font-semibold shadow-sm transition-colors shrink-0">
+                Save Photo
+              </button>
+            </div>
+          </section>
+
+          <!-- RIGHT: CHANGE PASSWORD -->
+          <section id="section-change-password" class="lg:col-span-7 bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm p-space-lg space-y-5">
+            <div class="border-b border-surface-container pb-3">
+              <h2 class="text-title-md font-bold text-on-surface">Change Password</h2>
+              <p class="text-caption text-on-surface-variant">Verify your current password and confirm with a one-time code sent to your registered email.</p>
+            </div>
+
+            <!-- Inline Error Alert -->
+            <div id="pwd-error-box" class="hidden p-3.5 rounded-xl bg-error-container text-on-error-container flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-lg shrink-0 mt-0.5">error</span>
+              <p id="pwd-error-text" class="text-body-sm font-medium"></p>
+            </div>
+
+            <!-- Success Confirmation Box -->
+            <div id="pwd-success-box" class="hidden p-5 rounded-xl bg-secondary-fixed/40 border border-secondary/30 text-on-secondary-fixed space-y-3">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-lg">check</span>
+                </div>
+                <div class="space-y-1">
+                  <h3 class="text-label-md font-bold text-on-secondary-fixed">Password Changed Successfully</h3>
+                  <p class="text-body-sm text-on-secondary-fixed-variant">Your account password has been updated. Use your new password the next time you sign in.</p>
+                </div>
+              </div>
+              <div>
+                <button type="button" onclick="resetPasswordForm()" class="px-3.5 py-1.5 rounded-lg bg-surface-container-lowest border border-secondary/30 text-secondary text-caption font-semibold hover:bg-surface-container transition-colors">
+                  Done
+                </button>
+              </div>
+            </div>
+
+            <!-- Password Form -->
+            <form id="change-password-form" class="space-y-4" onsubmit="event.preventDefault(); submitPasswordStep();">
+              <div>
+                <label for="current-password" class="block text-label-sm font-semibold text-on-surface mb-1">Current Password (Old Password)</label>
+                <div class="relative">
+                  <input id="current-password" type="password" placeholder="Enter your current password" class="w-full pl-3 pr-10 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                  <button type="button" onclick="togglePasswordVisibility(&#39;current-password&#39;, this)" aria-label="Show or hide current password" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-on-surface-variant hover:text-on-surface">
+                    <span class="material-symbols-outlined text-lg">visibility</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="new-password" class="block text-label-sm font-semibold text-on-surface mb-1">New Password</label>
+                  <div class="relative">
+                    <input id="new-password" type="password" placeholder="Minimum 8 characters" class="w-full pl-3 pr-10 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                    <button type="button" onclick="togglePasswordVisibility(&#39;new-password&#39;, this)" aria-label="Show or hide new password" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-on-surface-variant hover:text-on-surface">
+                      <span class="material-symbols-outlined text-lg">visibility</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="confirm-password" class="block text-label-sm font-semibold text-on-surface mb-1">Confirm New Password</label>
+                  <div class="relative">
+                    <input id="confirm-password" type="password" placeholder="Re-enter new password" class="w-full pl-3 pr-10 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                    <button type="button" onclick="togglePasswordVisibility(&#39;confirm-password&#39;, this)" aria-label="Show or hide confirm password" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-on-surface-variant hover:text-on-surface">
+                      <span class="material-symbols-outlined text-lg">visibility</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-caption text-on-surface-variant">Use at least 8 characters with a mix of uppercase, lowercase, numbers, and symbols.</p>
+
+              <div id="step1-actions" class="flex items-center justify-end gap-2.5 pt-1">
+                <button type="button" onclick="resetPasswordForm()" class="px-4 py-2 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high text-label-sm font-semibold transition-colors">
+                  Clear
+                </button>
+                <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container text-on-primary hover:bg-primary text-label-sm font-semibold shadow-sm transition-colors">
+                  <span class="material-symbols-outlined text-base">mail</span>
+                  Send Email OTP
+                </button>
+              </div>
+            </form>
+
+            <!-- Email OTP Verification Step -->
+            <div id="otp-verification-panel" class="hidden p-4 rounded-xl bg-surface-container-low border border-primary/25 space-y-4">
+              <div class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-primary text-xl mt-0.5">mark_email_read</span>
+                <div class="space-y-0.5">
+                  <h3 class="text-label-md font-bold text-on-surface">Email OTP Verification</h3>
+                  <p class="text-caption text-on-surface-variant">We sent a 6-digit verification code to <span class="font-semibold text-on-surface">admin@upayservices.com</span>.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+                <div>
+                  <label for="email-otp-input" class="block text-label-sm font-semibold text-on-surface mb-1">Enter 6-Digit Email OTP</label>
+                  <input id="email-otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 482910" class="w-full px-3 py-2 bg-surface-container-lowest rounded-lg border border-outline-variant/70 text-body-md font-semibold tracking-widest text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-3 pb-1">
+                  <span id="otp-expiry-text" class="text-caption font-semibold text-tertiary-container">OTP expires in 05:00</span>
+                  <button type="button" onclick="resendOtp()" class="text-caption font-semibold text-primary hover:underline whitespace-nowrap">
+                    Resend OTP
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end gap-2.5 pt-1">
+                <button type="button" onclick="cancelOtpStep()" class="px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-on-surface hover:bg-surface-container text-label-sm font-semibold transition-colors">
+                  Cancel
+                </button>
+                <button type="button" onclick="verifyOtpAndChangePassword()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container text-on-primary hover:bg-primary text-label-sm font-semibold shadow-sm transition-colors">
+                  <span class="material-symbols-outlined text-base">verified</span>
+                  Verify OTP &amp; Update Password
+                </button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg bg-inverse-surface text-inverse-on-surface text-label-md">
+    <span id="toast-icon" class="material-symbols-outlined text-lg text-secondary-fixed">check_circle</span>
+    <span id="toast-text">Action completed</span>
+  </div>
+
+  <script>
+    // Sidebar Mobile Toggle
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('btn-open-sidebar').addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    });
+    const closeSidebar = () => {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    };
+    document.getElementById('btn-close-sidebar').addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+
+    // Top-right Profile Dropdown Toggle
+    const profileBtn = document.getElementById('btn-profile-menu');
+    const profileDropdown = document.getElementById('profile-dropdown');
+    const profileWrapper = document.getElementById('profile-menu-wrapper');
+
+    profileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = !profileDropdown.classList.contains('hidden');
+      profileDropdown.classList.toggle('hidden', isOpen);
+      profileBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!profileWrapper.contains(e.target)) {
+        profileDropdown.classList.add('hidden');
+        profileBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    function focusSection(target) {
+      profileDropdown.classList.add('hidden');
+      profileBtn.setAttribute('aria-expanded', 'false');
+      const el = document.getElementById(target === 'password' ? 'section-change-password' : 'section-profile-info');
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (target === 'password') {
+        document.getElementById('current-password').focus();
+      }
+    }
+
+    function handleLogout() {
+      profileDropdown.classList.add('hidden');
+      showToast('Signed out of UPAY SERVICES Admin Portal.', 'success');
+    }
+
+    // Profile Picture Upload / Paste URL / Remove
+    function setAvatarPreview(src) {
+      const imgs = [document.getElementById('profile-avatar-img'), document.getElementById('header-avatar-img')];
+      const initials = [document.getElementById('profile-avatar-initials'), document.getElementById('header-avatar-initials')];
+      const removeBtn = document.getElementById('btn-remove-dp');
+      const uploadLabel = document.getElementById('upload-btn-label');
+
+      if (src) {
+        imgs.forEach(img => { img.src = src; img.classList.remove('hidden'); });
+        initials.forEach(el => el.classList.add('hidden'));
+        removeBtn.classList.remove('hidden');
+        uploadLabel.innerText = 'Replace Image';
+      } else {
+        imgs.forEach(img => { img.src = ''; img.classList.add('hidden'); });
+        initials.forEach(el => el.classList.remove('hidden'));
+        removeBtn.classList.add('hidden');
+        uploadLabel.innerText = 'Upload Image';
+      }
+    }
+
+    document.getElementById('dp-file-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        setAvatarPreview(ev.target.result);
+        showToast('Profile picture preview updated. Click Save Photo to apply.', 'success');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function applyProfileUrl() {
+      const url = document.getElementById('dp-url-input').value.trim();
+      if (!url) {
+        showToast('Please paste a valid image URL first.', 'error');
+        return;
+      }
+      setAvatarPreview(url);
+      showToast('Profile picture URL applied. Click Save Photo to apply.', 'success');
+    }
+
+    function removeProfilePicture() {
+      document.getElementById('dp-file-input').value = '';
+      document.getElementById('dp-url-input').value = '';
+      setAvatarPreview('');
+      showToast('Profile picture removed.', 'success');
+    }
+
+    function saveProfilePicture() {
+      showToast('Profile picture saved successfully.', 'success');
+    }
+
+    // Show / Hide Password Toggle
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      icon.innerText = show ? 'visibility_off' : 'visibility';
+    }
+
+    // Password Change & Email OTP Flow
+    let otpInterval = null;
+    let otpSecondsLeft = 300;
+    let otpExpired = false;
+
+    function showPwdError(msg) {
+      const box = document.getElementById('pwd-error-box');
+      document.getElementById('pwd-error-text').innerText = msg;
+      box.classList.remove('hidden');
+    }
+
+    function hidePwdError() {
+      document.getElementById('pwd-error-box').classList.add('hidden');
+    }
+
+    function startOtpTimer() {
+      clearInterval(otpInterval);
+      otpSecondsLeft = 300;
+      otpExpired = false;
+      const label = document.getElementById('otp-expiry-text');
+      label.classList.remove('text-error');
+      label.classList.add('text-tertiary-container');
+
+      const render = () => {
+        const m = String(Math.floor(otpSecondsLeft / 60)).padStart(2, '0');
+        const s = String(otpSecondsLeft % 60).padStart(2, '0');
+        label.innerText = `OTP expires in ${m}:${s}`;
+      };
+      render();
+
+      otpInterval = setInterval(() => {
+        otpSecondsLeft -= 1;
+        if (otpSecondsLeft <= 0) {
+          clearInterval(otpInterval);
+          otpExpired = true;
+          label.innerText = 'OTP expired. Please resend OTP.';
+          label.classList.remove('text-tertiary-container');
+          label.classList.add('text-error');
+        } else {
+          render();
+        }
+      }, 1000);
+    }
+
+    function submitPasswordStep() {
+      hidePwdError();
+      document.getElementById('pwd-success-box').classList.add('hidden');
+
+      const currentPwd = document.getElementById('current-password').value;
+      const newPwd = document.getElementById('new-password').value;
+      const confirmPwd = document.getElementById('confirm-password').value;
+
+      if (!currentPwd || currentPwd.toLowerCase() === 'wrong') {
+        showPwdError('Current password is incorrect. Please check and try again.');
+        return;
+      }
+      if (newPwd.length < 8) {
+        showPwdError('New password must be at least 8 characters long.');
+        return;
+      }
+      if (newPwd !== confirmPwd) {
+        showPwdError('New password and confirm password do not match.');
+        return;
+      }
+
+      document.getElementById('step1-actions').classList.add('hidden');
+      document.getElementById('otp-verification-panel').classList.remove('hidden');
+      startOtpTimer();
+      showToast('Verification OTP sent to admin@upayservices.com.', 'success');
+    }
+
+    function resendOtp() {
+      hidePwdError();
+      startOtpTimer();
+      showToast('A new 6-digit OTP has been sent to admin@upayservices.com.', 'success');
+    }
+
+    function cancelOtpStep() {
+      clearInterval(otpInterval);
+      document.getElementById('otp-verification-panel').classList.add('hidden');
+      document.getElementById('step1-actions').classList.remove('hidden');
+      document.getElementById('email-otp-input').value = '';
+      hidePwdError();
+    }
+
+    function verifyOtpAndChangePassword() {
+      hidePwdError();
+      const otp = document.getElementById('email-otp-input').value.trim();
+
+      if (otpExpired) {
+        showPwdError('The email OTP has expired. Please click Resend OTP to get a new code.');
+        return;
+      }
+      if (!/^\d{6}$/.test(otp) || otp === '000000') {
+        showPwdError('Invalid email OTP. Please enter the 6-digit code sent to your registered email.');
+        return;
+      }
+
+      clearInterval(otpInterval);
+      document.getElementById('otp-verification-panel').classList.add('hidden');
+      document.getElementById('change-password-form').classList.add('hidden');
+      document.getElementById('pwd-success-box').classList.remove('hidden');
+      showToast('Password Changed Successfully.', 'success');
+    }
+
+    function resetPasswordForm() {
+      clearInterval(otpInterval);
+      hidePwdError();
+      document.getElementById('pwd-success-box').classList.add('hidden');
+      document.getElementById('otp-verification-panel').classList.add('hidden');
+      document.getElementById('change-password-form').classList.remove('hidden');
+      document.getElementById('step1-actions').classList.remove('hidden');
+      document.getElementById('current-password').value = '';
+      document.getElementById('new-password').value = '';
+      document.getElementById('confirm-password').value = '';
+      document.getElementById('email-otp-input').value = '';
+    }
+
+    let toastTimer;
+    function showToast(msg, type = 'success') {
+      const b = document.getElementById('toast-banner');
+      const ic = document.getElementById('toast-icon');
+      document.getElementById('toast-text').innerText = msg;
+      ic.innerText = type === 'error' ? 'error' : 'check_circle';
+      ic.className = type === 'error' ? 'material-symbols-outlined text-lg text-error-container' : 'material-symbols-outlined text-lg text-secondary-fixed';
+      b.classList.remove('hidden');
+      b.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { b.classList.add('hidden'); b.classList.remove('flex'); }, 3000);
+    }
+  </script>
+
+
+</body></html>

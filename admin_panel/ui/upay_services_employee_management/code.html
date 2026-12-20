@@ -1,0 +1,998 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container":"#eaedff","secondary-fixed":"#89fb8c","on-primary-fixed":"#001b3e","tertiary-container":"#843300","surface-container-lowest":"#ffffff","on-secondary":"#ffffff","primary-fixed":"#d6e3ff","on-secondary-container":"#007523","outline-variant":"#c2c6d3","inverse-surface":"#283044","on-tertiary-fixed":"#351000","inverse-on-surface":"#eef0ff","inverse-primary":"#a9c7ff","on-surface":"#131b2e","surface-container-highest":"#dae2fd","error-container":"#ffdad6","tertiary-fixed-dim":"#ffb694","on-error":"#ffffff","primary-fixed-dim":"#a9c7ff","tertiary":"#5f2300","on-tertiary-fixed-variant":"#7b2f00","outline":"#737782","surface-variant":"#dae2fd","surface-container-high":"#e2e7ff","secondary-container":"#89fb8c","primary":"#00356d","surface-tint":"#255eaa","background":"#faf8ff","on-tertiary-container":"#ffa87f","secondary":"#006e20","error":"#ba1a1a","secondary-fixed-dim":"#6dde73","on-secondary-fixed":"#002105","surface":"#faf8ff","primary-container":"#014b96","on-background":"#131b2e","on-tertiary":"#ffffff","on-surface-variant":"#424751","surface-container-low":"#f2f3ff","tertiary-fixed":"#ffdbcc","surface-dim":"#d2d9f4","on-primary-container":"#99beff","on-error-container":"#93000a","surface-bright":"#faf8ff","on-primary-fixed-variant":"#00468c","on-secondary-fixed-variant":"#005316","on-primary":"#ffffff"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{margin:"2rem","space-2xl":"3rem","margin-mobile":"1rem","space-xxs":"0.125rem","space-sm":"0.5rem","space-lg":"1.5rem","space-xl":"2rem",gutter:"1.5rem","space-xs":"0.25rem","gutter-mobile":"1rem","space-md":"1rem"},fontFamily:{"display-lg":["Inter"],"body-lg":["Inter"],"label-sm":["Inter"],"headline-lg-mobile":["Inter"],"body-sm":["Inter"],"headline-lg":["Inter"],"display-md":["Inter"],"caption":["Inter"],"headline-sm":["Inter"],"label-md":["Inter"],"body-md":["Inter"],"headline-md":["Inter"],"title-md":["Inter"]},fontSize:{"display-lg":["3.5rem",{lineHeight:"4.25rem",letterSpacing:"-0.025em",fontWeight:"700"}],"body-lg":["1.125rem",{lineHeight:"1.75rem",letterSpacing:"0em",fontWeight:"400"}],"label-sm":["0.75rem",{lineHeight:"1rem",letterSpacing:"0.02em",fontWeight:"600"}],"headline-lg-mobile":["1.5rem",{lineHeight:"2rem",letterSpacing:"-0.01em",fontWeight:"600"}],"body-sm":["0.75rem",{lineHeight:"1.125rem",letterSpacing:"0.01em",fontWeight:"400"}],"headline-lg":["2rem",{lineHeight:"2.5rem",letterSpacing:"-0.015em",fontWeight:"600"}],"display-md":["2.5rem",{lineHeight:"3rem",letterSpacing:"-0.02em",fontWeight:"700"}],"caption":["0.6875rem",{lineHeight:"0.875rem",letterSpacing:"0.03em",fontWeight:"500"}],"headline-sm":["1.25rem",{lineHeight:"1.75rem",letterSpacing:"0em",fontWeight:"600"}],"label-md":["0.875rem",{lineHeight:"1.25rem",letterSpacing:"0.01em",fontWeight:"500"}],"body-md":["0.875rem",{lineHeight:"1.375rem",letterSpacing:"0em",fontWeight:"400"}],"headline-md":["1.5rem",{lineHeight:"2rem",letterSpacing:"-0.01em",fontWeight:"600"}],"title-md":["1rem",{lineHeight:"1.5rem",letterSpacing:"0em",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-[1024px] w-72 bg-primary text-on-primary z-50 flex flex-col shadow-[0_1px_8px_rgba(0,0,0,0.08)]" data-stitch-vh="h-[1024px]===h-screen">
+  <div class="h-16 flex items-center justify-between px-6 bg-primary-container/40">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary font-bold shadow-sm flex-shrink-0">
+        <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-title-md font-bold tracking-tight text-on-primary leading-tight">UPAY SERVICES</span>
+        <span class="text-caption text-primary-fixed-dim uppercase tracking-wider font-semibold">Enterprise Portal</span>
+      </div>
+    </div>
+  </div>
+  <div class="flex-1 overflow-y-auto px-space-sm py-space-md">
+    <nav class="space-y-space-xs">
+      <div class="px-3 pb-1 pt-2 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Main</div>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="dashboard" href="#">
+        <span class="material-symbols-outlined text-xl">dashboard</span>
+        <span class="flex-1">Dashboard</span>
+      </a>
+      <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Platform Operations</div>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="website-management" href="#">
+        <span class="material-symbols-outlined text-xl">web</span>
+        <span class="flex-1">Website Management</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="hero-faq-management" href="#">
+        <span class="material-symbols-outlined text-xl">view_carousel</span>
+        <span class="flex-1">Hero &amp; FAQ Management</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="announcement-management" href="#">
+        <span class="material-symbols-outlined text-xl">campaign</span>
+        <span class="flex-1">Announcement Management</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="offers-management" href="#">
+        <span class="material-symbols-outlined text-xl">local_offer</span>
+        <span class="flex-1">Offers Management</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="testimonials-management" href="#">
+        <span class="material-symbols-outlined text-xl">reviews</span>
+        <span class="flex-1">Testimonials Management</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="leadership-team-management" href="#">
+        <span class="material-symbols-outlined text-xl">diversity_3</span>
+        <span class="flex-1">Leadership &amp; Team</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="gallery-management" href="#">
+        <span class="material-symbols-outlined text-xl">photo_library</span>
+        <span class="flex-1">Gallery Management</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="branch-management" href="#">
+        <span class="material-symbols-outlined text-xl">store</span>
+        <span class="flex-1">Branch Management</span>
+      </a>
+      <a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary font-semibold shadow-sm rounded-lg text-label-md" data-path="employee-management" href="#">
+        <span class="material-symbols-outlined text-xl">badge</span>
+        <span class="flex-1">Employee Management</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="intern-management" href="#">
+        <span class="material-symbols-outlined text-xl">school</span>
+        <span class="flex-1">Intern Management</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="customer-management" href="#">
+        <span class="material-symbols-outlined text-xl">group</span>
+        <span class="flex-1">Customer Management</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="certificate-management" href="#">
+        <span class="material-symbols-outlined text-xl">verified_user</span>
+        <span class="flex-1">Certificate Management</span>
+      </a>
+      <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Governance &amp; Controls</div>
+      <a class="flex items-center justify-between gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="user-and-access-roles" href="#">
+        <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+        <span class="flex-1">User &amp; Access Roles</span>
+        <span class="px-1.5 py-0.5 rounded text-caption uppercase tracking-wider font-semibold bg-tertiary-container text-on-primary">Super Admin</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="administrative-control" href="#">
+        <span class="material-symbols-outlined text-xl">tune</span>
+        <span class="flex-1">Administrative Control</span>
+      </a>
+    </nav>
+  </div>
+  <div class="p-space-sm bg-primary-container/30">
+    <div class="flex items-center justify-between px-3 py-2 text-primary-fixed-dim text-caption">
+      <span>Node: PROD-IND-01</span>
+      <span class="inline-flex items-center px-1.5 py-0.5 rounded text-caption text-on-secondary font-semibold bg-secondary">ACTIVE</span>
+    </div>
+  </div>
+</aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-space-xl flex items-center justify-between"><div class="flex items-center gap-4 w-96"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span><input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 placeholder:text-outline transition-all" placeholder="Search transactions, users, certificates..." type="text"></div></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded bg-secondary-fixed/30 text-on-secondary-container font-label-sm text-label-sm"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span>Core Banking API: 99.98%</span></div><button aria-label="Notifications" class="relative p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" type="button"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 bg-tertiary-container rounded-full"></span></button><div class="h-6 w-px bg-outline-variant/60"></div><div class="flex items-center gap-3 pl-1"><div class="flex flex-col text-right hidden sm:flex"><div class="flex items-center justify-end gap-1.5"><span class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Super Admin</span><span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary font-caption text-caption uppercase tracking-wider font-semibold">Admin</span></div><span class="font-caption text-caption text-on-surface-variant leading-none">admin@upayservices.com</span></div><div class="relative group"><button class="flex items-center gap-1.5 focus:outline-none" type="button"><div class="w-8 h-8 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm font-bold flex items-center justify-center ring-2 ring-primary/20">SA</div><span class="material-symbols-outlined text-on-surface-variant text-lg group-hover:text-on-surface transition-colors">expand_more</span></button><div class="absolute right-0 mt-2 w-56 bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.08)] py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50"><div class="px-4 py-2 border-b border-surface-container-low"><div class="flex items-center justify-between mb-0.5"><p class="font-label-md text-label-md font-semibold text-on-surface">UPAY Administrator</p><span class="px-1.5 py-0.2 rounded bg-tertiary-container text-on-primary font-caption text-caption font-semibold">Super Admin</span></div><p class="font-caption text-caption text-on-surface-variant truncate">admin@upayservices.com</p></div><a class="flex items-center gap-2 px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="profile-settings" href="#"><span class="material-symbols-outlined text-base">manage_accounts</span>Profile Settings</a><a class="flex items-center gap-2 px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="user-and-access-roles" href="#"><span class="material-symbols-outlined text-base">security</span>Security Audit &amp; Roles</a><div class="h-px bg-surface-container-high my-1"></div><a class="flex items-center gap-2 px-4 py-2 font-label-md text-label-md text-error hover:bg-error-container/30" data-path="login" href="#"><span class="material-symbols-outlined text-base">logout</span>Sign Out</a></div></div></div></div></header><main class="relative pt-16 bg-surface min-h-[1024px] px-space-xl py-space-lg" data-stitch-vh="min-h-[1024px]===min-h-screen"><div class="flex flex-col w-full space-y-space-md">
+<!-- Confidentiality Banner & Breadcrumbs -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface-container-low px-space-md py-space-sm rounded-xl">
+<nav class="flex items-center gap-2 font-caption text-caption text-on-surface-variant">
+<span class="hover:text-primary cursor-pointer transition-colors">Portal</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="hover:text-primary cursor-pointer transition-colors">Personnel Operations</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary font-semibold">Employee Management</span>
+</nav>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-caption text-caption uppercase tracking-wider font-semibold bg-tertiary-container text-on-primary">
+<span class="material-symbols-outlined text-xs">shield_person</span>
+        Super Admin Access Only
+      </span>
+<span class="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-caption text-caption font-semibold bg-surface-container-highest text-on-surface-variant">
+<span class="material-symbols-outlined text-xs text-error">lock</span>
+        Confidential Personnel Records
+      </span>
+</div>
+</div>
+<!-- Header & KPI Counters -->
+<div class="flex flex-col xl:flex-row xl:items-end justify-between gap-space-md bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="space-y-1.5 max-w-2xl">
+<div class="flex items-center gap-3">
+<h1 class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface">Employee Management</h1>
+<span class="px-2 py-0.5 rounded font-caption text-caption font-semibold bg-primary/10 text-primary uppercase">Staff Ledger v4.2</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Manage full-time workforce credentials, departmental postings, service authorizations, and operational status.
+      </p>
+</div>
+<!-- Quick Actions -->
+<div class="flex items-center gap-2.5 flex-shrink-0">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg font-label-md text-label-md font-semibold text-on-surface bg-surface-container-low hover:bg-surface-container transition-colors shadow-sm whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-base">file_download</span>
+        Export CSV / Report
+      </button>
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg font-label-md text-label-md font-semibold text-on-primary bg-primary hover:bg-primary-container transition-all shadow-sm whitespace-nowrap" id="btn-open-add-modal" type="button">
+<span class="material-symbols-outlined text-base">person_add</span>
+        + Add New Employee
+      </button>
+</div>
+</div>
+<!-- Metrics Ribbon -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-space-sm">
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between">
+<div>
+<p class="font-caption text-caption font-semibold uppercase tracking-wider text-on-surface-variant">Total Employees</p>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface mt-0.5">48</h3>
+<span class="font-caption text-caption text-secondary font-medium inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> 100% Core Registered
+        </span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">badge</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between">
+<div>
+<p class="font-caption text-caption font-semibold uppercase tracking-wider text-on-surface-variant">Active Staff</p>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface mt-0.5">44</h3>
+<span class="font-caption text-caption text-secondary font-medium inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 91.6% Duty Ratio
+        </span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">verified_user</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between">
+<div>
+<p class="font-caption text-caption font-semibold uppercase tracking-wider text-on-surface-variant">On Probation</p>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface mt-0.5">3</h3>
+<span class="font-caption text-caption text-tertiary-container font-medium inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">schedule</span> Review pending
+        </span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/10 text-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">hourglass_top</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between">
+<div>
+<p class="font-caption text-caption font-semibold uppercase tracking-wider text-on-surface-variant">Suspended / Inactive</p>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface mt-0.5">1</h3>
+<span class="font-caption text-caption text-error font-medium inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">cancel</span> Credentials frozen
+        </span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-error/10 text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">person_off</span>
+</div>
+</div>
+</div>
+<!-- Search & Filter Controls -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm space-y-space-sm">
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3">
+<!-- Search Input -->
+<div class="xl:col-span-2 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+<input class="w-full pl-9 pr-4 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest shadow-sm placeholder:text-outline transition-all" id="employee-search-input" placeholder="Search by employee name, ID (e.g. EMP-2041), email, or phone..." type="text">
+</div>
+<!-- Department Filter -->
+<div class="relative">
+<select class="w-full py-2 pl-3 pr-8 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest shadow-sm appearance-none cursor-pointer">
+<option value>All Departments</option>
+<option value="Operations &amp; Citizen Services">Operations &amp; Citizen Services</option>
+<option value="Technology &amp; Infrastructure">Technology &amp; Infrastructure</option>
+<option value="Finance &amp; Compliance">Finance &amp; Compliance</option>
+<option value="Verification &amp; Attestation">Verification &amp; Attestation</option>
+<option value="Customer Grievances">Customer Grievances</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-base">expand_more</span>
+</div>
+<!-- Designation Filter -->
+<div class="relative">
+<select class="w-full py-2 pl-3 pr-8 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest shadow-sm appearance-none cursor-pointer">
+<option value>All Designations</option>
+<option value="Operations Lead">Operations Lead</option>
+<option value="Verification Specialist">Verification Specialist</option>
+<option value="NSDL Desk Officer">NSDL Desk Officer</option>
+<option value="Compliance Auditor">Compliance Auditor</option>
+<option value="Portal Administrator">Portal Administrator</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-base">expand_more</span>
+</div>
+<!-- Status Filter -->
+<div class="relative">
+<select class="w-full py-2 pl-3 pr-8 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest shadow-sm appearance-none cursor-pointer">
+<option value>All Statuses</option>
+<option value="Active">Active</option>
+<option value="On Probation">On Probation</option>
+<option value="On Leave">On Leave</option>
+<option value="Deactivated">Deactivated</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-base">expand_more</span>
+</div>
+</div>
+<!-- Active Filters & Counter Meta -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing <strong class="text-on-surface">8 of 48</strong> registered personnel</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<button class="font-label-sm text-label-sm text-primary hover:underline font-semibold inline-flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-xs">restart_alt</span> Reset Filters
+        </button>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-caption text-caption text-on-surface-variant">Sorted by:</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface bg-surface-container-high px-2 py-0.5 rounded">ID (Descending)</span>
+</div>
+</div>
+</div>
+<!-- Employee Listing Table Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs border-collapse">
+<thead class="bg-surface-container-low text-on-surface-variant font-caption text-caption uppercase font-semibold tracking-wider">
+<tr>
+<th class="py-2.5 px-1.5 whitespace-nowrap">Employee ID</th>
+<th class="py-2.5 px-1.5">Profile &amp; Employee Name</th>
+<th class="py-2.5 px-1.5">Designation</th>
+<th class="py-2.5 px-1.5">Department</th>
+<th class="py-2.5 px-1.5 whitespace-nowrap">Joining Date</th>
+<th class="py-2.5 px-1.5 whitespace-nowrap">Contact Number</th>
+<th class="py-2.5 px-1.5 text-center whitespace-nowrap">Status</th>
+<th class="py-2.5 px-1.5 text-right whitespace-nowrap">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-2.5 px-1.5 font-mono font-semibold text-primary whitespace-nowrap">
+<span class="px-2 py-1 bg-primary/10 rounded cursor-pointer hover:bg-primary/20 transition-colors">EMP-1048</span>
+</td>
+<td class="py-2.5 px-1.5">
+<div class="flex items-center gap-2.5">
+<img class="w-8 h-8 rounded-full object-cover flex-shrink-0" data-alt="Professional studio headshot of Rajesh Sharma, a 38-year-old Indian verification officer wearing formal spectacles, crisp navy blue collared shirt, and subtle rim lighting against a neutral corporate gray gradient backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwcpGwWraQXQrC74M1-x6AuM8iu7fnRI36PR-EsGfSstv0F2bLvlZAXKZDKmhWRW3ExLZ2tnHuivVb7QFmmwWiY46yCxAGG_azaJ8yqTJF1PbZkfjvlV6J5sfwQXc3fTtRNVVwuu6y5aFezj_V6s39KnvAaix6OSnLU8IIl0PlJb3SkHbmbLDqz-Z9dp1CqrCnzaGg4w_CX8Z18ph23xNCU4_pGpgWIzVnvXjyfBE6">
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Rajesh Sharma</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">rajesh.sharma@upayservices.in</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-1.5 font-medium text-on-surface">Lead Verification Officer</td>
+<td class="py-2.5 px-1.5">
+<span class="inline-block px-2 py-0.5 rounded font-caption text-caption font-semibold bg-surface-container-high text-on-surface-variant">Verification &amp; Attestation</span>
+</td>
+<td class="py-2.5 px-1.5 tabular-nums text-on-surface-variant whitespace-nowrap">12 May 2021</td>
+<td class="py-2.5 px-1.5 tabular-nums whitespace-nowrap">
+<span class="inline-flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-xs text-secondary">verified</span>
+                +91 98201 44521
+              </span>
+</td>
+<td class="py-2.5 px-1.5 text-center whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-caption text-caption font-semibold bg-secondary/15 text-secondary">
+                Active
+              </span>
+</td>
+<td class="py-2.5 px-1.5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-0.5">
+<button class="btn-action-view p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" data-dept="Verification &amp; Attestation" data-emp="EMP-1048" data-name="Rajesh Sharma" data-role="Lead Verification Officer" title="View Details" type="button">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="btn-action-edit p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" data-emp="EMP-1048" title="Edit Record" type="button">
+<span class="material-symbols-outlined text-base">edit</span>
+</button>
+<button class="btn-action-deactivate p-1 rounded hover:bg-error-container/30 text-on-surface-variant hover:text-error transition-colors" data-emp="EMP-1048" data-name="Rajesh Sharma" title="Deactivate" type="button">
+<span class="material-symbols-outlined text-base">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-2.5 px-1.5 font-mono whitespace-nowrap font-semibold text-primary">
+<span class="px-2 py-1 bg-primary/10 rounded cursor-pointer hover:bg-primary/20 transition-colors">EMP-1052</span>
+</td>
+<td class="py-2.5 px-1.5">
+<div class="flex items-center gap-3">
+<img class="w-9 h-9 rounded-full object-cover flex-shrink-0" data-alt="Portrait photo of Priya Nair, an Indian woman in her early thirties, smiling warmly with neat corporate attire, soft diffused daylight illuminating office backdrop with subtle teal and corporate blue tints." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdnuitnEaZjb-UObrsTTNrVeQzVg2xgux8_emm7VBxKBYGcU-KCtyZWLM5zL_s9aF2ht8RIE9cfkb6Caukyd4cEi7NnY-ZVIcZGLdzwkxrqokyeCW0VgMT1HTpqS59GTkB0D84cntFA55OvWwZVd8k6p-n9aw_SYfZATc8pRaawjtTEK357EjtzcE_y6ZfDjBe15Fq33FbIg89O4E5XimJDNxaSPoGpyv2z5QIFbAu">
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Priya Nair</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">priya.nair@upayservices.in</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-1.5 font-medium text-on-surface">Senior Operations Specialist</td>
+<td class="py-2.5 px-1.5">
+<span class="px-2 py-0.5 rounded font-caption text-caption font-semibold bg-surface-container-high text-on-surface-variant">Citizen &amp; E-Governance</span>
+</td>
+<td class="py-2.5 px-1.5 tabular-nums whitespace-nowrap text-on-surface-variant">18 Aug 2022</td>
+<td class="py-2.5 px-1.5 tabular-nums whitespace-nowrap">
+<span class="inline-flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-xs text-secondary">verified</span>
+                +91 97412 88301
+              </span>
+</td>
+<td class="py-2.5 px-1.5 text-center whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-caption text-caption font-semibold bg-secondary/15 text-secondary">
+                Active
+              </span>
+</td>
+<td class="py-2.5 px-1.5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="btn-action-view p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" data-dept="Citizen &amp; E-Governance" data-emp="EMP-1052" data-name="Priya Nair" data-role="Senior Operations Specialist" title="View Details" type="button">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="btn-action-edit p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" data-emp="EMP-1052" title="Edit Record" type="button">
+<span class="material-symbols-outlined text-base">edit</span>
+</button>
+<button class="btn-action-deactivate p-1.5 rounded hover:bg-error-container/30 text-on-surface-variant hover:text-error transition-colors" data-emp="EMP-1052" data-name="Priya Nair" title="Deactivate" type="button">
+<span class="material-symbols-outlined text-base">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-2.5 px-1.5 font-mono whitespace-nowrap font-semibold text-primary">
+<span class="px-2 py-1 bg-primary/10 rounded cursor-pointer hover:bg-primary/20 transition-colors">EMP-1059</span>
+</td>
+<td class="py-2.5 px-1.5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary/15 text-primary flex items-center justify-center font-semibold text-label-sm flex-shrink-0">
+                  AS
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Amitav Sengupta</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">amitav.s@upayservices.in</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-1.5 font-medium text-on-surface">NSDL &amp; Tax Portal Liaison</td>
+<td class="py-2.5 px-1.5">
+<span class="px-2 py-0.5 rounded font-caption text-caption font-semibold bg-surface-container-high text-on-surface-variant">Enterprise &amp; MSME</span>
+</td>
+<td class="py-2.5 px-1.5 tabular-nums whitespace-nowrap text-on-surface-variant">05 Nov 2022</td>
+<td class="py-2.5 px-1.5 tabular-nums whitespace-nowrap">
+<span class="inline-flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-xs text-secondary">verified</span>
+                +91 91673 22940
+              </span>
+</td>
+<td class="py-2.5 px-1.5 text-center whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-caption text-caption font-semibold bg-secondary/15 text-secondary">
+                Active
+              </span>
+</td>
+<td class="py-2.5 px-1.5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="btn-action-view p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" data-dept="Enterprise &amp; MSME" data-emp="EMP-1059" data-name="Amitav Sengupta" data-role="NSDL &amp; Tax Portal Liaison" title="View Details" type="button">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="btn-action-edit p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" data-emp="EMP-1059" title="Edit Record" type="button">
+<span class="material-symbols-outlined text-base">edit</span>
+</button>
+<button class="btn-action-deactivate p-1.5 rounded hover:bg-error-container/30 text-on-surface-variant hover:text-error transition-colors" data-emp="EMP-1059" data-name="Amitav Sengupta" title="Deactivate" type="button">
+<span class="material-symbols-outlined text-base">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-2.5 px-1.5 font-mono whitespace-nowrap font-semibold text-primary">
+<span class="px-2 py-1 bg-primary/10 rounded cursor-pointer hover:bg-primary/20 transition-colors">EMP-1064</span>
+</td>
+<td class="py-2.5 px-1.5">
+<div class="flex items-center gap-3">
+<img class="w-9 h-9 rounded-full object-cover flex-shrink-0" data-alt="Headshot of Sunita Verma, a professional Indian female compliance auditor in dark blazer, looking confident with high-contrast studio lights, sharp focus on eyes, clean corporate atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfpD2Fi58uZyvL30h1Q_H4VRYYwgKFsKA1jYYb_1gGmMAb_RMD7R_2MBd3g25xVlqs90Tk8w3veEC3GgVRd_ncAooPE4NTXvsHMdy0MhDK24-HMvyRhCgNj2mAXw5vM4_ilYrSzcHQFKvHEKMw0T0D37E-zIfL5EMEXtRlJzMSkGndPzHwEdyXshAw6CHq1GMcKJ-GhNVYAKUwtKrbmgfjjpYiwBNVGat_tioSumgv">
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Sunita Verma</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">sunita.verma@upayservices.in</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-1.5 font-medium text-on-surface">Compliance &amp; Audit Officer</td>
+<td class="py-2.5 px-1.5">
+<span class="px-2 py-0.5 rounded font-caption text-caption font-semibold bg-surface-container-high text-on-surface-variant">Legal &amp; Regulatory</span>
+</td>
+<td class="py-2.5 px-1.5 tabular-nums whitespace-nowrap text-on-surface-variant">14 Feb 2023</td>
+<td class="py-2.5 px-1.5 tabular-nums whitespace-nowrap">
+<span class="inline-flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-xs text-secondary">verified</span>
+                +91 98330 11984
+              </span>
+</td>
+<td class="py-2.5 px-1.5 text-center whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-caption text-caption font-semibold bg-secondary/15 text-secondary">
+                Active
+              </span>
+</td>
+<td class="py-2.5 px-1.5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="btn-action-view p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" data-dept="Legal &amp; Regulatory" data-emp="EMP-1064" data-name="Sunita Verma" data-role="Compliance &amp; Audit Officer" title="View Details" type="button">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="btn-action-edit p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" data-emp="EMP-1064" title="Edit Record" type="button">
+<span class="material-symbols-outlined text-base">edit</span>
+</button>
+<button class="btn-action-deactivate p-1.5 rounded hover:bg-error-container/30 text-on-surface-variant hover:text-error transition-colors" data-emp="EMP-1064" data-name="Sunita Verma" title="Deactivate" type="button">
+<span class="material-symbols-outlined text-base">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-2.5 px-1.5 font-mono whitespace-nowrap font-semibold text-primary">
+<span class="px-2 py-1 bg-primary/10 rounded cursor-pointer hover:bg-primary/20 transition-colors">EMP-1071</span>
+</td>
+<td class="py-2.5 px-1.5">
+<div class="flex items-center gap-3">
+<img class="w-9 h-9 rounded-full object-cover flex-shrink-0" data-alt="Portrait of Vikramaditya Rao, male Indian technology engineer in his late twenties, stylish glasses, deep blue polo shirt, blurred server hardware background with soft blue indicator lights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnx03e1NN9rL5TAr_2vAlfRXJ5BBygJNuf9WbaJmIkRisfTR3Lg1PrNNajapDZtPXA38Yve7JO817VEFjGR38Pj2FORessv4hfKyH6drp6MPFHnjgnpbDGOuGwYI2G9gyZxPy_x33Ny8VgrOMbHx68DQecCCl-y3t0VfKY6Rvq_8Kf2rMKe3yozxA5FPCQN7Y1t3XvgghLfZkscdPpCHCdhUYS0Ga1_aPE36D5wSA6">
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Vikramaditya Rao</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">vikram.rao@upayservices.in</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-1.5 font-medium text-on-surface">Senior Systems Engineer</td>
+<td class="py-2.5 px-1.5">
+<span class="px-2 py-0.5 rounded font-caption text-caption font-semibold bg-surface-container-high text-on-surface-variant">Technology &amp; Infra</span>
+</td>
+<td class="py-2.5 px-1.5 tabular-nums whitespace-nowrap text-on-surface-variant">01 Jun 2023</td>
+<td class="py-2.5 px-1.5 tabular-nums whitespace-nowrap">
+<span class="inline-flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-xs text-secondary">verified</span>
+                +91 99204 77152
+              </span>
+</td>
+<td class="py-2.5 px-1.5 text-center whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-caption text-caption font-semibold bg-secondary/15 text-secondary">
+                Active
+              </span>
+</td>
+<td class="py-2.5 px-1.5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="btn-action-view p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" data-dept="Technology &amp; Infra" data-emp="EMP-1071" data-name="Vikramaditya Rao" data-role="Senior Systems Engineer" title="View Details" type="button">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="btn-action-edit p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" data-emp="EMP-1071" title="Edit Record" type="button">
+<span class="material-symbols-outlined text-base">edit</span>
+</button>
+<button class="btn-action-deactivate p-1.5 rounded hover:bg-error-container/30 text-on-surface-variant hover:text-error transition-colors" data-emp="EMP-1071" data-name="Vikramaditya Rao" title="Deactivate" type="button">
+<span class="material-symbols-outlined text-base">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-2.5 px-1.5 font-mono whitespace-nowrap font-semibold text-primary">
+<span class="px-2 py-1 bg-primary/10 rounded cursor-pointer hover:bg-primary/20 transition-colors">EMP-1080</span>
+</td>
+<td class="py-2.5 px-1.5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-tertiary-container/15 text-tertiary-container flex items-center justify-center font-semibold text-label-sm flex-shrink-0">
+                  AD
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Ananya Deshmukh</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">ananya.d@upayservices.in</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-1.5 font-medium text-on-surface">Citizen Grievance Lead</td>
+<td class="py-2.5 px-1.5">
+<span class="px-2 py-0.5 rounded font-caption text-caption font-semibold bg-surface-container-high text-on-surface-variant">Support Operations</span>
+</td>
+<td class="py-2.5 px-1.5 tabular-nums whitespace-nowrap text-on-surface-variant">10 Oct 2023</td>
+<td class="py-2.5 px-1.5 tabular-nums whitespace-nowrap">
+<span class="inline-flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-xs text-secondary">verified</span>
+                +91 94451 33290
+              </span>
+</td>
+<td class="py-2.5 px-1.5 text-center whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-caption text-caption font-semibold bg-tertiary-container/15 text-tertiary-container">
+                On Probation
+              </span>
+</td>
+<td class="py-2.5 px-1.5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="btn-action-view p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" data-dept="Support Operations" data-emp="EMP-1080" data-name="Ananya Deshmukh" data-role="Citizen Grievance Lead" title="View Details" type="button">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="btn-action-edit p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" data-emp="EMP-1080" title="Edit Record" type="button">
+<span class="material-symbols-outlined text-base">edit</span>
+</button>
+<button class="btn-action-deactivate p-1.5 rounded hover:bg-error-container/30 text-on-surface-variant hover:text-error transition-colors" data-emp="EMP-1080" data-name="Ananya Deshmukh" title="Deactivate" type="button">
+<span class="material-symbols-outlined text-base">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 7 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors bg-surface-container-low/30">
+<td class="py-2.5 px-1.5 font-mono whitespace-nowrap font-semibold text-outline">
+<span class="px-2 py-1 bg-surface-container-high rounded cursor-pointer">EMP-1033</span>
+</td>
+<td class="py-2.5 px-1.5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-outline/20 text-on-surface-variant flex items-center justify-center font-semibold text-label-sm flex-shrink-0">
+                  DP
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface line-through truncate">Devendra Patel</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">d.patel_disabled@upayservices.in</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-1.5 font-medium text-on-surface-variant">Former Data Entry Officer</td>
+<td class="py-2.5 px-1.5">
+<span class="px-2 py-0.5 rounded font-caption text-caption font-semibold bg-surface-container text-on-surface-variant">Municipal Operations</span>
+</td>
+<td class="py-2.5 px-1.5 tabular-nums whitespace-nowrap text-on-surface-variant">15 Mar 2020</td>
+<td class="py-2.5 px-1.5 tabular-nums whitespace-nowrap">
+<span class="inline-flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-xs text-outline">cancel</span>
+                +91 98112 55670
+              </span>
+</td>
+<td class="py-2.5 px-1.5 text-center whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-caption text-caption font-semibold bg-error/15 text-error">
+                Deactivated
+              </span>
+</td>
+<td class="py-2.5 px-1.5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="btn-action-view p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" data-dept="Municipal Operations" data-emp="EMP-1033" data-name="Devendra Patel" data-role="Former Data Entry Officer" title="View Audit Logs" type="button">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="btn-action-edit p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors" data-emp="EMP-1033" title="Edit Record" type="button">
+<span class="material-symbols-outlined text-base">edit</span>
+</button>
+<button class="p-1.5 rounded text-outline cursor-not-allowed" disabled title="Already Deactivated" type="button">
+<span class="material-symbols-outlined text-base">lock</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footbar -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 px-space-md py-3 bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm border-t border-surface-container">
+<span class="font-caption text-caption">Showing <strong class="text-on-surface">1 to 7</strong> of <strong>48</strong> entries</span>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm shadow-sm hover:text-on-surface transition-colors cursor-not-allowed" disabled type="button">
+          Previous
+        </button>
+<button class="w-8 h-8 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold flex items-center justify-center shadow-sm" type="button">
+          1
+        </button>
+<button class="w-8 h-8 rounded bg-surface-container-lowest text-on-surface font-label-sm text-label-sm hover:bg-surface-container flex items-center justify-center shadow-sm transition-colors" type="button">
+          2
+        </button>
+<button class="w-8 h-8 rounded bg-surface-container-lowest text-on-surface font-label-sm text-label-sm hover:bg-surface-container flex items-center justify-center shadow-sm transition-colors" type="button">
+          3
+        </button>
+<button class="w-8 h-8 rounded bg-surface-container-lowest text-on-surface font-label-sm text-label-sm hover:bg-surface-container flex items-center justify-center shadow-sm transition-colors" type="button">
+          4
+        </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm hover:bg-surface-container transition-colors" type="button">
+          Next
+        </button>
+</div>
+</div>
+</div>
+<!-- Centered Add / Edit Employee Modal -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse-surface/60 backdrop-blur-xs hidden transition-all" id="modal-add-employee">
+<div class="w-full max-w-3xl bg-surface-container-lowest rounded-xl shadow-xl overflow-hidden flex flex-col max-h-[921px] animate-in fade-in zoom-in-95 duration-150">
+<!-- Modal Header -->
+<div class="flex items-center justify-between px-space-lg py-4 bg-surface-container-low border-b border-surface-container">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">person_add</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface" id="modal-title">Add New Employee</h3>
+<span class="font-caption text-caption text-primary font-semibold uppercase tracking-wider">Super Admin Authorization Required</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container flex items-center justify-center transition-colors" id="btn-close-modal" type="button">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+<!-- Modal Body (Scrollable 2-Column Form) -->
+<div class="p-space-lg overflow-y-auto space-y-space-md">
+<!-- Profile Photo Section -->
+<div class="p- space-md bg-surface-container-low rounded-xl p-4">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-3">
+<div>
+<label class="font-label-md text-label-md font-semibold text-on-surface">Employee Profile Photograph</label>
+<p class="font-caption text-caption text-on-surface-variant">Recommended size: 400x400px. JPG, PNG up to 2MB.</p>
+</div>
+<!-- Upload Mode Toggles -->
+<div class="inline-flex p-1 bg-surface-container rounded-lg">
+<button class="px-2.5 py-1 text-label-sm font-semibold rounded bg-surface-container-lowest text-primary shadow-xs" id="tab-upload-file" type="button">
+                Upload File
+              </button>
+<button class="px-2.5 py-1 text-label-sm font-medium rounded text-on-surface-variant hover:text-on-surface" id="tab-upload-url" type="button">
+                Image URL
+              </button>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-4">
+<!-- Thumbnail Preview -->
+<div class="relative w-20 h-20 rounded-xl overflow-hidden bg-surface-container-high flex items-center justify-center flex-shrink-0 shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Candidate employee professional avatar placeholder photograph against a crisp corporate gradient." id="img-preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN3WeclfWILqShlYAvhdxlPhiD9N7YW8P00Gv-WZ7mxfehtpTrb22ZkNBdEQcpc5lYkr7WJNBiWH_QEHVAJbZ6t8W-n-x1O3qrfbfn2I5CH8CeR3ItptQ7O11ovNUS6YqHnm27IuOeLE3-7snDyOp9NVzL43_SoilsAxQ8ax7lmRSvpkxqPutd2VpE_GUGBJFtym3BtqzlTQ4eDlyPX3TJd7EIPVy5tNADfFOFW93h">
+</div>
+<!-- Upload Controls -->
+<div class="flex-1 w-full space-y-2">
+<div class="flex flex-wrap items-center gap-2" id="upload-panel-file">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md font-semibold shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-base">cloud_upload</span> Choose from Computer
+                </button>
+<button class="px-2.5 py-1.5 rounded-lg text-error hover:bg-error-container/30 font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                  Remove
+                </button>
+<span class="font-caption text-caption text-on-surface-variant">No file chosen (EMP_avatar_default.jpg)</span>
+</div>
+<div class="hidden flex items-center gap-2 w-full" id="upload-panel-url">
+<input class="flex-1 px-3 py-1.5 bg-surface-container-lowest text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none shadow-sm placeholder:text-outline" placeholder="https://cdn.upayservices.in/staff/photo.jpg" type="url">
+<button class="px-3 py-1.5 bg-primary text-on-primary font-label-sm text-label-sm font-semibold rounded-lg shadow-sm" type="button">
+                  Apply
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- 2-Column Form Fields -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Full Name -->
+<div>
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1">Full Legal Name *</label>
+<input class="w-full px-3 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest shadow-sm placeholder:text-outline" placeholder="e.g. Rajesh Kumar Sharma" type="text">
+</div>
+<!-- Work Email -->
+<div>
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1">Work Email Address *</label>
+<input class="w-full px-3 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest shadow-sm placeholder:text-outline" placeholder="e.g. rajesh.sharma@upayservices.in" type="email">
+</div>
+<!-- Mobile Number -->
+<div>
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1">Official Mobile Number *</label>
+<div class="flex gap-2">
+<span class="px-3 py-2 bg-surface-container text-on-surface font-body-sm text-body-sm rounded-lg font-semibold flex items-center">+91</span>
+<input class="flex-1 px-3 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest shadow-sm placeholder:text-outline" placeholder="98201 44521" type="tel">
+</div>
+</div>
+<!-- Designation -->
+<div>
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1">Designation &amp; Role *</label>
+<input class="w-full px-3 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest shadow-sm placeholder:text-outline" placeholder="e.g. Lead Verification Officer" type="text">
+</div>
+<!-- Department -->
+<div>
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1">Assigned Department *</label>
+<select class="w-full px-3 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest shadow-sm appearance-none cursor-pointer">
+<option value="Verification &amp; Attestation">Verification &amp; Attestation</option>
+<option value="Operations &amp; Citizen Services">Operations &amp; Citizen Services</option>
+<option value="Technology &amp; Infrastructure">Technology &amp; Infrastructure</option>
+<option value="Finance &amp; Compliance">Finance &amp; Compliance</option>
+<option value="Legal &amp; Regulatory">Legal &amp; Regulatory</option>
+<option value="Enterprise &amp; MSME">Enterprise &amp; MSME</option>
+</select>
+</div>
+<!-- Joining Date -->
+<div>
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1">Date of Joining *</label>
+<input class="w-full px-3 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest shadow-sm cursor-pointer" type="date" value="2024-04-01">
+</div>
+<!-- Status Dropdown -->
+<div>
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1">Initial Employment Status *</label>
+<select class="w-full px-3 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest shadow-sm appearance-none cursor-pointer">
+<option value="Active">Active (Provisioned Immediately)</option>
+<option value="Probation">On Probation (Limited Authorization)</option>
+<option value="On Leave">On Leave</option>
+<option value="Suspended">Suspended / Pending Audit</option>
+</select>
+</div>
+<!-- Security Access Tier -->
+<div>
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1">Security Clearance Clearance Tier</label>
+<select class="w-full px-3 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest shadow-sm appearance-none cursor-pointer">
+<option value="Level 1">Tier 1 - Standard Portal Officer</option>
+<option value="Level 2">Tier 2 - Verification Lead (Approve/Reject)</option>
+<option value="Level 3">Tier 3 - Supervisor / Node Admin</option>
+</select>
+</div>
+<!-- Full Address -->
+<div class="md:col-span-2">
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1">Residential Address</label>
+<textarea class="w-full px-3 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest shadow-sm placeholder:text-outline" placeholder="Unit/Flat No, Street, Landmark, City, State, PIN code..." rows="2"></textarea>
+</div>
+<!-- HR & Internal Notes -->
+<div class="md:col-span-2">
+<label class="block font-label-sm text-label-sm font-semibold text-on-surface mb-1">Super Admin Audit Notes / Verification Remarks</label>
+<textarea class="w-full px-3 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest shadow-sm placeholder:text-outline" placeholder="Enter Aadhaar verification status, police clearance reference, or special service mandates..." rows="2"></textarea>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="flex items-center justify-between px-space-lg py-4 bg-surface-container-low border-t border-surface-container">
+<span class="font-caption text-caption text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">info</span> All changes logged under Super Admin signature.
+        </span>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 rounded-lg font-label-md text-label-md font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" id="btn-cancel-modal" type="button">
+            Cancel
+          </button>
+<button class="inline-flex items-center gap-2 px-5 py-2 rounded-lg font-label-md text-label-md font-semibold text-on-primary bg-primary-container hover:bg-primary transition-all shadow-sm" id="btn-save-employee" type="button">
+<span class="material-symbols-outlined text-base">save</span> Save Employee Record
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Deactivation Confirmation Toast Modal -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse-surface/60 backdrop-blur-xs hidden transition-all" id="modal-deactivate-confirm">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-xl p-space-lg space-y-4 animate-in fade-in zoom-in-95 duration-150">
+<div class="w-12 h-12 rounded-full bg-error/15 text-error flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-2xl">warning</span>
+</div>
+<div class="text-center space-y-1.5">
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface">Confirm Employee Deactivation</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="deactivate-modal-desc">
+          Are you sure you want to deactivate <strong class="text-on-surface" id="deactivate-target-name">EMP-1033</strong>?
+        </p>
+<p class="font-caption text-caption text-error bg-error-container/30 p-2.5 rounded-lg text-left">
+<strong>Security Notice:</strong> This action will immediately revoke Portal Access, terminate active sessions, invalidate API tokens, and log an administrative alert in the Governance ledger.
+        </p>
+</div>
+<div class="flex items-center justify-end gap-2 pt-2">
+<button class="flex-1 px-4 py-2 rounded-lg font-label-md text-label-md font-semibold text-on-surface-variant hover:bg-surface-container transition-colors" id="btn-cancel-deactivate" type="button">
+          Cancel
+        </button>
+<button class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg font-label-md text-label-md font-semibold text-on-error bg-error hover:bg-error/90 transition-all shadow-sm" id="btn-execute-deactivate" type="button">
+<span class="material-symbols-outlined text-base">block</span> Deactivate
+        </button>
+</div>
+</div>
+</div>
+<!-- View Quick Details Drawer / Flyout Modal -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse-surface/60 backdrop-blur-xs hidden transition-all" id="modal-view-details">
+<div class="w-full max-w-lg bg-surface-container-lowest rounded-xl shadow-xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-150">
+<div class="p-space-lg bg-primary text-on-primary flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container-lowest text-primary flex items-center justify-center font-bold text-title-md" id="view-initials">
+            RS
+          </div>
+<div>
+<h4 class="font-headline-sm text-headline-sm font-bold" id="view-fullname">Rajesh Sharma</h4>
+<span class="font-caption text-caption text-primary-fixed-dim" id="view-id-badge">EMP-1048 • Verification &amp; Attestation</span>
+</div>
+</div>
+<button class="text-on-primary/80 hover:text-on-primary" id="btn-close-view" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-space-lg space-y-3 font-body-sm text-body-sm">
+<div class="grid grid-cols-2 gap-3 pb-2 border-b border-surface-container">
+<div>
+<p class="font-caption text-caption text-on-surface-variant">Designation</p>
+<p class="font-semibold text-on-surface" id="view-designation">Lead Verification Officer</p>
+</div>
+<div>
+<p class="font-caption text-caption text-on-surface-variant">Authorization</p>
+<p class="font-semibold text-secondary">Level 2 (Attestation Signer)</p>
+</div>
+<div>
+<p class="font-caption text-caption text-on-surface-variant">Government Desk</p>
+<p class="font-semibold text-on-surface">PAN, NSDL, &amp; Municipal</p>
+</div>
+<div>
+<p class="font-caption text-caption text-on-surface-variant">Status</p>
+<span class="inline-flex px-2 py-0.5 rounded font-caption text-caption font-semibold bg-secondary/15 text-secondary">Active &amp; Compliant</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg space-y-1">
+<p class="font-caption text-caption font-semibold text-on-surface">Audit History &amp; Credentials</p>
+<p class="font-caption text-caption text-on-surface-variant">Last administrative login: 14 mins ago from IP 103.21.144.12. Background check cleared with UIDAI stamp.</p>
+</div>
+</div>
+<div class="px-space-lg py-3 bg-surface-container-low flex justify-end">
+<button class="px-4 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md font-semibold hover:bg-surface-container shadow-xs" id="btn-dismiss-view" type="button">
+          Dismiss
+        </button>
+</div>
+</div>
+</div>
+<!-- Notification Banner Toast (Dismissible) -->
+<div class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl hidden transition-all duration-300" id="toast-notification">
+<span class="material-symbols-outlined text-secondary text-xl" id="toast-icon">check_circle</span>
+<span class="font-body-sm text-body-sm" id="toast-message">Employee record successfully updated.</span>
+<button class="ml-2 text-inverse-on-surface/60 hover:text-inverse-on-surface" id="btn-close-toast" type="button">
+<span class="material-symbols-outlined text-base">close</span>
+</button>
+</div>
+</div>
+<script>
+  // DOM Elements
+  const modalAdd = document.getElementById('modal-add-employee');
+  const btnOpenAdd = document.getElementById('btn-open-add-modal');
+  const btnCloseAdd = document.getElementById('btn-close-modal');
+  const btnCancelAdd = document.getElementById('btn-cancel-modal');
+  const btnSaveEmployee = document.getElementById('btn-save-employee');
+
+  const modalDeactivate = document.getElementById('modal-deactivate-confirm');
+  const btnCancelDeactivate = document.getElementById('btn-cancel-deactivate');
+  const btnExecuteDeactivate = document.getElementById('btn-execute-deactivate');
+  const deactivateTargetName = document.getElementById('deactivate-target-name');
+
+  const modalView = document.getElementById('modal-view-details');
+  const btnCloseView = document.getElementById('btn-close-view');
+  const btnDismissView = document.getElementById('btn-dismiss-view');
+  const viewFullname = document.getElementById('view-fullname');
+  const viewIdBadge = document.getElementById('view-id-badge');
+  const viewDesignation = document.getElementById('view-designation');
+  const viewInitials = document.getElementById('view-initials');
+
+  const toast = document.getElementById('toast-notification');
+  const toastMessage = document.getElementById('toast-message');
+  const btnCloseToast = document.getElementById('btn-close-toast');
+
+  // Photo tab toggles
+  const tabUploadFile = document.getElementById('tab-upload-file');
+  const tabUploadUrl = document.getElementById('tab-upload-url');
+  const uploadPanelFile = document.getElementById('upload-panel-file');
+  const uploadPanelUrl = document.getElementById('upload-panel-url');
+
+  // Open & Close Add Modal
+  if (btnOpenAdd) {
+    btnOpenAdd.addEventListener('click', () => {
+      document.getElementById('modal-title').innerText = 'Add New Employee';
+      modalAdd.classList.remove('hidden');
+    });
+  }
+
+  const hideAddModal = () => {
+    modalAdd.classList.add('hidden');
+  };
+
+  if (btnCloseAdd) btnCloseAdd.addEventListener('click', hideAddModal);
+  if (btnCancelAdd) btnCancelAdd.addEventListener('click', hideAddModal);
+
+  // Photo Tab Switching
+  if (tabUploadFile && tabUploadUrl) {
+    tabUploadFile.addEventListener('click', () => {
+      tabUploadFile.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-xs');
+      tabUploadFile.classList.remove('text-on-surface-variant');
+      tabUploadUrl.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-xs');
+      tabUploadUrl.classList.add('text-on-surface-variant');
+      uploadPanelFile.classList.remove('hidden');
+      uploadPanelUrl.classList.add('hidden');
+    });
+
+    tabUploadUrl.addEventListener('click', () => {
+      tabUploadUrl.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-xs');
+      tabUploadUrl.classList.remove('text-on-surface-variant');
+      tabUploadFile.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-xs');
+      tabUploadFile.classList.add('text-on-surface-variant');
+      uploadPanelUrl.classList.remove('hidden');
+      uploadPanelFile.classList.add('hidden');
+    });
+  }
+
+  // Toast helper
+  const showToast = (msg, isError = false) => {
+    toastMessage.innerText = msg;
+    const icon = document.getElementById('toast-icon');
+    if (isError) {
+      icon.innerText = 'error';
+      icon.className = 'material-symbols-outlined text-error text-xl';
+    } else {
+      icon.innerText = 'check_circle';
+      icon.className = 'material-symbols-outlined text-secondary text-xl';
+    }
+    toast.classList.remove('hidden');
+    setTimeout(() => {
+      toast.classList.add('hidden');
+    }, 4500);
+  };
+
+  if (btnCloseToast) {
+    btnCloseToast.addEventListener('click', () => {
+      toast.classList.add('hidden');
+    });
+  }
+
+  // Save Employee
+  if (btnSaveEmployee) {
+    btnSaveEmployee.addEventListener('click', () => {
+      hideAddModal();
+      showToast('Employee credential record saved and provisioned successfully.');
+    });
+  }
+
+  // View Action Handlers
+  document.querySelectorAll('.btn-action-view').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const empId = btn.getAttribute('data-emp');
+      const name = btn.getAttribute('data-name');
+      const role = btn.getAttribute('data-role');
+      const dept = btn.getAttribute('data-dept');
+
+      viewFullname.innerText = name;
+      viewIdBadge.innerText = `${empId} • ${dept}`;
+      viewDesignation.innerText = role;
+      const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2);
+      viewInitials.innerText = initials;
+
+      modalView.classList.remove('hidden');
+    });
+  });
+
+  const hideViewModal = () => modalView.classList.add('hidden');
+  if (btnCloseView) btnCloseView.addEventListener('click', hideViewModal);
+  if (btnDismissView) btnDismissView.addEventListener('click', hideViewModal);
+
+  // Edit Action Handlers (opens modal in Edit mode)
+  document.querySelectorAll('.btn-action-edit').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const empId = btn.getAttribute('data-emp');
+      document.getElementById('modal-title').innerText = `Edit Employee Profile (${empId})`;
+      modalAdd.classList.remove('hidden');
+    });
+  });
+
+  // Deactivate Action Handlers
+  document.querySelectorAll('.btn-action-deactivate').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const empId = btn.getAttribute('data-emp');
+      const name = btn.getAttribute('data-name');
+      deactivateTargetName.innerText = `${name} (${empId})`;
+      modalDeactivate.classList.remove('hidden');
+    });
+  });
+
+  const hideDeactivateModal = () => modalDeactivate.classList.add('hidden');
+  if (btnCancelDeactivate) btnCancelDeactivate.addEventListener('click', hideDeactivateModal);
+
+  if (btnExecuteDeactivate) {
+    btnExecuteDeactivate.addEventListener('click', () => {
+      hideDeactivateModal();
+      showToast('Credentials revoked: Employee record deactivated and logged to audit vault.', true);
+    });
+  }
+
+  // Quick Instant Filter Search
+  const searchInput = document.getElementById('employee-search-input');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase();
+      document.querySelectorAll('tbody tr').forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(query) ? '' : 'none';
+      });
+    });
+  }
+</script></main></div>
+</body></html>

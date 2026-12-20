@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="doc-title">Parivahan Forms, Affidavits & Rent Agreement Generator</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: "Times New Roman", Times, serif; background-color: #e5e7eb; padding: 20px; color: #000; }
+        
+        /* Input Control Panel */
+        .input-card {
+            max-width: 950px;
+            margin: 0 auto 30px auto;
+            background: #fff;
+            padding: 22px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-family: Arial, sans-serif;
+        }
+        .input-card h2 { font-size: 18px; margin-bottom: 12px; color: #111827; border-bottom: 2px solid #111827; padding-bottom: 5px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+        .full { grid-column: 1 / -1; }
+        label { font-size: 12px; font-weight: bold; color: #374151; display: block; margin-bottom: 4px; }
+        input[type="text"], input[type="date"], select { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13px; }
+        
+        /* 3-Part Reg No Input Styling */
+        .reg-split-group {
+            display: flex;
+            gap: 6px;
+        }
+        .reg-split-group input {
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .reg-split-group input.part-code { flex: 1.2; }
+        .reg-split-group input.part-series { flex: 0.8; text-align: center; }
+        .reg-split-group input.part-num { flex: 1.2; text-align: center; }
+
+        /* Bank Selector Field with + Button */
+        .bank-input-group {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .bank-input-group select {
+            flex: 1;
+            font-weight: 600;
+        }
+        .btn-add-bank {
+            background-color: #0284c7;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            width: 36px;
+            height: 35px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .btn-add-bank:hover {
+            background-color: #0369a1;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border: 1px solid #cbd5e1;
+        }
+        .checkbox-container input { width: 18px; height: 18px; cursor: pointer; }
+        .checkbox-container label { font-size: 14px; font-weight: bold; color: #0f172a; margin: 0; cursor: pointer; }
+
+        .services-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            background: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid #cbd5e1;
+        }
+        .services-group label { margin-bottom: 0; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 4px; }
+        .services-group input { width: 16px; height: 16px; }
+
+        /* Color Buttons Container */
+        .btn-container { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .btn { padding: 9px 14px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 13px; color: #fff; transition: opacity 0.2s; }
+        .btn:hover { opacity: 0.9; }
+        
+        .btn-all { background: #111827; }
+        .btn-receipt { background: #d97706; }
+        .btn-f29 { background: #2563eb; }
+        .btn-f30 { background: #0d9488; }
+        .btn-seller-aff { background: #ea580c; }
+        .btn-buyer-aff { background: #16a34a; }
+        .btn-rent-app { background: #9333ea; }
+        .btn-extra-aff { background: #0284c7; }
+
+        /* Conditional Boxes Toggle */
+        #rent-inputs, #hpt-bank-box, #hpa-bank-box { display: none; background: #fafafa; padding: 15px; border-radius: 6px; border: 1px dashed #94a3b8; margin-top: 10px; }
+
+        /* Document Container Styling */
+        .document-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* A4 Document Styling */
+        .page {
+            background: #fff;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 15mm 18mm;
+            margin: 0 auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+            font-size: 13.5px;
+            line-height: 1.4;
+            position: relative;
+        }
+
+        /* RECEIPT / SLIP TOP MARGIN SETTING */
+        .doc-receipt {
+            padding-top: 5in !important;
+        }
+
+        /* RECEIPT TABLE & STYLING */
+        .receipt-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: Arial, sans-serif;
+            margin-top: 20px;
+            font-size: 17px;
+            background-color: #f8fafc;
+            border: 2px solid #1e293b;
+        }
+        .receipt-table td, .receipt-table th {
+            border: 2px solid #1e293b;
+            padding: 10px 12px;
+            font-size: 17px;
+            font-weight: bold;
+            text-transform: uppercase;
+            vertical-align: middle;
+        }
+        .receipt-header-row {
+            background-color: #e2e8f0;
+            color: #0f172a;
+        }
+        .receipt-label-col {
+            background-color: #cbd5e1;
+            color: #0f172a;
+            width: 28%;
+        }
+        
+        .receipt-reg-4box {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            width: 100%;
+            height: 100%;
+            text-align: center;
+        }
+        .receipt-reg-4box div {
+            padding: 6px 4px;
+            font-size: 18px;
+            font-weight: bold;
+            border-right: 2px solid #1e293b;
+            background-color: #ffffff;
+        }
+        .receipt-reg-4box div:last-child {
+            border-right: none;
+        }
+
+        .buyer-3split {
+            display: flex;
+            width: 100%;
+            align-items: center;
+        }
+        .buyer-3split .part-name {
+            flex: 1.2;
+            padding-right: 8px;
+        }
+        .buyer-3split .part-rel-type {
+            width: 80px;
+            text-align: center;
+            border-left: 2px solid #1e293b;
+            border-right: 2px solid #1e293b;
+            padding: 0 6px;
+            background-color: #e2e8f0;
+        }
+        .buyer-3split .part-rel-name {
+            flex: 1.2;
+            padding-left: 8px;
+        }
+
+        .page.rto-form-page {
+            font-size: 15px !important;
+            line-height: 1.6 !important;
+            padding: 18mm 20mm !important;
+        }
+        .page.rto-form-page p { margin: 12px 0 !important; }
+        .page.rto-form-page h1 { font-size: 19px !important; margin-top: 8px !important; }
+        .page.rto-form-page h2 { font-size: 15px !important; margin-bottom: 6px !important; }
+        .page.rto-form-page .rule-no { font-size: 13px !important; }
+        .page.rto-form-page .sub-header { font-size: 12px !important; margin-bottom: 22px !important; }
+        .page.rto-form-page .flex-between { margin-top: 25px !important; }
+
+        .page.affidavit-page { padding-top: 5in !important; }
+
+        .page.rent-page-1 {
+            padding-top: 6in !important;
+            font-size: 14.5px !important;
+            line-height: 1.6 !important;
+        }
+        .page.rent-page-1 p { margin: 10px 0 !important; }
+        .page.rent-page-1 ol li { margin-bottom: 8px !important; }
+
+        .page.rent-page-2 {
+            padding-top: 20mm !important;
+            font-size: 14.5px !important;
+            line-height: 1.6 !important;
+        }
+        .page.rent-page-2 ol li { margin-bottom: 7px !important; }
+
+        .rule-no { text-align: right; font-size: 12px; font-weight: bold; }
+        h1 { text-align: center; font-size: 16px; font-weight: bold; text-transform: uppercase; margin-top: 5px; }
+        h2 { text-align: center; font-size: 14px; font-weight: bold; text-transform: uppercase; margin-bottom: 4px; }
+        .sub-header { text-align: center; font-size: 11px; margin-bottom: 15px; font-style: italic; }
+        .fill-data { font-weight: bold; text-decoration: underline; text-transform: uppercase; padding: 0 2px; }
+        p { text-align: justify; margin: 6px 0; }
+        ol { margin-left: 18px; text-align: justify; }
+        ol li { margin-bottom: 5px; }
+        .flex-between { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 15px; }
+        .signature-box { text-align: center; width: 250px; }
+        .section-header { font-weight: bold; text-decoration: underline; margin-top: 14px; font-size: 14px; }
+
+        .affidavit-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 15px;
+        }
+
+        .rent-title {
+            text-align: center;
+            font-size: 17px;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 14px;
+        }
+
+        /* SEARCHABLE BANK MODAL STYLING */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.65);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-box {
+            background: #ffffff;
+            width: 90%;
+            max-width: 480px;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);
+            font-family: Arial, sans-serif;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .modal-header h3 { font-size: 16px; color: #0f172a; margin: 0; }
+        .modal-close {
+            background: none; border: none; font-size: 22px; cursor: pointer; color: #64748b; font-weight: bold;
+        }
+        .modal-search {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #0284c7;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 12px;
+            outline: none;
+        }
+        .modal-search:focus {
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+        }
+        .bank-list-container {
+            max-height: 220px;
+            overflow-y: auto;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        .bank-item {
+            padding: 10px 12px;
+            border-bottom: 1px solid #f1f5f9;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            transition: background 0.15s;
+        }
+        .bank-item:hover { background-color: #e0f2fe; color: #0369a1; }
+        .bank-item:last-child { border-bottom: none; }
+        .add-custom-group {
+            display: flex;
+            gap: 8px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 12px;
+        }
+        .add-custom-group input {
+            flex: 1;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        .btn-save-custom {
+            background-color: #16a34a;
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        /* Dynamic Print Filtering */
+        body.print-receipt .page:not(.doc-receipt) { display: none !important; }
+        body.print-f29 .page:not(.doc-f29) { display: none !important; }
+        body.print-f30 .page:not(.doc-f30) { display: none !important; }
+        body.print-seller-aff .page:not(.doc-seller-aff) { display: none !important; }
+        body.print-buyer-aff .page:not(.doc-buyer-aff) { display: none !important; }
+        body.print-rent .page:not(.doc-rent) { display: none !important; }
+        body.print-dup-rc .page:not(.doc-dup-rc) { display: none !important; }
+        body.print-hpt .page:not(.doc-hpt) { display: none !important; }
+        body.print-hpa .page:not(.doc-hpa) { display: none !important; }
+
+        @media print {
+            @page { size: A4 portrait; margin: 0; }
+            html, body { background: none; padding: 0 !important; margin: 0 !important; }
+            .no-print, .modal-overlay { display: none !important; }
+            .document-container { gap: 0 !important; }
+            .page {
+                margin: 0 !important;
+                box-shadow: none !important;
+                width: 210mm !important;
+                height: 297mm !important;
+                max-height: 297mm !important;
+                padding: 12mm 15mm !important;
+                break-after: page;
+                page-break-after: always;
+                overflow: hidden;
+            }
+            .page.doc-receipt { padding-top: 5in !important; }
+            .page.rto-form-page { font-size: 14.5px !important; line-height: 1.55 !important; padding: 15mm 18mm !important; }
+            .page.affidavit-page { padding-top: 5in !important; }
+            .page.rent-page-1 { padding-top: 6in !important; font-size: 14px !important; line-height: 1.55 !important; }
+            .page.rent-page-2 { padding-top: 20mm !important; font-size: 14px !important; line-height: 1.55 !important; }
+            .hidden-doc { display: none !important; }
+            .page:last-child { break-after: auto; page-break-after: auto; }
+            
+            .receipt-table, .receipt-table td, .receipt-table th {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+
+        .hidden-doc { display: none; }
+    </style>
+</head>
+<body>
+
+<!-- INPUT FORM SECTION -->
+<div class="input-card no-print">
+    <h2>RTO Transfer Forms & Document Entry</h2>
+    
+    <!-- MAIN FORM INPUT GRID -->
+    <div class="grid">
+        <div>
+            <label>RTO Office Location</label>
+            <select id="in_rto" onchange="onRtoChange()">
+                <option value="BADSHAHPUR" data-code="HR 98" selected>BADSHAHPUR (HR 98)</option>
+                <option value="GURGAON" data-code="HR 26">GURGAON (HR 26)</option>
+            </select>
+        </div>
+        
+        <!-- 3-PART VEHICLE REGISTRATION NUMBER INPUT -->
+        <div>
+            <label>Vehicle Reg. No. (Code / Series / No)</label>
+            <div class="reg-split-group">
+                <input type="text" id="in_regCode" class="part-code" value="HR 98" placeholder="HR 98" oninput="sync()">
+                <input type="text" id="in_regSeries" class="part-series" value="G" placeholder="G" oninput="sync()">
+                <input type="text" id="in_regNum" class="part-num" value="0651" placeholder="0651" maxlength="4" oninput="sync()">
+            </div>
+        </div>
+
+        <div><label>Make / Model</label><input type="text" id="in_makeModel" value="2023" oninput="sync()"></div>
+        <div><label>Chassis No.</label><input type="text" id="in_chassisNo" value="15717" oninput="sync()"></div>
+        <div><label>Engine No.</label><input type="text" id="in_engineNo" value="18835" oninput="sync()"></div>
+        <div><label>Buyer Mobile No.</label><input type="text" id="in_buyerMobile" value="7291867070" oninput="sync()"></div>
+
+        <!-- SELECT SERVICES -->
+        <div class="full">
+            <label>Select Services</label>
+            <div class="services-group">
+                <label><input type="checkbox" id="srv_to" value="TO" checked onchange="sync()"> TO</label>
+                <label><input type="checkbox" id="srv_hpt" value="HPT" onchange="sync()"> HPT</label>
+                <label><input type="checkbox" id="srv_drc" value="DRC" onchange="sync()"> DRC</label>
+                <label><input type="checkbox" id="srv_hpa" value="HPA" checked onchange="sync()"> HPA</label>
+            </div>
+        </div>
+
+        <!-- SELLER DETAILS -->
+        <div><label>Seller (Owner) Name</label><input type="text" id="in_sellerName" value="SAHIL ARORA" oninput="sync()"></div>
+        <div><label>Seller Father/Husband Name</label><input type="text" id="in_sellerRel" value="SHRAVAN ARORA" oninput="sync()"></div>
+        <div class="full"><label>Seller Address</label><input type="text" id="in_sellerAddr" value="641 SEC 38, GURGAON 122001" oninput="sync()"></div>
+
+        <!-- BUYER DETAILS -->
+        <div><label>Buyer (Second Party) Name</label><input type="text" id="in_buyerName" value="SHUBHAM KUMAR" oninput="sync()"></div>
+        <div><label>Buyer Father/Husband Name</label><input type="text" id="in_buyerRel" value="ASHIK KUMAR MALLICK" oninput="sync()"></div>
+        <div class="full"><label>Buyer RTO Present Address (Rented/Current Address)</label><input type="text" id="in_buyerAddr" value="ELDECO ACCOLADE, PR 1034, SEC 2, SOHNA, GURGAON, HARYANA 122103" oninput="sync()"></div>
+        <div><label>Buyer PAN No.</label><input type="text" id="in_buyerPan" value="DNOPK6406G" oninput="sync()"></div>
+
+        <div><label>Date of Sale</label><input type="date" id="in_date" value="2026-09-09" oninput="sync()"></div>
+        <div class="full"><label>Financier Name (Form 29/30)</label><input type="text" id="in_financier" value="" placeholder="Leave blank if no financer available" oninput="sync()"></div>
+    </div>
+
+    <!-- SHIFTED SECTIONS: RENT & OPTIONAL AFFIDAVITS BELOW MAIN GRID -->
+    <div style="margin-top: 20px; border-top: 2px solid #e2e8f0; padding-top: 15px;">
+        
+        <!-- Rent Checkbox & Details -->
+        <div class="checkbox-container">
+            <input type="checkbox" id="chk_isRent" onchange="toggleRent()">
+            <label for="chk_isRent">Buyer Lives on Rent? (Enable Rent Agreement & Fill Buyer Permanent Address)</label>
+        </div>
+
+        <!-- RENT SPECIFIC INPUTS -->
+        <div id="rent-inputs" class="full">
+            <h2 style="font-size: 15px; color: #0284c7; border-color: #0284c7;">Rent Agreement Details</h2>
+            <div class="grid">
+                <div><label>First Party (Landlord) Name</label><input type="text" id="in_landlordName" value="PURAN SINGH" oninput="sync()"></div>
+                <div><label>Landlord Father/Husband Name</label><input type="text" id="in_landlordRel" value="SURAJ BHAN SINGH" oninput="sync()"></div>
+                <div class="full"><label>Landlord Address</label><input type="text" id="in_landlordAddr" value="1097/1 DAYANAND COLONY, SEC-6, GURUGRAM-122022" oninput="sync()"></div>
+                <div class="full"><label>Demised / Rented Premises Address</label><input type="text" id="in_demisedPremises" value="1097/1 DAYANAND COLONY, SEC-6, GURUGRAM-122022" oninput="sync()"></div>
+                <div><label>Agreement Execution Date</label><input type="date" id="in_execDate" value="2026-02-08" oninput="sync()"></div>
+                <div><label>Buyer Permanent Address (For Agreement & Receipt)</label><input type="text" id="in_buyerPermAddr" value="51, VILL-MAHIPUR, SONIPAT, HARYANA-131408" oninput="sync()"></div>
+            </div>
+        </div>
+
+        <!-- Owner Optional Affidavits Section -->
+        <div style="margin-top: 15px;">
+            <label style="font-size: 13px; color: #111827; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-bottom: 8px;">Owner Optional Affidavits:</label>
+            
+            <div class="checkbox-container">
+                <input type="checkbox" id="chk_dupRC" onchange="toggleOwnerAffidavits()">
+                <label for="chk_dupRC">Duplicate RC Affidavit (Owner Name)</label>
+            </div>
+            
+            <div class="checkbox-container">
+                <input type="checkbox" id="chk_hpt" onchange="toggleOwnerAffidavits()">
+                <label for="chk_hpt">HP Termination (HPT) Affidavit (Owner Name)</label>
+            </div>
+            
+            <!-- HPT Specific Bank Input/Select Box -->
+            <div id="hpt-bank-box" class="full">
+                <label>HP Termination Bank / Financier Name</label>
+                <div class="bank-input-group">
+                    <select id="sel_hptBank" onchange="sync()"></select>
+                    <button type="button" class="btn-add-bank" onclick="openBankModal('hpt')" title="Search / Add Bank">+</button>
+                </div>
+            </div>
+
+            <div class="checkbox-container" style="margin-top: 10px;">
+                <input type="checkbox" id="chk_hpa" onchange="toggleOwnerAffidavits()">
+                <label for="chk_hpa">HP Addition (HPA) Affidavit (Owner Name)</label>
+            </div>
+
+            <!-- HPA Specific Bank Input/Select Box -->
+            <div id="hpa-bank-box" class="full">
+                <label>HP Addition Bank / Financier Name</label>
+                <div class="bank-input-group">
+                    <select id="sel_hpaBank" onchange="sync()"></select>
+                    <button type="button" class="btn-add-bank" onclick="openBankModal('hpa')" title="Search / Add Bank">+</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BUTTONS CONTAINER AT THE BOTTOM -->
+    <div class="btn-container">
+        <button class="btn btn-all" onclick="triggerPrint('all')">Print / Save All Set</button>
+        <button class="btn btn-receipt" onclick="triggerPrint('receipt')">Receipt / Slip</button>
+        <button class="btn btn-f29" onclick="triggerPrint('f29')">Form 29</button>
+        <button class="btn btn-f30" onclick="triggerPrint('f30')">Form 30</button>
+        <button class="btn btn-seller-aff" onclick="triggerPrint('seller-aff')">Seller Affidavit</button>
+        <button class="btn btn-buyer-aff" onclick="triggerPrint('buyer-aff')">Purchaser Affidavit</button>
+        
+        <button class="btn btn-extra-aff" id="btn-dup-rc" onclick="triggerPrint('dup-rc')" style="display:none; background:#0284c7;">Duplicate RC Aff.</button>
+        <button class="btn btn-extra-aff" id="btn-hpt" onclick="triggerPrint('hpt')" style="display:none; background:#0891b2;">HP Termination Aff.</button>
+        <button class="btn btn-extra-aff" id="btn-hpa" onclick="triggerPrint('hpa')" style="display:none; background:#4f46e5;">HP Addition Aff.</button>
+
+        <button class="btn btn-rent-app" id="btn-rent-trigger" onclick="triggerPrint('rent')">Rent Agreement</button>
+    </div>
+</div>
+
+<!-- SEARCHABLE & ADD BANK MODAL -->
+<div class="modal-overlay" id="bankModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="modalTitle">Filter or Add Bank / Financier</h3>
+            <button type="button" class="modal-close" onclick="closeBankModal()">&times;</button>
+        </div>
+        <input type="text" class="modal-search" id="modalBankSearch" placeholder="Type letter or name (e.g. A, HDFC, SBI)..." oninput="filterBankList()">
+        
+        <div class="bank-list-container" id="modalBankList">
+            <!-- Filtered Bank List via JS -->
+        </div>
+
+        <div class="add-custom-group">
+            <input type="text" id="txtCustomBank" placeholder="Add new bank if not in list...">
+            <button type="button" class="btn-save-custom" onclick="addNewBankToList()">+ Add</button>
+        </div>
+    </div>
+</div>
+
+<div class="document-container">
+
+    <!-- RECEIPT / SLIP PAGE -->
+    <div class="page doc-receipt">
+        <table class="receipt-table">
+            <tr class="receipt-header-row">
+                <td style="width: 38%; padding: 0;" id="out_receiptRegFormatted"></td>
+                <td style="width: 62%; background-color: #f1f5f9;" id="out_receiptServicesHeader">
+                    TO + HPA ( PIRAMAL FINANCE LIMITED )
+                </td>
+            </tr>
+            <tr>
+                <td class="receipt-label-col">BUYER</td>
+                <td style="padding: 8px 10px;">
+                    <div class="buyer-3split">
+                        <div class="part-name out_buyerName">SHUBHAM KUMAR</div>
+                        <div class="part-rel-type">S/D/W/O</div>
+                        <div class="part-rel-name out_buyerRel">ASHIK KUMAR MALLICK</div>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="receipt-label-col">ADDRESS</td>
+                <td class="out_buyerPresentAddr" style="background-color: #fff;">
+                    ELDECO ACCOLADE, PR 1034, SEC 2, SOHNA, GURGAON, HARYANA 122103
+                </td>
+            </tr>
+            <tr>
+                <td class="receipt-label-col">PERMANENT ADD.</td>
+                <td id="out_receiptPermAddr" style="background-color: #fff;">
+                    SAME AS ABOVE
+                </td>
+            </tr>
+            <tr>
+                <td class="receipt-label-col">MOBILE NO</td>
+                <td class="out_buyerMobile" style="background-color: #fff;">
+                    7291867070
+                </td>
+            </tr>
+            <tr>
+                <td class="receipt-label-col">PAN NO</td>
+                <td class="out_buyerPan" style="background-color: #fff;">
+                    DNOPK6406G
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- FORM 29 (COPY 1) -->
+    <div class="page rto-form-page doc-f29">
+        <div class="rule-no">[Refer Rule 55(1)]</div>
+        <h1>FORM 29</h1>
+        <h2>NOTICE OF TRANSFER OF OWNERSHIP OF A MOTOR VEHICLE</h2>
+        <div class="sub-header">(To be made in duplicate and the duplicate copy with the endorsement of the Registering Authority to be returned to the transferor immediately)</div>
+
+        <p>To,<br>The Registering Authority,<br><span class="fill-data out_rto">BADSHAHPUR</span></p>
+
+        <p>I/We <span class="fill-data out_sellerName">SAHIL ARORA</span> Resident of <span class="fill-data out_sellerAddr">641 SEC 38, GURGAON 122001</span> have on the <span class="fill-data out_date">09-09-2026</span> sold and delivered my/our vehicle No. <span class="fill-data out_regNo">HR 98 G 0651</span> Make <span class="fill-data out_makeModel">2023</span> Chassis No. <span class="fill-data out_chassisNo">15717</span> Engine No. <span class="fill-data out_engineNo">18835</span> to Shri/Smt. <span class="fill-data out_buyerName">SHUBHAM KUMAR</span> Son/Wife/Daughter of <span class="fill-data out_buyerRel">ASHIK KUMAR MALLICK</span> Residing at <span class="fill-data out_buyerPresentAddr">ELDECO ACCOLADE, PR 1034, SEC 2, SOHNA, GURGAON, HARYANA 122103</span> under an agreement of hire purchase / lease / hypothecation with <span class="fill-data out_financier"></span>.</p>
+
+        <p>The Registration Certificate and Insurance Certificate have been handed over to him/her/them.</p>
+        <p>To the best of my/our knowledge and belief the vehicle is not superdari and free from all encumbrances and information furnished is true.</p>
+
+        <div class="flex-between">
+            <div class="signature-box" style="text-align:left;">
+                Date: <span class="fill-data out_date">09-09-2026</span><br><br><br>
+                _______________________<br>
+                <b>Signature of the Financier</b>
+            </div>
+            <div class="signature-box">
+                Date: <span class="fill-data out_date">09-09-2026</span><br><br><br>
+                _______________________<br>
+                <b>Signature of the Transferor (Seller)</b>
+            </div>
+        </div>
+
+        <hr style="margin-top: 30px; border: 0.5px solid #000;">
+        <h2>OFFICE ENDORSEMENT</h2>
+        <p>Ref. No. ..................................... Office of the <span class="fill-data out_rto">BADSHAHPUR</span></p>
+        <p>The ownership of the vehicle has been transferred to the name of <span class="fill-data out_buyerName">SHUBHAM KUMAR</span> with effect from .............................. (date).</p>
+
+        <div class="flex-between" style="margin-top:30px;">
+            <div>Date: ....................</div>
+            <div class="signature-box">
+                _______________________<br>
+                <b>Registering Authority (With Seal)</b>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORM 29 (COPY 2) -->
+    <div class="page rto-form-page doc-f29">
+        <div class="rule-no">[Refer Rule 55(1)]</div>
+        <h1>FORM 29 (DUPLICATE)</h1>
+        <h2>NOTICE OF TRANSFER OF OWNERSHIP OF A MOTOR VEHICLE</h2>
+        <div class="sub-header">(To be made in duplicate and the duplicate copy with the endorsement of the Registering Authority to be returned to the transferor immediately)</div>
+
+        <p>To,<br>The Registering Authority,<br><span class="fill-data out_rto">BADSHAHPUR</span></p>
+
+        <p>I/We <span class="fill-data out_sellerName">SAHIL ARORA</span> Resident of <span class="fill-data out_sellerAddr">641 SEC 38, GURGAON 122001</span> have on the <span class="fill-data out_date">09-09-2026</span> sold and delivered my/our vehicle No. <span class="fill-data out_regNo">HR 98 G 0651</span> Make <span class="fill-data out_makeModel">2023</span> Chassis No. <span class="fill-data out_chassisNo">15717</span> Engine No. <span class="fill-data out_engineNo">18835</span> to Shri/Smt. <span class="fill-data out_buyerName">SHUBHAM KUMAR</span> Son/Wife/Daughter of <span class="fill-data out_buyerRel">ASHIK KUMAR MALLICK</span> Residing at <span class="fill-data out_buyerPresentAddr">ELDECO ACCOLADE, PR 1034, SEC 2, SOHNA, GURGAON, HARYANA 122103</span> under an agreement of hire purchase / lease / hypothecation with <span class="fill-data out_financier"></span>.</p>
+
+        <p>The Registration Certificate and Insurance Certificate have been handed over to him/her/them.</p>
+        <p>To the best of my/our knowledge and belief the vehicle is not superdari and free from all encumbrances and information furnished is true.</p>
+
+        <div class="flex-between">
+            <div class="signature-box" style="text-align:left;">
+                Date: <span class="fill-data out_date">09-09-2026</span><br><br><br>
+                _______________________<br>
+                <b>Signature of the Financier</b>
+            </div>
+            <div class="signature-box">
+                Date: <span class="fill-data out_date">09-09-2026</span><br><br><br>
+                _______________________<br>
+                <b>Signature of the Transferor (Seller)</b>
+            </div>
+        </div>
+
+        <hr style="margin-top: 30px; border: 0.5px solid #000;">
+        <h2>OFFICE ENDORSEMENT</h2>
+        <p>Ref. No. ..................................... Office of the <span class="fill-data out_rto">BADSHAHPUR</span></p>
+        <p>The ownership of the vehicle has been transferred to the name of <span class="fill-data out_buyerName">SHUBHAM KUMAR</span> with effect from .............................. (date).</p>
+
+        <div class="flex-between" style="margin-top:30px;">
+            <div>Date: ....................</div>
+            <div class="signature-box">
+                _______________________<br>
+                <b>Registering Authority (With Seal)</b>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORM 30 (COPY 1) -->
+    <div class="page rto-form-page doc-f30">
+        <div class="rule-no">[See Rules 55(2) and (3)]</div>
+        <h1>FORM 30</h1>
+        <h2>APPLICATION FOR INTIMATION AND TRANSFER OF OWNERSHIP OF A MOTOR VEHICLE</h2>
+
+        <div class="section-header">PART-I: FOR THE USE OF THE TRANSFEROR</div>
+        <p>To,<br>The Registering Authority, <span class="fill-data out_rto">BADSHAHPUR</span></p>
+        <p>I/We <span class="fill-data out_sellerName">SAHIL ARORA</span> S/O <span class="fill-data out_sellerRel">SHRAVAN ARORA</span> R/O <span class="fill-data out_sellerAddr">641 SEC 38, GURGAON 122001</span> hereby declare that I/We have on this <span class="fill-data out_date">09-09-2026</span> sold my/our motor vehicle bearing Registration mark <span class="fill-data out_regNo">HR 98 G 0651</span> to Shri/Smt <span class="fill-data out_buyerName">SHUBHAM KUMAR</span> S/O <span class="fill-data out_buyerRel">ASHIK KUMAR MALLICK</span> R/O <span class="fill-data out_buyerPresentAddr">ELDECO ACCOLADE, PR 1034, SEC 2, SOHNA, GURGAON, HARYANA 122103</span> and handed over the RC and Insurance Certificate to him/her.</p>
+
+        <div class="flex-between" style="margin-top: 20px;">
+            <div>Date: <span class="fill-data out_date">09-09-2026</span></div>
+            <div class="signature-box">
+                _______________________<br>
+                <b>Signature of the Transferor</b>
+            </div>
+        </div>
+
+        <hr style="margin: 22px 0; border: 0.5px dashed #000;">
+
+        <div class="section-header">PART-II: FOR THE USE OF THE TRANSFEREE</div>
+        <p>To,<br>The Registering Authority, <span class="fill-data out_rto">BADSHAHPUR</span></p>
+        <p>I/We <span class="fill-data out_buyerName">SHUBHAM KUMAR</span> S/O <span class="fill-data out_buyerRel">ASHIK KUMAR MALLICK</span> R/O <span class="fill-data out_buyerPresentAddr">ELDECO ACCOLADE, PR 1034, SEC 2, SOHNA, GURGAON, HARYANA 122103</span> hereby declare that I/We have on this <span class="fill-data out_date">09-09-2026</span> purchased the motor vehicle bearing Registration mark <span class="fill-data out_regNo">HR 98 G 0651</span> from <span class="fill-data out_sellerName">SAHIL ARORA</span> and request that necessary entries regarding transfer be recorded in the RC.</p>
+
+        <div class="flex-between" style="margin-top: 20px;">
+            <div>Date: <span class="fill-data out_date">09-09-2026</span></div>
+            <div class="signature-box">
+                _______________________<br>
+                <b>Signature of the Transferee</b>
+            </div>
+        </div>
+
+        <hr style="margin: 22px 0; border: 0.5px solid #000;">
+        <h2>OFFICE ENDORSEMENT</h2>
+        <p>Ref No. ..................................... Office of the <span class="fill-data out_rto">BADSHAHPUR</span></p>
+        <p>The transfer of ownership has been recorded in Form 24 with effect from .............................. (date).</p>
+        <div class="flex-between" style="margin-top: 20px;">
+            <div>Date: ....................</div>
+            <div class="signature-box">
+                _______________________<br>
+                <b>Registering Authority (With Seal)</b>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORM 30 (COPY 2) -->
+    <div class="page rto-form-page doc-f30">
+        <div class="rule-no">[See Rules 55(2) and (3)]</div>
+        <h1>FORM 30 (DUPLICATE)</h1>
+        <h2>APPLICATION FOR INTIMATION AND TRANSFER OF OWNERSHIP OF A MOTOR VEHICLE</h2>
+
+        <div class="section-header">PART-I: FOR THE USE OF THE TRANSFEROR</div>
+        <p>To,<br>The Registering Authority, <span class="fill-data out_rto">BADSHAHPUR</span></p>
+        <p>I/We <span class="fill-data out_sellerName">SAHIL ARORA</span> S/O <span class="fill-data out_sellerRel">SHRAVAN ARORA</span> R/O <span class="fill-data out_sellerAddr">641 SEC 38, GURGAON 122001</span> hereby declare that I/We have on this <span class="fill-data out_date">09-09-2026</span> sold my/our motor vehicle bearing Registration mark <span class="fill-data out_regNo">HR 98 G 0651</span> to Shri/Smt <span class="fill-data out_buyerName">SHUBHAM KUMAR</span> S/O <span class="fill-data out_buyerRel">ASHIK KUMAR MALLICK</span> R/O <span class="fill-data out_buyerPresentAddr">ELDECO ACCOLADE, PR 1034, SEC 2, SOHNA, GURGAON, HARYANA 122103</span> and handed over the RC and Insurance Certificate to him/her.</p>
+
+        <div class="flex-between" style="margin-top: 20px;">
+            <div>Date: <span class="fill-data out_date">09-09-2026</span></div>
+            <div class="signature-box">
+                _______________________<br>
+                <b>Signature of the Transferor</b>
+            </div>
+        </div>
+
+        <hr style="margin: 22px 0; border: 0.5px dashed #000;">
+
+        <div class="section-header">PART-II: FOR THE USE OF THE TRANSFEREE</div>
+        <p>To,<br>The Registering Authority, <span class="fill-data out_rto">BADSHAHPUR</span></p>
+        <p>I/We <span class="fill-data out_buyerName">SHUBHAM KUMAR</span> S/O <span class="fill-data out_buyerRel">ASHIK KUMAR MALLICK</span> R/O <span class="fill-data out_buyerPresentAddr">ELDECO ACCOLADE, PR 1034, SEC 2, SOHNA, GURGAON, HARYANA 122103</span> hereby declare that I/We have on this <span class="fill-data out_date">09-09-2026</span> purchased the motor vehicle bearing Registration mark <span class="fill-data out_regNo">HR 98 G 0651</span> from <span class="fill-data out_sellerName">SAHIL ARORA</span> and request that necessary entries regarding transfer be recorded in the RC.</p>
+
+        <div class="flex-between" style="margin-top: 20px;">
+            <div>Date: <span class="fill-data out_date">09-09-2026</span></div>
+            <div class="signature-box">
+                _______________________<br>
+                <b>Signature of the Transferee</b>
+            </div>
+        </div>
+
+        <hr style="margin: 22px 0; border: 0.5px solid #000;">
+        <h2>OFFICE ENDORSEMENT</h2>
+        <p>Ref No. ..................................... Office of the <span class="fill-data out_rto">BADSHAHPUR</span></p>
+        <p>The transfer of ownership has been recorded in Form 24 with effect from .............................. (date).</p>
+        <div class="flex-between" style="margin-top: 20px;">
+            <div>Date: ....................</div>
+            <div class="signature-box">
+                _______________________<br>
+                <b>Registering Authority (With Seal)</b>
+            </div>
+        </div>
+    </div>
+
+    <!-- SELLER AFFIDAVIT -->
+    <div class="page affidavit-page doc-seller-aff">
+        <div class="affidavit-title">AFFIDAVIT (SELLER)</div>
+
+        <p>I, <span class="fill-data out_sellerName">SAHIL ARORA</span> S/D/W/O <span class="fill-data out_sellerRel">SHRAVAN ARORA</span> R/O <span class="fill-data out_sellerAddr">641 SEC 38, GURGAON 122001</span> do hereby solemnly affirm and declare as under:-</p>
+
+        <ol>
+            <li>That I have sold vehicle bearing Reg. No. <span class="fill-data out_regNo">HR 98 G 0651</span>, Chassis No. <span class="fill-data out_chassisNo">15717</span>, Engine No. <span class="fill-data out_engineNo">18835</span> Make/Model <span class="fill-data out_makeModel">2023</span> to <span class="fill-data out_buyerName">SHUBHAM KUMAR</span> S/D/W/O <span class="fill-data out_buyerRel">ASHIK KUMAR MALLICK</span> R/O <span class="fill-data out_buyerAffidavitAddr">ELDECO ACCOLADE, PR 1034, SEC 2, SOHNA, GURGAON, HARYANA 122103</span>.</li>
+            <li>That I have handed over the physical possession/delivery of the said vehicle to the said purchaser.</li>
+            <li>That I shall be responsible for challan, accident, taxes, HP and court case if any due on the above said vehicle till <span class="fill-data out_date">09-09-2026</span> after this date, the purchaser will be fully responsible for same.</li>
+            <li>That I have handed over the original documents/RC to the said purchaser today i.e. on <span class="fill-data out_date">09-09-2026</span>.</li>
+            <li>That the above vehicle is free from all kind of encumbrance & attachment.</li>
+            <li>That I have no objection if transferred in the name of the purchaser.</li>
+        </ol>
+
+        <div style="text-align: right; margin-top: 35px; font-weight: bold;">DEPONENT</div>
+
+        <div style="margin-top: 25px;">
+            <b>VERIFICATION:-</b>
+            <p>Verified that the above contents of my affidavit are true and correct to the best of my knowledge and belief, and nothing has been concealed therein at all.</p>
+        </div>
+
+        <div style="text-align: right; margin-top: 35px; font-weight: bold;">DEPONENT</div>
+    </div>
+
+    <!-- PURCHASER AFFIDAVIT -->
+    <div class="page affidavit-page doc-buyer-aff">
+        <div class="affidavit-title">AFFIDAVIT (PURCHASER)</div>
+
+        <p>I, <span class="fill-data out_buyerName">SHUBHAM KUMAR</span> S/D/W/O <span class="fill-data out_buyerRel">ASHIK KUMAR MALLICK</span> R/O <span class="fill-data out_buyerAffidavitAddr">ELDECO ACCOLADE, PR 1034, SEC 2, SOHNA, GURGAON, HARYANA 122103</span> do hereby solemnly affirm and declare as under:-</p>
+
+        <ol>
+            <li>That I have purchased the vehicle bearing Reg. No. <span class="fill-data out_regNo">HR 98 G 0651</span>, Chassis No. <span class="fill-data out_chassisNo">15717</span>, Engine No. <span class="fill-data out_engineNo">18835</span> Make/Model <span class="fill-data out_makeModel">2023</span> from <span class="fill-data out_sellerName">SAHIL ARORA</span> S/D/W/O <span class="fill-data out_sellerRel">SHRAVAN ARORA</span> R/O <span class="fill-data out_sellerAddr">641 SEC 38, GURGAON 122001</span>.</li>
+            <li>That I have received the physical possession/delivery of the said vehicle from the said seller.</li>
+            <li>That I shall be responsible for challan, accident, taxes, HP and court case if any from <span class="fill-data out_date">09-09-2026</span> after this date.</li>
+            <li>That I have received the original documents/RC from the said seller today i.e. on <span class="fill-data out_date">09-09-2026</span>.</li>
+        </ol>
+
+        <div style="text-align: right; margin-top: 40px; font-weight: bold;">DEPONENT</div>
+
+        <div style="margin-top: 30px;">
+            <b>VERIFICATION:-</b>
+            <p>Verified that the above contents of my affidavit are true and correct to the best of my knowledge and belief, and nothing has been concealed therein at all.</p>
+        </div>
+
+        <div style="text-align: right; margin-top: 40px; font-weight: bold;">DEPONENT</div>
+    </div>
+
+    <!-- DUP RC AFFIDAVIT PAGE -->
+    <div class="page affidavit-page doc-dup-rc hidden-doc" id="page-dup-rc">
+        <div class="affidavit-title">AFFIDAVIT FOR DUPLICATE RC</div>
+
+        <p>I, <span class="fill-data out_sellerName">SAHIL ARORA</span> S/D/W/O <span class="fill-data out_sellerRel">SHRAVAN ARORA</span> R/O <span class="fill-data out_sellerAddr">641 SEC 38, GURGAON 122001</span> do hereby solemnly affirm and declare as under:-</p>
+
+        <ol>
+            <li>That I am the absolute registered owner of the vehicle bearing Reg. No. <span class="fill-data out_regNo">HR 98 G 0651</span>, Chassis No. <span class="fill-data out_chassisNo">15717</span>, Engine No. <span class="fill-data out_engineNo">18835</span> Make/Model <span class="fill-data out_makeModel">2023</span>.</li>
+            <li>That the original Registration Certificate (RC) of the said vehicle has been misplaced/lost somewhere, and despite best efforts, it is not traceable.</li>
+            <li>That no police report regarding the loss was lodged, or if lodged, the RC is still un-traceable.</li>
+            <li>That the vehicle is free from all encumbrances and is not blacklisted or involved in any criminal case.</li>
+            <li>That I require a Duplicate Registration Certificate for the said vehicle from the concerned RTO authority, and indemnify the department against any claims.</li>
+        </ol>
+
+        <div style="text-align: right; margin-top: 35px; font-weight: bold;">DEPONENT</div>
+
+        <div style="margin-top: 25px;">
+            <b>VERIFICATION:-</b>
+            <p>Verified that the above contents of my affidavit are true and correct to the best of my knowledge and belief, and nothing has been concealed therein at all.</p>
+        </div>
+
+        <div style="text-align: right; margin-top: 35px; font-weight: bold;">DEPONENT</div>
+    </div>
+
+    <!-- HPT AFFIDAVIT PAGE -->
+    <div class="page affidavit-page doc-hpt hidden-doc" id="page-hpt">
+        <div class="affidavit-title">AFFIDAVIT FOR HYPOTHECATION TERMINATION</div>
+
+        <p>I, <span class="fill-data out_sellerName">SAHIL ARORA</span> S/D/W/O <span class="fill-data out_sellerRel">SHRAVAN ARORA</span> R/O <span class="fill-data out_sellerAddr">641 SEC 38, GURGAON 122001</span> do hereby solemnly affirm and declare as under:-</p>
+
+        <ol>
+            <li>That I am the registered owner of the vehicle bearing Reg. No. <span class="fill-data out_regNo">HR 98 G 0651</span>, Chassis No. <span class="fill-data out_chassisNo">15717</span>, Engine No. <span class="fill-data out_engineNo">18835</span> Make/Model <span class="fill-data out_makeModel">2023</span>.</li>
+            <li>That the said vehicle was earlier hypothecated/under hire purchase agreement with <b><span class="fill-data out_hptBankName">HDFC BANK LTD.</span></b>.</li>
+            <li>That I have fully repaid all dues and loan amount towards the said vehicle and the financier has issued a 'No Objection Certificate' (NOC) / Termination letter.</li>
+            <li>That I request the Registering Authority to terminate the hypothecation entry from the Registration Certificate records.</li>
+        </ol>
+
+        <div style="text-align: right; margin-top: 35px; font-weight: bold;">DEPONENT</div>
+
+        <div style="margin-top: 25px;">
+            <b>VERIFICATION:-</b>
+            <p>Verified that the above contents of my affidavit are true and correct to the best of my knowledge and belief, and nothing has been concealed therein at all.</p>
+        </div>
+
+        <div style="text-align: right; margin-top: 35px; font-weight: bold;">DEPONENT</div>
+    </div>
+
+    <!-- HPA AFFIDAVIT PAGE -->
+    <div class="page affidavit-page doc-hpa hidden-doc" id="page-hpa">
+        <div class="affidavit-title">AFFIDAVIT FOR HYPOTHECATION ADDITION</div>
+
+        <p>I, <span class="fill-data out_sellerName">SAHIL ARORA</span> S/D/W/O <span class="fill-data out_sellerRel">SHRAVAN ARORA</span> R/O <span class="fill-data out_sellerAddr">641 SEC 38, GURGAON 122001</span> do hereby solemnly affirm and declare as under:-</p>
+
+        <ol>
+            <li>That I am the registered owner of the vehicle bearing Reg. No. <span class="fill-data out_regNo">HR 98 G 0651</span>, Chassis No. <span class="fill-data out_chassisNo">15717</span>, Engine No. <span class="fill-data out_engineNo">18835</span> Make/Model <span class="fill-data out_makeModel">2023</span>.</li>
+            <li>That I have taken a vehicle loan/finance facility from <b><span class="fill-data out_hpaBankName">PIRAMAL FINANCE LIMITED</span></b>.</li>
+            <li>That I request the Registering Authority to record/add the hypothecation in favor of the said financier in the vehicle Registration Certificate records.</li>
+        </ol>
+
+        <div style="text-align: right; margin-top: 35px; font-weight: bold;">DEPONENT</div>
+
+        <div style="margin-top: 25px;">
+            <b>VERIFICATION:-</b>
+            <p>Verified that the above contents of my affidavit are true and correct to the best of my knowledge and belief, and nothing has been concealed therein at all.</p>
+        </div>
+
+        <div style="text-align: right; margin-top: 35px; font-weight: bold;">DEPONENT</div>
+    </div>
+
+    <!-- RENT AGREEMENT PAGE 1 -->
+    <div class="page rent-page-1 rent-doc doc-rent hidden-doc">
+        <div class="rent-title">RENT AGREEMENT</div>
+
+        <p>This Rent Agreement is made and executed at <span class="fill-data out_rto">BADSHAHPUR</span> on <span class="fill-data out_execDate">08/02/2026</span> between the following parties: -</p>
+
+        <p><b>Mr./Smt. <span class="fill-data out_landlordName">PURAN SINGH</span></b> S/D/W/O <b><span class="fill-data out_landlordRel">SURAJ BHAN SINGH</span></b> R/O <b><span class="fill-data out_landlordAddr">1097/1 DAYANAND COLONY, SEC-6, GURUGRAM-122022</span></b> hereinafter called the First Party/ Landlord where the terms and conditions/ context so admit include its representatives, executors, administrators and assignees of the <b>ONE PART</b></p>
+
+        <p style="text-align: center; font-weight: bold; margin: 8px 0;">AND</p>
+
+        <p><b>Mr./Smt. <span class="fill-data out_buyerName">SHUBHAM KUMAR</span></b> S/D/W/O <b><span class="fill-data out_buyerRel">ASHIK KUMAR MALLICK</span></b> R/O <b><span class="fill-data out_buyerPermAddr">51, VILL-MAHIPUR, SONIPAT, HARYANA-131408</span></b> hereinafter called the Second Party / Tenant where the terms and conditions so admits include its representatives, heirs, executors, administrators, successors and assigns) of the <b>OTHER PART</b>.</p>
+
+        <p>Whereas the First Party/Landlord is the absolute owner of <b><span class="fill-data out_demisedPremises">1097/1 DAYANAND COLONY, SEC-6, GURUGRAM-122022</span></b> (Hereinafter called to as the “Demised Premises”)</p>
+
+        <p>Whereas the First Party/Landlord has agreed to give above said premises for Residential purpose on the following terms and conditions: -</p>
+
+        <p><b>And whereas both the parties have agreed on the following terms and conditions: -</b></p>
+
+        <ol>
+            <li>That the tenant shall pay the monthly rent of Rs. <b>____________________</b> to the First Party in advance per month.</li>
+            <li>That tenant has paid Rs. <b>____________________</b> as an advance as an interest free security deposit, which is refundable at the time of termination of the agreement.</li>
+        </ol>
+    </div>
+
+    <!-- RENT AGREEMENT PAGE 2 -->
+    <div class="page rent-page-2 rent-doc doc-rent hidden-doc">
+        <ol start="3">
+            <li>That the tenancy shall commence from <b><span class="fill-data out_startDate">08/02/2026</span></b> to <b><span class="fill-data out_endDate">07/01/2027</span></b> for 11 months.</li>
+            <li>That the monthly rent of the premises will be paid to the Landlord in advance every month on or before 7th day of each the English calendar month.</li>
+            <li>That tenant will pay for the electricity and water charges, which is not included in the above rent.</li>
+            <li>That is the time during the terms and conditions of the premises to keep maintain clean, neat, tidy and healthy in all seasons.</li>
+            <li>That if the tenant wants to vacate the said premises before the tenancy period, he will have to serve one month prior notice of his intention to the Landlord and if the Landlord wants to get the above said premises vacated before the fixed period than he also will have to give one month’s prior notice of his intention to the Tenant.</li>
+            <li>That the tenant shall keep the property in good tenability, condition day to day upkeep and repairs.</li>
+            <li>That the first party will be responsible for major repairs due to normal wear and tears.</li>
+            <li>That tenant shall not do any illegal thing or act on the above premises.</li>
+            <li>That tenant shall not sub-let, assign or otherwise part with possession of the demised premises without the consent of the Landlord in writing.</li>
+            <li>That the tenant has taken the said premises only for use as Residential purpose and shall keep the interior/exterior demise premises in a tenable condition and shall not use the premises for any commercial, immoral, or nuisance purpose.</li>
+            <li>That the tenant will not make any kind of alteration/addition to the existing structure and fixture/fitting in the said property.</li>
+            <li>That tenant shall make the payment of the monthly maintenance charges as applicable.</li>
+            <li>That the Landlord shall have full right to visit and inspect the aforesaid premises at any reasonable time without any objection or disturbance of the tenant.</li>
+            <li>That rent shall be increase @ 10% after every 11 months if both parties mutually agree for the renewal of the agreement.</li>
+        </ol>
+
+        <p style="margin-top: 18px;">In Witness, whereof both the parties have set their respective hands to this agreement on the date, month and year herein above written.</p>
+
+        <div style="margin-top: 25px;"><b>Witnesses:</b></div>
+        <div class="flex-between" style="margin-top: 25px;">
+            <div>1. _______________________<br><br><br>2. _______________________</div>
+            <div style="text-align: right;">
+                _________________________________<br>
+                <b>Signature of First Party/ Landlord</b><br><br><br>
+                _________________________________<br>
+                <b>Signature of Second Party/ Tenant</b>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// BANK MASTER LIST
+let bankMasterList = [
+    "AU SMALL FINANCE BANK",
+    "AXIS BANK LTD.",
+    "BAJAJ FINANCE LIMITED",
+    "BANK OF BARODA",
+    "CANARA BANK",
+    "CHOLAMANDALAM INVESTMENT & FINANCE CO LTD",
+    "HDFC BANK LTD.",
+    "HERO FINCORP LIMITED",
+    "ICICI BANK LTD.",
+    "IDFC FIRST BANK LTD.",
+    "INDUSIND BANK LTD.",
+    "KOTAK MAHINDRA BANK LTD.",
+    "MAHINDRA & MAHINDRA FINANCIAL SERVICES LTD",
+    "PIRAMAL FINANCE LIMITED",
+    "PUNJAB NATIONAL BANK",
+    "STATE BANK OF INDIA",
+    "SUNDARAM FINANCE LIMITED",
+    "TATA CAPITAL FINANCIAL SERVICES LTD."
+];
+
+let activeModalTarget = 'hpt'; // 'hpt' or 'hpa'
+
+function onRtoChange() {
+    const rtoSelect = document.getElementById('in_rto');
+    const selectedOption = rtoSelect.options[rtoSelect.selectedIndex];
+    const rtoCode = selectedOption.getAttribute('data-code');
+    
+    // Auto-update RTO Code field
+    document.getElementById('in_regCode').value = rtoCode;
+    sync();
+}
+
+function populateBankDropdowns() {
+    const hptSel = document.getElementById('sel_hptBank');
+    const hpaSel = document.getElementById('sel_hpaBank');
+
+    const curHpt = hptSel.value || "HDFC BANK LTD.";
+    const curHpa = hpaSel.value || "PIRAMAL FINANCE LIMITED";
+
+    hptSel.innerHTML = '';
+    hpaSel.innerHTML = '';
+
+    bankMasterList.sort().forEach(bank => {
+        let opt1 = document.createElement('option');
+        opt1.value = bank;
+        opt1.innerText = bank;
+        if(bank === curHpt) opt1.selected = true;
+        hptSel.appendChild(opt1);
+
+        let opt2 = document.createElement('option');
+        opt2.value = bank;
+        opt2.innerText = bank;
+        if(bank === curHpa) opt2.selected = true;
+        hpaSel.appendChild(opt2);
+    });
+}
+
+function openBankModal(target) {
+    activeModalTarget = target;
+    document.getElementById('modalTitle').innerText = target === 'hpt' ? 'Filter or Add HPT Bank / Financier' : 'Filter or Add HPA Bank / Financier';
+    document.getElementById('modalBankSearch').value = '';
+    document.getElementById('txtCustomBank').value = '';
+    filterBankList();
+    document.getElementById('bankModal').style.display = 'flex';
+    document.getElementById('modalBankSearch').focus();
+}
+
+function closeBankModal() {
+    document.getElementById('bankModal').style.display = 'none';
+}
+
+function filterBankList() {
+    const query = document.getElementById('modalBankSearch').value.toLowerCase().trim();
+    const container = document.getElementById('modalBankList');
+    container.innerHTML = '';
+
+    const filtered = bankMasterList.filter(b => b.toLowerCase().includes(query));
+
+    if(filtered.length === 0) {
+        container.innerHTML = '<div style="padding:12px; color:#64748b; font-size:13px; text-align:center;">No matching bank found. Add below!</div>';
+        return;
+    }
+
+    filtered.forEach(bank => {
+        const item = document.createElement('div');
+        item.className = 'bank-item';
+        
+        if (query.length > 0) {
+            const regEx = new RegExp(`(${query})`, 'gi');
+            item.innerHTML = bank.replace(regEx, '<mark style="background-color: #fef08a; padding: 0 2px; border-radius: 2px;">$1</mark>');
+        } else {
+            item.innerText = bank;
+        }
+
+        item.onclick = function() {
+            selectBankFromModal(bank);
+        };
+        container.appendChild(item);
+    });
+}
+
+function selectBankFromModal(bankName) {
+    const targetSelect = activeModalTarget === 'hpt' ? document.getElementById('sel_hptBank') : document.getElementById('sel_hpaBank');
+    targetSelect.value = bankName;
+    closeBankModal();
+    sync();
+}
+
+function addNewBankToList() {
+    const customBank = document.getElementById('txtCustomBank').value.toUpperCase().trim();
+    if(!customBank) return;
+
+    if(!bankMasterList.includes(customBank)) {
+        bankMasterList.push(customBank);
+        populateBankDropdowns();
+    }
+    selectBankFromModal(customBank);
+}
+
+function formatDate(dStr) {
+    if(!dStr) return '';
+    const p = dStr.split('-');
+    return p[2] + '/' + p[1] + '/' + p[0];
+}
+
+function calculateEndDate(startDateStr) {
+    if(!startDateStr) return '';
+    let dt = new Date(startDateStr);
+    dt.setMonth(dt.getMonth() + 11);
+    dt.setDate(dt.getDate() - 1);
+    let dd = String(dt.getDate()).padStart(2, '0');
+    let mm = String(dt.getMonth() + 1).padStart(2, '0');
+    let yyyy = dt.getFullYear();
+    return dd + '/' + mm + '/' + yyyy;
+}
+
+function toggleRent() {
+    const isRent = document.getElementById('chk_isRent').checked;
+    const rentInputs = document.getElementById('rent-inputs');
+    const rentDocs = document.getElementsByClassName('rent-doc');
+
+    if(isRent) {
+        rentInputs.style.display = 'block';
+        for(let el of rentDocs) { el.classList.remove('hidden-doc'); }
+    } else {
+        rentInputs.style.display = 'none';
+        for(let el of rentDocs) { el.classList.add('hidden-doc'); }
+    }
+    sync();
+}
+
+function toggleOwnerAffidavits() {
+    const isDup = document.getElementById('chk_dupRC').checked;
+    const isHpt = document.getElementById('chk_hpt').checked;
+    const isHpa = document.getElementById('chk_hpa').checked;
+
+    document.getElementById('page-dup-rc').classList.toggle('hidden-doc', !isDup);
+    document.getElementById('page-hpt').classList.toggle('hidden-doc', !isHpt);
+    document.getElementById('page-hpa').classList.toggle('hidden-doc', !isHpa);
+
+    document.getElementById('btn-dup-rc').style.display = isDup ? 'inline-block' : 'none';
+    document.getElementById('btn-hpt').style.display = isHpt ? 'inline-block' : 'none';
+    document.getElementById('btn-hpa').style.display = isHpa ? 'inline-block' : 'none';
+
+    document.getElementById('hpt-bank-box').style.display = isHpt ? 'block' : 'none';
+    document.getElementById('hpa-bank-box').style.display = isHpa ? 'block' : 'none';
+    
+    sync();
+}
+
+function getCombinedRegNo() {
+    const code = document.getElementById('in_regCode').value.trim();
+    const series = document.getElementById('in_regSeries').value.trim();
+    const num = document.getElementById('in_regNum').value.trim();
+    
+    return [code, series, num].filter(Boolean).join(' ').toUpperCase();
+}
+
+function triggerPrint(type) {
+    if (type === 'rent') {
+        const chk = document.getElementById('chk_isRent');
+        if (!chk.checked) { chk.checked = true; toggleRent(); }
+    }
+    if (type === 'dup-rc') {
+        const chk = document.getElementById('chk_dupRC');
+        if (!chk.checked) { chk.checked = true; toggleOwnerAffidavits(); }
+    }
+    if (type === 'hpt') {
+        const chk = document.getElementById('chk_hpt');
+        if (!chk.checked) { chk.checked = true; toggleOwnerAffidavits(); }
+    }
+    if (type === 'hpa') {
+        const chk = document.getElementById('chk_hpa');
+        if (!chk.checked) { chk.checked = true; toggleOwnerAffidavits(); }
+    }
+
+    const regNo = (getCombinedRegNo() || 'VEHICLE').replace(/\s+/g, '_');
+    const originalTitle = document.title;
+
+    document.body.classList.remove('print-receipt', 'print-f29', 'print-f30', 'print-seller-aff', 'print-buyer-aff', 'print-rent', 'print-dup-rc', 'print-hpt', 'print-hpa');
+
+    if (type === 'all') {
+        document.title = "Full_Transfer_Set_" + regNo;
+    } else if (type === 'receipt') {
+        document.body.classList.add('print-receipt');
+        document.title = "Receipt_" + regNo;
+    } else if (type === 'f29') {
+        document.body.classList.add('print-f29');
+        document.title = "Form_29_" + regNo;
+    } else if (type === 'f30') {
+        document.body.classList.add('print-f30');
+        document.title = "Form_30_" + regNo;
+    } else if (type === 'seller-aff') {
+        document.body.classList.add('print-seller-aff');
+        document.title = regNo + "_Seller_Affidavit";
+    } else if (type === 'buyer-aff') {
+        document.body.classList.add('print-buyer-aff');
+        document.title = regNo + "_Purchaser_Affidavit";
+    } else if (type === 'dup-rc') {
+        document.body.classList.add('print-dup-rc');
+        document.title = regNo + "_Duplicate_RC_Affidavit";
+    } else if (type === 'hpt') {
+        document.body.classList.add('print-hpt');
+        document.title = regNo + "_HPT_Affidavit";
+    } else if (type === 'hpa') {
+        document.body.classList.add('print-hpa');
+        document.title = regNo + "_HPA_Affidavit";
+    } else if (type === 'rent') {
+        document.body.classList.add('print-rent');
+        document.title = regNo + "_Rent_Agreement";
+    }
+
+    setTimeout(() => {
+        window.print();
+        setTimeout(() => {
+            document.body.classList.remove('print-receipt', 'print-f29', 'print-f30', 'print-seller-aff', 'print-buyer-aff', 'print-rent', 'print-dup-rc', 'print-hpt', 'print-hpa');
+            document.title = originalTitle;
+        }, 1000);
+    }, 100);
+}
+
+function formatRegNoBox() {
+    const code = document.getElementById('in_regCode').value.trim() || '-';
+    const series = document.getElementById('in_regSeries').value.trim() || '-';
+    const num = document.getElementById('in_regNum').value.trim() || '-';
+
+    return `<div class="receipt-reg-4box">
+                <div>${code}</div>
+                <div>${series}</div>
+                <div>${num}</div>
+            </div>`;
+}
+
+function sync() {
+    const isRent = document.getElementById('chk_isRent').checked;
+    const buyerPresentAddr = document.getElementById('in_buyerAddr').value;
+    const buyerPermAddr = document.getElementById('in_buyerPermAddr').value;
+    
+    const affidavitAddress = isRent ? buyerPermAddr : buyerPresentAddr;
+    const execDateStr = document.getElementById('in_execDate').value;
+
+    let selectedServices = [];
+    if(document.getElementById('srv_to').checked) selectedServices.push('TO');
+    if(document.getElementById('srv_hpt').checked) selectedServices.push('HPT');
+    if(document.getElementById('srv_drc').checked) selectedServices.push('DRC');
+    
+    let hpaBank = document.getElementById('sel_hpaBank').value || '';
+    if(document.getElementById('srv_hpa').checked) {
+        if(hpaBank) {
+            selectedServices.push(`HPA ( ${hpaBank} )`);
+        } else {
+            selectedServices.push('HPA');
+        }
+    }
+
+    let servicesHeaderText = selectedServices.join(' + ') || 'N/A';
+    document.getElementById('out_receiptServicesHeader').innerText = servicesHeaderText;
+
+    document.getElementById('out_receiptPermAddr').innerText = isRent ? buyerPermAddr : 'SAME AS ABOVE';
+
+    document.getElementById('out_receiptRegFormatted').innerHTML = formatRegNoBox();
+
+    const fullRegNo = getCombinedRegNo();
+
+    const map = {
+        'out_sellerName': document.getElementById('in_sellerName').value,
+        'out_sellerRel': document.getElementById('in_sellerRel').value,
+        'out_sellerAddr': document.getElementById('in_sellerAddr').value,
+        'out_buyerName': document.getElementById('in_buyerName').value,
+        'out_buyerRel': document.getElementById('in_buyerRel').value,
+        'out_buyerPresentAddr': buyerPresentAddr,
+        'out_buyerMobile': document.getElementById('in_buyerMobile').value,
+        'out_buyerPan': document.getElementById('in_buyerPan').value,
+        'out_buyerAffidavitAddr': affidavitAddress,
+        'out_buyerPermAddr': buyerPermAddr,
+        'out_regNo': fullRegNo,
+        'out_makeModel': document.getElementById('in_makeModel').value,
+        'out_chassisNo': document.getElementById('in_chassisNo').value,
+        'out_engineNo': document.getElementById('in_engineNo').value,
+        'out_rto': document.getElementById('in_rto').value,
+        'out_date': formatDate(document.getElementById('in_date').value),
+        'out_financier': document.getElementById('in_financier').value.trim() || '',
+        
+        'out_landlordName': document.getElementById('in_landlordName').value,
+        'out_landlordRel': document.getElementById('in_landlordRel').value,
+        'out_landlordAddr': document.getElementById('in_landlordAddr').value,
+        'out_demisedPremises': document.getElementById('in_demisedPremises').value,
+        'out_execDate': formatDate(execDateStr),
+        'out_startDate': formatDate(execDateStr),
+        'out_endDate': calculateEndDate(execDateStr),
+        'out_hptBankName': document.getElementById('sel_hptBank').value || 'HDFC BANK LTD.',
+        'out_hpaBankName': hpaBank || 'PIRAMAL FINANCE LIMITED'
+    };
+
+    for(let cls in map) {
+        let els = document.getElementsByClassName(cls);
+        for(let i=0; i<els.length; i++) {
+            els[i].innerText = map[cls] !== undefined ? map[cls] : '........';
+        }
+    }
+}
+
+// Initial Population & Sync
+populateBankDropdowns();
+sync();
+</script>
+
+</body>
+</html>

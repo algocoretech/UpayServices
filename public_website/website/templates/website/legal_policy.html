@@ -1,0 +1,37 @@
+{% extends "website/base.html" %}
+
+{% block content %}
+<div class="breadcrumb-bar">
+  <div class="container">
+    <a href="{% url 'home' %}">Home</a> &rsaquo; {{ policy_title }}
+  </div>
+</div>
+
+<section class="section">
+  <div class="container container-narrow">
+    <div class="card">
+      <h1 class="h1">{{ policy_title }}</h1>
+      {% if policy %}
+        {% if policy.effective_date %}
+          <p class="text-muted"><small>Effective Date: {{ policy.effective_date }}</small></p>
+        {% endif %}
+        <div class="mt-4 legal-prose">{{ policy.body_html|safe }}</div>
+      {% else %}
+        <div class="alert alert-info mt-4">
+          <strong>Document Pending Approval:</strong> The {{ policy_title }} is currently undergoing legal review and has not yet been published. Please contact <a href="mailto:care@upayservices.com">care@upayservices.com</a> if you have any questions.
+        </div>
+      {% endif %}
+      <div class="card-footer-meta mt-6">
+        <span>Legal Information:</span>
+        <div class="flex-row">
+          <a href="{% url 'privacy_policy' %}">Privacy Policy</a>
+          <a href="{% url 'terms' %}">Terms &amp; Conditions</a>
+          <a href="{% url 'disclaimer' %}">Disclaimer</a>
+          <a href="{% url 'cookie_policy' %}">Cookie Policy</a>
+          <a href="{% url 'refund_policy' %}">Refund &amp; Cancellation Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

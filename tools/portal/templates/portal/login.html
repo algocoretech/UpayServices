@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ page_title|default:"Sign In — UPAY Tools" }}</title>
+  {% include "portal/_brand_favicon.html" %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 55%, #f0fdf4 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand img {
+      height: 40px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .brand-divider {
+      width: 1px;
+      height: 24px;
+      background: #e2e8f0;
+    }
+    .brand-sub { font-size: 12px; color: #475569; font-weight: 600; }
+    .main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px -10px rgba(0, 53, 109, 0.12);
+      padding: 32px;
+    }
+    .card-header { margin-bottom: 24px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: #eff6ff;
+      color: #014b96;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; font-weight: 700; color: #00356d; }
+    .subtitle { margin: 0; font-size: 14px; color: #475569; line-height: 1.5; }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+    .input-wrap { position: relative; }
+    input[type="email"], input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #0f172a;
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus {
+      outline: none;
+      border-color: #014b96;
+      box-shadow: 0 0 0 3px rgba(1, 75, 150, 0.15);
+    }
+    .toggle-pwd {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      display: inline-flex;
+      padding: 4px;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #014b96;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover:not(:disabled) { background: #00356d; }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-link {
+      background: transparent;
+      border: none;
+      color: #014b96;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+    .btn-link:hover { text-decoration: underline; }
+    .alert {
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .alert.show { display: block; }
+    .alert-error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    .alert-warning { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+    .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+    .actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+    .helper-panel {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #f1f5f9;
+      display: none;
+    }
+    .helper-panel.show { display: block; }
+    .footer-note {
+      text-align: center;
+      padding: 16px;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'portal:home' %}">
+      <img src="{% url 'portal:logo' %}" alt="UPAY SERVICES">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <div class="brand-sub">Tools Portal</div>
+    </a>
+    <span style="font-size:12px;font-weight:600;color:#006e20;background:#f0fdf4;padding:4px 10px;border-radius:9999px;border:1px solid #bbf7d0;">
+      Authorized Access Only
+    </span>
+  </header>
+
+  <main class="main">
+    <section class="card" aria-labelledby="loginHeading">
+      <div class="card-header">
+        <span class="badge">
+          <span class="material-symbols-outlined" style="font-size:16px;">verified_user</span>
+          <span>Tools Portal Sign In</span>
+        </span>
+        <h1 id="loginHeading">Sign in to UPAY Tools</h1>
+        <p class="subtitle">Use your assigned Tools email and password. Access requires an active Tools profile.</p>
+      </div>
+
+      <div id="authAlert" class="alert" role="alert" aria-live="polite"></div>
+
+      <form id="toolsLoginForm" novalidate>
+        <div class="field">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" name="email" type="email" autocomplete="email" placeholder="user@upayservices.com" required>
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="input-wrap">
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required style="padding-right:42px;">
+            <button type="button" class="toggle-pwd" id="toggleLoginPassword" aria-label="Show password">
+              <span class="material-symbols-outlined" style="font-size:20px;">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="btn-link" id="toggleForgotPanelBtn">Forgot password?</button>
+          <button type="button" class="btn-link" id="resendVerifyBtn" hidden>Resend verification email</button>
+        </div>
+
+        <button type="submit" class="btn-primary" id="loginSubmitBtn">
+          <span class="material-symbols-outlined" style="font-size:18px;">login</span>
+          <span>Sign In</span>
+        </button>
+      </form>
+
+      <div id="forgotPasswordPanel" class="helper-panel">
+        <p style="margin:0 0 10px;font-size:13px;color:#475569;">Enter your account email to receive a password reset link.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="forgotEmailInput" type="email" placeholder="user@upayservices.com" style="flex:1;min-width:180px;">
+          <button type="button" class="btn-secondary" id="sendResetBtn">Send Reset Link</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    UPAY SERVICES &bull; Standalone Tools Portal &bull; No public indexing
+  </footer>
+
+  {% include "portal/_common_loading.html" %}
+
+  <script>
+    (function () {
+      function getCookie(name) {
+        const value = "; " + document.cookie;
+        const parts = value.split("; " + name + "=");
+        if (parts.length === 2) return parts.pop().split(";").shift();
+        return "";
+      }
+
+      function showAlert(type, message) {
+        const box = document.getElementById("authAlert");
+        box.className = "alert show alert-" + type;
+        box.textContent = message;
+      }
+
+      function clearAlert() {
+        const box = document.getElementById("authAlert");
+        box.className = "alert";
+        box.textContent = "";
+      }
+
+      const pwdInput = document.getElementById("loginPassword");
+      const togglePwdBtn = document.getElementById("toggleLoginPassword");
+      togglePwdBtn.addEventListener("click", function () {
+        const isHidden = pwdInput.type === "password";
+        pwdInput.type = isHidden ? "text" : "password";
+        togglePwdBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+        togglePwdBtn.querySelector("span").textContent = isHidden ? "visibility_off" : "visibility";
+      });
+
+      const forgotPanel = document.getElementById("forgotPasswordPanel");
+      const forgotToggleBtn = document.getElementById("toggleForgotPanelBtn");
+      forgotToggleBtn.addEventListener("click", function () {
+        forgotPanel.classList.toggle("show");
+        const emailVal = document.getElementById("loginEmail").value.trim();
+        if (emailVal && !document.getElementById("forgotEmailInput").value) {
+          document.getElementById("forgotEmailInput").value = emailVal;
+        }
+      });
+
+      const resendBtn = document.getElementById("resendVerifyBtn");
+      const loginForm = document.getElementById("toolsLoginForm");
+      const submitBtn = document.getElementById("loginSubmitBtn");
+
+      loginForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        clearAlert();
+        resendBtn.hidden = true;
+
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = pwdInput.value;
+        if (!email || !password) {
+          showAlert("error", "Please enter both email address and password.");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        window.UpayLoadingOverlay.show("Signing In...", "Verifying your credentials and access profile.");
+        try {
+          const resp = await fetch("{% url 'portal:auth_login' %}", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRFToken": getCookie("upay_tools_csrftoken")
+            },
+            body: JSON.stringify({ email: email, password: password })
+          });
+          const data = await resp.json().catch(function () { return {}; });
+          if (!resp.ok || !data.ok) {
+            const type = (data.code === "account_locked" || data.code === "email_not_verified") ? "warning" : "error";
+            showAlert(type, data.message || "Unable to sign in.");
+            if (data.code === "email_not_verified") {
+              resendBtn.hidden = false;
+            }
+            return;
+          }
+          window.location.href = data.redirect_url || "{% url 'portal:dashboard' %}";
+        } catch (err) {
+          showAlert("error", "Network error while signing in. Please try again.");
+        } finally {
+          window.UpayLoadingOverlay.hide();
+          submitBtn.disabled = false;
+        }
+      });
+
+      resendBtn.addEventListener("click", async function () {
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = pwdInput.value;
+        if (!email || !password) {
+          showAlert("error", "Enter your email and password first so we can resend your verification link.");
+          return;
+        }
+        resendBtn.disabled = true;
+        window.UpayLoadingOverlay.show("Sending Verification Email...", "Requesting a fresh Firebase verification email.");
+        try {
+          const resp = await fetch("{% url 'portal:auth_resend_verification' %}", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRFToken": getCookie("upay_tools_csrftoken")
+            },
+            body: JSON.stringify({ email: email, password: password })
+          });
+          const data = await resp.json().catch(function () { return {}; });
+          if (!resp.ok || !data.ok) {
+            showAlert("error", data.message || "Could not send verification email.");
+            return;
+          }
+          showAlert("success", data.message || "Verification email sent.");
+        } catch (err) {
+          showAlert("error", "Network error while requesting verification email.");
+        } finally {
+          window.UpayLoadingOverlay.hide();
+          resendBtn.disabled = false;
+        }
+      });
+
+      document.getElementById("sendResetBtn").addEventListener("click", async function () {
+        const email = document.getElementById("forgotEmailInput").value.trim();
+        if (!email) {
+          showAlert("error", "Please enter your email address for the password reset link.");
+          return;
+        }
+        const btn = this;
+        btn.disabled = true;
+        window.UpayLoadingOverlay.show("Sending Reset Email...", "Submitting your password reset request.");
+        try {
+          const resp = await fetch("{% url 'portal:auth_forgot_password' %}", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRFToken": getCookie("upay_tools_csrftoken")
+            },
+            body: JSON.stringify({ email: email })
+          });
+          const data = await resp.json().catch(function () { return {}; });
+          if (!resp.ok || !data.ok) {
+            showAlert("error", data.message || "Unable to send password reset email.");
+            return;
+          }
+          showAlert("success", data.message || "Password reset instructions sent if the account exists.");
+        } catch (err) {
+          showAlert("error", "Network error while requesting password reset.");
+        } finally {
+          window.UpayLoadingOverlay.hide();
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

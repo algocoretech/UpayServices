@@ -1,0 +1,1090 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="shell-type" content="web_dashboard">
+  <title>UPAY SERVICES — Leadership &amp; Team Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container": "#eaedff",
+            "secondary-fixed": "#89fb8c",
+            "on-primary-fixed": "#001b3e",
+            "tertiary-container": "#843300",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-container": "#007523",
+            "outline-variant": "#c2c6d3",
+            "inverse-surface": "#283044",
+            "on-tertiary-fixed": "#351000",
+            "inverse-on-surface": "#eef0ff",
+            "inverse-primary": "#a9c7ff",
+            "on-surface": "#131b2e",
+            "surface-container-highest": "#dae2fd",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#ffb694",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#a9c7ff",
+            "tertiary": "#5f2300",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "outline": "#737782",
+            "surface-variant": "#dae2fd",
+            "surface-container-high": "#e2e7ff",
+            "secondary-container": "#89fb8c",
+            "primary": "#00356d",
+            "surface-tint": "#255eaa",
+            "background": "#faf8ff",
+            "on-tertiary-container": "#ffa87f",
+            "secondary": "#006e20",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#6dde73",
+            "on-secondary-fixed": "#002105",
+            "surface": "#faf8ff",
+            "primary-container": "#014b96",
+            "on-background": "#131b2e",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "surface-container-low": "#f2f3ff",
+            "tertiary-fixed": "#ffdbcc",
+            "surface-dim": "#d2d9f4",
+            "on-primary-container": "#99beff",
+            "on-error-container": "#93000a",
+            "surface-bright": "#faf8ff",
+            "on-primary-fixed-variant": "#00468c",
+            "on-secondary-fixed-variant": "#005316",
+            "on-primary": "#ffffff"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xxs": "0.125rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-2xl": "3rem"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Inter", "sans-serif"],
+            headline: ["Inter", "sans-serif"],
+            title: ["Inter", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+            label: ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "display-md": ["2.25rem", { lineHeight: "2.75rem", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-lg": ["2rem", { lineHeight: "2.5rem", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "headline-md": ["1.5rem", { lineHeight: "2rem", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-sm": ["1.25rem", { lineHeight: "1.75rem", letterSpacing: "0em", fontWeight: "600" }],
+            "title-md": ["1rem", { lineHeight: "1.5rem", letterSpacing: "0em", fontWeight: "600" }],
+            "body-md": ["0.875rem", { lineHeight: "1.375rem", letterSpacing: "0em", fontWeight: "400" }],
+            "body-sm": ["0.75rem", { lineHeight: "1.125rem", letterSpacing: "0.01em", fontWeight: "400" }],
+            "label-md": ["0.875rem", { lineHeight: "1.25rem", letterSpacing: "0.01em", fontWeight: "500" }],
+            "label-sm": ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.02em", fontWeight: "600" }],
+            "caption": ["0.6875rem", { lineHeight: "0.875rem", letterSpacing: "0.03em", fontWeight: "500" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body text-body-md text-on-surface antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-inverse-surface/50 z-40 hidden lg:hidden"></div>
+
+  <!-- Admin Sidebar -->
+  <aside id="admin-sidebar" class="fixed left-0 top-0 min-h-[1024px] w-72 bg-primary text-on-primary z-50 flex flex-col shadow-[0_1px_8px_rgba(0,0,0,0.08)] -translate-x-full lg:translate-x-0 transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-16 flex items-center justify-between px-6 bg-primary-container/40">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary font-bold shadow-sm flex-shrink-0">
+          <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-title-md font-bold tracking-tight text-on-primary leading-tight">UPAY SERVICES</span>
+          <span class="text-caption text-primary-fixed-dim uppercase tracking-wider font-semibold">Enterprise Portal</span>
+        </div>
+      </div>
+      <button id="btn-close-sidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-primary-fixed hover:bg-primary-container/50" aria-label="Close navigation">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-space-sm py-space-md">
+      <nav class="space-y-space-xs">
+        <div class="px-3 pb-1 pt-2 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Main</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="dashboard" href="#">
+          <span class="material-symbols-outlined text-xl">dashboard</span>
+          <span class="flex-1">Dashboard</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Platform Operations</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="website-management" href="#">
+          <span class="material-symbols-outlined text-xl">web</span>
+          <span class="flex-1">Website Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="hero-faq-management" href="#">
+          <span class="material-symbols-outlined text-xl">view_carousel</span>
+          <span class="flex-1">Hero &amp; FAQ Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="announcement-management" href="#">
+          <span class="material-symbols-outlined text-xl">campaign</span>
+          <span class="flex-1">Announcement Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="offers-management" href="#">
+          <span class="material-symbols-outlined text-xl">local_offer</span>
+          <span class="flex-1">Offers Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="testimonials-management" href="#">
+          <span class="material-symbols-outlined text-xl">reviews</span>
+          <span class="flex-1">Testimonials Management</span>
+        </a>
+        <a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary font-semibold shadow-sm rounded-lg text-label-md" data-path="leadership-team-management" href="#">
+          <span class="material-symbols-outlined text-xl">diversity_3</span>
+          <span class="flex-1">Leadership &amp; Team</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="gallery-management" href="#">
+          <span class="material-symbols-outlined text-xl">photo_library</span>
+          <span class="flex-1">Gallery Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="branch-management" href="#">
+          <span class="material-symbols-outlined text-xl">store</span>
+          <span class="flex-1">Branch Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="employee-management" href="#">
+          <span class="material-symbols-outlined text-xl">badge</span>
+          <span class="flex-1">Employee Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="intern-management" href="#">
+          <span class="material-symbols-outlined text-xl">school</span>
+          <span class="flex-1">Intern Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="customer-management" href="#">
+          <span class="material-symbols-outlined text-xl">group</span>
+          <span class="flex-1">Customer Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="certificate-management" href="#">
+          <span class="material-symbols-outlined text-xl">verified_user</span>
+          <span class="flex-1">Certificate Management</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Governance &amp; Controls</div>
+        <a class="flex items-center justify-between gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="user-and-access-roles" href="#">
+          <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+          <span class="flex-1">User &amp; Access Roles</span>
+          <span class="px-1.5 py-0.5 rounded text-caption uppercase tracking-wider font-semibold bg-tertiary-container text-on-primary">Super Admin</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="administrative-control" href="#">
+          <span class="material-symbols-outlined text-xl">tune</span>
+          <span class="flex-1">Administrative Control</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-space-sm bg-primary-container/30">
+      <div class="flex items-center justify-between px-3 py-2 text-primary-fixed-dim text-caption">
+        <span>Node: PROD-IND-01</span>
+        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-caption text-on-secondary font-semibold bg-secondary">ACTIVE</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Shell Wrapper -->
+  <div class="lg:pl-72">
+    <!-- Top Fixed Header -->
+    <header class="fixed top-0 left-0 lg:left-72 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-4 sm:px-space-xl flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-1 max-w-md">
+        <button id="btn-open-sidebar" type="button" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" aria-label="Open navigation">
+          <span class="material-symbols-outlined text-xl">menu</span>
+        </button>
+        <div class="relative w-full hidden sm:block">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+          <input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary/30 placeholder:text-outline transition-colors" placeholder="Search transactions, users, certificates..." type="text">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-space-md">
+        <div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded bg-secondary-fixed/30 text-on-secondary-container text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          <span>Core Banking API: 99.98%</span>
+        </div>
+        <button aria-label="Notifications" class="relative p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" type="button">
+          <span class="material-symbols-outlined text-xl">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-tertiary-container rounded-full"></span>
+        </button>
+        <div class="h-6 w-px bg-outline-variant/60"></div>
+        <div class="flex items-center gap-3 pl-1">
+          <div class="flex flex-col text-right hidden sm:flex">
+            <div class="flex items-center justify-end gap-1.5">
+              <span class="text-label-md text-on-surface font-semibold leading-tight" id="header-role-label">Super Admin</span>
+              <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary text-caption uppercase tracking-wider font-semibold" id="header-role-badge">Root</span>
+            </div>
+            <span class="text-caption text-on-surface-variant leading-none">admin@upayservices.com</span>
+          </div>
+          <div class="relative group">
+            <button class="flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full" type="button">
+              <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary text-label-sm font-bold flex items-center justify-center ring-2 ring-primary/20">SA</div>
+              <span class="material-symbols-outlined text-on-surface-variant text-lg group-hover:text-on-surface transition-colors">expand_more</span>
+            </button>
+            <div class="absolute right-0 mt-2 w-56 bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.08)] py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+              <div class="px-4 py-2 border-b border-surface-container-low">
+                <div class="flex items-center justify-between mb-0.5">
+                  <p class="text-label-md font-semibold text-on-surface">UPAY Administrator</p>
+                  <span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-primary text-caption font-semibold">Super Admin</span>
+                </div>
+                <p class="text-caption text-on-surface-variant truncate">admin@upayservices.com</p>
+              </div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="profile-settings" href="#">
+                <span class="material-symbols-outlined text-base">manage_accounts</span>Profile Settings
+              </a>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="user-and-access-roles" href="#">
+                <span class="material-symbols-outlined text-base">security</span>Security Audit &amp; Roles
+              </a>
+              <div class="h-px bg-surface-container-high my-1"></div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-error hover:bg-error-container/30" data-path="login" href="#">
+                <span class="material-symbols-outlined text-base">logout</span>Sign Out
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative pt-16 bg-surface min-h-[1024px] px-4 sm:px-space-xl py-space-lg pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="max-w-7xl mx-auto space-y-space-lg pt-space-md">
+
+        <!-- Page Title & Actions -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-caption text-on-surface-variant">
+              <span>Portal</span>
+              <span>/</span>
+              <span>Platform Operations</span>
+              <span>/</span>
+              <span class="text-on-surface font-semibold">Leadership &amp; Team Management</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-headline-md font-bold tracking-tight text-on-surface">Leadership &amp; Team Management</h1>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-container text-caption font-semibold">
+                <span class="material-symbols-outlined text-sm">sync</span>
+                Synced with About Us Page
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-surface-container-low border border-outline-variant/60">
+              <span class="text-caption text-on-surface-variant font-semibold px-2">Role View:</span>
+              <button type="button" data-role="super_admin" class="ltm-role-btn px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary transition-colors">Super Admin</button>
+              <button type="button" data-role="admin" class="ltm-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors">Admin</button>
+              <button type="button" data-role="staff" class="ltm-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors">Staff</button>
+            </div>
+            <button id="btn-add-member" type="button" class="inline-flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold shadow-sm transition-colors">
+              <span class="material-symbols-outlined text-base">person_add</span>
+              Add New Member
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. Dashboard Summary Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Total Team Members</span>
+              <p id="stat-total" class="text-headline-lg font-bold text-on-surface tabular-nums">6</p>
+              <span class="text-caption text-primary font-medium">Public profile directory</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">diversity_3</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Leadership Members</span>
+              <p id="stat-leadership" class="text-headline-lg font-bold text-primary tabular-nums">2</p>
+              <span class="text-caption text-on-surface-variant">Featured on About Us</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">workspace_premium</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Active Members</span>
+              <p id="stat-active" class="text-headline-lg font-bold text-secondary tabular-nums">5</p>
+              <span class="text-caption text-secondary font-medium">Currently active</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-secondary-fixed/50 text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">check_circle</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Inactive Members</span>
+              <p id="stat-inactive" class="text-headline-lg font-bold text-error tabular-nums">1</p>
+              <span class="text-caption text-on-surface-variant">Historical record kept</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">person_off</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Displayed on Website</span>
+              <p id="stat-displayed" class="text-headline-lg font-bold text-secondary tabular-nums">4</p>
+              <span class="text-caption text-on-surface-variant">Active &amp; visible</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-secondary-fixed/50 text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">public</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Team Members Listing Table -->
+        <section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden">
+          <div class="p-space-md border-b border-surface-container flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1">
+              <div class="relative flex-1 min-w-[200px] max-w-xs">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+                <input id="ltm-search" type="text" placeholder="Search by name or designation..." class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg border border-outline-variant/50 focus:outline-none focus:ring-2 focus:ring-primary/20">
+              </div>
+              <select id="ltm-dept-filter" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-3 rounded-lg border border-outline-variant/50">
+                <option value="ALL">All Departments</option>
+                <option value="Executive">Executive</option>
+                <option value="Operations">Operations</option>
+                <option value="Compliance &amp; Legal">Compliance &amp; Legal</option>
+                <option value="Technology">Technology</option>
+              </select>
+              <select id="ltm-type-filter" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-3 rounded-lg border border-outline-variant/50">
+                <option value="ALL">All Member Types</option>
+                <option value="Leadership">Leadership</option>
+                <option value="Team">Team</option>
+              </select>
+              <select id="ltm-status-filter" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-3 rounded-lg border border-outline-variant/50">
+                <option value="ALL">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+            <span id="role-permission-note" class="text-caption text-on-surface-variant font-medium">Super Admin: Full Leadership designation, visibility &amp; order control</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-label-sm border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low text-on-surface-variant text-label-sm uppercase tracking-wider">
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">Member ID</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">Profile Photo</th>
+                  <th class="py-2.5 px-1.5 font-semibold">Name</th>
+                  <th class="py-2.5 px-1.5 font-semibold">Designation</th>
+                  <th class="py-2.5 px-1.5 font-semibold">Department</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">Member Type</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap text-center">Display Order</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap text-center">Status</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ltm-table-body" class="divide-y divide-surface-container"></tbody>
+            </table>
+          </div>
+
+          <div id="ltm-empty-state" class="hidden p-space-xl text-center space-y-2">
+            <span class="material-symbols-outlined text-3xl text-outline">diversity_3</span>
+            <p class="text-label-md font-semibold text-on-surface">No profiles match your filters</p>
+            <p class="text-body-sm text-on-surface-variant">Clear your search or filter selections to view all public team profiles.</p>
+          </div>
+
+          <div class="p-space-md border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p id="ltm-pagination-info" class="text-caption text-on-surface-variant tabular-nums">Showing 6 of 6 members</p>
+            <div class="flex items-center gap-1.5">
+              <button type="button" class="px-2.5 py-1 rounded bg-surface-container text-on-surface text-caption font-semibold cursor-not-allowed" disabled>Previous</button>
+              <button type="button" class="px-2.5 py-1 rounded bg-primary-container text-on-primary text-caption font-bold">1</button>
+              <button type="button" class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high text-caption font-semibold">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 & 5. About Us Website Integration — Live Leadership & Meet Our Team Preview -->
+        <section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm p-space-md space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-surface-container pb-3">
+            <div>
+              <h2 class="text-title-md font-bold text-on-surface">About Us Page — Live Leadership &amp; Meet Our Team Preview</h2>
+              <p class="text-caption text-on-surface-variant">Leadership renders in a featured layout; Team members alternate Photo Left / Photo Right. Inactive or hidden profiles are omitted automatically.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant text-caption font-semibold self-start">Single Central Source</span>
+          </div>
+
+          <!-- Featured Leadership Section -->
+          <div class="space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-lg">workspace_premium</span>
+              <h3 class="text-label-md font-bold text-on-surface">Featured Leadership</h3>
+            </div>
+            <div id="preview-leadership-grid" class="grid grid-cols-1 md:grid-cols-2 gap-space-md"></div>
+          </div>
+
+          <!-- Alternating Meet Our Team Section -->
+          <div class="space-y-3 pt-2 border-t border-surface-container">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-lg">groups</span>
+              <h3 class="text-label-md font-bold text-on-surface">Meet Our Team (Alternating Layout)</h3>
+            </div>
+            <div id="preview-team-alternating" class="space-y-4"></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: ADD / EDIT MEMBER (Centered Popup Modal) -->
+  <div id="modal-ltm-form" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-ltm-form&#39;)">
+    <div class="w-full max-w-3xl bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 flex flex-col max-h-[921px] overflow-hidden" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-6 py-4 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">diversity_3</span>
+          </div>
+          <div>
+            <h3 id="modal-ltm-title" class="text-title-md font-bold text-on-surface">Add New Member</h3>
+            <p class="text-caption text-on-surface-variant">Manage public-facing Leadership &amp; Team profile for the About Us page</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-ltm-form&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-5">
+        <input type="hidden" id="edit-ltm-id" value>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Full Name</label>
+            <input id="f-ltm-name" type="text" placeholder="e.g. Dr. Raghavendra Rao" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Designation</label>
+            <input id="f-ltm-designation" type="text" placeholder="e.g. Chief Executive Officer" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Department</label>
+            <select id="f-ltm-dept" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+              <option value="Executive">Executive</option>
+              <option value="Operations">Operations</option>
+              <option value="Compliance &amp; Legal">Compliance &amp; Legal</option>
+              <option value="Technology">Technology</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Profile Photo (Cloudinary Upload / URL + Preview, Replace, Remove) -->
+        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/60 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-label-sm font-bold text-primary uppercase tracking-wider">Profile Photo</span>
+            <span class="text-caption text-on-surface-variant">Saves returned Cloudinary URL</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+            <div class="space-y-2">
+              <label class="flex items-center justify-center gap-2 p-2.5 rounded-lg bg-surface-container-lowest border-2 border-dashed border-outline-variant hover:border-primary cursor-pointer text-caption font-semibold text-primary">
+                <span class="material-symbols-outlined text-lg">cloud_upload</span>
+                <span>Upload Photo (Cloudinary)</span>
+                <input id="f-ltm-file" type="file" accept="image/*" class="hidden">
+              </label>
+              <input id="f-ltm-photo-url" type="url" placeholder="Or paste Cloudinary Photo URL..." class="w-full px-3 py-2 bg-surface-container-lowest rounded-lg border border-outline-variant/60 text-caption text-on-surface">
+            </div>
+            <div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/50">
+              <div id="ltm-photo-preview" class="w-16 h-16 rounded-xl bg-surface-container flex items-center justify-center overflow-hidden shrink-0">
+                <span class="material-symbols-outlined text-outline text-xl">person</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <button type="button" onclick="document.getElementById(&#39;f-ltm-file&#39;).click()" class="px-2.5 py-1 rounded bg-primary-fixed/60 text-primary text-caption font-semibold hover:bg-primary-fixed">Replace</button>
+                <button type="button" onclick="removeMemberPhoto()" class="px-2.5 py-1 rounded bg-error-container text-on-error-container text-caption font-semibold">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Member Type</label>
+            <select id="f-ltm-type" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+              <option value="Leadership">Leadership</option>
+              <option value="Team">Team</option>
+            </select>
+            <p id="leadership-role-hint" class="text-caption text-on-surface-variant mt-1">Only Super Admin can assign Leadership status.</p>
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">LinkedIn Profile URL <span class="text-on-surface-variant font-normal">(Optional)</span></label>
+            <input id="f-ltm-linkedin" type="url" placeholder="https://linkedin.com/in/..." class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-label-sm font-semibold text-on-surface mb-1">Short Introduction</label>
+          <textarea id="f-ltm-intro" rows="2" placeholder="Concise introduction shown on the About Us page..." class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-label-sm font-semibold text-on-surface mb-1">Professional Biography <span class="text-on-surface-variant font-normal">(Optional)</span></label>
+          <textarea id="f-ltm-bio" rows="2" placeholder="Extended background, achievements, and domain experience..." class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Joining Date <span class="text-on-surface-variant font-normal">(Opt.)</span></label>
+            <input id="f-ltm-joining" type="date" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface tabular-nums">
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Display Order</label>
+            <input id="f-ltm-order" type="number" min="1" value="1" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface tabular-nums">
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Website Visibility</label>
+            <select id="f-ltm-visibility" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+              <option value="Show">Show</option>
+              <option value="Hide">Hide</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Status</label>
+            <select id="f-ltm-status" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-surface-container-low border-t border-surface-container flex items-center justify-end gap-3">
+        <button type="button" onclick="closeModal(&#39;modal-ltm-form&#39;)" class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface-variant hover:text-on-surface text-label-md font-semibold">Cancel</button>
+        <button type="button" onclick="saveMember()" class="px-5 py-2 rounded-lg bg-primary-container text-on-primary hover:bg-primary text-label-md font-semibold shadow-sm">Save Member</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: VIEW MEMBER DETAILS -->
+  <div id="modal-ltm-view" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-ltm-view&#39;)">
+    <div class="w-full max-w-lg bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 overflow-hidden">
+      <div class="px-6 py-4 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <div>
+          <h3 id="view-ltm-title" class="text-title-md font-bold text-on-surface">Member Profile</h3>
+          <p id="view-ltm-meta" class="text-caption text-on-surface-variant font-mono">MEM-401</p>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-ltm-view&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <div id="view-ltm-body" class="p-6 space-y-4 text-body-sm"></div>
+      <div class="px-6 py-4 bg-surface-container-low border-t border-surface-container flex justify-end">
+        <button type="button" onclick="closeModal(&#39;modal-ltm-view&#39;)" class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-md font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CONFIRM ACTIVATE / DEACTIVATE -->
+  <div id="modal-ltm-confirm" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-ltm-confirm&#39;)">
+    <div class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 overflow-hidden">
+      <div class="p-6 space-y-3">
+        <div class="w-10 h-10 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">person_off</span>
+        </div>
+        <h3 id="confirm-ltm-title" class="text-title-md font-bold text-on-surface">Update Member Status?</h3>
+        <p id="confirm-ltm-text" class="text-body-sm text-on-surface-variant">Deactivating hides this profile from the public About Us page while preserving historical records.</p>
+      </div>
+      <div class="px-6 py-3.5 bg-surface-container-low border-t border-surface-container flex justify-end gap-2.5">
+        <button type="button" onclick="closeModal(&#39;modal-ltm-confirm&#39;)" class="px-4 py-1.5 rounded-lg border border-outline-variant text-on-surface-variant text-label-md font-semibold">Cancel</button>
+        <button type="button" id="btn-confirm-status" class="px-4 py-1.5 rounded-lg bg-primary-container text-on-primary text-label-md font-semibold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="ltm-toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl text-body-sm font-medium">
+    <span class="material-symbols-outlined text-secondary-fixed text-lg">check_circle</span>
+    <span id="ltm-toast-msg">Member saved.</span>
+  </div>
+
+  <script data-stitch-original-script="15eab1c02bd3df22===../../images/team_lead_1.jpg|||d54a305a698f92be===../../images/team_lead_2.jpg|||04aa82c3a2048be5===../../images/team_member_1.jpg|||4d87cf3d47f85f7e===../../images/team_member_2.jpg|||04aa82c3a2048be5===../../images/team_member_1.jpg">
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('btn-open-sidebar')?.addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    });
+    const closeSidebar = () => {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    };
+    document.getElementById('btn-close-sidebar')?.addEventListener('click', closeSidebar);
+    backdrop?.addEventListener('click', closeSidebar);
+
+    let currentRole = 'super_admin';
+    let pendingTargetId = null;
+
+    const members = [
+      {
+        id: 'MEM-401',
+        name: 'Raghavendra Kulkarni',
+        designation: 'Founder & Chief Executive Officer',
+        department: 'Executive',
+        memberType: 'Leadership',
+        photoUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrBXmsr-VgSTLkx9KKd7qd_TrZ7j4dS4HmTtPWOJ404QvNsEtH0inruLeCgoE6uQbHQEPAEFkNL2heuUg4qlHHKTB75d6kM8sMHaMi2Mrw1lbIsP15LyKdH0AMTW-NXBv38cupffEYMEiaPt568EuhS2U75dqgBj717xwrYb9MTDIgoG6oNHO_bV-7IaK5jhMxU3lpmlc3OqHJE-L-aj_td8S3n4n30wGPeSzALpyoh0w-RWXrhS',
+        intro: 'Leads UPAY SERVICES strategy, national branch expansion, and digital citizen facilitation partnerships across India.',
+        bio: 'Over 18 years in financial inclusion, e-governance infrastructure, and MSME compliance advisory.',
+        linkedin: 'https://linkedin.com/in/raghavendra-kulkarni',
+        joiningDate: '2018-04-10',
+        order: 1,
+        visibility: 'Show',
+        status: 'Active'
+      },
+      {
+        id: 'MEM-402',
+        name: 'Ananya Deshpande',
+        designation: 'Chief Operating Officer',
+        department: 'Operations',
+        memberType: 'Leadership',
+        photoUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrCMsLyzMNExrVzIHzkWyuSIHh8FRg1qGkSwJPnCAmz89RIqTSGjdYZe0joZeEYSay9SiYskFOrlaCAtK-gcKpl7GODWpLfwrHtyQsM955jd3hBpGG6jto9MD9sJLhJMi9O5zGO0_Tj3a5GNu8a5IutCee258qOzzXCMuKZ8tvp2sWqnE1iWtW6rSYZWK7BZBnVRBbAejf2Xcxcxwh-8fEPwDOh0aqggM1wRhGZZ8DdjXFBe6fX0',
+        intro: 'Oversees nationwide service delivery, branch quality standards, and citizen support SLAs across 40+ facilitation desks.',
+        bio: 'Previously headed retail banking operations and regional compliance hubs in Maharashtra and Karnataka.',
+        linkedin: 'https://linkedin.com/in/ananya-deshpande',
+        joiningDate: '2019-07-15',
+        order: 2,
+        visibility: 'Show',
+        status: 'Active'
+      },
+      {
+        id: 'MEM-403',
+        name: 'Siddharth Verma',
+        designation: 'Head of Digital Operations',
+        department: 'Technology',
+        memberType: 'Team',
+        photoUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrARNXsZfXGBjO37Vf9MYG17qW5jiFzTV_dBIy1oTv0rHbiayGUdMTXAtl1oAfKo6Lnl2QWT2TWMBpfuXynJEhKMHCgT6LIYyISdL4MJn8Q_KDOlDSCWj6PyceM7eaWzqQVmj8-l5zO0N8t2xQ-LeSfdmnVmpoYZMiAbHA4n3iqo8pAL0pFmgH98D5WyPYRTieFYirqoKyFcx58nGtRRJMn-Ow_8iuncU6ouhR-IgwmUWHM5MbXQP70v',
+        intro: 'Architects the real-time application tracking portal, e-KYC integrations, and certificate verification workflows.',
+        bio: 'Full-stack fintech systems lead focused on resilient citizen-facing portals.',
+        linkedin: 'https://linkedin.com/in/siddharth-verma',
+        joiningDate: '2021-02-01',
+        order: 1,
+        visibility: 'Show',
+        status: 'Active'
+      },
+      {
+        id: 'MEM-404',
+        name: 'Meera Iyer',
+        designation: 'Senior Compliance & GST Lead',
+        department: 'Compliance & Legal',
+        memberType: 'Team',
+        photoUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrC5F0YQwb_hfAL8NNRnA82uYeSWvlGXXRMUeva6RJNRwTLHGZ6Buq4H-xnl8nO6LBWBOeGpaKl0GX8TCZ8JYNk1pUX0rtbwU-BawGCMKL-mQwXxuA72nobOEAkCNDtJh9UCzRxq9Q6kz5X_p1b3R9deOP9CdGEif66YHau_UVHBt7HiZv3l8FDn7GlHrtYVBxhEKymI5ftxE8rPTIG7SgroYvIiE3ZPvWgUBmFU5WZa2VpuifQ58ANZ',
+        intro: 'Guides MSME Udyam registrations, GST compliance reviews, and regulatory documentation audits for small businesses.',
+        bio: 'Chartered compliance specialist with 9 years of experience in indirect tax and MSME advisory.',
+        linkedin: 'https://linkedin.com/in/meera-iyer',
+        joiningDate: '2022-05-20',
+        order: 2,
+        visibility: 'Show',
+        status: 'Active'
+      },
+      {
+        id: 'MEM-405',
+        name: 'Karan Malhotra',
+        designation: 'Regional Operations Manager',
+        department: 'Operations',
+        memberType: 'Team',
+        photoUrl: '',
+        intro: 'Coordinates regional onboarding and branch training (currently hidden from public website pending bio update).',
+        bio: '',
+        linkedin: '',
+        joiningDate: '2023-09-04',
+        order: 3,
+        visibility: 'Hide',
+        status: 'Active'
+      },
+      {
+        id: 'MEM-406',
+        name: 'Neha Sharma',
+        designation: 'Former Advisory Lead',
+        department: 'Compliance & Legal',
+        memberType: 'Team',
+        photoUrl: '',
+        intro: 'Historical advisory record preserved for audit continuity.',
+        bio: '',
+        linkedin: '',
+        joiningDate: '2020-01-12',
+        order: 4,
+        visibility: 'Hide',
+        status: 'Inactive'
+      }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById('ltm-toast');
+      document.getElementById('ltm-toast-msg').innerText = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 3000);
+    }
+
+    function avatarMarkup(m, sizeClass = 'w-9 h-9 rounded-full') {
+      if (m.photoUrl) {
+        return `<img src="${m.photoUrl}" alt="${m.name}" class="${sizeClass} object-cover border border-outline-variant/60 shrink-0">`;
+      }
+      const initials = m.name.split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase();
+      return `<div class="${sizeClass} bg-primary-fixed/70 text-primary text-caption font-bold flex items-center justify-center shrink-0">${initials}</div>`;
+    }
+
+    function updateCards() {
+      document.getElementById('stat-total').innerText = members.length;
+      document.getElementById('stat-leadership').innerText = members.filter(m => m.memberType === 'Leadership').length;
+      document.getElementById('stat-active').innerText = members.filter(m => m.status === 'Active').length;
+      document.getElementById('stat-inactive').innerText = members.filter(m => m.status === 'Inactive').length;
+      document.getElementById('stat-displayed').innerText = members.filter(m => m.status === 'Active' && m.visibility === 'Show').length;
+    }
+
+    function renderTable() {
+      const q = document.getElementById('ltm-search').value.toLowerCase();
+      const dFilter = document.getElementById('ltm-dept-filter').value;
+      const tFilter = document.getElementById('ltm-type-filter').value;
+      const sFilter = document.getElementById('ltm-status-filter').value;
+
+      const filtered = members
+        .filter(m => {
+          const matchQ = m.id.toLowerCase().includes(q) || m.name.toLowerCase().includes(q) || m.designation.toLowerCase().includes(q);
+          const matchD = dFilter === 'ALL' || m.department === dFilter;
+          const matchT = tFilter === 'ALL' || m.memberType === tFilter;
+          const matchS = sFilter === 'ALL' || m.status === sFilter;
+          return matchQ && matchD && matchT && matchS;
+        })
+        .sort((a, b) => a.order - b.order);
+
+      const tbody = document.getElementById('ltm-table-body');
+      const empty = document.getElementById('ltm-empty-state');
+
+      if (!filtered.length) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        tbody.innerHTML = filtered.map(m => {
+          const canManage = currentRole !== 'staff';
+          const typeBadge = m.memberType === 'Leadership'
+            ? '<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-primary text-caption font-bold">Leadership</span>'
+            : '<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-caption font-semibold">Team</span>';
+          const statusBadge = m.status === 'Active'
+            ? '<span class="px-2 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-container text-caption font-semibold">Active</span>'
+            : '<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-caption font-semibold">Inactive</span>';
+          return `
+            <tr class="hover:bg-surface-container-low/60 transition-colors">
+              <td class="py-2.5 px-1.5 font-mono text-caption font-bold text-primary whitespace-nowrap">${m.id}</td>
+              <td class="py-2.5 px-1.5 whitespace-nowrap">${avatarMarkup(m)}</td>
+              <td class="py-2.5 px-1.5">
+                <div class="font-semibold text-on-surface">${m.name}</div>
+                <div class="text-caption text-on-surface-variant">${m.visibility === 'Show' ? 'Visible on Website' : 'Hidden from Website'}</div>
+              </td>
+              <td class="py-2.5 px-1.5 text-caption text-on-surface">${m.designation}</td>
+              <td class="py-2.5 px-1.5 text-caption text-on-surface-variant whitespace-nowrap">${m.department}</td>
+              <td class="py-2.5 px-1.5 whitespace-nowrap">${typeBadge}</td>
+              <td class="py-2.5 px-1.5 text-center font-mono text-caption font-bold text-primary tabular-nums">#${m.order}</td>
+              <td class="py-2.5 px-1.5 text-center whitespace-nowrap">${statusBadge}</td>
+              <td class="py-2.5 px-1.5 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-0.5">
+                  <button type="button" onclick="openViewMember('${m.id}')" class="p-1 rounded hover:bg-surface-container text-primary" title="View"><span class="material-symbols-outlined text-base">visibility</span></button>
+                  ${canManage ? `
+                    <button type="button" onclick="openEditMember('${m.id}')" class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary" title="Edit"><span class="material-symbols-outlined text-base">edit</span></button>
+                    <button type="button" onclick="openConfirmStatus('${m.id}')" class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary" title="${m.status === 'Active' ? 'Deactivate' : 'Activate'}"><span class="material-symbols-outlined text-base">${m.status === 'Active' ? 'person_off' : 'check_circle'}</span></button>
+                  ` : ''}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('ltm-pagination-info').innerText = `Showing ${filtered.length} of ${members.length} members`;
+      updateCards();
+      renderAboutUsPreview();
+    }
+
+    function renderAboutUsPreview() {
+      const visibleLeadership = members
+        .filter(m => m.status === 'Active' && m.visibility === 'Show' && m.memberType === 'Leadership')
+        .sort((a, b) => a.order - b.order);
+
+      const leadContainer = document.getElementById('preview-leadership-grid');
+      if (!visibleLeadership.length) {
+        leadContainer.innerHTML = '<p class="text-caption text-on-surface-variant col-span-full">No active Leadership profiles set to Show.</p>';
+      } else {
+        leadContainer.innerHTML = visibleLeadership.map(m => `
+          <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/50 flex flex-col sm:flex-row gap-4 items-start">
+            ${avatarMarkup(m, 'w-24 h-24 rounded-xl')}
+            <div class="space-y-1.5 min-w-0">
+              <span class="px-2 py-0.5 rounded bg-primary-fixed text-primary text-caption font-bold">Leadership • #${m.order}</span>
+              <h4 class="text-label-md font-bold text-on-surface">${m.name}</h4>
+              <p class="text-caption font-semibold text-primary">${m.designation}</p>
+              <p class="text-caption text-on-surface-variant text-balance">${m.intro}</p>
+              ${m.linkedin ? `<a href="#" onclick="return false" class="inline-flex items-center gap-1 text-caption font-semibold text-primary hover:underline">LinkedIn Profile <span class="material-symbols-outlined text-sm">open_in_new</span></a>` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const visibleTeam = members
+        .filter(m => m.status === 'Active' && m.visibility === 'Show' && m.memberType === 'Team')
+        .sort((a, b) => a.order - b.order);
+
+      const teamContainer = document.getElementById('preview-team-alternating');
+      if (!visibleTeam.length) {
+        teamContainer.innerHTML = '<p class="text-caption text-on-surface-variant">No active Team profiles set to Show.</p>';
+      } else {
+        teamContainer.innerHTML = visibleTeam.map((m, idx) => {
+          const photoRight = idx % 2 === 1;
+          return `
+            <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/50 flex flex-col sm:flex-row ${photoRight ? 'sm:flex-row-reverse' : ''} items-center gap-5">
+              ${avatarMarkup(m, 'w-20 h-20 rounded-xl')}
+              <div class="flex-1 space-y-1 ${photoRight ? 'sm:text-right' : ''}">
+                <div class="flex items-center ${photoRight ? 'sm:justify-end' : ''} gap-2">
+                  <h4 class="text-label-md font-bold text-on-surface">${m.name}</h4>
+                  <span class="text-caption font-mono text-primary font-semibold">#${m.order} (${photoRight ? 'Photo Right' : 'Photo Left'})</span>
+                </div>
+                <p class="text-caption font-semibold text-primary">${m.designation} • ${m.department}</p>
+                <p class="text-caption text-on-surface-variant">${m.intro}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function updatePhotoPreview(url) {
+      const box = document.getElementById('ltm-photo-preview');
+      if (url) {
+        box.innerHTML = `<img src="${url}" alt="Member preview" class="w-full h-full object-cover">`;
+      } else {
+        box.innerHTML = '<span class="material-symbols-outlined text-outline text-xl">person</span>';
+      }
+    }
+
+    function removeMemberPhoto() {
+      document.getElementById('f-ltm-photo-url').value = '';
+      document.getElementById('f-ltm-file').value = '';
+      updatePhotoPreview('');
+    }
+
+    document.getElementById('f-ltm-photo-url').addEventListener('input', e => updatePhotoPreview(e.target.value.trim()));
+    document.getElementById('f-ltm-file').addEventListener('change', e => {
+      if (e.target.files && e.target.files[0]) {
+        const cloudinaryUrl = 'https://lh3.googleusercontent.com/aida/ALJJyrARNXsZfXGBjO37Vf9MYG17qW5jiFzTV_dBIy1oTv0rHbiayGUdMTXAtl1oAfKo6Lnl2QWT2TWMBpfuXynJEhKMHCgT6LIYyISdL4MJn8Q_KDOlDSCWj6PyceM7eaWzqQVmj8-l5zO0N8t2xQ-LeSfdmnVmpoYZMiAbHA4n3iqo8pAL0pFmgH98D5WyPYRTieFYirqoKyFcx58nGtRRJMn-Ow_8iuncU6ouhR-IgwmUWHM5MbXQP70v';
+        document.getElementById('f-ltm-photo-url').value = cloudinaryUrl;
+        updatePhotoPreview(cloudinaryUrl);
+        showToast('Photo uploaded to Cloudinary and URL saved.');
+      }
+    });
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('btn-add-member').addEventListener('click', () => {
+      document.getElementById('edit-ltm-id').value = '';
+      document.getElementById('modal-ltm-title').innerText = 'Add New Member';
+      ['f-ltm-name','f-ltm-designation','f-ltm-photo-url','f-ltm-linkedin','f-ltm-intro','f-ltm-bio','f-ltm-joining'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('f-ltm-dept').value = 'Operations';
+      const typeSelect = document.getElementById('f-ltm-type');
+      typeSelect.value = currentRole === 'super_admin' ? 'Leadership' : 'Team';
+      typeSelect.disabled = currentRole !== 'super_admin';
+      document.getElementById('f-ltm-order').value = members.length + 1;
+      document.getElementById('f-ltm-visibility').value = 'Show';
+      document.getElementById('f-ltm-status').value = 'Active';
+      updatePhotoPreview('');
+      openModal('modal-ltm-form');
+    });
+
+    function openEditMember(id) {
+      const m = members.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('edit-ltm-id').value = m.id;
+      document.getElementById('modal-ltm-title').innerText = `Edit Member — ${m.id}`;
+      document.getElementById('f-ltm-name').value = m.name;
+      document.getElementById('f-ltm-designation').value = m.designation;
+      document.getElementById('f-ltm-dept').value = m.department;
+      document.getElementById('f-ltm-photo-url').value = m.photoUrl || '';
+      const typeSelect = document.getElementById('f-ltm-type');
+      typeSelect.value = m.memberType;
+      typeSelect.disabled = currentRole !== 'super_admin';
+      document.getElementById('f-ltm-linkedin').value = m.linkedin || '';
+      document.getElementById('f-ltm-intro').value = m.intro || '';
+      document.getElementById('f-ltm-bio').value = m.bio || '';
+      document.getElementById('f-ltm-joining').value = m.joiningDate || '';
+      document.getElementById('f-ltm-order').value = m.order;
+      document.getElementById('f-ltm-visibility').value = m.visibility;
+      document.getElementById('f-ltm-status').value = m.status;
+      updatePhotoPreview(m.photoUrl || '');
+      openModal('modal-ltm-form');
+    }
+
+    function saveMember() {
+      const name = document.getElementById('f-ltm-name').value.trim();
+      const designation = document.getElementById('f-ltm-designation').value.trim();
+      const intro = document.getElementById('f-ltm-intro').value.trim();
+      if (!name || !designation || !intro) {
+        showToast('Please enter Full Name, Designation, and Short Introduction.');
+        return;
+      }
+      const editId = document.getElementById('edit-ltm-id').value;
+      const payload = {
+        id: editId || `MEM-${401 + members.length}`,
+        name,
+        designation,
+        department: document.getElementById('f-ltm-dept').value,
+        memberType: document.getElementById('f-ltm-type').value,
+        photoUrl: document.getElementById('f-ltm-photo-url').value.trim(),
+        linkedin: document.getElementById('f-ltm-linkedin').value.trim(),
+        intro,
+        bio: document.getElementById('f-ltm-bio').value.trim(),
+        joiningDate: document.getElementById('f-ltm-joining').value,
+        order: parseInt(document.getElementById('f-ltm-order').value, 10) || 1,
+        visibility: document.getElementById('f-ltm-visibility').value,
+        status: document.getElementById('f-ltm-status').value
+      };
+
+      if (editId) {
+        const idx = members.findIndex(x => x.id === editId);
+        if (idx !== -1) members[idx] = payload;
+        showToast(`${editId} updated and synced with About Us.`);
+      } else {
+        members.push(payload);
+        showToast(`${payload.id} added.`);
+      }
+      closeModal('modal-ltm-form');
+      renderTable();
+    }
+
+    function openViewMember(id) {
+      const m = members.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('view-ltm-title').innerText = m.name;
+      document.getElementById('view-ltm-meta').innerText = `${m.id} • ${m.memberType} • Order #${m.order}`;
+      document.getElementById('view-ltm-body').innerHTML = `
+        <div class="flex items-center gap-4">
+          ${avatarMarkup(m, 'w-16 h-16 rounded-xl')}
+          <div>
+            <p class="font-bold text-on-surface">${m.name}</p>
+            <p class="text-caption font-semibold text-primary">${m.designation}</p>
+            <p class="text-caption text-on-surface-variant">${m.department} • Website: ${m.visibility}</p>
+          </div>
+        </div>
+        <p class="text-on-surface">${m.intro}</p>
+        ${m.bio ? `<p class="text-on-surface-variant text-caption">${m.bio}</p>` : ''}
+        <div class="grid grid-cols-2 gap-3 p-3 rounded-lg bg-surface-container-low">
+          <div><span class="text-caption text-on-surface-variant block">Status</span><span class="font-semibold">${m.status}</span></div>
+          <div><span class="text-caption text-on-surface-variant block">Joining Date</span><span class="font-semibold tabular-nums">${m.joiningDate || '—'}</span></div>
+        </div>
+      `;
+      openModal('modal-ltm-view');
+    }
+
+    function openConfirmStatus(id) {
+      pendingTargetId = id;
+      const m = members.find(x => x.id === id);
+      const nextSt = m.status === 'Active' ? 'Inactive' : 'Active';
+      document.getElementById('confirm-ltm-title').innerText = `${nextSt === 'Inactive' ? 'Deactivate' : 'Activate'} ${m.name}?`;
+      document.getElementById('confirm-ltm-text').innerText = nextSt === 'Inactive'
+        ? 'Deactivating hides this member from the About Us page while preserving historical records.'
+        : 'Activating restores this member profile (respecting Website Visibility).';
+      openModal('modal-ltm-confirm');
+    }
+
+    document.getElementById('btn-confirm-status').addEventListener('click', () => {
+      const m = members.find(x => x.id === pendingTargetId);
+      if (m) {
+        m.status = m.status === 'Active' ? 'Inactive' : 'Active';
+        showToast(`${m.id} marked ${m.status}. Historical record preserved.`);
+      }
+      closeModal('modal-ltm-confirm');
+      renderTable();
+    });
+
+    document.querySelectorAll('.ltm-role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentRole = btn.dataset.role;
+        document.querySelectorAll('.ltm-role-btn').forEach(b => {
+          b.className = b === btn
+            ? 'ltm-role-btn px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary transition-colors'
+            : 'ltm-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors';
+        });
+        const addBtn = document.getElementById('btn-add-member');
+        const note = document.getElementById('role-permission-note');
+        const headerLabel = document.getElementById('header-role-label');
+        const headerBadge = document.getElementById('header-role-badge');
+        if (currentRole === 'staff') {
+          addBtn.classList.add('hidden');
+          note.innerText = 'Staff: Read-only view (cannot edit public Leadership or Team profiles)';
+          headerLabel.innerText = 'Staff Member';
+          headerBadge.innerText = 'Staff';
+        } else if (currentRole === 'admin') {
+          addBtn.classList.remove('hidden');
+          note.innerText = 'Admin: Edit Team profiles & order (Leadership assignment requires Super Admin)';
+          headerLabel.innerText = 'Admin';
+          headerBadge.innerText = 'Admin';
+        } else {
+          addBtn.classList.remove('hidden');
+          note.innerText = 'Super Admin: Full Leadership designation, visibility & order control';
+          headerLabel.innerText = 'Super Admin';
+          headerBadge.innerText = 'Root';
+        }
+        renderTable();
+      });
+    });
+
+    document.getElementById('ltm-search').addEventListener('input', renderTable);
+    document.getElementById('ltm-dept-filter').addEventListener('change', renderTable);
+    document.getElementById('ltm-type-filter').addEventListener('change', renderTable);
+    document.getElementById('ltm-status-filter').addEventListener('change', renderTable);
+
+    renderTable();
+  </script>
+
+
+</body></html>

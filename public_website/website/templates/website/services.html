@@ -1,0 +1,58 @@
+{% extends "website/base.html" %}
+
+{% block content %}
+<div class="breadcrumb-bar">
+  <div class="container">
+    <a href="{% url 'home' %}">Home</a> &rsaquo; Our Services
+  </div>
+</div>
+
+<section class="section section-muted">
+  <div class="container">
+    <div class="split-12" style="align-items:center;">
+      <div class="col-7">
+        <span class="eyebrow">What We Offer</span>
+        <h1 class="h1">Online and Government Services at One Place</h1>
+        <p class="lead">Find the service you need. We provide help with government documents, banking, bill payments, vehicle insurance and more.</p>
+      </div>
+      <div class="col-5">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="serviceSearchInput">Search Services</label>
+          <input id="serviceSearchInput" type="search" class="form-control" placeholder="Search by service name or keyword...">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div id="servicesCategoryTabs" class="filter-bar"></div>
+    <div id="servicesCatalogGrid" class="grid grid-3">
+      <div class="card"><p class="text-muted">Loading services...</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">How to Avail Our Services</span>
+      <h2 class="h2">Simple Service Process</h2>
+    </div>
+    <div class="grid grid-4">
+      <div class="card"><span class="badge badge-primary mb-4">Step 1</span><h3 class="h3">Choose a Service</h3><p class="text-muted">Browse the available service categories and select the service you need.</p></div>
+      <div class="card"><span class="badge badge-primary mb-4">Step 2</span><h3 class="h3">Check Documents</h3><p class="text-muted">Confirm the required documents, fees, and process with our team.</p></div>
+      <div class="card"><span class="badge badge-primary mb-4">Step 3</span><h3 class="h3">Submit Request</h3><p class="text-muted">Visit a service centre or contact us for assistance with your application.</p></div>
+      <div class="card"><span class="badge badge-primary mb-4">Step 4</span><h3 class="h3">Track Status</h3><p class="text-muted">Check your application progress anytime using Track Application.</p></div>
+    </div>
+    <div class="card mt-6 flex-row" style="justify-content:space-between;">
+      <div>
+        <h3 class="h3">Need Help with Any Services?</h3>
+        <p class="text-muted" style="margin:0;">Contact UPAY SERVICES for guidance on documents and application steps.</p>
+      </div>
+      <a class="btn btn-primary" href="{% url 'contact' %}">Contact Us</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

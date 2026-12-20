@@ -1,0 +1,941 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="shell-type" content="web_dashboard">
+  <title>UPAY SERVICES — Branch Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container": "#eaedff",
+            "secondary-fixed": "#89fb8c",
+            "on-primary-fixed": "#001b3e",
+            "tertiary-container": "#843300",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-container": "#007523",
+            "outline-variant": "#c2c6d3",
+            "inverse-surface": "#283044",
+            "on-tertiary-fixed": "#351000",
+            "inverse-on-surface": "#eef0ff",
+            "inverse-primary": "#a9c7ff",
+            "on-surface": "#131b2e",
+            "surface-container-highest": "#dae2fd",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#ffb694",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#a9c7ff",
+            "tertiary": "#5f2300",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "outline": "#737782",
+            "surface-variant": "#dae2fd",
+            "surface-container-high": "#e2e7ff",
+            "secondary-container": "#89fb8c",
+            "primary": "#00356d",
+            "surface-tint": "#255eaa",
+            "background": "#faf8ff",
+            "on-tertiary-container": "#ffa87f",
+            "secondary": "#006e20",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#6dde73",
+            "on-secondary-fixed": "#002105",
+            "surface": "#faf8ff",
+            "primary-container": "#014b96",
+            "on-background": "#131b2e",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "surface-container-low": "#f2f3ff",
+            "tertiary-fixed": "#ffdbcc",
+            "surface-dim": "#d2d9f4",
+            "on-primary-container": "#99beff",
+            "on-error-container": "#93000a",
+            "surface-bright": "#faf8ff",
+            "on-primary-fixed-variant": "#00468c",
+            "on-secondary-fixed-variant": "#005316",
+            "on-primary": "#ffffff"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xxs": "0.125rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-2xl": "3rem"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Inter", "sans-serif"],
+            headline: ["Inter", "sans-serif"],
+            title: ["Inter", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+            label: ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "display-md": ["2.25rem", { lineHeight: "2.75rem", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-lg": ["2rem", { lineHeight: "2.5rem", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "headline-md": ["1.5rem", { lineHeight: "2rem", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-sm": ["1.25rem", { lineHeight: "1.75rem", letterSpacing: "0em", fontWeight: "600" }],
+            "title-md": ["1rem", { lineHeight: "1.5rem", letterSpacing: "0em", fontWeight: "600" }],
+            "body-md": ["0.875rem", { lineHeight: "1.375rem", letterSpacing: "0em", fontWeight: "400" }],
+            "body-sm": ["0.75rem", { lineHeight: "1.125rem", letterSpacing: "0.01em", fontWeight: "400" }],
+            "label-md": ["0.875rem", { lineHeight: "1.25rem", letterSpacing: "0.01em", fontWeight: "500" }],
+            "label-sm": ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.02em", fontWeight: "600" }],
+            "caption": ["0.6875rem", { lineHeight: "0.875rem", letterSpacing: "0.03em", fontWeight: "500" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body text-body-md text-on-surface antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-inverse-surface/50 z-40 hidden lg:hidden"></div>
+
+  <!-- Admin Sidebar -->
+  <aside id="admin-sidebar" class="fixed left-0 top-0 min-h-[1024px] w-72 bg-primary text-on-primary z-50 flex flex-col shadow-[0_1px_8px_rgba(0,0,0,0.08)] -translate-x-full lg:translate-x-0 transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-16 flex items-center justify-between px-6 bg-primary-container/40">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary font-bold shadow-sm flex-shrink-0">
+          <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-title-md font-bold tracking-tight text-on-primary leading-tight">UPAY SERVICES</span>
+          <span class="text-caption text-primary-fixed-dim uppercase tracking-wider font-semibold">Enterprise Portal</span>
+        </div>
+      </div>
+      <button id="btn-close-sidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-primary-fixed hover:bg-primary-container/50" aria-label="Close navigation">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-space-sm py-space-md">
+      <nav class="space-y-space-xs">
+        <div class="px-3 pb-1 pt-2 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Main</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="dashboard" href="#">
+          <span class="material-symbols-outlined text-xl">dashboard</span>
+          <span class="flex-1">Dashboard</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Platform Operations</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="website-management" href="#">
+          <span class="material-symbols-outlined text-xl">web</span>
+          <span class="flex-1">Website Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="hero-faq-management" href="#">
+          <span class="material-symbols-outlined text-xl">view_carousel</span>
+          <span class="flex-1">Hero &amp; FAQ Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="announcement-management" href="#">
+          <span class="material-symbols-outlined text-xl">campaign</span>
+          <span class="flex-1">Announcement Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="offers-management" href="#">
+          <span class="material-symbols-outlined text-xl">local_offer</span>
+          <span class="flex-1">Offers Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="testimonials-management" href="#">
+          <span class="material-symbols-outlined text-xl">reviews</span>
+          <span class="flex-1">Testimonials Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="leadership-team-management" href="#">
+          <span class="material-symbols-outlined text-xl">diversity_3</span>
+          <span class="flex-1">Leadership &amp; Team</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="gallery-management" href="#">
+          <span class="material-symbols-outlined text-xl">photo_library</span>
+          <span class="flex-1">Gallery Management</span>
+        </a>
+        <a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary font-semibold shadow-sm rounded-lg text-label-md" data-path="branch-management" href="#">
+          <span class="material-symbols-outlined text-xl">store</span>
+          <span class="flex-1">Branch Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="employee-management" href="#">
+          <span class="material-symbols-outlined text-xl">badge</span>
+          <span class="flex-1">Employee Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="intern-management" href="#">
+          <span class="material-symbols-outlined text-xl">school</span>
+          <span class="flex-1">Intern Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="customer-management" href="#">
+          <span class="material-symbols-outlined text-xl">group</span>
+          <span class="flex-1">Customer Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="certificate-management" href="#">
+          <span class="material-symbols-outlined text-xl">verified_user</span>
+          <span class="flex-1">Certificate Management</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Governance &amp; Controls</div>
+        <a class="flex items-center justify-between gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="user-and-access-roles" href="#">
+          <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+          <span class="flex-1">User &amp; Access Roles</span>
+          <span class="px-1.5 py-0.5 rounded text-caption uppercase tracking-wider font-semibold bg-tertiary-container text-on-primary">Super Admin</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="administrative-control" href="#">
+          <span class="material-symbols-outlined text-xl">tune</span>
+          <span class="flex-1">Administrative Control</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-space-sm bg-primary-container/30">
+      <div class="flex items-center justify-between px-3 py-2 text-primary-fixed-dim text-caption">
+        <span>Node: PROD-IND-01</span>
+        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-caption text-on-secondary font-semibold bg-secondary">ACTIVE</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Shell Wrapper -->
+  <div class="lg:pl-72">
+    <!-- Top Fixed Header -->
+    <header class="fixed top-0 left-0 lg:left-72 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-4 sm:px-space-xl flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-1 max-w-md">
+        <button id="btn-open-sidebar" type="button" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" aria-label="Open navigation">
+          <span class="material-symbols-outlined text-xl">menu</span>
+        </button>
+        <div class="relative w-full hidden sm:block">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+          <input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary/30 placeholder:text-outline transition-colors" placeholder="Search transactions, users, certificates..." type="text">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-space-md">
+        <div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded bg-secondary-fixed/30 text-on-secondary-container text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          <span>Core Banking API: 99.98%</span>
+        </div>
+        <button aria-label="Notifications" class="relative p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" type="button">
+          <span class="material-symbols-outlined text-xl">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-tertiary-container rounded-full"></span>
+        </button>
+        <div class="h-6 w-px bg-outline-variant/60"></div>
+        <div class="flex items-center gap-3 pl-1">
+          <div class="flex flex-col text-right hidden sm:flex">
+            <div class="flex items-center justify-end gap-1.5">
+              <span class="text-label-md text-on-surface font-semibold leading-tight" id="header-role-label">Super Admin</span>
+              <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary text-caption uppercase tracking-wider font-semibold" id="header-role-badge">Root</span>
+            </div>
+            <span class="text-caption text-on-surface-variant leading-none">admin@upayservices.com</span>
+          </div>
+          <div class="relative group">
+            <button class="flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full" type="button">
+              <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary text-label-sm font-bold flex items-center justify-center ring-2 ring-primary/20">SA</div>
+              <span class="material-symbols-outlined text-on-surface-variant text-lg group-hover:text-on-surface transition-colors">expand_more</span>
+            </button>
+            <div class="absolute right-0 mt-2 w-56 bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.08)] py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+              <div class="px-4 py-2 border-b border-surface-container-low">
+                <div class="flex items-center justify-between mb-0.5">
+                  <p class="text-label-md font-semibold text-on-surface">UPAY Administrator</p>
+                  <span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-primary text-caption font-semibold">Super Admin</span>
+                </div>
+                <p class="text-caption text-on-surface-variant truncate">admin@upayservices.com</p>
+              </div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="profile-settings" href="#">
+                <span class="material-symbols-outlined text-base">manage_accounts</span>Profile Settings
+              </a>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="user-and-access-roles" href="#">
+                <span class="material-symbols-outlined text-base">security</span>Security Audit &amp; Roles
+              </a>
+              <div class="h-px bg-surface-container-high my-1"></div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-error hover:bg-error-container/30" data-path="login" href="#">
+                <span class="material-symbols-outlined text-base">logout</span>Sign Out
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative pt-16 bg-surface min-h-[1024px] px-4 sm:px-space-xl py-space-lg pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="max-w-7xl mx-auto space-y-space-lg pt-space-md">
+
+        <!-- Page Title & Actions -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-caption text-on-surface-variant">
+              <span>Portal</span>
+              <span>/</span>
+              <span>Platform Operations</span>
+              <span>/</span>
+              <span class="text-on-surface font-semibold">Branch Management</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-headline-md font-bold tracking-tight text-on-surface">Branch Management</h1>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-container text-caption font-semibold">
+                <span class="material-symbols-outlined text-sm">sync</span>
+                Synced with Contact Us
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-surface-container-low border border-outline-variant/60">
+              <span class="text-caption text-on-surface-variant font-semibold px-2">Role View:</span>
+              <button type="button" data-role="super_admin" class="br-role-btn px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary transition-colors">Super Admin</button>
+              <button type="button" data-role="admin" class="br-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors">Admin</button>
+              <button type="button" data-role="staff" class="br-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors">Staff</button>
+            </div>
+            <button id="btn-refresh-branches" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 bg-surface-container-lowest border border-outline-variant/70 text-on-surface-variant hover:text-on-surface rounded-lg text-label-sm transition-colors">
+              <span class="material-symbols-outlined text-base">refresh</span>
+              Refresh
+            </button>
+            <button id="btn-add-branch" type="button" class="inline-flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold shadow-sm transition-colors">
+              <span class="material-symbols-outlined text-base">add_location_alt</span>
+              Add New Branch
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. Summary Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between">
+            <div class="space-y-1">
+              <span class="text-label-sm text-on-surface-variant">Total Branches</span>
+              <p id="stat-total-branches" class="text-headline-lg font-bold text-on-surface tabular-nums">5</p>
+              <span class="text-caption text-primary font-medium">Central branch directory</span>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl">store</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between">
+            <div class="space-y-1">
+              <span class="text-label-sm text-on-surface-variant">Active Branches</span>
+              <p id="stat-active-branches" class="text-headline-lg font-bold text-secondary tabular-nums">4</p>
+              <span class="text-caption text-secondary font-medium">Displayed on Contact Us page</span>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-secondary-fixed/50 text-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl">check_circle</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between">
+            <div class="space-y-1">
+              <span class="text-label-sm text-on-surface-variant">Inactive Branches</span>
+              <p id="stat-inactive-branches" class="text-headline-lg font-bold text-error tabular-nums">1</p>
+              <span class="text-caption text-on-surface-variant">Hidden from public website</span>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-error-container text-on-error-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl">visibility_off</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Loading State -->
+        <div id="branch-loading" class="hidden bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-space-lg text-center space-y-2">
+          <div class="w-7 h-7 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <p class="text-body-sm text-on-surface-variant font-medium">Loading branch records...</p>
+        </div>
+
+        <!-- 2. Branch Listing Table -->
+        <section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden">
+          <div class="p-space-md border-b border-surface-container flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1">
+              <div class="relative flex-1 min-w-[220px] max-w-sm">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+                <input id="branch-search" type="text" placeholder="Search by branch name, city, or ID..." class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg border border-outline-variant/50 focus:outline-none focus:ring-2 focus:ring-primary/20">
+              </div>
+              <select id="branch-status-filter" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-3 rounded-lg border border-outline-variant/50">
+                <option value="ALL">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+            <span id="role-permission-note" class="text-caption text-on-surface-variant font-medium">Super Admin: Full create, edit &amp; visibility control</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-label-sm border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low text-on-surface-variant text-label-sm uppercase tracking-wider">
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">Branch ID</th>
+                  <th class="py-2.5 px-1.5 font-semibold">Branch Name</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">Image</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">Branch Phone</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">City</th>
+                  <th class="py-2.5 px-1.5 font-semibold">Address</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">Working Hours</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap text-center">Status</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="branch-table-body" class="divide-y divide-surface-container"></tbody>
+            </table>
+          </div>
+
+          <div id="branch-empty-state" class="hidden p-space-xl text-center space-y-2">
+            <span class="material-symbols-outlined text-3xl text-outline">location_off</span>
+            <p class="text-label-md font-semibold text-on-surface">No branches match your search criteria</p>
+            <p class="text-body-sm text-on-surface-variant">Clear your search or select All Statuses to view all branches.</p>
+          </div>
+
+          <div class="p-space-md border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p id="branch-pagination-info" class="text-caption text-on-surface-variant tabular-nums">Showing 1–5 of 5 branches</p>
+            <div class="flex items-center gap-1.5">
+              <button type="button" class="px-2.5 py-1 rounded bg-surface-container text-on-surface text-caption font-semibold cursor-not-allowed" disabled>Previous</button>
+              <button type="button" class="px-2.5 py-1 rounded bg-primary-container text-on-primary text-caption font-bold">1</button>
+              <button type="button" class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high text-caption font-semibold">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Public Website Contact Us Sync Preview -->
+        <section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm p-space-md space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-title-md font-bold text-on-surface">Contact Us Page — Live Active Branch Preview</h2>
+              <p class="text-caption text-on-surface-variant">Only Active branches appear on the public Contact Us page. Optional WhatsApp or Email fields are hidden when unconfigured.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant text-caption font-semibold self-start">Single Central Source</span>
+          </div>
+          <div id="public-branch-preview" class="grid grid-cols-1 md:grid-cols-2 gap-space-md"></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: ADD / EDIT BRANCH -->
+  <div id="modal-branch-form" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-branch-form&#39;)">
+    <div class="w-full max-w-3xl bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 flex flex-col max-h-[921px] overflow-hidden" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-6 py-4 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">store</span>
+          </div>
+          <div>
+            <h3 id="modal-branch-title" class="text-title-md font-bold text-on-surface">Add New Branch</h3>
+            <p class="text-caption text-on-surface-variant">Active branches synchronize directly with the public Contact Us page</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-branch-form&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-6">
+        <input type="hidden" id="edit-branch-id" value>
+
+        <!-- Basic Information -->
+        <div class="space-y-3">
+          <h4 class="text-label-sm font-bold text-primary uppercase tracking-wider">Basic Information</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Branch Name</label>
+              <input id="f-br-name" type="text" placeholder="e.g. Mumbai Central Hub" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Branch Code</label>
+              <input id="f-br-code" type="text" placeholder="e.g. MUM-01" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 font-mono text-body-sm text-on-surface">
+            </div>
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Branch Description</label>
+            <textarea id="f-br-desc" rows="2" placeholder="Citizen facilitation desk, MSME registration, and utility payments..." class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface"></textarea>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/60 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex items-center justify-center gap-2 p-2.5 rounded-lg bg-surface-container-lowest border-2 border-dashed border-outline-variant hover:border-primary cursor-pointer text-caption font-semibold text-primary">
+              <span class="material-symbols-outlined text-lg">cloud_upload</span>
+              Upload Branch Image
+              <input type="file" accept="image/*" class="hidden">
+            </label>
+            <input id="f-br-img" type="url" placeholder="Or paste Branch Image URL..." class="w-full px-3 py-2 bg-surface-container-lowest rounded-lg border border-outline-variant/60 text-caption text-on-surface">
+          </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="space-y-3">
+          <h4 class="text-label-sm font-bold text-primary uppercase tracking-wider">Contact Information</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Contact Number</label>
+              <input id="f-br-phone" type="tel" placeholder="+91 22 4000 1001" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">WhatsApp Number (Optional)</label>
+              <input id="f-br-whatsapp" type="tel" placeholder="+91 98200 10001" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Branch Email (Optional)</label>
+              <input id="f-br-email" type="email" placeholder="mumbai@upayservices.com" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+          </div>
+        </div>
+
+        <!-- Address Information -->
+        <div class="space-y-3">
+          <h4 class="text-label-sm font-bold text-primary uppercase tracking-wider">Address Information</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Address</label>
+              <input id="f-br-address" type="text" placeholder="Suite 402, Trade Tower, Dr. Annie Besant Road" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Locality</label>
+              <input id="f-br-locality" type="text" placeholder="Worli" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">City</label>
+              <input id="f-br-city" type="text" placeholder="Mumbai" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">State</label>
+              <input id="f-br-state" type="text" placeholder="Maharashtra" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">PIN Code</label>
+              <input id="f-br-pin" type="text" placeholder="400018" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 font-mono text-body-sm text-on-surface">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Google Maps URL</label>
+              <input id="f-br-maps" type="url" placeholder="https://maps.google.com/?q=..." class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+          </div>
+        </div>
+
+        <!-- Working Hours -->
+        <div class="space-y-3">
+          <h4 class="text-label-sm font-bold text-primary uppercase tracking-wider">Working Hours</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Opening Time</label>
+              <input id="f-br-open" type="time" value="09:30" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Closing Time</label>
+              <input id="f-br-close" type="time" value="18:30" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Weekly Off</label>
+              <select id="f-br-off" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+                <option value="Sunday">Sunday</option>
+                <option value="Saturday &amp; Sunday">Saturday &amp; Sunday</option>
+                <option value="2nd &amp; 4th Saturday, Sunday">2nd &amp; 4th Saturday, Sunday</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Additional Holiday Information (Optional)</label>
+            <input id="f-br-holiday" type="text" placeholder="Closed on Gazette Public Holidays" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+          </div>
+        </div>
+
+        <!-- Branch Visibility -->
+        <div class="space-y-3">
+          <h4 class="text-label-sm font-bold text-primary uppercase tracking-wider">Branch Visibility</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Active / Inactive Status</label>
+              <select id="f-br-status" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+                <option value="Active">Active (Visible on Contact Us)</option>
+                <option value="Inactive">Inactive (Hidden)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Display Order</label>
+              <input id="f-br-order" type="number" min="1" value="1" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-surface-container-low border-t border-surface-container flex items-center justify-end gap-3">
+        <button type="button" onclick="closeModal(&#39;modal-branch-form&#39;)" class="px-4 py-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded-lg text-label-md font-semibold">Cancel</button>
+        <button type="button" onclick="saveBranchForm()" class="px-5 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold shadow-sm">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: BRANCH DETAILS POPUP -->
+  <div id="modal-branch-details" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-branch-details&#39;)">
+    <div class="w-full max-w-2xl bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 flex flex-col max-h-[921px] overflow-hidden" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-6 py-4 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">location_city</span>
+          </div>
+          <div>
+            <h3 id="det-br-name" class="text-title-md font-bold text-on-surface">Branch Name</h3>
+            <p id="det-br-code" class="text-caption font-mono text-primary font-semibold">BR-101</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-branch-details&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-4 text-body-sm">
+        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/60 flex items-center gap-4">
+          <div class="w-20 h-16 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-3xl">storefront</span>
+          </div>
+          <div class="space-y-1">
+            <span id="det-br-status" class="inline-flex px-2 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-container text-caption font-semibold">Active</span>
+            <p id="det-br-desc" class="text-on-surface-variant"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Contact Number</span><strong id="det-br-phone" class="text-on-surface"></strong></div>
+          <div class="p-3 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">WhatsApp Number</span><strong id="det-br-whatsapp" class="text-on-surface"></strong></div>
+          <div class="p-3 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Branch Email</span><strong id="det-br-email" class="text-on-surface"></strong></div>
+          <div class="p-3 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Working Hours</span><strong id="det-br-hours" class="text-on-surface"></strong></div>
+          <div class="p-3 rounded-lg bg-surface-container-low sm:col-span-2"><span class="block text-caption text-on-surface-variant">Full Address</span><strong id="det-br-address" class="text-on-surface"></strong></div>
+          <div class="p-3 rounded-lg bg-surface-container-low sm:col-span-2 flex items-center justify-between">
+            <div><span class="block text-caption text-on-surface-variant">Google Maps Link</span><span id="det-br-maps" class="text-primary font-semibold"></span></div>
+            <span class="material-symbols-outlined text-primary">map</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-surface-container-low border-t border-surface-container flex justify-end">
+        <button type="button" onclick="closeModal(&#39;modal-branch-details&#39;)" class="px-4 py-2 bg-primary-container text-on-primary rounded-lg text-label-md font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CONFIRMATION DIALOG -->
+  <div id="modal-confirm" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-confirm&#39;)">
+    <div class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 p-6 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-tertiary-fixed text-tertiary-container flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-xl">warning</span>
+        </div>
+        <div class="space-y-1">
+          <h3 id="confirm-title" class="text-title-md font-bold text-on-surface">Confirm Branch Action</h3>
+          <p id="confirm-message" class="text-body-sm text-on-surface-variant"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeModal(&#39;modal-confirm&#39;)" class="px-4 py-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded-lg text-label-md font-semibold">Cancel</button>
+        <button id="confirm-proceed-btn" type="button" class="px-4 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg bg-inverse-surface text-inverse-on-surface text-label-md">
+    <span id="toast-icon" class="material-symbols-outlined text-lg text-secondary-fixed">check_circle</span>
+    <span id="toast-text">Action completed</span>
+  </div>
+
+  <script>
+    let branches = [
+      { id: 'BR-101', code: 'MUM-01', name: 'Mumbai Central Hub', desc: 'Regional citizen services & MSME compliance desk.', phone: '+91 22 4000 1001', whatsapp: '+91 98200 10001', email: 'mumbai@upayservices.com', address: 'Suite 402, Trade Tower, Dr. A.B. Road', locality: 'Worli', city: 'Mumbai', state: 'Maharashtra', pin: '400018', maps: 'https://maps.google.com/?q=Worli+Mumbai', open: '09:30', close: '18:30', off: 'Sunday', holiday: 'Closed on Gazette Public Holidays', status: 'Active', order: 1 },
+      { id: 'BR-102', code: 'DEL-01', name: 'New Delhi Connaught Desk', desc: 'Statutory attestation and pensioner biometric verification center.', phone: '+91 11 4100 2200', whatsapp: '+91 98110 22000', email: 'delhi@upayservices.com', address: 'Block B, 2nd Floor, Tolstoy Marg', locality: 'Connaught Place', city: 'New Delhi', state: 'Delhi', pin: '110001', maps: 'https://maps.google.com/?q=Connaught+Place+New+Delhi', open: '09:30', close: '18:00', off: 'Sunday', holiday: '', status: 'Active', order: 2 },
+      { id: 'BR-103', code: 'BLR-01', name: 'Bengaluru Indiranagar Center', desc: 'Enterprise onboarding & BBPS merchant facilitation.', phone: '+91 80 4200 3300', whatsapp: '', email: 'bengaluru@upayservices.com', address: 'No. 48, 100 Feet Road', locality: 'Indiranagar', city: 'Bengaluru', state: 'Karnataka', pin: '560038', maps: 'https://maps.google.com/?q=Indiranagar+Bengaluru', open: '10:00', close: '18:30', off: 'Saturday & Sunday', holiday: '', status: 'Active', order: 3 },
+      { id: 'BR-104', code: 'PUN-01', name: 'Pune West Facilitation Hub', desc: 'PAN, Income & Domicile e-governance desk.', phone: '+91 20 4300 4400', whatsapp: '+91 98220 44000', email: '', address: 'Office 14, Shivaji Nagar Plaza', locality: 'Shivaji Nagar', city: 'Pune', state: 'Maharashtra', pin: '411005', maps: 'https://maps.google.com/?q=Shivaji+Nagar+Pune', open: '09:30', close: '18:00', off: 'Sunday', holiday: '', status: 'Active', order: 4 },
+      { id: 'BR-105', code: 'AMD-01', name: 'Ahmedabad Satellite Branch', desc: 'Regional support hub currently under relocation.', phone: '+91 79 4400 5500', whatsapp: '', email: '', address: 'Plot 19, SG Highway', locality: 'Satellite', city: 'Ahmedabad', state: 'Gujarat', pin: '380015', maps: 'https://maps.google.com/?q=Satellite+Ahmedabad', open: '10:00', close: '18:00', off: 'Sunday', holiday: '', status: 'Inactive', order: 5 }
+    ];
+
+    let brRole = 'super_admin';
+    let pendingConfirm = null;
+
+    // Sidebar Mobile Toggle
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('btn-open-sidebar').addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    });
+    const closeSidebar = () => {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    };
+    document.getElementById('btn-close-sidebar').addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+
+    // Role Switcher
+    function setBranchRole(role) {
+      brRole = role;
+      document.querySelectorAll('.br-role-btn').forEach(btn => {
+        const active = btn.dataset.role === role;
+        btn.classList.toggle('bg-primary-container', active);
+        btn.classList.toggle('text-on-primary', active);
+        btn.classList.toggle('text-on-surface-variant', !active);
+      });
+      document.getElementById('header-role-label').innerText = role === 'super_admin' ? 'Super Admin' : (role === 'admin' ? 'Admin' : 'Staff');
+      document.getElementById('header-role-badge').innerText = role === 'super_admin' ? 'Root' : (role === 'admin' ? 'Approval Req' : 'Read Only');
+      document.getElementById('btn-add-branch').classList.toggle('hidden', role === 'staff');
+      document.getElementById('role-permission-note').innerText = role === 'super_admin'
+        ? 'Super Admin: Full create, edit & visibility control'
+        : (role === 'admin'
+          ? 'Admin: Deactivating or hiding a branch routes to Super Admin approval'
+          : 'Staff: View-only access to assigned branch details');
+      renderBranches();
+    }
+    document.querySelectorAll('.br-role-btn').forEach(btn => {
+      btn.addEventListener('click', () => setBranchRole(btn.dataset.role));
+    });
+
+    function updateCards() {
+      const total = branches.length;
+      const active = branches.filter(b => b.status === 'Active').length;
+      document.getElementById('stat-total-branches').innerText = total;
+      document.getElementById('stat-active-branches').innerText = active;
+      document.getElementById('stat-inactive-branches').innerText = total - active;
+    }
+
+    function renderBranches() {
+      const q = document.getElementById('branch-search').value.toLowerCase();
+      const st = document.getElementById('branch-status-filter').value;
+      const filtered = branches.filter(b =>
+        (b.id.toLowerCase().includes(q) || b.name.toLowerCase().includes(q) || b.city.toLowerCase().includes(q)) &&
+        (st === 'ALL' || b.status === st)
+      );
+
+      const tbody = document.getElementById('branch-table-body');
+      const empty = document.getElementById('branch-empty-state');
+      if (!filtered.length) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        tbody.innerHTML = filtered.map(b => {
+          const stBadge = b.status === 'Active'
+            ? '<span class="px-2 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-container text-caption font-semibold">Active</span>'
+            : '<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-caption font-semibold">Inactive</span>';
+          return `
+            <tr class="hover:bg-surface-container-low/60 transition-colors">
+              <td class="py-2.5 px-1.5 font-mono text-caption font-bold text-primary whitespace-nowrap">${b.id}</td>
+              <td class="py-2.5 px-1.5 font-semibold text-on-surface">${b.name}</td>
+              <td class="py-2.5 px-1.5 whitespace-nowrap"><div class="w-8 h-7 rounded bg-primary-fixed/60 text-primary flex items-center justify-center"><span class="material-symbols-outlined text-base">storefront</span></div></td>
+              <td class="py-2.5 px-1.5 tabular-nums text-on-surface-variant whitespace-nowrap">${b.phone}</td>
+              <td class="py-2.5 px-1.5 text-on-surface whitespace-nowrap">${b.city}</td>
+              <td class="py-2.5 px-1.5 text-on-surface-variant">${b.address}, ${b.locality}</td>
+              <td class="py-2.5 px-1.5 tabular-nums text-on-surface-variant whitespace-nowrap">${b.open} – ${b.close}</td>
+              <td class="py-2.5 px-1.5 text-center whitespace-nowrap">${stBadge}</td>
+              <td class="py-2.5 px-1.5 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-0.5">
+                  <button type="button" onclick="openBranchDetails('${b.id}')" class="p-1 rounded hover:bg-surface-container text-primary" title="View Details"><span class="material-symbols-outlined text-base">visibility</span></button>
+                  ${brRole !== 'staff' ? `
+                    <button type="button" onclick="openEditBranch('${b.id}')" class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary" title="Edit"><span class="material-symbols-outlined text-base">edit</span></button>
+                    <button type="button" onclick="toggleBranchStatus('${b.id}')" class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary" title="${b.status === 'Active' ? 'Deactivate' : 'Activate'}"><span class="material-symbols-outlined text-base">${b.status === 'Active' ? 'visibility_off' : 'check_circle'}</span></button>
+                  ` : ''}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+      document.getElementById('branch-pagination-info').innerText = `Showing ${filtered.length} of ${branches.length} branches`;
+      renderPublicPreview();
+      updateCards();
+    }
+
+    function renderPublicPreview() {
+      const container = document.getElementById('public-branch-preview');
+      const activeBranches = branches.filter(b => b.status === 'Active').sort((a, b) => a.order - b.order);
+      container.innerHTML = activeBranches.map(b => `
+        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/50 space-y-2 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-label-md font-bold text-on-surface">${b.name}</h3>
+            <span class="text-caption font-mono text-primary font-semibold shrink-0">#${b.order}</span>
+          </div>
+          <p class="text-caption text-on-surface-variant">${b.address}, ${b.locality}, ${b.city} ${b.pin}</p>
+          <div class="space-y-1 text-caption text-on-surface">
+            <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm text-primary">call</span><span>${b.phone}</span></div>
+            ${b.whatsapp ? `<div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm text-secondary">chat</span><span>WhatsApp: ${b.whatsapp}</span></div>` : ''}
+            ${b.email ? `<div class="flex items-center gap-1.5 min-w-0"><span class="material-symbols-outlined text-sm text-primary shrink-0">mail</span><span class="min-w-0 truncate">${b.email}</span></div>` : ''}
+            <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm text-on-surface-variant">schedule</span><span>${b.open} – ${b.close} (${b.off} off)</span></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('btn-add-branch').addEventListener('click', () => {
+      document.getElementById('edit-branch-id').value = '';
+      document.getElementById('modal-branch-title').innerText = 'Add New Branch';
+      ['f-br-name','f-br-code','f-br-desc','f-br-img','f-br-phone','f-br-whatsapp','f-br-email','f-br-address','f-br-locality','f-br-city','f-br-state','f-br-pin','f-br-maps','f-br-holiday'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('f-br-status').value = 'Active';
+      document.getElementById('f-br-order').value = branches.length + 1;
+      openModal('modal-branch-form');
+    });
+
+    function openEditBranch(id) {
+      const b = branches.find(x => x.id === id);
+      if (!b) return;
+      document.getElementById('edit-branch-id').value = b.id;
+      document.getElementById('modal-branch-title').innerText = 'Edit Branch';
+      document.getElementById('f-br-name').value = b.name;
+      document.getElementById('f-br-code').value = b.code;
+      document.getElementById('f-br-desc').value = b.desc;
+      document.getElementById('f-br-phone').value = b.phone;
+      document.getElementById('f-br-whatsapp').value = b.whatsapp;
+      document.getElementById('f-br-email').value = b.email;
+      document.getElementById('f-br-address').value = b.address;
+      document.getElementById('f-br-locality').value = b.locality;
+      document.getElementById('f-br-city').value = b.city;
+      document.getElementById('f-br-state').value = b.state;
+      document.getElementById('f-br-pin').value = b.pin;
+      document.getElementById('f-br-maps').value = b.maps;
+      document.getElementById('f-br-open').value = b.open;
+      document.getElementById('f-br-close').value = b.close;
+      document.getElementById('f-br-off').value = b.off;
+      document.getElementById('f-br-holiday').value = b.holiday;
+      document.getElementById('f-br-status').value = b.status;
+      document.getElementById('f-br-order').value = b.order;
+      openModal('modal-branch-form');
+    }
+
+    function saveBranchForm() {
+      const name = document.getElementById('f-br-name').value.trim();
+      const city = document.getElementById('f-br-city').value.trim();
+      if (!name || !city) return showToast('Branch Name and City are required.', 'error');
+
+      const editId = document.getElementById('edit-branch-id').value;
+      const payload = {
+        name,
+        code: document.getElementById('f-br-code').value.trim() || 'BR-NEW',
+        desc: document.getElementById('f-br-desc').value.trim() || 'UPAY SERVICES facilitation center.',
+        phone: document.getElementById('f-br-phone').value.trim() || '+91 22 4000 0000',
+        whatsapp: document.getElementById('f-br-whatsapp').value.trim(),
+        email: document.getElementById('f-br-email').value.trim(),
+        address: document.getElementById('f-br-address').value.trim() || 'Main Commercial Complex',
+        locality: document.getElementById('f-br-locality').value.trim() || 'Central',
+        city,
+        state: document.getElementById('f-br-state').value.trim() || 'India',
+        pin: document.getElementById('f-br-pin').value.trim() || '400001',
+        maps: document.getElementById('f-br-maps').value.trim() || 'https://maps.google.com',
+        open: document.getElementById('f-br-open').value || '09:30',
+        close: document.getElementById('f-br-close').value || '18:30',
+        off: document.getElementById('f-br-off').value,
+        holiday: document.getElementById('f-br-holiday').value.trim(),
+        status: document.getElementById('f-br-status').value,
+        order: Number(document.getElementById('f-br-order').value) || 1
+      };
+
+      if (editId) {
+        const idx = branches.findIndex(x => x.id === editId);
+        if (idx >= 0) branches[idx] = { ...branches[idx], ...payload };
+        showToast(`Updated ${name} and synced Contact Us preview.`, 'success');
+      } else {
+        branches.push({ id: 'BR-' + (101 + branches.length), ...payload });
+        showToast(`Added ${name} to central branch directory.`, 'success');
+      }
+      closeModal('modal-branch-form');
+      renderBranches();
+    }
+
+    function openBranchDetails(id) {
+      const b = branches.find(x => x.id === id);
+      if (!b) return;
+      document.getElementById('det-br-name').innerText = b.name;
+      document.getElementById('det-br-code').innerText = `${b.id} • ${b.code}`;
+      document.getElementById('det-br-status').innerText = b.status;
+      document.getElementById('det-br-desc').innerText = b.desc;
+      document.getElementById('det-br-phone').innerText = b.phone;
+      document.getElementById('det-br-whatsapp').innerText = b.whatsapp || 'Not configured (hidden publicly)';
+      document.getElementById('det-br-email').innerText = b.email || 'Not configured (hidden publicly)';
+      document.getElementById('det-br-hours').innerText = `${b.open} – ${b.close} (${b.off} off)`;
+      document.getElementById('det-br-address').innerText = `${b.address}, ${b.locality}, ${b.city}, ${b.state} - ${b.pin}`;
+      document.getElementById('det-br-maps').innerText = b.maps;
+      openModal('modal-branch-details');
+    }
+
+    function toggleBranchStatus(id) {
+      const b = branches.find(x => x.id === id);
+      if (!b) return;
+      if (b.status === 'Active' && brRole === 'admin') {
+        showToast(`Deactivating ${b.name} requires Super Admin approval.`, 'error');
+        return;
+      }
+      const next = b.status === 'Active' ? 'Inactive' : 'Active';
+      const verb = next === 'Active' ? 'Activate' : 'Deactivate';
+      document.getElementById('confirm-title').innerText = `${verb} Branch`;
+      document.getElementById('confirm-message').innerText = next === 'Inactive'
+        ? `Deactivating ${b.name} will immediately hide it from the public Contact Us page. Continue?`
+        : `Activate ${b.name} so it appears on the public Contact Us page?`;
+      pendingConfirm = () => {
+        b.status = next;
+        renderBranches();
+        showToast(`${b.name} is now ${next}.`, 'success');
+      };
+      openModal('modal-confirm');
+    }
+
+    document.getElementById('confirm-proceed-btn').addEventListener('click', () => {
+      closeModal('modal-confirm');
+      if (pendingConfirm) pendingConfirm();
+      pendingConfirm = null;
+    });
+
+    document.getElementById('btn-refresh-branches').addEventListener('click', () => {
+      const l = document.getElementById('branch-loading');
+      l.classList.remove('hidden');
+      setTimeout(() => {
+        l.classList.add('hidden');
+        showToast('Branch directory synchronized.', 'success');
+      }, 500);
+    });
+
+    let toastTimer;
+    function showToast(msg, type = 'success') {
+      const b = document.getElementById('toast-banner');
+      const ic = document.getElementById('toast-icon');
+      document.getElementById('toast-text').innerText = msg;
+      ic.innerText = type === 'error' ? 'error' : 'check_circle';
+      ic.className = type === 'error' ? 'material-symbols-outlined text-lg text-error-container' : 'material-symbols-outlined text-lg text-secondary-fixed';
+      b.classList.remove('hidden');
+      b.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { b.classList.add('hidden'); b.classList.remove('flex'); }, 3000);
+    }
+
+    document.getElementById('branch-search').addEventListener('input', renderBranches);
+    document.getElementById('branch-status-filter').addEventListener('change', renderBranches);
+
+    renderBranches();
+  </script>
+
+
+</body></html>

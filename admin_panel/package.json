@@ -1,0 +1,10 @@
+{
+  "name": "upay-services-admin-panel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:config": "python3 scripts/build_config.py --mode local",
+    "build:config:local": "python3 scripts/build_config.py --mode local",
+    "build:config:prod": "python3 scripts/build_config.py --mode production"
+  }
+}

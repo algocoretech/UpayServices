@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ error.code|default:404 }} {{ error.title|default:"Error" }} — UPAY Tools</title>
+  {% include "portal/_brand_favicon.html" %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      max-width: 460px;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.1);
+    }
+    .code {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: #eff6ff;
+      color: #014b96;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; color: #00356d; }
+    p { margin: 0 0 22px; font-size: 14px; color: #475569; line-height: 1.6; }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: #014b96;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <section class="card">
+    <div style="display:flex;justify-content:center;margin-bottom:14px;">
+      <img src="{% url 'portal:logo' %}" alt="UPAY SERVICES" style="height:40px;width:auto;display:block;object-fit:contain;">
+    </div>
+    <div class="code">HTTP {{ error.code|default:404 }}</div>
+    <h1>{{ error.title|default:"Page Not Found" }}</h1>
+    <p>{{ error.description|default:"The requested Tools page could not be loaded." }}</p>
+    <a class="btn" href="{% url 'portal:dashboard' %}">Return to Tools Dashboard</a>
+  </section>
+</body>
+</html>

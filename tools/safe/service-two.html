@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Illiterate Affidavit Generator</title>
+
+```
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+
+<style>
+    body {
+        font-family: Arial;
+        background:#f0f0f0;
+    }
+
+    .container {
+        width: 800px;
+        margin: auto;
+        background: #fff;
+        padding: 20px;
+    }
+
+    input, textarea, select {
+        width: 100%;
+        margin-bottom: 10px;
+        padding: 6px;
+    }
+
+    button {
+        padding: 10px;
+        background: black;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    .affidavit {
+        padding: 40px 50px;
+        font-family: "Times New Roman";
+        font-size: 14px; /* ✅ same */
+        line-height: 1.2;
+        background: white;
+    }
+
+    .top-space {
+        height: 10.5cm; /* ✅ SAME SPACE */
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 8px 0;
+    }
+
+    table, th, td {
+        border: 1px solid black;
+        padding: 5px;
+    }
+
+    p {
+        margin: 5px 0;
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Illiterate Affidavit Generator</h2>
+
+Name: <input type="text" id="name">
+
+Father Name: <input type="text" id="father">
+
+Mother Name: <input type="text" id="mother">
+
+Date of Birth: <input type="date" id="dob">
+
+Address:
+
+<textarea id="address"></textarea>
+
+Gender: <select id="gender" onchange="updateRelation()"> <option value="Male">Male</option> <option value="Female">Female</option> </select>
+
+<div id="relationBox">
+    Relation (Female Only):
+    <select id="relation">
+        <option value="D/o">D/o</option>
+        <option value="W/o">W/o</option>
+    </select>
+</div>
+
+<br>
+
+<button onclick="generate()">Generate</button> <button onclick="downloadPDF()">Download PDF</button>
+
+<div id="output" class="affidavit"></div>
+
+</div>
+
+<script>
+
+function updateRelation() {
+    let gender = document.getElementById("gender").value;
+    let box = document.getElementById("relationBox");
+
+    box.style.display = (gender === "Male") ? "none" : "block";
+}
+
+window.onload = function() {
+    updateRelation();
+}
+
+function formatDate(dob){
+    if(!dob) return "";
+    let parts = dob.split("-");
+    return parts[2] + "/" + parts[1] + "/" + parts[0];
+}
+
+function generate() {
+
+    let name = document.getElementById("name").value;
+    let father = document.getElementById("father").value;
+    let mother = document.getElementById("mother").value;
+    let dob = formatDate(document.getElementById("dob").value);
+    let address = document.getElementById("address").value;
+
+    let gender = document.getElementById("gender").value;
+    let relation = document.getElementById("relation").value;
+
+    let relationText = (gender === "Male") ? "S/o" : relation;
+
+    let html = `
+    <div class="top-space"></div>
+
+    <h2 style="text-align:center;">AFFIDAVIT</h2>
+
+    <p>
+    I, ${name} ${relationText} Sh. ${father}, R/o ${address}, do hereby solemnly affirm and declare as under:
+    </p>
+
+    <p>1. That I am an illiterate person.</p>
+
+    <p><b>2. That my details are as follows:</b></p>
+
+    <table>
+        <tr>
+            <th>Particulars</th>
+            <th>Details</th>
+        </tr>
+        <tr>
+            <td>Father Name</td>
+            <td>${father}</td>
+        </tr>
+        <tr>
+            <td>Mother Name</td>
+            <td>${mother}</td>
+        </tr>
+        <tr>
+            <td>Date of Birth</td>
+            <td>${dob}</td>
+        </tr>
+    </table>
+
+    <p>3. That I am applying for issuance of Marriage Certificate.</p>
+
+    <p>4. That I do not possess any Birth Certificate, and I am not 10th pass, therefore I do not have any marksheet. I also do not have a Passport.</p>
+
+    <br>
+
+    <p><b>VERIFICATION:</b></p>
+
+    <p>
+    Verified that the above contents are true and correct to the best of my knowledge and belief and nothing material has been concealed.
+    </p>
+
+    <br><br>
+
+    <p><b>Place:</b> Gurugram</p>
+    <p><b>Date:</b> ___/___/20__</p>
+
+    <br><br> <!-- ✅ FIX -->
+
+    <p style="text-align:right;"><b>DEPONENT</b></p>
+    `;
+
+    document.getElementById("output").innerHTML = html;
+}
+
+function downloadPDF() {
+    let element = document.getElementById("output");
+
+    let opt = {
+        margin: 0,
+        filename: 'illiterate_affidavit.pdf',
+        image: { type: 'jpeg', quality: 1 },
+        html2canvas: { scale: 2, scrollY: 0 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+
+    html2pdf().set(opt).from(element).save();
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1113 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container":"#eaedff","secondary-fixed":"#89fb8c","on-primary-fixed":"#001b3e","tertiary-container":"#843300","surface-container-lowest":"#ffffff","on-secondary":"#ffffff","primary-fixed":"#d6e3ff","on-secondary-container":"#007523","outline-variant":"#c2c6d3","inverse-surface":"#283044","on-tertiary-fixed":"#351000","inverse-on-surface":"#eef0ff","inverse-primary":"#a9c7ff","on-surface":"#131b2e","surface-container-highest":"#dae2fd","error-container":"#ffdad6","tertiary-fixed-dim":"#ffb694","on-error":"#ffffff","primary-fixed-dim":"#a9c7ff","tertiary":"#5f2300","on-tertiary-fixed-variant":"#7b2f00","outline":"#737782","surface-variant":"#dae2fd","surface-container-high":"#e2e7ff","secondary-container":"#89fb8c","primary":"#00356d","surface-tint":"#255eaa","background":"#faf8ff","on-tertiary-container":"#ffa87f","secondary":"#006e20","error":"#ba1a1a","secondary-fixed-dim":"#6dde73","on-secondary-fixed":"#002105","surface":"#faf8ff","primary-container":"#014b96","on-background":"#131b2e","on-tertiary":"#ffffff","on-surface-variant":"#424751","surface-container-low":"#f2f3ff","tertiary-fixed":"#ffdbcc","surface-dim":"#d2d9f4","on-primary-container":"#99beff","on-error-container":"#93000a","surface-bright":"#faf8ff","on-primary-fixed-variant":"#00468c","on-secondary-fixed-variant":"#005316","on-primary":"#ffffff"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{margin:"2rem","space-2xl":"3rem","margin-mobile":"1rem","space-xxs":"0.125rem","space-sm":"0.5rem","space-lg":"1.5rem","space-xl":"2rem",gutter:"1.5rem","space-xs":"0.25rem","gutter-mobile":"1rem","space-md":"1rem"},fontFamily:{"display-lg":["Inter"],"body-lg":["Inter"],"label-sm":["Inter"],"headline-lg-mobile":["Inter"],"body-sm":["Inter"],"headline-lg":["Inter"],"display-md":["Inter"],"caption":["Inter"],"headline-sm":["Inter"],"label-md":["Inter"],"body-md":["Inter"],"headline-md":["Inter"],"title-md":["Inter"]},fontSize:{"display-lg":["3.5rem",{lineHeight:"4.25rem",letterSpacing:"-0.025em",fontWeight:"700"}],"body-lg":["1.125rem",{lineHeight:"1.75rem",letterSpacing:"0em",fontWeight:"400"}],"label-sm":["0.75rem",{lineHeight:"1rem",letterSpacing:"0.02em",fontWeight:"600"}],"headline-lg-mobile":["1.5rem",{lineHeight:"2rem",letterSpacing:"-0.01em",fontWeight:"600"}],"body-sm":["0.75rem",{lineHeight:"1.125rem",letterSpacing:"0.01em",fontWeight:"400"}],"headline-lg":["2rem",{lineHeight:"2.5rem",letterSpacing:"-0.015em",fontWeight:"600"}],"display-md":["2.5rem",{lineHeight:"3rem",letterSpacing:"-0.02em",fontWeight:"700"}],"caption":["0.6875rem",{lineHeight:"0.875rem",letterSpacing:"0.03em",fontWeight:"500"}],"headline-sm":["1.25rem",{lineHeight:"1.75rem",letterSpacing:"0em",fontWeight:"600"}],"label-md":["0.875rem",{lineHeight:"1.25rem",letterSpacing:"0.01em",fontWeight:"500"}],"body-md":["0.875rem",{lineHeight:"1.375rem",letterSpacing:"0em",fontWeight:"400"}],"headline-md":["1.5rem",{lineHeight:"2rem",letterSpacing:"-0.01em",fontWeight:"600"}],"title-md":["1rem",{lineHeight:"1.5rem",letterSpacing:"0em",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-[1024px] w-72 bg-primary text-on-primary z-50 flex flex-col shadow-[0_1px_8px_rgba(0,0,0,0.08)]" data-stitch-vh="h-[1024px]===h-screen">
+  <div class="h-16 flex items-center justify-between px-6 bg-primary-container/40">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary font-bold shadow-sm flex-shrink-0">
+        <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-title-md font-bold tracking-tight text-on-primary leading-tight">UPAY SERVICES</span>
+        <span class="text-caption text-primary-fixed-dim uppercase tracking-wider font-semibold">Enterprise Portal</span>
+      </div>
+    </div>
+  </div>
+  <div class="flex-1 overflow-y-auto px-space-sm py-space-md">
+    <nav class="space-y-space-xs">
+      <div class="px-3 pb-1 pt-2 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Main</div>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="dashboard" href="#">
+        <span class="material-symbols-outlined text-xl">dashboard</span>
+        <span class="flex-1">Dashboard</span>
+      </a>
+      <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Platform Operations</div>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="website-management" href="#">
+        <span class="material-symbols-outlined text-xl">web</span>
+        <span class="flex-1">Website Management</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="hero-faq-management" href="#">
+        <span class="material-symbols-outlined text-xl">view_carousel</span>
+        <span class="flex-1">Hero &amp; FAQ Management</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="announcement-management" href="#">
+        <span class="material-symbols-outlined text-xl">campaign</span>
+        <span class="flex-1">Announcement Management</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="offers-management" href="#">
+        <span class="material-symbols-outlined text-xl">local_offer</span>
+        <span class="flex-1">Offers Management</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="testimonials-management" href="#">
+        <span class="material-symbols-outlined text-xl">reviews</span>
+        <span class="flex-1">Testimonials Management</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="leadership-team-management" href="#">
+        <span class="material-symbols-outlined text-xl">diversity_3</span>
+        <span class="flex-1">Leadership &amp; Team</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="gallery-management" href="#">
+        <span class="material-symbols-outlined text-xl">photo_library</span>
+        <span class="flex-1">Gallery Management</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="branch-management" href="#">
+        <span class="material-symbols-outlined text-xl">store</span>
+        <span class="flex-1">Branch Management</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="employee-management" href="#">
+        <span class="material-symbols-outlined text-xl">badge</span>
+        <span class="flex-1">Employee Management</span>
+      </a>
+      <a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary font-semibold shadow-sm rounded-lg text-label-md" data-path="intern-management" href="#">
+        <span class="material-symbols-outlined text-xl">school</span>
+        <span class="flex-1">Intern Management</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="customer-management" href="#">
+        <span class="material-symbols-outlined text-xl">group</span>
+        <span class="flex-1">Customer Management</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="certificate-management" href="#">
+        <span class="material-symbols-outlined text-xl">verified_user</span>
+        <span class="flex-1">Certificate Management</span>
+      </a>
+      <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Governance &amp; Controls</div>
+      <a class="flex items-center justify-between gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="user-and-access-roles" href="#">
+        <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+        <span class="flex-1">User &amp; Access Roles</span>
+        <span class="px-1.5 py-0.5 rounded text-caption uppercase tracking-wider font-semibold bg-tertiary-container text-on-primary">Super Admin</span>
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="administrative-control" href="#">
+        <span class="material-symbols-outlined text-xl">tune</span>
+        <span class="flex-1">Administrative Control</span>
+      </a>
+    </nav>
+  </div>
+  <div class="p-space-sm bg-primary-container/30">
+    <div class="flex items-center justify-between px-3 py-2 text-primary-fixed-dim text-caption">
+      <span>Node: PROD-IND-01</span>
+      <span class="inline-flex items-center px-1.5 py-0.5 rounded text-caption text-on-secondary font-semibold bg-secondary">ACTIVE</span>
+    </div>
+  </div>
+</aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-space-xl flex items-center justify-between"><div class="flex items-center gap-4 w-96"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span><input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 placeholder:text-outline transition-all" placeholder="Search transactions, users, certificates..." type="text"></div></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded bg-secondary-fixed/30 text-on-secondary-container font-label-sm text-label-sm"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span>Core Banking API: 99.98%</span></div><button aria-label="Notifications" class="relative p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" type="button"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 bg-tertiary-container rounded-full"></span></button><div class="h-6 w-px bg-outline-variant/60"></div><div class="flex items-center gap-3 pl-1"><div class="flex flex-col text-right hidden sm:flex"><div class="flex items-center justify-end gap-1.5"><span class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Super Admin</span><span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary font-caption text-caption uppercase tracking-wider font-semibold">Admin</span></div><span class="font-caption text-caption text-on-surface-variant leading-none">admin@upayservices.com</span></div><div class="relative group"><button class="flex items-center gap-1.5 focus:outline-none" type="button"><div class="w-8 h-8 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm font-bold flex items-center justify-center ring-2 ring-primary/20">SA</div><span class="material-symbols-outlined text-on-surface-variant text-lg group-hover:text-on-surface transition-colors">expand_more</span></button><div class="absolute right-0 mt-2 w-56 bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.08)] py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50"><div class="px-4 py-2 border-b border-surface-container-low"><div class="flex items-center justify-between mb-0.5"><p class="font-label-md text-label-md font-semibold text-on-surface">UPAY Administrator</p><span class="px-1.5 py-0.2 rounded bg-tertiary-container text-on-primary font-caption text-caption font-semibold">Super Admin</span></div><p class="font-caption text-caption text-on-surface-variant truncate">admin@upayservices.com</p></div><a class="flex items-center gap-2 px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="profile-settings" href="#"><span class="material-symbols-outlined text-base">manage_accounts</span>Profile Settings</a><a class="flex items-center gap-2 px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="user-and-access-roles" href="#"><span class="material-symbols-outlined text-base">security</span>Security Audit &amp; Roles</a><div class="h-px bg-surface-container-high my-1"></div><a class="flex items-center gap-2 px-4 py-2 font-label-md text-label-md text-error hover:bg-error-container/30" data-path="login" href="#"><span class="material-symbols-outlined text-base">logout</span>Sign Out</a></div></div></div></div></header><main class="relative pt-16 bg-surface min-h-[1024px] px-space-xl py-space-lg" data-stitch-vh="min-h-[1024px]===min-h-screen"><div class="flex flex-col w-full">
+<div class="flex flex-wrap items-center justify-between gap-y-3 pb-6">
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1.5 font-caption text-caption text-on-surface-variant font-medium">
+<span>Portal</span>
+<span class="material-symbols-outlined text-sm text-outline">chevron_right</span>
+<span>Personnel Operations</span>
+<span class="material-symbols-outlined text-sm text-outline">chevron_right</span>
+<span class="text-primary font-semibold">Intern Management</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-tertiary-container text-on-primary font-caption text-caption uppercase tracking-wider font-bold shadow-sm">
+<span class="material-symbols-outlined text-sm">lock</span>
+<span>Super Admin Access Only</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface-variant font-caption text-caption font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+        Confidential Intern Cohort Ledger
+      </span>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6">
+<div class="flex flex-col max-w-2xl">
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">Intern Management</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-relaxed">
+        Manage cohort enrollment, university affiliations, role assignments, internship duration, and mentor allocations.
+      </p>
+</div>
+<div class="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md font-semibold shadow-sm hover:bg-surface-container-high transition-colors whitespace-nowrap" id="btn-export-cohort" type="button">
+<span class="material-symbols-outlined text-lg text-secondary">file_download</span>
+<span>Export Cohort CSV</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-semibold shadow-sm hover:bg-primary transition-colors whitespace-nowrap" id="btn-add-intern-header" type="button">
+<span class="material-symbols-outlined text-lg">person_add</span>
+<span>+ Add New Intern</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 pb-6">
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Total Active Interns</span>
+<span class="font-display-md text-display-md font-bold text-primary mt-1 leading-none">16</span>
+<span class="font-caption text-caption text-secondary font-medium mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+          +4 since last month
+        </span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-primary-fixed/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">school</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Summer Cohort 2024</span>
+<span class="font-display-md text-display-md font-bold text-on-surface mt-1 leading-none">12</span>
+<span class="font-caption text-caption text-on-surface-variant font-medium mt-2 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+          8 Colleges Represented
+        </span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed/40 flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-2xl">groups</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Completing This Month</span>
+<span class="font-display-md text-display-md font-bold text-tertiary-container mt-1 leading-none">03</span>
+<span class="font-caption text-caption text-tertiary-container font-medium mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">pending_actions</span>
+          NOC &amp; certificates pending
+        </span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-2xl">event_upcoming</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Former / Alumni</span>
+<span class="font-display-md text-display-md font-bold text-on-surface mt-1 leading-none">28</span>
+<span class="font-caption text-caption text-on-surface-variant font-medium mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">verified</span>
+          9 transitioned to FTE
+        </span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-2xl">workspace_premium</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm mb-4">
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-2.5 items-center">
+<div class="xl:col-span-2 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+<input class="w-full pl-9 pr-3 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest transition-all placeholder:text-outline" id="intern-search-input" placeholder="Search by intern name, ID, college, or phone..." type="text">
+</div>
+<div class="relative">
+<select class="w-full pl-3 pr-8 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest appearance-none cursor-pointer" id="role-filter">
+<option value>All Roles</option>
+<option value="UI/UX Design Trainee">UI/UX Design Trainee</option>
+<option value="FinTech Compliance Analyst">Compliance Research Analyst</option>
+<option value="Citizen Verification Trainee">Citizen Operations Associate</option>
+<option value="Cloud Infrastructure Intern">Cloud Infrastructure Intern</option>
+<option value="API Gateway &amp; Security Trainee">API Gateway &amp; Security</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-outline text-base">expand_more</span>
+</div>
+<div class="relative">
+<select class="w-full pl-3 pr-8 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest appearance-none cursor-pointer" id="status-filter">
+<option value>All Statuses</option>
+<option value="Active">Active</option>
+<option value="Completing Soon">Completing Soon</option>
+<option value="Completed">Completed</option>
+<option value="Deactivated">Deactivated</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-outline text-base">expand_more</span>
+</div>
+<div class="relative">
+<select class="w-full pl-3 pr-8 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest appearance-none cursor-pointer" id="cohort-filter">
+<option value>All Cohorts</option>
+<option value="Spring 2024">Spring 2024</option>
+<option value="Summer 2024">Summer 2024</option>
+<option value="Fall 2024">Fall 2024</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-outline text-base">expand_more</span>
+</div>
+<button class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-medium transition-colors whitespace-nowrap" id="btn-reset-filters" type="button">
+<span class="material-symbols-outlined text-base">restart_alt</span>
+<span class="min-w-0 truncate">Reset</span>
+</button>
+</div>
+<div class="flex items-center justify-between pt-3 mt-3 bg-surface-container-low/50 px-3 py-1.5 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-caption text-caption text-on-surface-variant font-medium">
+          Showing <span class="font-bold text-on-surface" id="match-count">7</span> of <span class="font-bold text-on-surface">16</span> active interns
+        </span>
+</div>
+<div class="flex items-center gap-2 font-caption text-caption text-on-surface-variant">
+<span>Cohort: <strong class="text-primary font-semibold">Summer 2024 (Active Batch)</strong></span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden mb-4">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse" id="interns-table">
+<thead>
+<tr class="bg-surface-container-low/70">
+<th class="py-2.5 px-1.5 text-[11px] uppercase tracking-wider font-bold text-on-surface-variant whitespace-nowrap">Intern ID</th>
+<th class="py-2.5 px-1.5 text-[11px] uppercase tracking-wider font-bold text-on-surface-variant">Profile &amp; Intern Name</th>
+<th class="py-2.5 px-1.5 text-[11px] uppercase tracking-wider font-bold text-on-surface-variant">Internship Role</th>
+<th class="py-2.5 px-1.5 text-[11px] uppercase tracking-wider font-bold text-on-surface-variant ">Start Date</th>
+<th class="py-2.5 px-1.5 text-[11px] uppercase tracking-wider font-bold text-on-surface-variant ">End Date</th>
+<th class="py-2.5 px-1.5 text-[11px] uppercase tracking-wider font-bold text-on-surface-variant ">Contact</th>
+<th class="py-2.5 px-1.5 text-[11px] uppercase tracking-wider font-bold text-on-surface-variant text-center whitespace-nowrap">Status</th>
+<th class="py-2.5 px-1.5 text-[11px] uppercase tracking-wider font-bold text-on-surface-variant text-right whitespace-nowrap">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high/60 text-xs text-on-surface" id="intern-rows-container">
+<tr class="hover:bg-surface-container-low/40 transition-colors group" data-college="IIT Bombay / B.Tech CS" data-id="INT-2081" data-name="Aarav Mehta" data-phone="+91 98401 22314" data-role="UI/UX Design Trainee" data-status="Active">
+<td class="py-2.5 px-1.5 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-mono font-caption text-caption font-bold bg-primary-fixed text-on-primary-fixed-variant">
+                INT-2081
+              </span>
+</td>
+<td class="py-2.5 px-1.5">
+<div class="flex items-center gap-3">
+<img class="w-9 h-9 rounded-full object-cover flex-shrink-0 shadow-sm" data-alt="Professional headshot of Aarav Mehta, a young Indian male tech intern with neat hair, gentle smile, wearing a navy smart casual shirt in a clean well-lit office with soft blurred corporate background in blue hues." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgfoeqBIqUvp6H6wytINkPzHOlC5MbsG96pdtF0P5JX_JmfEwzzpnkyMRrhIw-1QBCXYV1AsaehKPmvt8hPbsfCciDW6Tsm2TSNvxcapnz9F7t4NXTebx5YNdjmHCcGiuAR-3hFHIKN9hKgnGG4Sypn4Cgk6Hj-RXT5fRc4UKvSA2Xt4AVcjc0s1cdTA010I34cye4wLrQyPSqyQZbeKSSspEHmuP33kOoNb3YvMj5">
+<div class="flex flex-col min-w-0">
+<span class="text-sm font-semibold text-on-surface truncate group-hover:text-primary transition-colors">Aarav Mehta</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">IIT Bombay / B.Tech CS</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-1.5">
+<span class="text-xs font-semibold text-on-surface">UI/UX Design Trainee</span>
+<span class="block font-caption text-caption text-on-surface-variant">Product &amp; Experience Lab</span>
+</td>
+<td class="py-2.5 px-1.5 font-medium text-on-surface">
+              01 Jun 2024
+            </td>
+<td class="py-2.5 px-1.5"><div class="flex flex-col">
+<span class="font-medium text-on-surface">31 Aug 2024</span>
+<span class="inline-flex items-center gap-1 font-caption text-caption font-semibold text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                  28 days left
+                </span>
+</div>
+</td>
+<td class="py-2.5 px-1.5"><div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+<span class="tabular-nums font-medium">+91 98401 22314</span>
+</div>
+</td>
+<td class="py-2.5 px-1.5 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded font-caption text-caption font-bold bg-secondary-fixed text-on-secondary-fixed-variant">
+                Active
+              </span>
+</td>
+<td class="py-2.5 px-1.5 whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="btn-view-intern p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors" data-target="INT-2081" title="View Intern Details" type="button">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="btn-edit-intern p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors" data-target="INT-2081" title="Edit Record" type="button">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="btn-deactivate-intern p-1.5 text-outline hover:text-error hover:bg-error-container/40 rounded transition-colors" data-name="Aarav Mehta" data-target="INT-2081" title="Deactivate Credentials" type="button">
+<span class="material-symbols-outlined text-lg">power_settings_new</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors group" data-college="St. Xavier&#39;s Kolkata / Economics" data-id="INT-2084" data-name="Riya Sen" data-phone="+91 98311 44520" data-role="FinTech Compliance Analyst" data-status="Completing Soon">
+<td class="py-2.5 px-1.5 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-mono font-caption text-caption font-bold bg-primary-fixed text-on-primary-fixed-variant">
+                INT-2084
+              </span>
+</td>
+<td class="py-2.5 px-1.5">
+<div class="flex items-center gap-3">
+<img class="w-9 h-9 rounded-full object-cover flex-shrink-0 shadow-sm" data-alt="Square portrait of Riya Sen, a young female Indian financial analyst intern wearing formal white shirt and black blazer, focused and confident expression, professional studio corporate portrait style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW9AvTMyxubjhPS1Or6UX6u2lgDcWS6vX2v__EIYGgNJbstTknYPbw_P2CdBNtYI9MLS_WSCUVRZKecEb904G-XqyIRt_UP1A-hQg-rtXJcgpY6J1rbmvwnCE4DDmvhzAbmrBKgkdnYZJhGGGUg6NfKnTM3xrCGkpwsFdvdI7dnDfupntTXO0U0NlVpYvuh1YkJBq5V0HS3jmMG5uVKIT7dFuY_KOTiuABD1HavyRA">
+<div class="flex flex-col min-w-0">
+<span class="text-sm font-semibold text-on-surface truncate group-hover:text-primary transition-colors">Riya Sen</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">St. Xavier&#39;s Kolkata / Economics</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-1.5">
+<span class="text-xs font-semibold text-on-surface">FinTech Compliance Analyst</span>
+<span class="block font-caption text-caption text-on-surface-variant">Regulatory Audit Unit</span>
+</td>
+<td class="py-2.5 px-1.5 font-medium text-on-surface">
+              15 May 2024
+            </td>
+<td class="py-2.5 px-1.5"><div class="flex flex-col">
+<span class="font-medium text-on-surface">15 Aug 2024</span>
+<span class="inline-flex items-center gap-1 font-caption text-caption font-bold text-tertiary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                  12 days left
+                </span>
+</div>
+</td>
+<td class="py-2.5 px-1.5"><div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+<span class="tabular-nums font-medium">+91 98311 44520</span>
+</div>
+</td>
+<td class="py-2.5 px-1.5 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded font-caption text-caption font-bold bg-tertiary-fixed text-on-tertiary-fixed-variant">
+                Completing Soon
+              </span>
+</td>
+<td class="py-2.5 px-1.5 whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="btn-view-intern p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors" data-target="INT-2084" title="View Intern Details" type="button">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="btn-edit-intern p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors" data-target="INT-2084" title="Edit Record" type="button">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="btn-deactivate-intern p-1.5 text-outline hover:text-error hover:bg-error-container/40 rounded transition-colors" data-name="Riya Sen" data-target="INT-2084" title="Deactivate Credentials" type="button">
+<span class="material-symbols-outlined text-lg">power_settings_new</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors group" data-college="Delhi University / Commerce" data-id="INT-2087" data-name="Siddharth Bose" data-phone="+91 98102 77312" data-role="Citizen Verification Trainee" data-status="Active">
+<td class="py-2.5 px-1.5 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-mono font-caption text-caption font-bold bg-primary-fixed text-on-primary-fixed-variant">
+                INT-2087
+              </span>
+</td>
+<td class="py-2.5 px-1.5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-highest text-primary font-bold flex items-center justify-center flex-shrink-0 text-sm shadow-sm">
+                  SB
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="text-sm font-semibold text-on-surface truncate group-hover:text-primary transition-colors">Siddharth Bose</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">Delhi University / Commerce</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-1.5">
+<span class="text-xs font-semibold text-on-surface">Citizen Verification Trainee</span>
+<span class="block font-caption text-caption text-on-surface-variant">KYC Document Ops</span>
+</td>
+<td class="py-2.5 px-1.5 font-medium text-on-surface">
+              01 Jul 2024
+            </td>
+<td class="py-2.5 px-1.5"><div class="flex flex-col">
+<span class="font-medium text-on-surface">30 Sep 2024</span>
+<span class="inline-flex items-center gap-1 font-caption text-caption font-semibold text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  58 days left
+                </span>
+</div>
+</td>
+<td class="py-2.5 px-1.5"><div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+<span class="tabular-nums font-medium">+91 98102 77312</span>
+</div>
+</td>
+<td class="py-2.5 px-1.5 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded font-caption text-caption font-bold bg-secondary-fixed text-on-secondary-fixed-variant">
+                Active
+              </span>
+</td>
+<td class="py-2.5 px-1.5 whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="btn-view-intern p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors" data-target="INT-2087" title="View Intern Details" type="button">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="btn-edit-intern p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors" data-target="INT-2087" title="Edit Record" type="button">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="btn-deactivate-intern p-1.5 text-outline hover:text-error hover:bg-error-container/40 rounded transition-colors" data-name="Siddharth Bose" data-target="INT-2087" title="Deactivate Credentials" type="button">
+<span class="material-symbols-outlined text-lg">power_settings_new</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors group" data-college="COEP Pune / Information Tech" data-id="INT-2090" data-name="Sneha Kulkarni" data-phone="+91 97654 32189" data-role="Cloud Infrastructure Intern" data-status="Active">
+<td class="py-2.5 px-1.5 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-mono font-caption text-caption font-bold bg-primary-fixed text-on-primary-fixed-variant">
+                INT-2090
+              </span>
+</td>
+<td class="py-2.5 px-1.5">
+<div class="flex items-center gap-3">
+<img class="w-9 h-9 rounded-full object-cover flex-shrink-0 shadow-sm" data-alt="Portrait photo of Sneha Kulkarni, Indian female cloud engineer intern with wireframe glasses, smiling warmly in a modern high-tech enterprise office with subtle server LED rack lights blurred softly behind her." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7IhxjTaw8T_Fc1rK4PqHwMOIIXFcTUO4E8fSeCRHyNH3kYqAJCgrmQn_9jp5isx4lfI2xjHgZu8EwfjeUeKonk3bUugwAuQlG1Et69JMLRYTLs2_XuUd7v6UhupuNEu2JCTNtyjYpfpQDwKoUKqKJklhTe1uncrRUE_jyQdXrFAkhxROWfLlTIqCUQCCkbAGR4aVA3vMJZgywLgB0p-mplqIx_q6hzX0k5zvSji5T">
+<div class="flex flex-col min-w-0">
+<span class="text-sm font-semibold text-on-surface truncate group-hover:text-primary transition-colors">Sneha Kulkarni</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">COEP Pune / Information Tech</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-1.5">
+<span class="text-xs font-semibold text-on-surface">Cloud Infrastructure Intern</span>
+<span class="block font-caption text-caption text-on-surface-variant">DevOps &amp; Security Ops</span>
+</td>
+<td class="py-2.5 px-1.5 font-medium text-on-surface">
+              10 Jun 2024
+            </td>
+<td class="py-2.5 px-1.5"><div class="flex flex-col">
+<span class="font-medium text-on-surface">10 Dec 2024</span>
+<span class="inline-flex items-center gap-1 font-caption text-caption font-semibold text-secondary">
+<span class="material-symbols-outlined text-xs">schedule</span>
+                  6 months tenure
+                </span>
+</div>
+</td>
+<td class="py-2.5 px-1.5"><div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+<span class="tabular-nums font-medium">+91 97654 32189</span>
+</div>
+</td>
+<td class="py-2.5 px-1.5 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded font-caption text-caption font-bold bg-secondary-fixed text-on-secondary-fixed-variant">
+                Active
+              </span>
+</td>
+<td class="py-2.5 px-1.5 whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="btn-view-intern p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors" data-target="INT-2090" title="View Intern Details" type="button">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="btn-edit-intern p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors" data-target="INT-2090" title="Edit Record" type="button">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="btn-deactivate-intern p-1.5 text-outline hover:text-error hover:bg-error-container/40 rounded transition-colors" data-name="Sneha Kulkarni" data-target="INT-2090" title="Deactivate Credentials" type="button">
+<span class="material-symbols-outlined text-lg">power_settings_new</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors group" data-college="Loyola College / Business Admin" data-id="INT-2093" data-name="Rohan Joseph" data-phone="+91 94441 88902" data-role="Operations &amp; Support Associate" data-status="Completed">
+<td class="py-2.5 px-1.5 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-mono font-caption text-caption font-bold bg-surface-container-high text-on-surface-variant">
+                INT-2093
+              </span>
+</td>
+<td class="py-2.5 px-1.5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface-variant font-bold flex items-center justify-center flex-shrink-0 text-sm shadow-sm">
+                  RJ
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="text-sm font-semibold text-on-surface truncate group-hover:text-primary transition-colors">Rohan Joseph</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">Loyola College / Business Admin</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-1.5">
+<span class="text-xs font-semibold text-on-surface">Operations &amp; Support Associate</span>
+<span class="block font-caption text-caption text-on-surface-variant">Merchant Helpdesk</span>
+</td>
+<td class="py-2.5 px-1.5 font-medium text-on-surface">
+              01 May 2024
+            </td>
+<td class="py-2.5 px-1.5"><div class="flex flex-col">
+<span class="font-medium text-on-surface">31 Jul 2024</span>
+<span class="inline-flex items-center gap-1 font-caption text-caption font-medium text-on-surface-variant">
+<span class="material-symbols-outlined text-xs">task_alt</span>
+                  Completed term
+                </span>
+</div>
+</td>
+<td class="py-2.5 px-1.5"><div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+<span class="tabular-nums font-medium">+91 94441 88902</span>
+</div>
+</td>
+<td class="py-2.5 px-1.5 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded font-caption text-caption font-bold bg-surface-container-highest text-primary">
+                Completed
+              </span>
+</td>
+<td class="py-2.5 px-1.5 whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="btn-view-intern p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors" data-target="INT-2093" title="View Intern Details" type="button">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="btn-edit-intern p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors" data-target="INT-2093" title="Edit Record" type="button">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="btn-deactivate-intern p-1.5 text-outline hover:text-error hover:bg-error-container/40 rounded transition-colors" data-name="Rohan Joseph" data-target="INT-2093" title="Deactivate Credentials" type="button">
+<span class="material-symbols-outlined text-lg">power_settings_new</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors group" data-college="BITS Pilani / Computer Science" data-id="INT-2096" data-name="Tanvi Chawla" data-phone="+91 99112 34567" data-role="API Gateway &amp; Security Trainee" data-status="Active">
+<td class="py-2.5 px-1.5 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-mono font-caption text-caption font-bold bg-primary-fixed text-on-primary-fixed-variant">
+                INT-2096
+              </span>
+</td>
+<td class="py-2.5 px-1.5">
+<div class="flex items-center gap-3">
+<img class="w-9 h-9 rounded-full object-cover flex-shrink-0 shadow-sm" data-alt="Close up portrait of Tanvi Chawla, Indian female software developer intern with neat ponytail, wearing a smart grey polo shirt, seated in a high-tech corporate office with clean daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4vD6lbeWDaXB1hDJfV5PdSb5Ppbpq6RFNO-5QhfVz-ORYK2Uv9RhptEuXw9KmduAQimjQZVfFStWGOU1msBM0Nkb944EBjbdIOvWQ1fUkNNC62Xo7jzO_vJw9u5RuTQEsBRhDM9rYYhXW5fJD9NCwieoDnqjb3K8Pc9Ov7HbcFkWjWmYLrsK_2-m8iuXcQXbXMFfbaxpoy9KJuPOgHkfyNqoLGqnmZhIywbZLNs23">
+<div class="flex flex-col min-w-0">
+<span class="text-sm font-semibold text-on-surface truncate group-hover:text-primary transition-colors">Tanvi Chawla</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">BITS Pilani / Computer Science</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-1.5">
+<span class="text-xs font-semibold text-on-surface">API Gateway &amp; Security Trainee</span>
+<span class="block font-caption text-caption text-on-surface-variant">Core Banking Architecture</span>
+</td>
+<td class="py-2.5 px-1.5 font-medium text-on-surface">
+              15 Jun 2024
+            </td>
+<td class="py-2.5 px-1.5"><div class="flex flex-col">
+<span class="font-medium text-on-surface">15 Sep 2024</span>
+<span class="inline-flex items-center gap-1 font-caption text-caption font-semibold text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  43 days left
+                </span>
+</div>
+</td>
+<td class="py-2.5 px-1.5"><div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+<span class="tabular-nums font-medium">+91 99112 34567</span>
+</div>
+</td>
+<td class="py-2.5 px-1.5 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded font-caption text-caption font-bold bg-secondary-fixed text-on-secondary-fixed-variant">
+                Active
+              </span>
+</td>
+<td class="py-2.5 px-1.5 whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="btn-view-intern p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors" data-target="INT-2096" title="View Intern Details" type="button">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="btn-edit-intern p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors" data-target="INT-2096" title="Edit Record" type="button">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="btn-deactivate-intern p-1.5 text-outline hover:text-error hover:bg-error-container/40 rounded transition-colors" data-name="Tanvi Chawla" data-target="INT-2096" title="Deactivate Credentials" type="button">
+<span class="material-symbols-outlined text-lg">power_settings_new</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors group bg-surface-container-low/30" data-college="Anna University / Mech Engg" data-id="INT-2075" data-name="Manikandan R." data-phone="+91 94421 66780" data-role="Citizen Verification Trainee" data-status="Deactivated">
+<td class="py-2.5 px-1.5 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded font-mono font-caption text-caption font-bold bg-surface-container-high text-on-surface-variant">
+                INT-2075
+              </span>
+</td>
+<td class="py-2.5 px-1.5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface-variant font-bold flex items-center justify-center flex-shrink-0 text-sm shadow-sm">
+                  MR
+                </div>
+<div class="flex flex-col min-w-0">
+<span class="text-sm font-semibold text-on-surface truncate line-through group-hover:text-error transition-colors">Manikandan R.</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">Anna University / Mech Engg</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-1.5 whitespace-nowrap">
+<span class="text-xs font-semibold text-on-surface-variant">Data Entry &amp; Archive Trainee</span>
+<span class="block font-caption text-caption text-on-surface-variant">Central Records Division</span>
+</td>
+<td class="py-2.5 px-1.5 font-medium text-on-surface-variant">
+              01 Feb 2024
+            </td>
+<td class="py-2.5 px-1.5"><div class="flex flex-col">
+<span class="font-medium text-on-surface-variant">30 Apr 2024</span>
+<span class="inline-flex items-center gap-1 font-caption text-caption text-error font-medium">
+<span class="material-symbols-outlined text-xs">block</span>
+                  Revoked
+                </span>
+</div>
+</td>
+<td class="py-2.5 px-1.5 whitespace-nowrap">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-outline text-sm">do_not_disturb</span>
+<span class="tabular-nums font-medium">+91 94421 66780</span>
+</div>
+</td>
+<td class="py-2.5 px-1.5 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded font-caption text-caption font-bold bg-surface-container-high text-on-surface-variant">
+                Deactivated
+              </span>
+</td>
+<td class="py-2.5 px-1.5 whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="btn-view-intern p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors" data-target="INT-2075" title="View Intern Details" type="button">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="btn-edit-intern p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded transition-colors" data-target="INT-2075" title="Edit Record" type="button">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="btn-deactivate-intern p-1.5 text-error bg-error-container/30 rounded cursor-not-allowed" disabled title="Already Deactivated" type="button">
+<span class="material-symbols-outlined text-lg">lock</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 px-4 py-3 bg-surface-container-low/50">
+<div class="font-caption text-caption text-on-surface-variant">
+        Showing <span class="font-semibold text-on-surface">1</span> to <span class="font-semibold text-on-surface">7</span> of <span class="font-semibold text-on-surface">16</span> entries
+      </div>
+<div class="flex items-center gap-1.5">
+<button class="px-2.5 py-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md font-medium transition-colors disabled:opacity-40 disabled:hover:bg-transparent" disabled type="button">
+          Previous
+        </button>
+<button class="w-8 h-8 rounded bg-primary-container text-on-primary font-label-md text-label-md font-bold shadow-sm" type="button">
+          1
+        </button>
+<button class="w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md font-medium transition-colors" type="button">
+          2
+        </button>
+<button class="w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md font-medium transition-colors" type="button">
+          3
+        </button>
+<button class="px-2.5 py-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded font-label-md text-label-md font-medium transition-colors" type="button">
+          Next
+        </button>
+</div>
+</div>
+</div>
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse-surface/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200" id="modal-add-intern">
+<div class="relative w-full max-w-3xl bg-surface-container-lowest rounded-2xl shadow-xl flex flex-col max-h-[942px] overflow-hidden transform scale-95 transition-transform duration-200" id="modal-card">
+<div class="px-6 py-4 bg-surface-container-low/60 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-xl">badge</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight" id="modal-title">Add New Intern</h2>
+<span class="px-2 py-0.5 rounded font-caption text-caption uppercase tracking-wider font-semibold bg-primary-fixed text-on-primary-fixed-variant">Internship Cohort Registry</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">Register university credential, role allocation, mentor, and access duration.</span>
+</div>
+</div>
+<button class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" id="btn-close-modal" type="button">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5 md:col-span-2">
+<label class="font-label-md text-label-md font-semibold text-on-surface flex items-center justify-between">
+<span>Full Name <span class="text-error">*</span></span>
+<span class="font-caption text-caption text-on-surface-variant">Must match official identification</span>
+</label>
+<input class="w-full px-3.5 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest placeholder:text-outline transition-all" id="intern-input-name" placeholder="e.g. Aarav Mehta" type="text">
+</div>
+<div class="flex flex-col gap-2 md:col-span-2 bg-surface-container-low/40 p-4 rounded-xl">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Profile Photo</span>
+<div class="inline-flex p-0.5 bg-surface-container-high rounded-lg text-on-surface-variant text-caption font-caption">
+<button class="px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface font-semibold shadow-xs" id="tab-btn-upload" type="button">Upload Image</button>
+<button class="px-2.5 py-1 rounded hover:text-on-surface" id="tab-btn-url" type="button">Paste Image URL</button>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-4 pt-1" id="photo-upload-panel">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center flex-shrink-0 text-primary overflow-hidden shadow-sm relative group">
+<span class="material-symbols-outlined text-3xl" id="avatar-preview-icon">person</span>
+<img alt="Avatar preview" class="w-full h-full object-cover hidden" id="avatar-preview-img">
+</div>
+<div class="flex-1 w-full">
+<div class="p-3 bg-surface-container-lowest rounded-lg flex flex-col sm:flex-row items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">cloud_upload</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface" id="upload-status-text">Cloudinary Direct Upload (Max 2MB)</span>
+<span class="font-caption text-caption text-on-surface-variant">JPG, PNG, or WEBP supported</span>
+</div>
+</div>
+<label class="px-3 py-1.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold cursor-pointer hover:bg-surface-variant transition-colors flex-shrink-0">
+<span>Choose from Computer</span>
+<input accept="image/*" class="hidden" id="file-photo-input" type="file">
+</label>
+</div>
+</div>
+</div>
+<div class="hidden flex-col gap-2 pt-1" id="photo-url-panel">
+<div class="flex gap-2">
+<input class="flex-1 px-3 py-2 bg-surface-container-lowest text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none placeholder:text-outline" id="input-photo-url" placeholder="https://images.unsplash.com/photo-..." type="url">
+<button class="px-3 py-2 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold hover:bg-surface-variant" id="btn-apply-url" type="button">
+                  Apply
+                </button>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Email Address <span class="text-error">*</span></label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-base">mail</span>
+<input class="w-full pl-9 pr-3.5 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest placeholder:text-outline transition-all" id="intern-input-email" placeholder="aarav.mehta@intern.upayservices.in" type="email">
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Mobile Number <span class="text-error">*</span></label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-base">call</span>
+<input class="w-full pl-9 pr-3.5 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest placeholder:text-outline transition-all" id="intern-input-phone" placeholder="+91 98401 22314" type="tel">
+</div>
+</div>
+<div class="flex flex-col gap-1.5 md:col-span-2">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Education &amp; Institution <span class="text-error">*</span></label>
+<input class="w-full px-3.5 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest placeholder:text-outline transition-all" id="intern-input-education" placeholder="e.g. B.Tech Computer Science — IIT Bombay (3rd Year)" type="text">
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Internship Role <span class="text-error">*</span></label>
+<div class="relative">
+<select class="w-full pl-3 pr-8 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest appearance-none cursor-pointer" id="intern-input-role">
+<option value="UI/UX Design Trainee">UI/UX Design Trainee</option>
+<option value="FinTech Compliance Analyst">FinTech Compliance Analyst</option>
+<option value="Citizen Verification Trainee">Citizen Verification Trainee</option>
+<option value="Cloud Infrastructure Intern">Cloud Infrastructure Intern</option>
+<option value="API Gateway &amp; Security Trainee">API Gateway &amp; Security Trainee</option>
+<option value="Operations &amp; Support Associate">Operations &amp; Support Associate</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-outline text-base">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Internship Status <span class="text-error">*</span></label>
+<div class="relative">
+<select class="w-full pl-3 pr-8 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest appearance-none cursor-pointer" id="intern-input-status">
+<option value="Active">Active</option>
+<option value="Review Pending">Review Pending</option>
+<option value="Completing Soon">Completing Soon</option>
+<option value="Completed">Completed</option>
+<option value="Terminated">Terminated / Deactivated</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-outline text-base">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Start Date <span class="text-error">*</span></label>
+<div class="relative">
+<input class="w-full px-3.5 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest" id="intern-input-start" type="date" value="2024-06-01">
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface">End Date <span class="text-error">*</span></label>
+<div class="relative">
+<input class="w-full px-3.5 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest" id="intern-input-end" type="date" value="2024-08-31">
+</div>
+</div>
+<div class="flex flex-col gap-1.5 md:col-span-2">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Permanent / Hostel Address</label>
+<textarea class="w-full px-3.5 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest placeholder:text-outline resize-none transition-all" id="intern-input-address" placeholder="Room 402, Hall of Residence 8, IIT Bombay, Powai, Mumbai - 400076" rows="2"></textarea>
+</div>
+<div class="flex flex-col gap-1.5 md:col-span-2">
+<label class="font-label-md text-label-md font-semibold text-on-surface">Additional Notes &amp; Mentor Allocation</label>
+<textarea class="w-full px-3.5 py-2 bg-surface-container-low text-on-surface font-body-sm text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest placeholder:text-outline resize-none transition-all" id="intern-input-notes" placeholder="Mentor assigned: Rajesh Verma (VP Tech). College NOC verified via Registrar letter dated 2024-05-18." rows="2"></textarea>
+</div>
+</div>
+</div>
+<div class="px-6 py-4 bg-surface-container-low/80 flex items-center justify-between">
+<span class="font-caption text-caption text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-secondary">verified_user</span>
+          Logged to Super Admin Audit Trail
+        </span>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 rounded bg-surface-container-lowest text-on-surface font-label-md text-label-md font-semibold hover:bg-surface-container-high transition-colors" id="btn-cancel-modal" type="button">
+            Cancel
+          </button>
+<button class="inline-flex items-center gap-2 px-5 py-2 rounded bg-primary-container text-on-primary font-label-md text-label-md font-semibold shadow-sm hover:bg-primary transition-colors" id="btn-save-intern" type="button">
+<span class="material-symbols-outlined text-lg">save</span>
+<span>Save Intern Record</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse-surface/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200" id="modal-view-details">
+<div class="relative w-full max-w-lg bg-surface-container-lowest rounded-2xl shadow-xl p-6 flex flex-col gap-4 transform scale-95 transition-transform duration-200" id="view-card">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-lg" id="view-avatar">
+            AM
+          </div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface" id="view-name">Aarav Mehta</h3>
+<span class="font-mono text-caption text-caption text-primary font-semibold" id="view-id">INT-2081</span>
+</div>
+</div>
+<button class="p-1 rounded text-outline hover:text-on-surface" id="btn-close-view" type="button">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-3 p-4 bg-surface-container-low rounded-xl text-body-sm">
+<div>
+<span class="text-caption font-caption text-on-surface-variant block">Internship Role</span>
+<span class="font-semibold text-on-surface" id="view-role">UI/UX Design Trainee</span>
+</div>
+<div>
+<span class="text-caption font-caption text-on-surface-variant block">Status</span>
+<span class="font-semibold text-secondary" id="view-status">Active</span>
+</div>
+<div>
+<span class="text-caption font-caption text-on-surface-variant block">University / College</span>
+<span class="font-semibold text-on-surface" id="view-college">IIT Bombay / B.Tech CS</span>
+</div>
+<div>
+<span class="text-caption font-caption text-on-surface-variant block">Phone</span>
+<span class="font-semibold text-on-surface" id="view-phone">+91 98401 22314</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-caption text-caption text-on-surface-variant">UPAY SERVICES • Summer Cohort 2024</span>
+<button class="px-4 py-1.5 rounded bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold hover:bg-surface-variant" id="btn-close-view-bottom" type="button">
+          Close
+        </button>
+</div>
+</div>
+</div>
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-inverse-surface/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200" id="modal-deactivate">
+<div class="relative w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-xl p-6 flex flex-col gap-4 transform scale-95 transition-transform duration-200" id="deactivate-card">
+<div class="flex items-center gap-3 text-error">
+<div class="w-10 h-10 rounded-full bg-error-container/40 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-2xl">warning</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Confirm Deactivation</h3>
+<span class="font-caption text-caption text-error font-medium">Revoking Super Admin Clearance</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        Are you sure you want to deactivate <strong class="text-on-surface font-semibold" id="deact-intern-name">this intern</strong> (<span class="font-mono text-primary font-bold" id="deact-intern-id">INT-XXXX</span>)?
+        Their access badge, internal portal clearance, and sandbox API tokens will be revoked immediately.
+      </p>
+<div class="p-3 bg-surface-container-low rounded-lg text-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-base">info</span>
+<span>A formal exit notification will be routed to their university liaison officer.</span>
+</div>
+<div class="flex items-center justify-end gap-2 pt-2">
+<button class="px-4 py-2 rounded bg-surface-container-lowest text-on-surface font-label-md text-label-md font-semibold hover:bg-surface-container-high transition-colors" id="btn-cancel-deactivate" type="button">
+          Keep Active
+        </button>
+<button class="px-4 py-2 rounded bg-error text-on-error font-label-md text-label-md font-semibold shadow-sm hover:opacity-90 transition-opacity" id="btn-confirm-deactivate" type="button">
+          Confirm Deactivation
+        </button>
+</div>
+</div>
+</div>
+<div class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none" id="toast-notification">
+<span class="material-symbols-outlined text-secondary" id="toast-icon">check_circle</span>
+<span class="font-body-sm text-body-sm font-medium" id="toast-message">Intern record updated successfully.</span>
+</div>
+<script>
+    (function initInternManagement() {
+      // DOM Elements
+      const btnAddIntern = document.getElementById('btn-add-intern-header');
+      const modalAddIntern = document.getElementById('modal-add-intern');
+      const modalCard = document.getElementById('modal-card');
+      const btnCloseModal = document.getElementById('btn-close-modal');
+      const btnCancelModal = document.getElementById('btn-cancel-modal');
+      const btnSaveIntern = document.getElementById('btn-save-intern');
+      
+      const modalViewDetails = document.getElementById('modal-view-details');
+      const viewCard = document.getElementById('view-card');
+      const btnCloseView = document.getElementById('btn-close-view');
+      const btnCloseViewBottom = document.getElementById('btn-close-view-bottom');
+
+      const modalDeactivate = document.getElementById('modal-deactivate');
+      const deactCard = document.getElementById('deactivate-card');
+      const btnCancelDeact = document.getElementById('btn-cancel-deactivate');
+      const btnConfirmDeact = document.getElementById('btn-confirm-deactivate');
+      const deactNameSpan = document.getElementById('deact-intern-name');
+      const deactIdSpan = document.getElementById('deact-intern-id');
+
+      const toast = document.getElementById('toast-notification');
+      const toastMessage = document.getElementById('toast-message');
+
+      const searchInput = document.getElementById('intern-search-input');
+      const roleFilter = document.getElementById('role-filter');
+      const statusFilter = document.getElementById('status-filter');
+      const cohortFilter = document.getElementById('cohort-filter');
+      const btnResetFilters = document.getElementById('btn-reset-filters');
+      const tableRows = document.querySelectorAll('#intern-rows-container tr');
+      const matchCountSpan = document.getElementById('match-count');
+
+      // Upload Tabs
+      const tabUpload = document.getElementById('tab-btn-upload');
+      const tabUrl = document.getElementById('tab-btn-url');
+      const uploadPanel = document.getElementById('photo-upload-panel');
+      const urlPanel = document.getElementById('photo-url-panel');
+
+      let currentDeactivatingRow = null;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toast.classList.remove('translate-y-16', 'opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          toast.classList.add('translate-y-16', 'opacity-0', 'pointer-events-none');
+        }, 3200);
+      }
+
+      function openModal(modal, card) {
+        modal.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          modal.classList.remove('opacity-0');
+          card.classList.remove('scale-95');
+        });
+      }
+
+      function closeModal(modal, card) {
+        modal.classList.add('opacity-0');
+        card.classList.add('scale-95');
+        setTimeout(() => {
+          modal.classList.add('hidden');
+        }, 200);
+      }
+
+      // Add Intern trigger
+      btnAddIntern.addEventListener('click', () => {
+        document.getElementById('modal-title').textContent = 'Add New Intern';
+        document.getElementById('intern-input-name').value = '';
+        document.getElementById('intern-input-email').value = '';
+        document.getElementById('intern-input-phone').value = '';
+        document.getElementById('intern-input-education').value = '';
+        document.getElementById('intern-input-address').value = '';
+        document.getElementById('intern-input-notes').value = '';
+        openModal(modalAddIntern, modalCard);
+      });
+
+      btnCloseModal.addEventListener('click', () => closeModal(modalAddIntern, modalCard));
+      btnCancelModal.addEventListener('click', () => closeModal(modalAddIntern, modalCard));
+
+      // Save intern action
+      btnSaveIntern.addEventListener('click', () => {
+        const nameVal = document.getElementById('intern-input-name').value.trim();
+        if (!nameVal) {
+          alert('Please enter the intern\'s full name.');
+          return;
+        }
+        closeModal(modalAddIntern, modalCard);
+        showToast('Intern cohort record successfully saved.');
+      });
+
+      // Photo Tab switcher
+      tabUpload.addEventListener('click', () => {
+        tabUpload.classList.add('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-xs');
+        tabUrl.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-xs');
+        uploadPanel.classList.remove('hidden');
+        urlPanel.classList.add('hidden');
+      });
+
+      tabUrl.addEventListener('click', () => {
+        tabUrl.classList.add('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-xs');
+        tabUpload.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-xs');
+        urlPanel.classList.remove('hidden');
+        uploadPanel.classList.add('hidden');
+      });
+
+      // Quick View details
+      document.querySelectorAll('.btn-view-intern').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const row = e.target.closest('tr');
+          if (!row) return;
+          document.getElementById('view-name').textContent = row.dataset.name || 'Intern Details';
+          document.getElementById('view-id').textContent = row.dataset.id || 'INT-XXXX';
+          document.getElementById('view-role').textContent = row.dataset.role || 'Trainee';
+          document.getElementById('view-college').textContent = row.dataset.college || 'University';
+          document.getElementById('view-phone').textContent = row.dataset.phone || '+91 XXXXX';
+          document.getElementById('view-status').textContent = row.dataset.status || 'Active';
+          document.getElementById('view-avatar').textContent = (row.dataset.name || 'IN').split(' ').map(n => n[0]).join('').slice(0, 2);
+          openModal(modalViewDetails, viewCard);
+        });
+      });
+
+      btnCloseView.addEventListener('click', () => closeModal(modalViewDetails, viewCard));
+      btnCloseViewBottom.addEventListener('click', () => closeModal(modalViewDetails, viewCard));
+
+      // Edit row handler
+      document.querySelectorAll('.btn-edit-intern').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const row = e.target.closest('tr');
+          if (!row) return;
+          document.getElementById('modal-title').textContent = 'Edit Intern: ' + row.dataset.id;
+          document.getElementById('intern-input-name').value = row.dataset.name;
+          document.getElementById('intern-input-education').value = row.dataset.college;
+          document.getElementById('intern-input-phone').value = row.dataset.phone;
+          document.getElementById('intern-input-role').value = row.dataset.role;
+          document.getElementById('intern-input-status').value = row.dataset.status;
+          openModal(modalAddIntern, modalCard);
+        });
+      });
+
+      // Deactivation flow
+      document.querySelectorAll('.btn-deactivate-intern').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const row = e.target.closest('tr');
+          if (!row || btn.disabled) return;
+          currentDeactivatingRow = row;
+          deactNameSpan.textContent = row.dataset.name;
+          deactIdSpan.textContent = row.dataset.id;
+          openModal(modalDeactivate, deactCard);
+        });
+      });
+
+      btnCancelDeact.addEventListener('click', () => {
+        currentDeactivatingRow = null;
+        closeModal(modalDeactivate, deactCard);
+      });
+
+      btnConfirmDeact.addEventListener('click', () => {
+        if (currentDeactivatingRow) {
+          currentDeactivatingRow.classList.add('opacity-70');
+          const statusCol = currentDeactivatingRow.querySelector('td:nth-child(7)');
+          if (statusCol) {
+            statusCol.innerHTML = '<span class="inline-flex items-center px-2.5 py-0.5 rounded font-caption text-caption font-bold bg-surface-container-high text-on-surface-variant">Deactivated</span>';
+          }
+          currentDeactivatingRow.dataset.status = 'Deactivated';
+          showToast(`Intern ${currentDeactivatingRow.dataset.id} deactivated.`);
+          currentDeactivatingRow = null;
+        }
+        closeModal(modalDeactivate, deactCard);
+      });
+
+      // Filtering logic
+      function applyFilters() {
+        const query = (searchInput.value || '').toLowerCase().trim();
+        const selRole = roleFilter.value;
+        const selStatus = statusFilter.value;
+
+        let visibleCount = 0;
+
+        tableRows.forEach(row => {
+          const id = (row.dataset.id || '').toLowerCase();
+          const name = (row.dataset.name || '').toLowerCase();
+          const college = (row.dataset.college || '').toLowerCase();
+          const phone = (row.dataset.phone || '').toLowerCase();
+          const role = row.dataset.role || '';
+          const status = row.dataset.status || '';
+
+          const matchesQuery = !query || id.includes(query) || name.includes(query) || college.includes(query) || phone.includes(query);
+          const matchesRole = !selRole || role === selRole;
+          const matchesStatus = !selStatus || status.toLowerCase() === selStatus.toLowerCase();
+
+          if (matchesQuery && matchesRole && matchesStatus) {
+            row.style.display = '';
+            visibleCount++;
+          } else {
+            row.style.display = 'none';
+          }
+        });
+
+        matchCountSpan.textContent = visibleCount;
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      roleFilter.addEventListener('change', applyFilters);
+      statusFilter.addEventListener('change', applyFilters);
+      cohortFilter.addEventListener('change', applyFilters);
+
+      btnResetFilters.addEventListener('click', () => {
+        searchInput.value = '';
+        roleFilter.value = '';
+        statusFilter.value = '';
+        cohortFilter.value = '';
+        applyFilters();
+        showToast('All filter criteria cleared.');
+      });
+
+      // Export CSV stub
+      document.getElementById('btn-export-cohort').addEventListener('click', () => {
+        showToast('Generating Summer 2024 Intern Cohort CSV export...');
+      });
+    })();
+  </script>
+</div></main></div>
+</body></html>

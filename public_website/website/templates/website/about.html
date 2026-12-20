@@ -1,0 +1,486 @@
+{% extends "website/base.html" %}
+
+{% block content %}
+<div class="breadcrumb-bar">
+  <div class="container">
+    <a href="{% url 'home' %}">Home</a> &rsaquo; About Us
+  </div>
+</div>
+
+<!-- 1. About UPAY SERVICES -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Digital Services &amp; Documentation Support</span>
+      <h1 class="h1">Making Digital and Documentation Services Easier</h1>
+      <p class="lead">UPAY SERVICES helps individuals and businesses with documentation, online applications, registration assistance, utility payments and other digital services. Our aim is to make these services easier to access through clear guidance and convenient support.</p>
+      <p class="text-muted">We assist customers with the information and steps required for their applications. Depending on the service, the application may be processed by the concerned government department, bank, utility provider or other authorised organisation.</p>
+      <div class="flex-row mt-6">
+        <a class="btn btn-primary" href="{% url 'services' %}">Explore Our Services</a>
+        <a class="btn btn-outline" href="{% url 'contact' %}">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Our Team (Admin-managed via /api/about/, hidden when empty) -->
+<section id="aboutTeamSection" class="section section-muted">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Our Team</span>
+      <h2 class="h2">The People Behind UPAY SERVICES</h2>
+      <p class="text-muted">Our team works to guide customers through documentation and digital service processes. We focus on clear communication, responsible handling of information and helpful customer support.</p>
+    </div>
+    <div id="aboutTeamGrid" class="grid grid-3"></div>
+  </div>
+</section>
+
+<!-- 3. Statutory Transparency — Verified Business Registration Details -->
+<section id="statutory-details" class="section section-muted">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Statutory Transparency</span>
+      <h2 class="h2">Business Registrations &amp; Details</h2>
+      <p class="text-muted">Verified business registration details for UPAY SERVICES. Certificate documents are not displayed publicly.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <article class="card accent-card accent-card--blue">
+        <div class="icon-tile icon-tile--blue">
+          <span class="material-symbols-outlined">verified_user</span>
+        </div>
+        <span class="eyebrow">MSME / Udyam Registration</span>
+        <h3 class="h3">Udyam Registration Details</h3>
+        <dl class="reg-dl">
+          <div class="reg-dl-item">
+            <dt>Enterprise Name</dt>
+            <dd>UPAY SERVICES</dd>
+          </div>
+          <div class="reg-dl-item">
+            <dt>Udyam Registration Number</dt>
+            <dd>UDYAM-HR-05-0104252</dd>
+          </div>
+          <div class="reg-dl-item">
+            <dt>Registration Date</dt>
+            <dd>06/05/2024</dd>
+          </div>
+          <div class="reg-dl-item">
+            <dt>Enterprise Category</dt>
+            <dd>Micro (2024–25)</dd>
+          </div>
+          <div class="reg-dl-item">
+            <dt>Major Activity</dt>
+            <dd>Services</dd>
+          </div>
+          <div class="reg-dl-item">
+            <dt>Business Incorporation Date</dt>
+            <dd>31/12/2019</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="card accent-card accent-card--green">
+        <div class="icon-tile icon-tile--green">
+          <span class="material-symbols-outlined">receipt_long</span>
+        </div>
+        <span class="eyebrow">GST Registration</span>
+        <h3 class="h3">Goods &amp; Services Tax Details</h3>
+        <dl class="reg-dl">
+          <div class="reg-dl-item">
+            <dt>Legal Name</dt>
+            <dd>SURAJ CHAUHAN</dd>
+          </div>
+          <div class="reg-dl-item">
+            <dt>Trade Name</dt>
+            <dd>UPAY SERVICES</dd>
+          </div>
+          <div class="reg-dl-item">
+            <dt>Constitution of Business</dt>
+            <dd>Proprietorship</dd>
+          </div>
+          <div class="reg-dl-item">
+            <dt>GSTIN</dt>
+            <dd>06AWAPC4249H1ZV</dd>
+          </div>
+          <div class="reg-dl-item">
+            <dt>Registration Date</dt>
+            <dd>21/07/2020</dd>
+          </div>
+          <div class="reg-dl-item">
+            <dt>Registration Type</dt>
+            <dd>Regular</dd>
+          </div>
+        </dl>
+      </article>
+    </div>
+
+    <div id="aboutRegistrationsSection" class="mt-6 hidden">
+      <div id="aboutRegistrationsGrid" class="grid grid-2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Company History -->
+<section class="section">
+  <div class="container container-narrow">
+    <div class="section-header">
+      <span class="eyebrow">Our Journey</span>
+      <h2 class="h2">Company History</h2>
+      <p class="text-muted">Key milestones in the growth of UPAY SERVICES.</p>
+    </div>
+
+    <div class="timeline-list">
+      <div class="timeline-item card">
+        <span class="timeline-year">2012</span>
+        <p class="text-muted" style="margin:0;">Suraj Chauhan started operations without a formal brand name.</p>
+      </div>
+      <div class="timeline-item card">
+        <span class="timeline-year">2014</span>
+        <p class="text-muted" style="margin:0;">Business operations expanded under the brand name Chauhan Solunation.</p>
+      </div>
+      <div class="timeline-item card">
+        <span class="timeline-year">2016</span>
+        <p class="text-muted" style="margin:0;">The brand name was changed to UPAY SERVICES.</p>
+      </div>
+      <div class="timeline-item card">
+        <span class="timeline-year">2019</span>
+        <p class="text-muted" style="margin:0;">UPAY SERVICES was formally registered as an MSME sole proprietorship.</p>
+      </div>
+      <div class="timeline-item card">
+        <span class="timeline-year">2019 onwards</span>
+        <p class="text-muted" style="margin:0;">Services expanded across Government, Private, CSC, IT, Development, and Tour &amp; Travel sectors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Mission, Vision & Core Values (Stitch 3-card layout, exact approved copy) -->
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-header section-header-center">
+      <span class="eyebrow">Purpose &amp; Principles</span>
+      <h2 class="h2">Mission, Vision &amp; Values</h2>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="card accent-card accent-card--blue">
+        <div class="icon-tile icon-tile--blue">
+          <span class="material-symbols-outlined">rocket_launch</span>
+        </div>
+        <span class="eyebrow">Core Purpose</span>
+        <h3 class="h3">Our Mission</h3>
+        <p class="text-muted">To make digital and documentation services easier to access by providing reliable guidance, simple processes and helpful customer support.</p>
+        <div class="card-footer-meta">
+          <span>Clear Guidance</span>
+        </div>
+      </article>
+
+      <article class="card accent-card accent-card--green">
+        <div class="icon-tile icon-tile--green">
+          <span class="material-symbols-outlined">visibility</span>
+        </div>
+        <span class="eyebrow" style="color:var(--color-secondary);">Future Horizon</span>
+        <h3 class="h3">Our Vision</h3>
+        <p class="text-muted">To become a trusted service provider known for convenience, transparency and responsible customer service.</p>
+        <div class="card-footer-meta">
+          <span>Responsible Service</span>
+        </div>
+      </article>
+
+      <article class="card accent-card accent-card--orange">
+        <div class="icon-tile icon-tile--orange">
+          <span class="material-symbols-outlined">balance</span>
+        </div>
+        <span class="eyebrow" style="color:var(--color-accent);">Ethical Pillars</span>
+        <h3 class="h3">Our Core Values</h3>
+        <ul class="text-muted" style="padding-left:1.1rem;margin:0 0 var(--space-4) 0;">
+          <li><strong>Integrity:</strong> Communicate honestly and provide clear information.</li>
+          <li><strong>Transparency:</strong> Explain applicable service fees and process requirements before proceeding.</li>
+          <li><strong>Customer Focus:</strong> Treat every customer respectfully and provide practical assistance.</li>
+          <li><strong>Responsibility:</strong> Handle customer documents and information carefully.</li>
+          <li><strong>Continuous Improvement:</strong> Improve our services and processes based on customer needs.</li>
+        </ul>
+        <div class="card-footer-meta">
+          <span>Customer-First Standards</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Measured Institutional Footprint (Stitch full-bleed blue band, updated verified metrics) -->
+<section class="section footprint-band">
+  <div class="container">
+    <div class="split-12 mb-6" style="align-items:end;">
+      <div class="col-7">
+        <span class="eyebrow">Service Experience</span>
+        <h2 class="h2">Measured Institutional Footprint</h2>
+      </div>
+      <div class="col-5">
+        <p class="lead" style="margin-bottom:0;">Focused on convenient service, clear guidance, and direct personal assistance across digital and documentation requests.</p>
+      </div>
+    </div>
+
+    <div class="footprint-grid">
+      <article class="footprint-card">
+        <div class="footprint-card-top">
+          <span>Workflow</span>
+          <span class="material-symbols-outlined">inventory_2</span>
+        </div>
+        <div class="footprint-value">100%</div>
+        <div class="footprint-sublabel">Guided Workflow</div>
+        <p class="footprint-desc">Structured intake, requirement checks, and guided submission steps.</p>
+      </article>
+
+      <article class="footprint-card">
+        <div class="footprint-card-top">
+          <span>Customer Reach</span>
+          <span class="material-symbols-outlined">groups</span>
+        </div>
+        <div class="footprint-value">560K+</div>
+        <div class="footprint-sublabel">Customers Served</div>
+        <p class="footprint-desc">Individuals and businesses assisted across online and documentation requests.</p>
+      </article>
+
+      <article class="footprint-card">
+        <div class="footprint-card-top">
+          <span>Service Coverage</span>
+          <span class="material-symbols-outlined">location_city</span>
+        </div>
+        <div class="footprint-value">28+ Cities</div>
+        <div class="footprint-sublabel">Regional Reach</div>
+        <p class="footprint-desc">Supporting customers across multiple cities with accessible assistance.</p>
+      </article>
+
+      <article class="footprint-card">
+        <div class="footprint-card-top">
+          <span>Customer Data</span>
+          <span class="material-symbols-outlined">shield</span>
+        </div>
+        <div class="footprint-value" style="font-size:1.25rem;">Customer Data Protection</div>
+        <div class="footprint-sublabel">Careful Handling</div>
+        <p class="footprint-desc">Customer documents and details are handled only for the requested service.</p>
+      </article>
+
+      <article class="footprint-card">
+        <div class="footprint-card-top">
+          <span>Assistance</span>
+          <span class="material-symbols-outlined">support_agent</span>
+        </div>
+        <div class="footprint-value" style="font-size:1.25rem;">Direct Assistance &amp; Solutions</div>
+        <div class="footprint-sublabel">Personal Support</div>
+        <p class="footprint-desc">Direct, personal guidance to help customers understand requirements and next steps.</p>
+      </article>
+    </div>
+
+    <div id="aboutStatsSection" class="mt-6 hidden">
+      <div id="aboutStatsGrid" class="grid grid-4"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. What We Do — Core Service Portfolios (Stitch card grid, exact approved copy) -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">What We Do</span>
+      <h2 class="h2">Services That Help You Get Things Done</h2>
+      <p class="text-muted">Clear guidance and practical support across our core service areas.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <article class="card accent-card accent-card--blue">
+        <div class="icon-tile icon-tile--blue">
+          <span class="material-symbols-outlined">description</span>
+        </div>
+        <span class="eyebrow">Portfolio 01</span>
+        <h3 class="h3">Documentation &amp; Online Applications</h3>
+        <p class="text-muted">Assistance with selected online forms, certificates, registrations and other documentation-related services.</p>
+        <div class="card-footer-meta">
+          <a href="{% url 'services' %}">Explore Services &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card accent-card accent-card--green">
+        <div class="icon-tile icon-tile--green">
+          <span class="material-symbols-outlined">payments</span>
+        </div>
+        <span class="eyebrow" style="color:var(--color-secondary);">Portfolio 02</span>
+        <h3 class="h3">Utility &amp; Bill Payment Assistance</h3>
+        <p class="text-muted">Support for available electricity, water, gas and other utility bill payment services. Availability may depend on the service provider.</p>
+        <div class="card-footer-meta">
+          <a href="{% url 'services' %}">View Payment Services &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card accent-card accent-card--orange">
+        <div class="icon-tile icon-tile--orange">
+          <span class="material-symbols-outlined">business_center</span>
+        </div>
+        <span class="eyebrow" style="color:var(--color-accent);">Portfolio 03</span>
+        <h3 class="h3">Business &amp; Registration Assistance</h3>
+        <p class="text-muted">Guidance for eligible business-related registrations and application processes, including Udyam registration assistance where offered.</p>
+        <div class="card-footer-meta">
+          <a href="{% url 'services' %}">Explore Business Support &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card accent-card accent-card--blue">
+        <div class="icon-tile icon-tile--blue">
+          <span class="material-symbols-outlined">verified</span>
+        </div>
+        <span class="eyebrow">Portfolio 04</span>
+        <h3 class="h3">Application &amp; Certificate Support</h3>
+        <p class="text-muted">Help with checking application progress and understanding certificate or document verification options where available.</p>
+        <div class="card-footer-meta">
+          <a href="{% url 'tracking:track_entry' %}">Track Application &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. How We Work — 4-Step Process Flow (Stitch horizontal flow on desktop, vertical on mobile) -->
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-header section-header-center">
+      <span class="eyebrow">How We Work</span>
+      <h2 class="h2">Four Simple Steps</h2>
+      <p class="text-muted">A straightforward process from sharing your requirement to tracking progress.</p>
+    </div>
+
+    <div class="process-flow">
+      <div class="process-step">
+        <div class="process-icon-row">
+          <div class="process-icon-box">
+            <span class="material-symbols-outlined">edit_document</span>
+            <span class="process-num-badge">01</span>
+          </div>
+          <div class="process-connector"></div>
+        </div>
+        <span class="eyebrow">Step 1</span>
+        <h3 class="h3">Share Your Requirement</h3>
+        <p class="text-muted">Tell us which service you need and provide the required details.</p>
+      </div>
+
+      <div class="process-step">
+        <div class="process-icon-row">
+          <div class="process-icon-box">
+            <span class="material-symbols-outlined">fact_check</span>
+            <span class="process-num-badge">02</span>
+          </div>
+          <div class="process-connector"></div>
+        </div>
+        <span class="eyebrow">Step 2</span>
+        <h3 class="h3">Check the Requirements</h3>
+        <p class="text-muted">We explain the documents, information, fees and process applicable to the selected service.</p>
+      </div>
+
+      <div class="process-step">
+        <div class="process-icon-row">
+          <div class="process-icon-box">
+            <span class="material-symbols-outlined">sync_alt</span>
+            <span class="process-num-badge">03</span>
+          </div>
+          <div class="process-connector"></div>
+        </div>
+        <span class="eyebrow">Step 3</span>
+        <h3 class="h3">Application Assistance</h3>
+        <p class="text-muted">We help you complete the relevant steps and submit the application through the applicable channel.</p>
+      </div>
+
+      <div class="process-step process-step--final">
+        <div class="process-icon-row">
+          <div class="process-icon-box">
+            <span class="material-symbols-outlined">task_alt</span>
+            <span class="process-num-badge">04</span>
+          </div>
+        </div>
+        <span class="eyebrow" style="color:var(--color-secondary);">Step 4</span>
+        <h3 class="h3">Track the Progress</h3>
+        <p class="text-muted">Use the available tracking facility or contact our team for an update. Final approval and processing time depend on the concerned authority or service provider.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Why Choose UPAY SERVICES (Stitch 3+2 trust grid, verified claims only) -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Why Choose UPAY SERVICES</span>
+      <h2 class="h2">Clear Guidance &amp; Responsible Handling</h2>
+      <p class="text-muted">Focused on straightforward communication, practical support, and careful document handling.</p>
+    </div>
+
+    <div class="trust-grid">
+      <article class="card">
+        <div class="icon-tile icon-tile--blue">
+          <span class="material-symbols-outlined">menu_book</span>
+        </div>
+        <h3 class="h3">Helpful Guidance</h3>
+        <p class="text-muted">Get assistance in understanding service requirements and application steps.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon-tile icon-tile--green">
+          <span class="material-symbols-outlined">forum</span>
+        </div>
+        <h3 class="h3">Clear Communication</h3>
+        <p class="text-muted">Know the documents, applicable charges and next steps before proceeding.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon-tile icon-tile--orange">
+          <span class="material-symbols-outlined">devices</span>
+        </div>
+        <h3 class="h3">Convenient Access</h3>
+        <p class="text-muted">Get support for multiple digital and documentation services at one place.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon-tile icon-tile--green">
+          <span class="material-symbols-outlined">folder_managed</span>
+        </div>
+        <h3 class="h3">Responsible Handling</h3>
+        <p class="text-muted">Your documents and personal information should be handled only for the purpose of the requested service.</p>
+      </article>
+
+      <article class="card trust-card-wide">
+        <div class="icon-tile icon-tile--blue">
+          <span class="material-symbols-outlined">support_agent</span>
+        </div>
+        <h3 class="h3">Customer Support</h3>
+        <p class="text-muted">Contact our team if you need help or have a question about your application.</p>
+        <div class="card-footer-meta">
+          <span>Direct support via phone, email, and our Gurugram office</span>
+          <a href="{% url 'contact' %}">Contact Support &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Gallery (Admin-managed via /api/about/, hidden when empty) -->
+<section id="aboutGallerySection" class="section section-muted">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Gallery</span>
+      <h2 class="h2">A Look at Our Work</h2>
+      <p class="text-muted">Explore photos of our service centre, team, customer assistance activities and other genuine work-related moments.</p>
+    </div>
+    <div id="aboutGalleryGrid" class="grid grid-3"></div>
+  </div>
+</section>
+
+<!-- 11. Closing CTA -->
+<section class="section" style="background:var(--color-primary-deep);color:#fff;">
+  <div class="container section-header-center">
+    <h2 class="h2" style="color:#fff;">Need Help With a Digital or Documentation Service?</h2>
+    <p style="color:rgba(255,255,255,0.88);">Our team is here to guide you through the available services. Contact UPAY SERVICES to understand the process and the documents required for your request.</p>
+    <div class="mt-6">
+      <a class="btn btn-light" href="{% url 'contact' %}">Contact UPAY SERVICES</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

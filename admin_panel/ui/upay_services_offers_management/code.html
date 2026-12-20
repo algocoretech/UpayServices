@@ -1,0 +1,1176 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="shell-type" content="web_dashboard">
+  <title>UPAY SERVICES — Offers Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container": "#eaedff",
+            "secondary-fixed": "#89fb8c",
+            "on-primary-fixed": "#001b3e",
+            "tertiary-container": "#843300",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-container": "#007523",
+            "outline-variant": "#c2c6d3",
+            "inverse-surface": "#283044",
+            "on-tertiary-fixed": "#351000",
+            "inverse-on-surface": "#eef0ff",
+            "inverse-primary": "#a9c7ff",
+            "on-surface": "#131b2e",
+            "surface-container-highest": "#dae2fd",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#ffb694",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#a9c7ff",
+            "tertiary": "#5f2300",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "outline": "#737782",
+            "surface-variant": "#dae2fd",
+            "surface-container-high": "#e2e7ff",
+            "secondary-container": "#89fb8c",
+            "primary": "#00356d",
+            "surface-tint": "#255eaa",
+            "background": "#faf8ff",
+            "on-tertiary-container": "#ffa87f",
+            "secondary": "#006e20",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#6dde73",
+            "on-secondary-fixed": "#002105",
+            "surface": "#faf8ff",
+            "primary-container": "#014b96",
+            "on-background": "#131b2e",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "surface-container-low": "#f2f3ff",
+            "tertiary-fixed": "#ffdbcc",
+            "surface-dim": "#d2d9f4",
+            "on-primary-container": "#99beff",
+            "on-error-container": "#93000a",
+            "surface-bright": "#faf8ff",
+            "on-primary-fixed-variant": "#00468c",
+            "on-secondary-fixed-variant": "#005316",
+            "on-primary": "#ffffff"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xxs": "0.125rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-2xl": "3rem"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Inter", "sans-serif"],
+            headline: ["Inter", "sans-serif"],
+            title: ["Inter", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+            label: ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "display-md": ["2.25rem", { lineHeight: "2.75rem", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-lg": ["2rem", { lineHeight: "2.5rem", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "headline-md": ["1.5rem", { lineHeight: "2rem", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-sm": ["1.25rem", { lineHeight: "1.75rem", letterSpacing: "0em", fontWeight: "600" }],
+            "title-md": ["1rem", { lineHeight: "1.5rem", letterSpacing: "0em", fontWeight: "600" }],
+            "body-md": ["0.875rem", { lineHeight: "1.375rem", letterSpacing: "0em", fontWeight: "400" }],
+            "body-sm": ["0.75rem", { lineHeight: "1.125rem", letterSpacing: "0.01em", fontWeight: "400" }],
+            "label-md": ["0.875rem", { lineHeight: "1.25rem", letterSpacing: "0.01em", fontWeight: "500" }],
+            "label-sm": ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.02em", fontWeight: "600" }],
+            "caption": ["0.6875rem", { lineHeight: "0.875rem", letterSpacing: "0.03em", fontWeight: "500" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body text-body-md text-on-surface antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-inverse-surface/50 z-40 hidden lg:hidden"></div>
+
+  <!-- Admin Sidebar -->
+  <aside id="admin-sidebar" class="fixed left-0 top-0 min-h-[1024px] w-72 bg-primary text-on-primary z-50 flex flex-col shadow-[0_1px_8px_rgba(0,0,0,0.08)] -translate-x-full lg:translate-x-0 transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-16 flex items-center justify-between px-6 bg-primary-container/40">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary font-bold shadow-sm flex-shrink-0">
+          <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-title-md font-bold tracking-tight text-on-primary leading-tight">UPAY SERVICES</span>
+          <span class="text-caption text-primary-fixed-dim uppercase tracking-wider font-semibold">Enterprise Portal</span>
+        </div>
+      </div>
+      <button id="btn-close-sidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-primary-fixed hover:bg-primary-container/50" aria-label="Close navigation">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-space-sm py-space-md">
+      <nav class="space-y-space-xs">
+        <div class="px-3 pb-1 pt-2 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Main</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="dashboard" href="#">
+          <span class="material-symbols-outlined text-xl">dashboard</span>
+          <span class="flex-1">Dashboard</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Platform Operations</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="website-management" href="#">
+          <span class="material-symbols-outlined text-xl">web</span>
+          <span class="flex-1">Website Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="hero-faq-management" href="#">
+          <span class="material-symbols-outlined text-xl">view_carousel</span>
+          <span class="flex-1">Hero &amp; FAQ Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="announcement-management" href="#">
+          <span class="material-symbols-outlined text-xl">campaign</span>
+          <span class="flex-1">Announcement Management</span>
+        </a>
+        <a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary font-semibold shadow-sm rounded-lg text-label-md" data-path="offers-management" href="#">
+          <span class="material-symbols-outlined text-xl">local_offer</span>
+          <span class="flex-1">Offers Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="testimonials-management" href="#">
+          <span class="material-symbols-outlined text-xl">reviews</span>
+          <span class="flex-1">Testimonials Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="leadership-team-management" href="#">
+          <span class="material-symbols-outlined text-xl">diversity_3</span>
+          <span class="flex-1">Leadership &amp; Team</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="gallery-management" href="#">
+          <span class="material-symbols-outlined text-xl">photo_library</span>
+          <span class="flex-1">Gallery Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="branch-management" href="#">
+          <span class="material-symbols-outlined text-xl">store</span>
+          <span class="flex-1">Branch Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="employee-management" href="#">
+          <span class="material-symbols-outlined text-xl">badge</span>
+          <span class="flex-1">Employee Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="intern-management" href="#">
+          <span class="material-symbols-outlined text-xl">school</span>
+          <span class="flex-1">Intern Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="customer-management" href="#">
+          <span class="material-symbols-outlined text-xl">group</span>
+          <span class="flex-1">Customer Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="certificate-management" href="#">
+          <span class="material-symbols-outlined text-xl">verified_user</span>
+          <span class="flex-1">Certificate Management</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Governance &amp; Controls</div>
+        <a class="flex items-center justify-between gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="user-and-access-roles" href="#">
+          <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+          <span class="flex-1">User &amp; Access Roles</span>
+          <span class="px-1.5 py-0.5 rounded text-caption uppercase tracking-wider font-semibold bg-tertiary-container text-on-primary">Super Admin</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="administrative-control" href="#">
+          <span class="material-symbols-outlined text-xl">tune</span>
+          <span class="flex-1">Administrative Control</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-space-sm bg-primary-container/30">
+      <div class="flex items-center justify-between px-3 py-2 text-primary-fixed-dim text-caption">
+        <span>Node: PROD-IND-01</span>
+        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-caption text-on-secondary font-semibold bg-secondary">ACTIVE</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Shell Wrapper -->
+  <div class="lg:pl-72">
+    <!-- Top Fixed Header -->
+    <header class="fixed top-0 left-0 lg:left-72 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-4 sm:px-space-xl flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-1 max-w-md">
+        <button id="btn-open-sidebar" type="button" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" aria-label="Open navigation">
+          <span class="material-symbols-outlined text-xl">menu</span>
+        </button>
+        <div class="relative w-full hidden sm:block">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+          <input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary/30 placeholder:text-outline transition-colors" placeholder="Search transactions, users, certificates..." type="text">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-space-md">
+        <div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded bg-secondary-fixed/30 text-on-secondary-container text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          <span>Core Banking API: 99.98%</span>
+        </div>
+        <button aria-label="Notifications" class="relative p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" type="button">
+          <span class="material-symbols-outlined text-xl">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-tertiary-container rounded-full"></span>
+        </button>
+        <div class="h-6 w-px bg-outline-variant/60"></div>
+        <div class="flex items-center gap-3 pl-1">
+          <div class="flex flex-col text-right hidden sm:flex">
+            <div class="flex items-center justify-end gap-1.5">
+              <span class="text-label-md text-on-surface font-semibold leading-tight" id="header-role-label">Super Admin</span>
+              <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary text-caption uppercase tracking-wider font-semibold" id="header-role-badge">Root</span>
+            </div>
+            <span class="text-caption text-on-surface-variant leading-none">admin@upayservices.com</span>
+          </div>
+          <div class="relative group">
+            <button class="flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full" type="button">
+              <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary text-label-sm font-bold flex items-center justify-center ring-2 ring-primary/20">SA</div>
+              <span class="material-symbols-outlined text-on-surface-variant text-lg group-hover:text-on-surface transition-colors">expand_more</span>
+            </button>
+            <div class="absolute right-0 mt-2 w-56 bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.08)] py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+              <div class="px-4 py-2 border-b border-surface-container-low">
+                <div class="flex items-center justify-between mb-0.5">
+                  <p class="text-label-md font-semibold text-on-surface">UPAY Administrator</p>
+                  <span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-primary text-caption font-semibold">Super Admin</span>
+                </div>
+                <p class="text-caption text-on-surface-variant truncate">admin@upayservices.com</p>
+              </div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="profile-settings" href="#">
+                <span class="material-symbols-outlined text-base">manage_accounts</span>Profile Settings
+              </a>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="user-and-access-roles" href="#">
+                <span class="material-symbols-outlined text-base">security</span>Security Audit &amp; Roles
+              </a>
+              <div class="h-px bg-surface-container-high my-1"></div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-error hover:bg-error-container/30" data-path="login" href="#">
+                <span class="material-symbols-outlined text-base">logout</span>Sign Out
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative pt-16 bg-surface min-h-[1024px] px-4 sm:px-space-xl py-space-lg pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="max-w-7xl mx-auto space-y-space-lg pt-space-md">
+
+        <!-- Page Title & Actions -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-caption text-on-surface-variant">
+              <span>Portal</span>
+              <span>/</span>
+              <span>Platform Operations</span>
+              <span>/</span>
+              <span class="text-on-surface font-semibold">Offers Management</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-headline-md font-bold tracking-tight text-on-surface">Offers Management</h1>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-container text-caption font-semibold">
+                <span class="material-symbols-outlined text-sm">sync</span>
+                Synced with Home Page Offers
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-surface-container-low border border-outline-variant/60">
+              <span class="text-caption text-on-surface-variant font-semibold px-2">Role View:</span>
+              <button type="button" data-role="super_admin" class="off-role-btn px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary transition-colors">Super Admin</button>
+              <button type="button" data-role="admin" class="off-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors">Admin</button>
+              <button type="button" data-role="staff" class="off-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors">Staff</button>
+            </div>
+            <button id="btn-add-offer" type="button" class="inline-flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold shadow-sm transition-colors">
+              <span class="material-symbols-outlined text-base">add_circle</span>
+              Add New Offer
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. Dashboard Summary Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Total Offers</span>
+              <p id="stat-total" class="text-headline-lg font-bold text-on-surface tabular-nums">6</p>
+              <span class="text-caption text-primary font-medium">All promotional offers</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">local_offer</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Active Offers</span>
+              <p id="stat-active" class="text-headline-lg font-bold text-secondary tabular-nums">3</p>
+              <span class="text-caption text-secondary font-medium">Live on Home Page</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-secondary-fixed/50 text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">check_circle</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Scheduled Offers</span>
+              <p id="stat-scheduled" class="text-headline-lg font-bold text-primary tabular-nums">1</p>
+              <span class="text-caption text-on-surface-variant">Upcoming start date</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">schedule</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Draft Offers</span>
+              <p id="stat-draft" class="text-headline-lg font-bold text-tertiary tabular-nums">1</p>
+              <span class="text-caption text-on-surface-variant">Pending review</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-tertiary-fixed/70 text-on-tertiary-fixed-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">edit_note</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Expired Offers</span>
+              <p id="stat-expired" class="text-headline-lg font-bold text-error tabular-nums">1</p>
+              <span class="text-caption text-on-surface-variant">Auto-hidden from public</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">event_busy</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Offers Listing Table -->
+        <section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden">
+          <div class="p-space-md border-b border-surface-container flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1">
+              <div class="relative flex-1 min-w-[200px] max-w-xs">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+                <input id="off-search" type="text" placeholder="Search by title, ID, or coupon..." class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg border border-outline-variant/50 focus:outline-none focus:ring-2 focus:ring-primary/20">
+              </div>
+              <select id="off-status-filter" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-3 rounded-lg border border-outline-variant/50">
+                <option value="ALL">All Statuses</option>
+                <option value="Published">Published</option>
+                <option value="Scheduled">Scheduled</option>
+                <option value="Draft">Draft</option>
+                <option value="Inactive">Expired / Inactive</option>
+              </select>
+              <div class="flex items-center gap-1.5">
+                <label for="off-date-filter" class="text-caption text-on-surface-variant font-medium">Date:</label>
+                <input id="off-date-filter" type="date" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-2.5 rounded-lg border border-outline-variant/50">
+                <button id="btn-clear-date" type="button" class="hidden text-caption text-primary hover:underline font-semibold">Clear</button>
+              </div>
+            </div>
+            <span id="role-permission-note" class="text-caption text-on-surface-variant font-medium">Super Admin: Full offer creation, Cloudinary upload &amp; display order control</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-label-sm border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low text-on-surface-variant text-label-sm uppercase tracking-wider">
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">Offer ID</th>
+                  <th class="py-2.5 px-1.5 font-semibold">Offer Title</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">Offer Image</th>
+                  <th class="py-2.5 px-1.5 font-semibold">Discount / Offer Details</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">Start Date</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">End Date</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap text-center">Status</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="off-table-body" class="divide-y divide-surface-container"></tbody>
+            </table>
+          </div>
+
+          <div id="off-empty-state" class="hidden p-space-xl text-center space-y-2">
+            <span class="material-symbols-outlined text-3xl text-outline">local_offer</span>
+            <p class="text-label-md font-semibold text-on-surface">No offers match your filters</p>
+            <p class="text-body-sm text-on-surface-variant">Clear your search, status, or date filter to view all offers.</p>
+          </div>
+
+          <div class="p-space-md border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p id="off-pagination-info" class="text-caption text-on-surface-variant tabular-nums">Showing 6 of 6 offers</p>
+            <div class="flex items-center gap-1.5">
+              <button type="button" class="px-2.5 py-1 rounded bg-surface-container text-on-surface text-caption font-semibold cursor-not-allowed" disabled>Previous</button>
+              <button type="button" class="px-2.5 py-1 rounded bg-primary-container text-on-primary text-caption font-bold">1</button>
+              <button type="button" class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high text-caption font-semibold">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Public Home Page — Live Offers Section Preview -->
+        <section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm p-space-md space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-title-md font-bold text-on-surface">Public Home Page — Live Offers Section Preview</h2>
+              <p class="text-caption text-on-surface-variant">Only active, non-expired Published offers appear in display order. Section hides automatically when no active offers exist.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-surface-container-low border border-outline-variant/60">
+                <button type="button" id="btn-view-cards" onclick="setOfferPreviewMode(&#39;cards&#39;)" class="px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary whitespace-nowrap">Card Grid</button>
+                <button type="button" id="btn-view-slider" onclick="setOfferPreviewMode(&#39;slider&#39;)" class="px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface whitespace-nowrap">Slider</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="preview-offers-section" class="space-y-3">
+            <div id="slider-nav-bar" class="hidden flex items-center justify-between">
+              <span id="off-slider-counter" class="text-caption font-mono text-on-surface-variant tabular-nums">1 / 3</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="prevOfferSlide()" class="p-1 rounded-lg bg-surface-container-low border border-outline-variant/60 text-on-surface hover:bg-surface-container" aria-label="Previous offer">
+                  <span class="material-symbols-outlined text-base">chevron_left</span>
+                </button>
+                <button type="button" onclick="nextOfferSlide()" class="p-1 rounded-lg bg-surface-container-low border border-outline-variant/60 text-on-surface hover:bg-surface-container" aria-label="Next offer">
+                  <span class="material-symbols-outlined text-base">chevron_right</span>
+                </button>
+              </div>
+            </div>
+            <div id="public-offers-container"></div>
+          </div>
+
+          <div id="preview-offers-hidden" class="hidden p-4 rounded-xl bg-surface-container-low border border-dashed border-outline-variant text-center text-caption text-on-surface-variant">
+            No active offers are currently available — the Offers section is automatically hidden on the public Home Page.
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: ADD / EDIT OFFER (Centered Popup Modal) -->
+  <div id="modal-off-form" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-off-form&#39;)">
+    <div class="w-full max-w-3xl bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 flex flex-col max-h-[921px] overflow-hidden" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-6 py-4 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">local_offer</span>
+          </div>
+          <div>
+            <h3 id="modal-off-title" class="text-title-md font-bold text-on-surface">Add New Offer</h3>
+            <p class="text-caption text-on-surface-variant">Configure offer details, Cloudinary image, discount rules, schedule, and display order</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-off-form&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-5">
+        <input type="hidden" id="edit-off-id" value>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Offer Title</label>
+            <input id="f-off-title" type="text" placeholder="e.g. Zero Fee MSME Udyam Registration" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Offer Type</label>
+            <select id="f-off-type" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+              <option value="Discount">Discount</option>
+              <option value="Special Price">Special Price</option>
+              <option value="Festival Offer">Festival Offer</option>
+              <option value="Limited-Time Offer">Limited-Time Offer</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-label-sm font-semibold text-on-surface mb-1">Short Description</label>
+          <input id="f-off-short" type="text" placeholder="Concise offer summary shown on the Home Page offer card..." class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+        </div>
+
+        <div>
+          <label class="block text-label-sm font-semibold text-on-surface mb-1">Full Description <span class="text-on-surface-variant font-normal">(Optional)</span></label>
+          <textarea id="f-off-full" rows="2" placeholder="Extended promotional details..." class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface"></textarea>
+        </div>
+
+        <!-- Offer Image (Cloudinary Upload / URL + Preview, Replace, Remove) -->
+        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/60 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-label-sm font-bold text-primary uppercase tracking-wider">Offer Image</span>
+            <span class="text-caption text-on-surface-variant">Saves returned Cloudinary URL</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+            <div class="space-y-2">
+              <label class="flex items-center justify-center gap-2 p-2.5 rounded-lg bg-surface-container-lowest border-2 border-dashed border-outline-variant hover:border-primary cursor-pointer text-caption font-semibold text-primary">
+                <span class="material-symbols-outlined text-lg">cloud_upload</span>
+                <span id="upload-btn-label">Upload Image (Cloudinary)</span>
+                <input id="f-off-file" type="file" accept="image/*" class="hidden">
+              </label>
+              <input id="f-off-img-url" type="url" placeholder="Or paste Cloudinary Image URL..." class="w-full px-3 py-2 bg-surface-container-lowest rounded-lg border border-outline-variant/60 text-caption text-on-surface">
+            </div>
+            <div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/50">
+              <div id="img-preview-box" class="w-24 h-14 rounded bg-surface-container flex items-center justify-center overflow-hidden shrink-0">
+                <span class="material-symbols-outlined text-outline text-xl">image</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <button type="button" onclick="document.getElementById(&#39;f-off-file&#39;).click()" class="px-2.5 py-1 rounded bg-primary-fixed/60 text-primary text-caption font-semibold hover:bg-primary-fixed">Replace</button>
+                <button type="button" onclick="removeOfferImage()" class="px-2.5 py-1 rounded bg-error-container text-on-error-container text-caption font-semibold">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Discount & Coupon Details -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Discount Type</label>
+            <select id="f-off-discount-type" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+              <option value="Percentage (%)">Percentage (%)</option>
+              <option value="Fixed Amount (₹)">Fixed Amount (₹)</option>
+              <option value="Custom Offer">Custom Offer</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Discount Value <span class="text-on-surface-variant font-normal">(Optional)</span></label>
+            <input id="f-off-discount-val" type="text" placeholder="e.g. 20% or ₹250" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Coupon Code <span class="text-on-surface-variant font-normal">(Optional)</span></label>
+            <input id="f-off-coupon" type="text" placeholder="e.g. UPAY20" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 font-mono text-body-sm text-on-surface uppercase">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-label-sm font-semibold text-on-surface mb-1">Terms &amp; Conditions <span class="text-on-surface-variant font-normal">(Optional)</span></label>
+          <textarea id="f-off-terms" rows="2" placeholder="Applicable on first-time filings only. Cannot be combined with other offers." class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface"></textarea>
+        </div>
+
+        <!-- Schedule & Display Order & Status -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Start Date &amp; Time</label>
+            <input id="f-off-start" type="datetime-local" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface tabular-nums">
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">End Date &amp; Time</label>
+            <input id="f-off-end" type="datetime-local" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface tabular-nums">
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Display Order</label>
+            <input id="f-off-order" type="number" min="1" value="1" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface tabular-nums">
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Status</label>
+            <select id="f-off-status" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+              <option value="Draft">Draft</option>
+              <option value="Published">Published</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Optional Action Button -->
+        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/60 space-y-3">
+          <p class="text-label-sm font-bold text-primary uppercase tracking-wider">Add Action Button <span class="text-on-surface-variant font-normal normal-case">(Optional)</span></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-caption font-semibold text-on-surface mb-1">Button Text</label>
+              <input id="f-off-btn-text" type="text" placeholder="e.g. Claim Offer" class="w-full px-3 py-2 bg-surface-container-lowest rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+            <div>
+              <label class="block text-caption font-semibold text-on-surface mb-1">Destination URL</label>
+              <input id="f-off-btn-url" type="url" placeholder="https://upayservices.com/services" class="w-full px-3 py-2 bg-surface-container-lowest rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-surface-container-low border-t border-surface-container flex items-center justify-end gap-3">
+        <button type="button" onclick="closeModal(&#39;modal-off-form&#39;)" class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface-variant hover:text-on-surface text-label-md font-semibold">Cancel</button>
+        <button type="button" onclick="saveOffer()" class="px-5 py-2 rounded-lg bg-primary-container text-on-primary hover:bg-primary text-label-md font-semibold shadow-sm">Save Offer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: VIEW OFFER DETAILS -->
+  <div id="modal-off-view" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-off-view&#39;)">
+    <div class="w-full max-w-xl bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 overflow-hidden">
+      <div class="px-6 py-4 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <div>
+          <h3 id="view-off-title" class="text-title-md font-bold text-on-surface">Offer Details</h3>
+          <p id="view-off-meta" class="text-caption text-on-surface-variant font-mono">OFR-201</p>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-off-view&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <div id="view-off-body" class="p-6 space-y-4 text-body-sm"></div>
+      <div class="px-6 py-4 bg-surface-container-low border-t border-surface-container flex justify-end">
+        <button type="button" onclick="closeModal(&#39;modal-off-view&#39;)" class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-md font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CONFIRM DEACTIVATE -->
+  <div id="modal-off-confirm" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-off-confirm&#39;)">
+    <div class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 overflow-hidden">
+      <div class="p-6 space-y-3">
+        <div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">visibility_off</span>
+        </div>
+        <h3 class="text-title-md font-bold text-on-surface">Deactivate Offer?</h3>
+        <p id="confirm-off-text" class="text-body-sm text-on-surface-variant">Deactivating this offer hides it immediately from the public Home Page Offers section.</p>
+      </div>
+      <div class="px-6 py-3.5 bg-surface-container-low border-t border-surface-container flex justify-end gap-2.5">
+        <button type="button" onclick="closeModal(&#39;modal-off-confirm&#39;)" class="px-4 py-1.5 rounded-lg border border-outline-variant text-on-surface-variant text-label-md font-semibold">Cancel</button>
+        <button type="button" id="btn-confirm-deactivate" class="px-4 py-1.5 rounded-lg bg-error text-on-error text-label-md font-semibold">Confirm Deactivate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="off-toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl text-body-sm font-medium">
+    <span class="material-symbols-outlined text-secondary-fixed text-lg">check_circle</span>
+    <span id="off-toast-msg">Offer saved.</span>
+  </div>
+
+  <script data-stitch-original-script="109eb9de566a02da===../../images/offer_msme.jpg|||f6f98fe6c90930da===../../images/offer_festival.jpg|||b880fb6f4de69265===../../images/offer_cashback.jpg|||109eb9de566a02da===../../images/offer_msme.jpg|||b880fb6f4de69265===../../images/offer_cashback.jpg|||f6f98fe6c90930da===../../images/offer_festival.jpg|||109eb9de566a02da===../../images/offer_msme.jpg">
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('btn-open-sidebar')?.addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    });
+    const closeSidebar = () => {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    };
+    document.getElementById('btn-close-sidebar')?.addEventListener('click', closeSidebar);
+    backdrop?.addEventListener('click', closeSidebar);
+
+    let currentRole = 'super_admin';
+    let previewMode = 'cards';
+    let currentSlide = 0;
+    let pendingTargetId = null;
+
+    const offers = [
+      {
+        id: 'OFR-201',
+        title: '25% OFF MSME & GST Combo',
+        shortDesc: 'Save 25% on assisted MSME Udyam registration and first-quarter GST filing setup.',
+        fullDesc: 'Valid for new small business applicants across all UPAY SERVICES branches and online facilitation portal.',
+        imageUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrA0x-V03mSD4wCMZmgmhZnre0YYUY3QQkJj4s1A--6RvIfrunMgTi5j4nzJzoyraC5H3ZtUmk-pzjJTEemCqWHp5q98gq3puvbIBsigHtK_W8fwLqiNs_Go-iTJzcsLG0Fc16CD7ZNIT8ggt9xOJp30Z-mHXnSZKIABQwYzIsUlVM3F0kfigbupy_M3jOTTq2MJ4GjffjM4O28bQ7uOUT0SUKZSrx_tCy5LomRxpv-LI7KEiA',
+        offerType: 'Discount',
+        discountType: 'Percentage (%)',
+        discountValue: '25%',
+        coupon: 'MSME25',
+        terms: 'Valid once per PAN. Government statutory fees excluded.',
+        start: '2026-12-01T00:00',
+        end: '2026-12-31T23:59',
+        btnText: 'Claim 25% Off',
+        btnUrl: 'https://upayservices.com/services/msme',
+        order: 1,
+        status: 'Published'
+      },
+      {
+        id: 'OFR-202',
+        title: 'Year-End Festival Cashback',
+        shortDesc: 'Flat ₹150 instant cashback on electricity, broadband, and water bill payments above ₹2,000.',
+        fullDesc: 'Enjoy instant wallet credit when paying utility bills through the UPAY SERVICES portal.',
+        imageUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrAV-1Pi4oShzanW6K53h17QYnQXMHVIvzVYjzQXzjq781jHQtKyppCO9RDeGbGJY2vSPpPizdbTOq71tLzQ-lFvcv_QSRjQm0tEzw1fTQjddn9OBREugquwsJsL0DN2c65_UJqUjI6uoeGgZdE0A1ODXXzEMrxed60XkPfKrQaXVKGkMHXOjrENq0mr4_VpRWcPDtS4B6571bENc735eR9ZMtG9uIyNwARnhMo1_zYSHA-2OHMaxfmL',
+        offerType: 'Festival Offer',
+        discountType: 'Fixed Amount (₹)',
+        discountValue: '₹150',
+        coupon: 'FEST150',
+        terms: 'Minimum transaction ₹2,000. Valid up to 2 redemptions per user.',
+        start: '2026-12-01T08:00',
+        end: '2026-12-28T23:59',
+        btnText: 'Pay Bills Now',
+        btnUrl: 'https://upayservices.com/services/bills',
+        order: 2,
+        status: 'Published'
+      },
+      {
+        id: 'OFR-203',
+        title: 'Zero Fee on PAN Updates',
+        shortDesc: 'Special ₹0 service convenience fee on online PAN correction and e-KYC verification.',
+        fullDesc: 'Limited-time citizen facilitation drive across all digital centers.',
+        imageUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrBOW0PWVo_kKA_D2sC4Eor30VZxVTDQYCOZnVjlxhM3jJ9eyOOTrCbWb5kup2dq52RJBB40Liw0V7gN-3gHO7CZBp1bm-j4s4Gr3HbUg-Xf6MHjvapziNGA9QjYpt0BXijAuQv516-rmKLQEoGfhIj7jMgDiimpIwXWigI4Le18ONi_N5KI4LXdes6gMUg2yLqT_CKOx46nDBb5dScolGcSl_6W8aTYucS64b1UGwKYwz7V1ZSRt6Mg',
+        offerType: 'Special Price',
+        discountType: 'Custom Offer',
+        discountValue: 'Zero Fee',
+        coupon: 'ZEROFEE',
+        terms: 'Applicable on online self-service submissions only.',
+        start: '2026-12-02T09:00',
+        end: '2026-12-22T23:59',
+        btnText: 'Apply Online',
+        btnUrl: 'https://upayservices.com/services/pan',
+        order: 3,
+        status: 'Published'
+      },
+      {
+        id: 'OFR-204',
+        title: 'New Year Startup Incorporation Pack',
+        shortDesc: 'Flat ₹1,000 off on LLP & Private Limited documentation assistance.',
+        fullDesc: 'Scheduled for January 2027 launch.',
+        imageUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrA0x-V03mSD4wCMZmgmhZnre0YYUY3QQkJj4s1A--6RvIfrunMgTi5j4nzJzoyraC5H3ZtUmk-pzjJTEemCqWHp5q98gq3puvbIBsigHtK_W8fwLqiNs_Go-iTJzcsLG0Fc16CD7ZNIT8ggt9xOJp30Z-mHXnSZKIABQwYzIsUlVM3F0kfigbupy_M3jOTTq2MJ4GjffjM4O28bQ7uOUT0SUKZSrx_tCy5LomRxpv-LI7KEiA',
+        offerType: 'Limited-Time Offer',
+        discountType: 'Fixed Amount (₹)',
+        discountValue: '₹1,000',
+        coupon: 'START27',
+        terms: 'Valid from Jan 1 to Jan 31, 2027.',
+        start: '2027-01-01T00:00',
+        end: '2027-01-31T23:59',
+        btnText: 'Pre-Register',
+        btnUrl: 'https://upayservices.com/services/startup',
+        order: 4,
+        status: 'Scheduled'
+      },
+      {
+        id: 'OFR-205',
+        title: 'Student Scholarship Document Verification',
+        shortDesc: 'Draft 50% discount offer for verified college students on certificate attestation.',
+        fullDesc: 'Awaiting final compliance sign-off.',
+        imageUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrBOW0PWVo_kKA_D2sC4Eor30VZxVTDQYCOZnVjlxhM3jJ9eyOOTrCbWb5kup2dq52RJBB40Liw0V7gN-3gHO7CZBp1bm-j4s4Gr3HbUg-Xf6MHjvapziNGA9QjYpt0BXijAuQv516-rmKLQEoGfhIj7jMgDiimpIwXWigI4Le18ONi_N5KI4LXdes6gMUg2yLqT_CKOx46nDBb5dScolGcSl_6W8aTYucS64b1UGwKYwz7V1ZSRt6Mg',
+        offerType: 'Discount',
+        discountType: 'Percentage (%)',
+        discountValue: '50%',
+        coupon: 'STUDENT50',
+        terms: 'Valid student ID required.',
+        start: '2026-12-15T00:00',
+        end: '2027-02-15T23:59',
+        btnText: '',
+        btnUrl: '',
+        order: 5,
+        status: 'Draft'
+      },
+      {
+        id: 'OFR-206',
+        title: 'November Diwali Cashback Bonanza',
+        shortDesc: 'Expired festive cashback campaign on utility and FASTag recharges.',
+        fullDesc: 'Automatically hidden after November 25 end date.',
+        imageUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrAV-1Pi4oShzanW6K53h17QYnQXMHVIvzVYjzQXzjq781jHQtKyppCO9RDeGbGJY2vSPpPizdbTOq71tLzQ-lFvcv_QSRjQm0tEzw1fTQjddn9OBREugquwsJsL0DN2c65_UJqUjI6uoeGgZdE0A1ODXXzEMrxed60XkPfKrQaXVKGkMHXOjrENq0mr4_VpRWcPDtS4B6571bENc735eR9ZMtG9uIyNwARnhMo1_zYSHA-2OHMaxfmL',
+        offerType: 'Festival Offer',
+        discountType: 'Fixed Amount (₹)',
+        discountValue: '₹100',
+        coupon: 'DIWALI100',
+        terms: 'Campaign ended Nov 25, 2026.',
+        start: '2026-11-01T00:00',
+        end: '2026-11-25T23:59',
+        btnText: '',
+        btnUrl: '',
+        order: 6,
+        status: 'Inactive'
+      }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById('off-toast');
+      document.getElementById('off-toast-msg').innerText = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 3000);
+    }
+
+    function isExpired(off) {
+      if (!off.end) return false;
+      return new Date(off.end) < new Date('2026-12-03T00:05');
+    }
+
+    function effectiveStatus(off) {
+      if (off.status === 'Published' && isExpired(off)) return 'Inactive';
+      return off.status;
+    }
+
+    function formatShortDate(dt) {
+      return dt ? dt.replace('T', ' ') : '—';
+    }
+
+    function statusBadge(st, expired) {
+      if (st === 'Published') return '<span class="px-2 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-container text-caption font-semibold">Published</span>';
+      if (st === 'Scheduled') return '<span class="px-2 py-0.5 rounded-full bg-primary-fixed/70 text-primary text-caption font-semibold">Scheduled</span>';
+      if (st === 'Draft') return '<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed/70 text-on-tertiary-fixed-variant text-caption font-semibold">Draft</span>';
+      return `<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-caption font-semibold">${expired ? 'Expired' : 'Inactive'}</span>`;
+    }
+
+    function updateCards() {
+      document.getElementById('stat-total').innerText = offers.length;
+      document.getElementById('stat-active').innerText = offers.filter(o => effectiveStatus(o) === 'Published').length;
+      document.getElementById('stat-scheduled').innerText = offers.filter(o => effectiveStatus(o) === 'Scheduled').length;
+      document.getElementById('stat-draft').innerText = offers.filter(o => effectiveStatus(o) === 'Draft').length;
+      document.getElementById('stat-expired').innerText = offers.filter(o => effectiveStatus(o) === 'Inactive').length;
+    }
+
+    function renderTable() {
+      const q = document.getElementById('off-search').value.toLowerCase();
+      const stFilter = document.getElementById('off-status-filter').value;
+      const dateFilter = document.getElementById('off-date-filter').value;
+      document.getElementById('btn-clear-date').classList.toggle('hidden', !dateFilter);
+
+      const filtered = offers
+        .filter(o => {
+          const eff = effectiveStatus(o);
+          const matchQ = o.id.toLowerCase().includes(q) || o.title.toLowerCase().includes(q) || (o.coupon || '').toLowerCase().includes(q);
+          const matchSt = stFilter === 'ALL' || eff === stFilter;
+          const matchDate = !dateFilter || (o.start.slice(0, 10) <= dateFilter && o.end.slice(0, 10) >= dateFilter);
+          return matchQ && matchSt && matchDate;
+        })
+        .sort((a, b) => a.order - b.order);
+
+      const tbody = document.getElementById('off-table-body');
+      const empty = document.getElementById('off-empty-state');
+
+      if (!filtered.length) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        tbody.innerHTML = filtered.map(o => {
+          const eff = effectiveStatus(o);
+          const expired = isExpired(o);
+          const canManage = currentRole !== 'staff';
+          const discountInfo = `${o.discountValue || o.discountType}${o.coupon ? ` • <span class="font-mono text-primary font-semibold">${o.coupon}</span>` : ''}`;
+          return `
+            <tr class="hover:bg-surface-container-low/60 transition-colors">
+              <td class="py-2.5 px-1.5 font-mono text-caption font-bold text-primary whitespace-nowrap">${o.id}</td>
+              <td class="py-2.5 px-1.5">
+                <div class="font-semibold text-on-surface">${o.title}</div>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  <span class="px-1.5 py-0.5 rounded bg-primary-fixed/60 text-primary text-caption font-semibold">${o.offerType}</span>
+                  <span class="text-caption text-on-surface-variant font-mono">Order #${o.order}</span>
+                </div>
+              </td>
+              <td class="py-2.5 px-1.5 whitespace-nowrap">
+                ${o.imageUrl
+                  ? `<img src="${o.imageUrl}" alt="${o.title}" class="w-16 h-9 object-cover rounded border border-outline-variant/50">`
+                  : `<div class="w-16 h-9 rounded bg-surface-container flex items-center justify-center text-outline"><span class="material-symbols-outlined text-base">image</span></div>`}
+              </td>
+              <td class="py-2.5 px-1.5 text-caption text-on-surface-variant">
+                <div class="font-semibold text-on-surface">${discountInfo}</div>
+                <div>${o.discountType}</div>
+              </td>
+              <td class="py-2.5 px-1.5 tabular-nums text-caption text-on-surface-variant whitespace-nowrap">${formatShortDate(o.start)}</td>
+              <td class="py-2.5 px-1.5 tabular-nums text-caption text-on-surface-variant whitespace-nowrap">${formatShortDate(o.end)}</td>
+              <td class="py-2.5 px-1.5 text-center whitespace-nowrap">${statusBadge(eff, expired)}</td>
+              <td class="py-2.5 px-1.5 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-0.5">
+                  <button type="button" onclick="openViewOffer('${o.id}')" class="p-1 rounded hover:bg-surface-container text-primary" title="View"><span class="material-symbols-outlined text-base">visibility</span></button>
+                  ${canManage ? `
+                    <button type="button" onclick="openEditOffer('${o.id}')" class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary" title="Edit"><span class="material-symbols-outlined text-base">edit</span></button>
+                    <button type="button" onclick="openDeactivateModal('${o.id}')" class="p-1 rounded hover:bg-error-container/50 text-on-surface-variant hover:text-error" title="Deactivate"><span class="material-symbols-outlined text-base">visibility_off</span></button>
+                  ` : ''}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('off-pagination-info').innerText = `Showing ${filtered.length} of ${offers.length} offers`;
+      updateCards();
+      renderHomepageOffers();
+    }
+
+    function renderOfferCard(o) {
+      return `
+        <div class="rounded-xl bg-surface-container-low border border-outline-variant/50 overflow-hidden flex flex-col justify-between h-full">
+          <div>
+            ${o.imageUrl ? `<img src="${o.imageUrl}" alt="${o.title}" class="w-full h-36 object-cover">` : ''}
+            <div class="p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded bg-secondary-fixed/50 text-on-secondary-container text-caption font-bold">${o.discountValue || o.offerType}</span>
+                <span class="text-caption font-mono text-primary font-semibold">#${o.order}</span>
+              </div>
+              <h3 class="text-label-md font-bold text-on-surface">${o.title}</h3>
+              <p class="text-caption text-on-surface-variant text-balance">${o.shortDesc}</p>
+            </div>
+          </div>
+          ${o.btnText && o.btnUrl ? `
+            <div class="px-4 pb-4">
+              <a href="#" onclick="return false" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary text-caption font-semibold hover:bg-primary">
+                <span>${o.btnText}</span>
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+              </a>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderHomepageOffers() {
+      const active = offers
+        .filter(o => effectiveStatus(o) === 'Published' && !isExpired(o))
+        .sort((a, b) => a.order - b.order);
+
+      const sec = document.getElementById('preview-offers-section');
+      const hiddenNote = document.getElementById('preview-offers-hidden');
+      const container = document.getElementById('public-offers-container');
+      const navBar = document.getElementById('slider-nav-bar');
+
+      if (!active.length) {
+        sec.classList.add('hidden');
+        hiddenNote.classList.remove('hidden');
+        return;
+      }
+
+      sec.classList.remove('hidden');
+      hiddenNote.classList.add('hidden');
+
+      if (previewMode === 'cards') {
+        navBar.classList.add('hidden');
+        container.className = 'grid grid-cols-1 md:grid-cols-3 gap-space-md items-stretch';
+        container.innerHTML = active.map(renderOfferCard).join('');
+      } else {
+        navBar.classList.remove('hidden');
+        if (currentSlide >= active.length) currentSlide = 0;
+        document.getElementById('off-slider-counter').innerText = `${currentSlide + 1} / ${active.length}`;
+        container.className = 'grid grid-cols-1';
+        container.innerHTML = renderOfferCard(active[currentSlide]);
+      }
+    }
+
+    function setOfferPreviewMode(mode) {
+      previewMode = mode;
+      document.getElementById('btn-view-cards').className = mode === 'cards'
+        ? 'px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary whitespace-nowrap'
+        : 'px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface whitespace-nowrap';
+      document.getElementById('btn-view-slider').className = mode === 'slider'
+        ? 'px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary whitespace-nowrap'
+        : 'px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface whitespace-nowrap';
+      renderHomepageOffers();
+    }
+
+    function nextOfferSlide() {
+      const count = offers.filter(o => effectiveStatus(o) === 'Published' && !isExpired(o)).length;
+      if (count > 0) { currentSlide = (currentSlide + 1) % count; renderHomepageOffers(); }
+    }
+    function prevOfferSlide() {
+      const count = offers.filter(o => effectiveStatus(o) === 'Published' && !isExpired(o)).length;
+      if (count > 0) { currentSlide = (currentSlide - 1 + count) % count; renderHomepageOffers(); }
+    }
+
+    function updateImagePreview(url) {
+      const box = document.getElementById('img-preview-box');
+      if (url) {
+        box.innerHTML = `<img src="${url}" alt="Offer preview" class="w-full h-full object-cover">`;
+      } else {
+        box.innerHTML = '<span class="material-symbols-outlined text-outline text-xl">image</span>';
+      }
+    }
+
+    function removeOfferImage() {
+      document.getElementById('f-off-img-url').value = '';
+      document.getElementById('f-off-file').value = '';
+      updateImagePreview('');
+    }
+
+    document.getElementById('f-off-img-url').addEventListener('input', e => updateImagePreview(e.target.value.trim()));
+    document.getElementById('f-off-file').addEventListener('change', e => {
+      if (e.target.files && e.target.files[0]) {
+        const simulatedCloudinaryUrl = 'https://lh3.googleusercontent.com/aida/ALJJyrA0x-V03mSD4wCMZmgmhZnre0YYUY3QQkJj4s1A--6RvIfrunMgTi5j4nzJzoyraC5H3ZtUmk-pzjJTEemCqWHp5q98gq3puvbIBsigHtK_W8fwLqiNs_Go-iTJzcsLG0Fc16CD7ZNIT8ggt9xOJp30Z-mHXnSZKIABQwYzIsUlVM3F0kfigbupy_M3jOTTq2MJ4GjffjM4O28bQ7uOUT0SUKZSrx_tCy5LomRxpv-LI7KEiA';
+        document.getElementById('f-off-img-url').value = simulatedCloudinaryUrl;
+        updateImagePreview(simulatedCloudinaryUrl);
+        showToast('Uploaded to Cloudinary and saved returned URL.');
+      }
+    });
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('btn-add-offer').addEventListener('click', () => {
+      document.getElementById('edit-off-id').value = '';
+      document.getElementById('modal-off-title').innerText = 'Add New Offer';
+      ['f-off-title','f-off-short','f-off-full','f-off-img-url','f-off-discount-val','f-off-coupon','f-off-terms','f-off-btn-text','f-off-btn-url'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('f-off-type').value = 'Discount';
+      document.getElementById('f-off-discount-type').value = 'Percentage (%)';
+      document.getElementById('f-off-start').value = '2026-12-03T09:00';
+      document.getElementById('f-off-end').value = '2026-12-31T23:59';
+      document.getElementById('f-off-order').value = offers.length + 1;
+      document.getElementById('f-off-status').value = 'Published';
+      updateImagePreview('');
+      openModal('modal-off-form');
+    });
+
+    function openEditOffer(id) {
+      const o = offers.find(x => x.id === id);
+      if (!o) return;
+      document.getElementById('edit-off-id').value = o.id;
+      document.getElementById('modal-off-title').innerText = `Edit Offer — ${o.id}`;
+      document.getElementById('f-off-title').value = o.title;
+      document.getElementById('f-off-short').value = o.shortDesc;
+      document.getElementById('f-off-full').value = o.fullDesc || '';
+      document.getElementById('f-off-img-url').value = o.imageUrl || '';
+      document.getElementById('f-off-type').value = o.offerType;
+      document.getElementById('f-off-discount-type').value = o.discountType;
+      document.getElementById('f-off-discount-val').value = o.discountValue || '';
+      document.getElementById('f-off-coupon').value = o.coupon || '';
+      document.getElementById('f-off-terms').value = o.terms || '';
+      document.getElementById('f-off-start').value = o.start;
+      document.getElementById('f-off-end').value = o.end;
+      document.getElementById('f-off-order').value = o.order;
+      document.getElementById('f-off-status').value = o.status;
+      document.getElementById('f-off-btn-text').value = o.btnText || '';
+      document.getElementById('f-off-btn-url').value = o.btnUrl || '';
+      updateImagePreview(o.imageUrl || '');
+      openModal('modal-off-form');
+    }
+
+    function saveOffer() {
+      const title = document.getElementById('f-off-title').value.trim();
+      const shortDesc = document.getElementById('f-off-short').value.trim();
+      if (!title || !shortDesc) {
+        showToast('Please enter both Offer Title and Short Description.');
+        return;
+      }
+      const editId = document.getElementById('edit-off-id').value;
+      const payload = {
+        id: editId || `OFR-${201 + offers.length}`,
+        title,
+        shortDesc,
+        fullDesc: document.getElementById('f-off-full').value.trim(),
+        imageUrl: document.getElementById('f-off-img-url').value.trim(),
+        offerType: document.getElementById('f-off-type').value,
+        discountType: document.getElementById('f-off-discount-type').value,
+        discountValue: document.getElementById('f-off-discount-val').value.trim(),
+        coupon: document.getElementById('f-off-coupon').value.trim().toUpperCase(),
+        terms: document.getElementById('f-off-terms').value.trim(),
+        start: document.getElementById('f-off-start').value,
+        end: document.getElementById('f-off-end').value,
+        btnText: document.getElementById('f-off-btn-text').value.trim(),
+        btnUrl: document.getElementById('f-off-btn-url').value.trim(),
+        order: parseInt(document.getElementById('f-off-order').value, 10) || 1,
+        status: document.getElementById('f-off-status').value
+      };
+
+      if (editId) {
+        const idx = offers.findIndex(x => x.id === editId);
+        if (idx !== -1) offers[idx] = payload;
+        showToast(`${editId} updated successfully.`);
+      } else {
+        offers.unshift(payload);
+        showToast(`${payload.id} created successfully.`);
+      }
+      closeModal('modal-off-form');
+      renderTable();
+    }
+
+    function openViewOffer(id) {
+      const o = offers.find(x => x.id === id);
+      if (!o) return;
+      document.getElementById('view-off-title').innerText = o.title;
+      document.getElementById('view-off-meta').innerText = `${o.id} • ${o.offerType} • Order #${o.order}`;
+      document.getElementById('view-off-body').innerHTML = `
+        ${o.imageUrl ? `<img src="${o.imageUrl}" alt="${o.title}" class="w-full h-40 object-cover rounded-lg border border-outline-variant/50">` : ''}
+        <div class="flex flex-wrap items-center gap-2">
+          ${statusBadge(effectiveStatus(o), isExpired(o))}
+          <span class="px-2 py-0.5 rounded bg-primary-fixed/60 text-primary text-caption font-semibold">${o.discountValue || o.discountType}</span>
+          ${o.coupon ? `<span class="px-2 py-0.5 rounded bg-surface-container font-mono text-caption font-bold text-on-surface">Code: ${o.coupon}</span>` : ''}
+        </div>
+        <p class="text-on-surface">${o.shortDesc}</p>
+        ${o.fullDesc ? `<p class="text-on-surface-variant">${o.fullDesc}</p>` : ''}
+        ${o.terms ? `<p class="text-caption text-on-surface-variant"><strong>Terms:</strong> ${o.terms}</p>` : ''}
+        <div class="grid grid-cols-2 gap-3 p-3 rounded-lg bg-surface-container-low">
+          <div><span class="text-caption text-on-surface-variant block">Start Date &amp; Time</span><span class="font-semibold tabular-nums">${formatShortDate(o.start)}</span></div>
+          <div><span class="text-caption text-on-surface-variant block">End Date &amp; Time</span><span class="font-semibold tabular-nums">${formatShortDate(o.end)}</span></div>
+        </div>
+      `;
+      openModal('modal-off-view');
+    }
+
+    function openDeactivateModal(id) {
+      pendingTargetId = id;
+      const o = offers.find(x => x.id === id);
+      document.getElementById('confirm-off-text').innerText = `Deactivating "${o?.title}" hides it immediately from the public Home Page Offers section.`;
+      openModal('modal-off-confirm');
+    }
+
+    document.getElementById('btn-confirm-deactivate').addEventListener('click', () => {
+      const o = offers.find(x => x.id === pendingTargetId);
+      if (o) { o.status = 'Inactive'; showToast(`${o.id} deactivated.`); }
+      closeModal('modal-off-confirm');
+      renderTable();
+    });
+
+    document.querySelectorAll('.off-role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentRole = btn.dataset.role;
+        document.querySelectorAll('.off-role-btn').forEach(b => {
+          b.className = b === btn
+            ? 'off-role-btn px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary transition-colors'
+            : 'off-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors';
+        });
+        const addBtn = document.getElementById('btn-add-offer');
+        const note = document.getElementById('role-permission-note');
+        const headerLabel = document.getElementById('header-role-label');
+        const headerBadge = document.getElementById('header-role-badge');
+        if (currentRole === 'staff') {
+          addBtn.classList.add('hidden');
+          note.innerText = 'Staff: Read-only view (cannot create, edit, or deactivate offers)';
+          headerLabel.innerText = 'Staff Member';
+          headerBadge.innerText = 'Staff';
+        } else if (currentRole === 'admin') {
+          addBtn.classList.remove('hidden');
+          note.innerText = 'Admin: Create, edit, upload offer images & manage display order';
+          headerLabel.innerText = 'Admin';
+          headerBadge.innerText = 'Admin';
+        } else {
+          addBtn.classList.remove('hidden');
+          note.innerText = 'Super Admin: Full offer creation, Cloudinary upload & display order control';
+          headerLabel.innerText = 'Super Admin';
+          headerBadge.innerText = 'Root';
+        }
+        renderTable();
+      });
+    });
+
+    document.getElementById('off-search').addEventListener('input', renderTable);
+    document.getElementById('off-status-filter').addEventListener('change', renderTable);
+    document.getElementById('off-date-filter').addEventListener('change', renderTable);
+    document.getElementById('btn-clear-date').addEventListener('click', () => {
+      document.getElementById('off-date-filter').value = '';
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+
+
+</body></html>

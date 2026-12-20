@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Closing Balance</title>
+  <style>
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:#e9f1fb;
+      color:#333;
+    }
+    .wrapper{
+      padding:15px;
+    }
+    header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      margin-bottom:15px;
+    }
+    .header-left{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+    header h1{
+      font-size:22px;
+      margin:0;
+      color:#1565c0;
+    }
+    .sys-time{
+      font-size:12px;
+      color:#444;
+      background:#ffffff;
+      padding:3px 6px;
+      border-radius:3px;
+      box-shadow:0 1px 2px rgba(0,0,0,0.1);
+      display:inline-block;
+    }
+    .sys-time label{
+      font-weight:bold;
+      margin-right:4px;
+    }
+    .header-right{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    label{
+      font-size:13px;
+    }
+    input[type="date"],
+    input[type="number"],
+    input[type="text"],
+    select{
+      padding:4px 6px;
+      border:1px solid #c5cae9;
+      border-radius:3px;
+      font-size:13px;
+    }
+    button{
+      padding:6px 12px;
+      border:none;
+      border-radius:3px;
+      cursor:pointer;
+      font-size:13px;
+    }
+    .btn-primary{background:#1976d2;color:#fff;}
+    .btn-secondary{background:#43a047;color:#fff;}
+    .btn-small{padding:3px 7px;font-size:12px;}
+
+    .cards{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:15px;
+    }
+    .card{
+      flex:1;
+      min-width:150px;
+      background:#fff;
+      border-radius:4px;
+      padding:8px 10px;
+      box-shadow:0 1px 3px rgba(0,0,0,0.1);
+    }
+    .card-title{
+      font-size:12px;
+      color:#666;
+      margin-bottom:4px;
+    }
+    .card-value{
+      font-size:18px;
+      font-weight:bold;
+    }
+    .card.cash{border-left:4px solid #4caf50;}
+    .card.wallet{border-left:4px solid #1565c0;}
+    .card.prev{border-left:4px solid #ffa726;}
+    .card.pending{border-left:4px solid #ef5350;}
+    .card.gt{border-left:4px solid #5c6bc0;}
+    .card.final{border-left:4px solid #8e24aa;}
+    /* Difference ke liye neutral border – JS se change hoga */
+    .card.diff{border-left:4px solid #999;}
+
+    .grid{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .panel{
+      background:#fff;
+      border-radius:4px;
+      box-shadow:0 1px 3px rgba(0,0,0,0.1);
+      padding:10px;
+      flex:1;
+      min-width:280px;
+    }
+    .panel-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:6px;
+      font-size:13px;
+      font-weight:bold;
+    }
+    .panel-header span{
+      display:flex;
+      align-items:center;
+      gap:4px;
+    }
+    .panel-header .add-btn-area{
+      font-size:12px;
+    }
+    .panel-header button{
+      background:#1976d2;
+      color:#fff;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:12px;
+    }
+    th, td{
+      border:1px solid #e0e0e0;
+      padding:4px 5px;
+      text-align:left;
+    }
+    th{
+      background:#f5f5f5;
+      font-weight:bold;
+    }
+    td.amount,
+    td.total-cell{
+      text-align:right;
+      width:90px;
+    }
+    td.center{
+      text-align:center;
+      width:40px;
+    }
+    .delete-btn{
+      background:#e53935;
+      color:#fff;
+    }
+    .coins-row{
+      display:flex;
+      justify-content:flex-start;
+      gap:10px;
+      margin-top:6px;
+      font-size:12px;
+      align-items:center;
+    }
+    .footer-note{
+      margin-top:10px;
+      font-size:11px;
+      color:#777;
+    }
+    @media (max-width:768px){
+      header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:10px;
+      }
+      .header-right{
+        align-items:flex-start;
+      }
+      .cards{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper" id="captureArea">
+  <header>
+    <div class="header-left">
+      <h1>Daily Closing Balance</h1>
+      <div class="sys-time">
+        <label>System Date &amp; Time:</label>
+        <span id="systemDateTime">--/--/---- --:--:--</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div>
+        <label for="selectedDate">Select Date</label><br>
+        <input type="date" id="selectedDate">
+      </div>
+      <button class="btn-primary" id="btnSave">Save Closing (JPEG)</button>
+      <button class="btn-secondary" id="btnReport">Generate Report</button>
+    </div>
+  </header>
+
+  <!-- summary cards -->
+  <div class="cards">
+    <div class="card cash">
+      <div class="card-title">Total Cash</div>
+      <div class="card-value" id="cardTotalCash">₹0.00</div>
+    </div>
+    <div class="card wallet">
+      <div class="card-title">Total Wallet</div>
+      <div class="card-value" id="cardTotalWallet">₹0.00</div>
+    </div>
+    <div class="card prev">
+      <div class="card-title">Previous Day Closing</div>
+      <div class="card-value" id="cardPrevClosing">₹0.00</div>
+    </div>
+    <div class="card pending">
+      <div class="card-title">Pending Balance (Net)</div>
+      <div class="card-value" id="cardPending">₹0.00</div>
+    </div>
+    <div class="card gt">
+      <div class="card-title">Given/Taken Balance (Net)</div>
+      <div class="card-value" id="cardGT">₹0.00</div>
+    </div>
+    <div class="card final">
+      <div class="card-title">Final Closing Balance</div>
+      <div class="card-value" id="cardFinalClosing">₹0.00</div>
+    </div>
+    <div class="card diff">
+      <div class="card-title">Difference</div>
+      <div class="card-value" id="cardDiff">₹0.00</div>
+    </div>
+  </div>
+
+  <!-- first row: cash + wallets -->
+  <div class="grid" style="margin-bottom:10px;">
+    <!-- Cash in Hand -->
+    <div class="panel" style="flex:1.2;">
+      <div class="panel-header">
+        <span>💵 Cash in Hand</span>
+        <span>Total: <strong id="cashTotalText">₹0.00</strong></span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Denomination</th>
+            <th class="amount">Count / Value</th>
+            <th class="amount">Total</th>
+          </tr>
+        </thead>
+        <tbody id="cashBody"></tbody>
+      </table>
+      <div class="coins-row">
+        <span>🪙 Coins</span>
+        <input type="number" id="coinsValue" value="0" min="0" step="1">
+        <span>(direct amount)</span>
+      </div>
+    </div>
+
+    <!-- Online Wallets -->
+    <div class="panel">
+      <div class="panel-header">
+        <span>💳 Online Wallets</span>
+        <div class="add-btn-area">
+          <button class="btn-small" id="btnAddWallet">+ ADD</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th class="amount">Total</th>
+            <th class="center">Action</th>
+          </tr>
+        </thead>
+        <tbody id="walletBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- second row: Pending + Given/Taken -->
+  <div class="grid">
+    <!-- Pending Load -->
+    <div class="panel">
+      <div class="panel-header">
+        <span>⏳ Pending Load</span>
+        <div class="add-btn-area">
+          <button class="btn-small" id="btnAddPending">+ ADD</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="amount">Amount</th>
+            <th>Type</th>
+            <th>Remarks</th>
+            <th class="center">Action</th>
+          </tr>
+        </thead>
+        <tbody id="pendingBody"></tbody>
+      </table>
+      <div style="margin-top:4px;font-size:11px;color:#666;">
+        Type: Given = cash in (+), Taken = cash out (−)
+      </div>
+    </div>
+
+    <!-- Given / Taken -->
+    <div class="panel">
+      <div class="panel-header">
+        <span>↔ Given / Taken</span>
+        <div class="add-btn-area">
+          <button class="btn-small" id="btnAddGT">+ ADD</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th class="amount">Amount</th>
+            <th>Type</th>
+            <th>Remarks</th>
+            <th class="center">Action</th>
+          </tr>
+        </thead>
+        <tbody id="gtBody"></tbody>
+      </table>
+      <div style="margin-top:4px;font-size:11px;color:#666;">
+        Type: Given = cash in (+), Taken = cash out (−)
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:10px;max-width:350px;">
+    <div class="panel-header">
+      <span>Previous Day Closing</span>
+    </div>
+    <div>
+      <label>Previous Day Final Closing Amount</label><br>
+      <input type="number" id="prevDayClosing" value="0" min="0" step="1">
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Final Closing = Total Cash + Total Wallet + Pending Load (net) + Given/Taken (net).  
+    Given = cash in (+). , Taken = cash out (−).
+  </div>
+</div>
+
+<!-- html2canvas for JPEG capture -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<script>
+  const denominations = [500,200,100,50,20,10];
+
+  function formatCurrency(n){
+    return "₹" + n.toFixed(2);
+  }
+  function getNumber(value){
+    const n = parseFloat(value);
+    return isNaN(n) ? 0 : n;
+  }
+
+  // System DateTime string
+  function getFormattedDateTime(){
+    const d = new Date();
+    const dd = String(d.getDate()).padStart(2,'0');
+    const mm = String(d.getMonth()+1).padStart(2,'0');
+    const yyyy = d.getFullYear();
+    const hh = String(d.getHours()).padStart(2,'0');
+    const mi = String(d.getMinutes()).padStart(2,'0');
+    const ss = String(d.getSeconds()).padStart(2,'0');
+    return `${dd}/${mm}/${yyyy} ${hh}:${mi}:${ss}`;
+  }
+
+  function updateSystemDateTime(){
+    const span = document.getElementById('systemDateTime');
+    if(span){
+      span.textContent = getFormattedDateTime();
+    }
+  }
+
+  function buildCashRows(){
+    const tbody = document.getElementById('cashBody');
+    denominations.forEach(den => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>₹ ${den}</td>
+        <td class="amount">
+          <input type="number" class="cash-count" data-den="${den}" value="0" min="0" step="1">
+        </td>
+        <td class="amount total-cell">
+          <span class="cash-total">₹0.00</span>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function addWalletRow(name='PayTM', amount=0){
+    const tbody = document.getElementById('walletBody');
+    const tr = document.createElement('tr');
+    tr.classList.add('wallet-row');
+    tr.innerHTML = `
+      <td><input type="text" class="wallet-name" value="${name}"></td>
+      <td class="amount"><input type="number" class="wallet-amount" value="${amount}" min="0" step="1"></td>
+      <td class="center"><button class="btn-small delete-btn delete-row">✖</button></td>
+    `;
+    tbody.appendChild(tr);
+  }
+
+  function addPendingRow(){
+    const tbody = document.getElementById('pendingBody');
+    const tr = document.createElement('tr');
+    tr.classList.add('pending-row');
+    tr.innerHTML = `
+      <td class="amount"><input type="number" class="pending-amount" value="0" min="0" step="1"></td>
+      <td>
+        <select class="pending-type">
+          <option value="Given">Given (cash in +)</option>
+          <option value="Taken">Taken (cash out -)</option>
+        </select>
+      </td>
+      <td><input type="text" class="pending-remarks" placeholder="Remarks"></td>
+      <td class="center"><button class="btn-small delete-btn delete-row">✖</button></td>
+    `;
+    tbody.appendChild(tr);
+  }
+
+  function addGTRow(){
+    const tbody = document.getElementById('gtBody');
+    const tr = document.createElement('tr');
+    tr.classList.add('gt-row');
+    tr.innerHTML = `
+      <td class="amount"><input type="number" class="gt-amount" value="0" min="0" step="1"></td>
+      <td>
+        <select class="gt-type">
+          <option value="Given">Given (cash in +)</option>
+          <option value="Taken">Taken (cash out -)</option>
+        </select>
+      </td>
+      <td><input type="text" class="gt-remarks" placeholder="Remarks"></td>
+      <td class="center"><button class="btn-small delete-btn delete-row">✖</button></td>
+    `;
+    tbody.appendChild(tr);
+  }
+
+  function recalc(){
+    // CASH
+    let cashTotal = 0;
+    document.querySelectorAll('.cash-count').forEach(input=>{
+      const den = parseFloat(input.dataset.den);
+      const count = getNumber(input.value);
+      const total = den * count;
+      cashTotal += total;
+      const totalCell = input.closest('tr').querySelector('.cash-total');
+      totalCell.textContent = formatCurrency(total);
+    });
+    cashTotal += getNumber(document.getElementById('coinsValue').value);
+    document.getElementById('cashTotalText').textContent = formatCurrency(cashTotal);
+    document.getElementById('cardTotalCash').textContent = formatCurrency(cashTotal);
+
+    // WALLETS
+    let walletTotal = 0;
+    document.querySelectorAll('.wallet-amount').forEach(input=>{
+      walletTotal += getNumber(input.value);
+    });
+    document.getElementById('cardTotalWallet').textContent = formatCurrency(walletTotal);
+
+    // PENDING LOAD (Given = + , Taken = -)
+    let pendingNet = 0;
+    document.querySelectorAll('.pending-row').forEach(row=>{
+      const amt  = getNumber(row.querySelector('.pending-amount').value);
+      const type = row.querySelector('.pending-type').value;
+      if (type === 'Given') {
+        pendingNet += amt;
+      } else {
+        pendingNet -= amt;
+      }
+    });
+    document.getElementById('cardPending').textContent = formatCurrency(pendingNet);
+
+    // GIVEN / TAKEN (Given = + , Taken = -)
+    let gtBalance = 0;
+    document.querySelectorAll('.gt-row').forEach(row=>{
+      const amt  = getNumber(row.querySelector('.gt-amount').value);
+      const type = row.querySelector('.gt-type').value;
+      if(type === 'Given') gtBalance += amt;
+      else gtBalance -= amt;
+    });
+    document.getElementById('cardGT').textContent = formatCurrency(gtBalance);
+
+    // PREVIOUS DAY
+    const prevClosing = getNumber(document.getElementById('prevDayClosing').value);
+    document.getElementById('cardPrevClosing').textContent = formatCurrency(prevClosing);
+
+    // FINAL CLOSING & DIFF
+    const finalClosing = cashTotal + walletTotal + pendingNet + gtBalance;
+    document.getElementById('cardFinalClosing').textContent = formatCurrency(finalClosing);
+
+    const diff = finalClosing - prevClosing;
+    const diffValueEl = document.getElementById('cardDiff');      // amount text element
+    const diffCardEl  = diffValueEl.closest('.card.diff');        // card container
+
+    // value text
+    diffValueEl.textContent = formatCurrency(diff);
+
+    // sirf Difference pe colour condition
+    if (diff > 0) {
+      diffCardEl.style.borderLeft = '4px solid #2e7d32'; // green
+      diffValueEl.style.color     = '#2e7d32';
+    } else if (diff < 0) {
+      diffCardEl.style.borderLeft = '4px solid #c62828'; // red
+      diffValueEl.style.color     = '#c62828';
+    } else {
+      diffCardEl.style.borderLeft = '4px solid #999';    // neutral
+      diffValueEl.style.color     = '#000';
+    }
+  }
+
+  function initDate(){
+    const d = new Date();
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth()+1).padStart(2,'0');
+    const dd = String(d.getDate()).padStart(2,'0');
+    document.getElementById('selectedDate').value = `${yyyy}-${mm}-${dd}`;
+  }
+
+  // Save as JPEG using html2canvas
+  function saveAsJpeg(){
+    // Capture se just pehle current system time set kar do
+    updateSystemDateTime();
+
+    const area = document.getElementById('captureArea');
+    const date = document.getElementById('selectedDate').value || 'closing';
+    html2canvas(area, {scale:2}).then(canvas=>{
+      canvas.toBlob(function(blob){
+        const link = document.createElement('a');
+        link.download = `closing-${date}.jpg`;
+        link.href = URL.createObjectURL(blob);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(link.href);
+      }, 'image/jpeg', 0.95);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded',()=>{
+    buildCashRows();
+    addWalletRow();
+    addPendingRow();
+    addGTRow();
+    initDate();
+    recalc();
+
+    // System date-time har 1 second me update
+    updateSystemDateTime();
+    setInterval(updateSystemDateTime, 1000);
+
+    document.body.addEventListener('input',e=>{
+      if(e.target.matches('input, select')) recalc();
+    });
+
+    document.body.addEventListener('click',e=>{
+      if(e.target.classList.contains('delete-row')){
+        const tr = e.target.closest('tr');
+        if(tr) tr.remove();
+        recalc();
+      }
+    });
+
+    document.getElementById('btnAddWallet').addEventListener('click',()=>{
+      addWalletRow('',0); recalc();
+    });
+    document.getElementById('btnAddPending').addEventListener('click',()=>{
+      addPendingRow(); recalc();
+    });
+    document.getElementById('btnAddGT').addEventListener('click',()=>{
+      addGTRow(); recalc();
+    });
+
+    document.getElementById('btnSave').addEventListener('click',saveAsJpeg);
+    document.getElementById('btnReport').addEventListener('click',()=>window.print());
+  });
+</script>
+</body>
+</html>

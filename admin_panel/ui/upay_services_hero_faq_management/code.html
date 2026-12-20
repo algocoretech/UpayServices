@@ -1,0 +1,1735 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="shell-type" content="web_dashboard">
+  <title>UPAY SERVICES — Hero &amp; FAQ Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container": "#eaedff",
+            "secondary-fixed": "#89fb8c",
+            "on-primary-fixed": "#001b3e",
+            "tertiary-container": "#843300",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-container": "#007523",
+            "outline-variant": "#c2c6d3",
+            "inverse-surface": "#283044",
+            "on-tertiary-fixed": "#351000",
+            "inverse-on-surface": "#eef0ff",
+            "inverse-primary": "#a9c7ff",
+            "on-surface": "#131b2e",
+            "surface-container-highest": "#dae2fd",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#ffb694",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#a9c7ff",
+            "tertiary": "#5f2300",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "outline": "#737782",
+            "surface-variant": "#dae2fd",
+            "surface-container-high": "#e2e7ff",
+            "secondary-container": "#89fb8c",
+            "primary": "#00356d",
+            "surface-tint": "#255eaa",
+            "background": "#faf8ff",
+            "on-tertiary-container": "#ffa87f",
+            "secondary": "#006e20",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#6dde73",
+            "on-secondary-fixed": "#002105",
+            "surface": "#faf8ff",
+            "primary-container": "#014b96",
+            "on-background": "#131b2e",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "surface-container-low": "#f2f3ff",
+            "tertiary-fixed": "#ffdbcc",
+            "surface-dim": "#d2d9f4",
+            "on-primary-container": "#99beff",
+            "on-error-container": "#93000a",
+            "surface-bright": "#faf8ff",
+            "on-primary-fixed-variant": "#00468c",
+            "on-secondary-fixed-variant": "#005316",
+            "on-primary": "#ffffff"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xxs": "0.125rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-2xl": "3rem"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Inter", "sans-serif"],
+            headline: ["Inter", "sans-serif"],
+            title: ["Inter", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+            label: ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "display-md": ["2.25rem", { lineHeight: "2.75rem", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-lg": ["2rem", { lineHeight: "2.5rem", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "headline-md": ["1.5rem", { lineHeight: "2rem", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-sm": ["1.25rem", { lineHeight: "1.75rem", letterSpacing: "0em", fontWeight: "600" }],
+            "title-md": ["1rem", { lineHeight: "1.5rem", letterSpacing: "0em", fontWeight: "600" }],
+            "body-md": ["0.875rem", { lineHeight: "1.375rem", letterSpacing: "0em", fontWeight: "400" }],
+            "body-sm": ["0.75rem", { lineHeight: "1.125rem", letterSpacing: "0.01em", fontWeight: "400" }],
+            "label-md": ["0.875rem", { lineHeight: "1.25rem", letterSpacing: "0.01em", fontWeight: "500" }],
+            "label-sm": ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.02em", fontWeight: "600" }],
+            "caption": ["0.6875rem", { lineHeight: "0.875rem", letterSpacing: "0.03em", fontWeight: "500" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body text-body-md text-on-surface antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-inverse-surface/50 z-40 hidden lg:hidden"></div>
+
+  <!-- Admin Sidebar -->
+  <aside id="admin-sidebar" class="fixed left-0 top-0 min-h-[1024px] w-72 bg-primary text-on-primary z-50 flex flex-col shadow-[0_1px_8px_rgba(0,0,0,0.08)] -translate-x-full lg:translate-x-0 transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-16 flex items-center justify-between px-6 bg-primary-container/40">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary font-bold shadow-sm flex-shrink-0">
+          <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-title-md font-bold tracking-tight text-on-primary leading-tight">UPAY SERVICES</span>
+          <span class="text-caption text-primary-fixed-dim uppercase tracking-wider font-semibold">Enterprise Portal</span>
+        </div>
+      </div>
+      <button id="btn-close-sidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-primary-fixed hover:bg-primary-container/50" aria-label="Close navigation">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-space-sm py-space-md">
+      <nav class="space-y-space-xs">
+        <div class="px-3 pb-1 pt-2 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Main</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="dashboard" href="#">
+          <span class="material-symbols-outlined text-xl">dashboard</span>
+          <span class="flex-1">Dashboard</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Platform Operations</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="website-management" href="#">
+          <span class="material-symbols-outlined text-xl">web</span>
+          <span class="flex-1">Website Management</span>
+        </a>
+        <a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary font-semibold shadow-sm rounded-lg text-label-md" data-path="hero-faq-management" href="#">
+          <span class="material-symbols-outlined text-xl">view_carousel</span>
+          <span class="flex-1">Hero &amp; FAQ Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="announcement-management" href="#">
+          <span class="material-symbols-outlined text-xl">campaign</span>
+          <span class="flex-1">Announcement Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="offers-management" href="#">
+          <span class="material-symbols-outlined text-xl">local_offer</span>
+          <span class="flex-1">Offers Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="testimonials-management" href="#">
+          <span class="material-symbols-outlined text-xl">reviews</span>
+          <span class="flex-1">Testimonials Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="leadership-team-management" href="#">
+          <span class="material-symbols-outlined text-xl">diversity_3</span>
+          <span class="flex-1">Leadership &amp; Team</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="gallery-management" href="#">
+          <span class="material-symbols-outlined text-xl">photo_library</span>
+          <span class="flex-1">Gallery Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="branch-management" href="#">
+          <span class="material-symbols-outlined text-xl">store</span>
+          <span class="flex-1">Branch Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="employee-management" href="#">
+          <span class="material-symbols-outlined text-xl">badge</span>
+          <span class="flex-1">Employee Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="intern-management" href="#">
+          <span class="material-symbols-outlined text-xl">school</span>
+          <span class="flex-1">Intern Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="customer-management" href="#">
+          <span class="material-symbols-outlined text-xl">group</span>
+          <span class="flex-1">Customer Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="certificate-management" href="#">
+          <span class="material-symbols-outlined text-xl">verified_user</span>
+          <span class="flex-1">Certificate Management</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Governance &amp; Controls</div>
+        <a class="flex items-center justify-between gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="user-and-access-roles" href="#">
+          <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+          <span class="flex-1">User &amp; Access Roles</span>
+          <span class="px-1.5 py-0.5 rounded text-caption uppercase tracking-wider font-semibold bg-tertiary-container text-on-primary">Super Admin</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="administrative-control" href="#">
+          <span class="material-symbols-outlined text-xl">tune</span>
+          <span class="flex-1">Administrative Control</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-space-sm bg-primary-container/30">
+      <div class="flex items-center justify-between px-3 py-2 text-primary-fixed-dim text-caption">
+        <span>Node: PROD-IND-01</span>
+        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-caption text-on-secondary font-semibold bg-secondary">ACTIVE</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Shell Wrapper -->
+  <div class="lg:pl-72">
+    <!-- Top Fixed Header -->
+    <header class="fixed top-0 left-0 lg:left-72 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-4 sm:px-space-xl flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-1 max-w-md">
+        <button id="btn-open-sidebar" type="button" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" aria-label="Open navigation">
+          <span class="material-symbols-outlined text-xl">menu</span>
+        </button>
+        <div class="relative w-full hidden sm:block">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+          <input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary/30 placeholder:text-outline transition-colors" placeholder="Search transactions, users, certificates..." type="text">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-space-md">
+        <div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded bg-secondary-fixed/30 text-on-secondary-container text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          <span>Core Banking API: 99.98%</span>
+        </div>
+        <button aria-label="Notifications" class="relative p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" type="button">
+          <span class="material-symbols-outlined text-xl">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-tertiary-container rounded-full"></span>
+        </button>
+        <div class="h-6 w-px bg-outline-variant/60"></div>
+        <div class="flex items-center gap-3 pl-1">
+          <div class="flex flex-col text-right hidden sm:flex">
+            <div class="flex items-center justify-end gap-1.5">
+              <span class="text-label-md text-on-surface font-semibold leading-tight" id="header-role-label">Super Admin</span>
+              <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary text-caption uppercase tracking-wider font-semibold" id="header-role-badge">Root</span>
+            </div>
+            <span class="text-caption text-on-surface-variant leading-none">admin@upayservices.com</span>
+          </div>
+          <div class="relative group">
+            <button class="flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full" type="button">
+              <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary text-label-sm font-bold flex items-center justify-center ring-2 ring-primary/20">SA</div>
+              <span class="material-symbols-outlined text-on-surface-variant text-lg group-hover:text-on-surface transition-colors">expand_more</span>
+            </button>
+            <div class="absolute right-0 mt-2 w-56 bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.08)] py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+              <div class="px-4 py-2 border-b border-surface-container-low">
+                <div class="flex items-center justify-between mb-0.5">
+                  <p class="text-label-md font-semibold text-on-surface">UPAY Administrator</p>
+                  <span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-primary text-caption font-semibold">Super Admin</span>
+                </div>
+                <p class="text-caption text-on-surface-variant truncate">admin@upayservices.com</p>
+              </div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="profile-settings" href="#">
+                <span class="material-symbols-outlined text-base">manage_accounts</span>Profile Settings
+              </a>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="user-and-access-roles" href="#">
+                <span class="material-symbols-outlined text-base">security</span>Security Audit &amp; Roles
+              </a>
+              <div class="h-px bg-surface-container-high my-1"></div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-error hover:bg-error-container/30" data-path="login" href="#">
+                <span class="material-symbols-outlined text-base">logout</span>Sign Out
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative pt-16 bg-surface min-h-[1024px] px-4 sm:px-space-xl py-space-lg pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="max-w-7xl mx-auto space-y-space-lg pt-space-md">
+
+        <!-- Page Title & Role Switcher -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-caption text-on-surface-variant">
+              <span>Platform Operations</span>
+              <span class="material-symbols-outlined text-sm">chevron_right</span>
+              <span class="text-primary font-semibold">Hero &amp; FAQ Management</span>
+            </div>
+            <h1 class="text-headline-md text-on-surface font-bold tracking-tight">Hero &amp; FAQ Management</h1>
+            <p class="text-body-md text-on-surface-variant text-balance">Manage public homepage hero slider banners and structured FAQ accordion content independently.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-space-sm">
+            <div class="flex items-center gap-2 bg-surface-container-lowest px-3 py-1.5 rounded-lg border border-outline-variant/60 shadow-sm">
+              <span class="text-caption font-semibold text-on-surface-variant uppercase tracking-wider">Role View:</span>
+              <select id="role-switcher" class="text-label-sm font-semibold text-primary bg-transparent border-0 py-0 pl-1 pr-6 focus:ring-0 cursor-pointer">
+                <option value="Super Admin" selected>Super Admin</option>
+                <option value="Admin">Admin</option>
+                <option value="Staff">Staff (Restricted)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Permission Denied Banner (shown for Staff) -->
+        <div id="permission-denied-state" class="hidden bg-surface-container-lowest rounded-xl border border-error/30 p-space-xl text-center shadow-sm space-y-3">
+          <div class="w-12 h-12 rounded-full bg-error-container text-error flex items-center justify-center mx-auto">
+            <span class="material-symbols-outlined text-2xl">lock</span>
+          </div>
+          <h2 class="text-headline-sm font-bold text-on-surface">Access Restricted</h2>
+          <p class="text-body-md text-on-surface-variant max-w-md mx-auto">Only authorized administrators (Super Admin or Admin) can manage homepage Hero Banners and FAQ entries.</p>
+        </div>
+
+        <!-- Authorized Module Body -->
+        <div id="module-content" class="space-y-space-lg">
+
+          <!-- Separate Management Section Tabs -->
+          <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 p-1.5 inline-flex flex-wrap items-center gap-1 shadow-sm">
+            <button id="tab-btn-hero" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-label-md font-semibold bg-primary text-on-primary shadow-sm transition-colors whitespace-nowrap">
+              <span class="material-symbols-outlined text-lg">view_carousel</span>
+              <span>Hero Section Management</span>
+              <span id="tab-count-hero" class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary text-caption font-bold">4</span>
+            </button>
+            <button id="tab-btn-faq" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-label-md font-semibold text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors whitespace-nowrap">
+              <span class="material-symbols-outlined text-lg">quiz</span>
+              <span>FAQ Management</span>
+              <span id="tab-count-faq" class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface text-caption font-bold">6</span>
+            </button>
+          </div>
+
+          <!-- ========================================== -->
+          <!-- SECTION 1: HERO SECTION MANAGEMENT         -->
+          <!-- ========================================== -->
+          <section id="section-hero" class="space-y-space-lg">
+
+            <!-- Hero Summary Cards + Add Button -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-space-md">
+              <div>
+                <h2 class="text-title-md font-bold text-on-surface">Homepage Hero Banners</h2>
+                <p class="text-body-sm text-on-surface-variant">Control slider banners, display order, schedule windows, and optional action buttons.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-preview-hero-slider" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-label-md font-semibold hover:bg-surface-container-low transition-colors whitespace-nowrap">
+                  <span class="material-symbols-outlined text-lg text-primary">visibility</span>
+                  <span>Preview Homepage Slider</span>
+                </button>
+                <button id="btn-add-hero" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-on-primary text-label-md font-semibold hover:bg-primary-container shadow-sm transition-colors whitespace-nowrap">
+                  <span class="material-symbols-outlined text-lg">add</span>
+                  <span>Add New Hero Banner</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-space-md">
+              <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/50 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-caption font-semibold uppercase tracking-wider text-on-surface-variant">Total Banners</span>
+                  <span class="material-symbols-outlined text-primary text-xl">view_carousel</span>
+                </div>
+                <p id="stat-hero-total" class="text-headline-md font-bold text-on-surface mt-2">4</p>
+              </div>
+              <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/50 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-caption font-semibold uppercase tracking-wider text-on-surface-variant">Published</span>
+                  <span class="material-symbols-outlined text-secondary text-xl">check_circle</span>
+                </div>
+                <p id="stat-hero-published" class="text-headline-md font-bold text-secondary mt-2">2</p>
+              </div>
+              <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/50 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-caption font-semibold uppercase tracking-wider text-on-surface-variant">Scheduled</span>
+                  <span class="material-symbols-outlined text-surface-tint text-xl">schedule</span>
+                </div>
+                <p id="stat-hero-scheduled" class="text-headline-md font-bold text-surface-tint mt-2">1</p>
+              </div>
+              <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/50 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-caption font-semibold uppercase tracking-wider text-on-surface-variant">Draft</span>
+                  <span class="material-symbols-outlined text-tertiary-container text-xl">edit_note</span>
+                </div>
+                <p id="stat-hero-draft" class="text-headline-md font-bold text-tertiary-container mt-2">0</p>
+              </div>
+              <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/50 shadow-sm col-span-2 sm:col-span-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-caption font-semibold uppercase tracking-wider text-on-surface-variant">Expired / Inactive</span>
+                  <span class="material-symbols-outlined text-error text-xl">event_busy</span>
+                </div>
+                <p id="stat-hero-inactive" class="text-headline-md font-bold text-error mt-2">1</p>
+              </div>
+            </div>
+
+            <!-- Homepage Integration Rules Strip -->
+            <div class="bg-surface-container-low rounded-xl border border-primary/15 px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="flex items-start md:items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-xl mt-0.5 md:mt-0">sync</span>
+                <p class="text-body-sm text-on-surface-variant">
+                  <span class="font-semibold text-on-surface">Homepage Slider Sync:</span>
+                  Active &amp; non-expired banners render automatically on the homepage in <span class="font-medium text-on-surface">Display Order</span>. Slider controls hide automatically when only 1 banner is active, and unconfigured buttons stay hidden.
+                </p>
+              </div>
+              <span id="hero-live-count-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-caption font-semibold whitespace-nowrap self-start md:self-center">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                <span>2 Active on Homepage</span>
+              </span>
+            </div>
+
+            <!-- Hero Search & Filters -->
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 p-4 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+              <div class="relative flex-1 max-w-md">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+                <input id="hero-search" type="text" placeholder="Search by Hero ID or heading..." class="w-full pl-9 pr-4 py-2 bg-surface-container-low border border-outline-variant/50 rounded-lg text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <select id="hero-filter-status" class="pl-3 pr-8 py-2 bg-surface-container-low border border-outline-variant/50 rounded-lg text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Published">Published</option>
+                  <option value="Scheduled">Scheduled</option>
+                  <option value="Draft">Draft</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+                <select id="hero-filter-validity" class="pl-3 pr-8 py-2 bg-surface-container-low border border-outline-variant/50 rounded-lg text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="ALL">All Schedules</option>
+                  <option value="ACTIVE_WINDOW">Current &amp; Upcoming</option>
+                  <option value="EXPIRED">Expired Only</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Hero Listing Table -->
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 shadow-sm overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-surface-container-low border-b border-outline-variant/60 text-caption font-semibold uppercase tracking-wider text-on-surface-variant">
+                      <th class="px-3 py-3 whitespace-nowrap">Hero ID</th>
+                      <th class="px-3 py-3 whitespace-nowrap">Banner</th>
+                      <th class="px-3 py-3 whitespace-nowrap">Heading</th>
+                      <th class="px-3 py-3 whitespace-nowrap">Short Description</th>
+                      <th class="px-3 py-3 whitespace-nowrap">Start Date</th>
+                      <th class="px-3 py-3 whitespace-nowrap">End Date</th>
+                      <th class="px-3 py-3 whitespace-nowrap text-center">Order</th>
+                      <th class="px-3 py-3 whitespace-nowrap">Status</th>
+                      <th class="px-3 py-3 whitespace-nowrap text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="hero-table-body" class="divide-y divide-outline-variant/40 text-body-sm">
+                    <!-- Rendered via JS -->
+                  </tbody>
+                </table>
+              </div>
+              <div id="hero-empty-state" class="hidden py-12 px-4 text-center">
+                <span class="material-symbols-outlined text-4xl text-outline">view_carousel</span>
+                <p class="text-title-md font-semibold text-on-surface mt-2">No hero banners match your filters</p>
+                <p class="text-body-sm text-on-surface-variant mt-1">Try clearing your search or create a new hero banner.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========================================== -->
+          <!-- SECTION 2: FAQ MANAGEMENT                  -->
+          <!-- ========================================== -->
+          <section id="section-faq" class="hidden space-y-space-lg">
+
+            <!-- FAQ Summary Header + Actions -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-space-md">
+              <div>
+                <h2 class="text-title-md font-bold text-on-surface">FAQ Directory &amp; Categories</h2>
+                <p class="text-body-sm text-on-surface-variant">Organize frequently asked questions, manage FAQ categories, and control accordion display order.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-preview-faq-accordion" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-label-md font-semibold hover:bg-surface-container-low transition-colors whitespace-nowrap">
+                  <span class="material-symbols-outlined text-lg text-primary">visibility</span>
+                  <span>Preview Homepage FAQ</span>
+                </button>
+                <button id="btn-manage-categories" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-primary/30 bg-surface-container-low text-primary text-label-md font-semibold hover:bg-surface-container transition-colors whitespace-nowrap">
+                  <span class="material-symbols-outlined text-lg">category</span>
+                  <span>Manage Categories</span>
+                </button>
+                <button id="btn-add-faq" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-on-primary text-label-md font-semibold hover:bg-primary-container shadow-sm transition-colors whitespace-nowrap">
+                  <span class="material-symbols-outlined text-lg">add</span>
+                  <span>Add New FAQ</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- FAQ Summary Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-space-md">
+              <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/50 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-caption font-semibold uppercase tracking-wider text-on-surface-variant">Total FAQs</span>
+                  <span class="material-symbols-outlined text-primary text-xl">quiz</span>
+                </div>
+                <p id="stat-faq-total" class="text-headline-md font-bold text-on-surface mt-2">6</p>
+              </div>
+              <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/50 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-caption font-semibold uppercase tracking-wider text-on-surface-variant">Published</span>
+                  <span class="material-symbols-outlined text-secondary text-xl">check_circle</span>
+                </div>
+                <p id="stat-faq-published" class="text-headline-md font-bold text-secondary mt-2">4</p>
+              </div>
+              <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/50 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-caption font-semibold uppercase tracking-wider text-on-surface-variant">Draft</span>
+                  <span class="material-symbols-outlined text-tertiary-container text-xl">edit_note</span>
+                </div>
+                <p id="stat-faq-draft" class="text-headline-md font-bold text-tertiary-container mt-2">1</p>
+              </div>
+              <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/50 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-caption font-semibold uppercase tracking-wider text-on-surface-variant">Inactive</span>
+                  <span class="material-symbols-outlined text-error text-xl">visibility_off</span>
+                </div>
+                <p id="stat-faq-inactive" class="text-headline-md font-bold text-error mt-2">1</p>
+              </div>
+              <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/50 shadow-sm col-span-2 sm:col-span-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-caption font-semibold uppercase tracking-wider text-on-surface-variant">Categories</span>
+                  <span class="material-symbols-outlined text-surface-tint text-xl">category</span>
+                </div>
+                <p id="stat-faq-categories" class="text-headline-md font-bold text-surface-tint mt-2">4</p>
+              </div>
+            </div>
+
+            <!-- Homepage FAQ Integration Strip -->
+            <div class="bg-surface-container-low rounded-xl border border-primary/15 px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="flex items-start md:items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-xl mt-0.5 md:mt-0">sync</span>
+                <p class="text-body-sm text-on-surface-variant">
+                  <span class="font-semibold text-on-surface">Homepage FAQ Accordion Sync:</span>
+                  Only <span class="font-medium text-on-surface">Published</span> FAQs inside active categories appear on the homepage accordion, sorted by category and question display order. The section hides automatically if 0 FAQs are published.
+                </p>
+              </div>
+              <span id="faq-live-count-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-caption font-semibold whitespace-nowrap self-start md:self-center">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                <span>4 Published on Homepage</span>
+              </span>
+            </div>
+
+            <!-- FAQ Search & Filters -->
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 p-4 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+              <div class="relative flex-1 max-w-md">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+                <input id="faq-search" type="text" placeholder="Search by question or FAQ ID..." class="w-full pl-9 pr-4 py-2 bg-surface-container-low border border-outline-variant/50 rounded-lg text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <select id="faq-filter-category" class="pl-3 pr-8 py-2 bg-surface-container-low border border-outline-variant/50 rounded-lg text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="ALL">All Categories</option>
+                </select>
+                <select id="faq-filter-status" class="pl-3 pr-8 py-2 bg-surface-container-low border border-outline-variant/50 rounded-lg text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Published">Published</option>
+                  <option value="Draft">Draft</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- FAQ Listing Table -->
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 shadow-sm overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-surface-container-low border-b border-outline-variant/60 text-caption font-semibold uppercase tracking-wider text-on-surface-variant">
+                      <th class="px-4 py-3 whitespace-nowrap">FAQ ID</th>
+                      <th class="px-4 py-3 whitespace-nowrap">Question</th>
+                      <th class="px-4 py-3 whitespace-nowrap">Category</th>
+                      <th class="px-4 py-3 whitespace-nowrap text-center">Display Order</th>
+                      <th class="px-4 py-3 whitespace-nowrap">Status</th>
+                      <th class="px-4 py-3 whitespace-nowrap text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="faq-table-body" class="divide-y divide-outline-variant/40 text-body-sm">
+                    <!-- Rendered via JS -->
+                  </tbody>
+                </table>
+              </div>
+              <div id="faq-empty-state" class="hidden py-12 px-4 text-center">
+                <span class="material-symbols-outlined text-4xl text-outline">quiz</span>
+                <p class="text-title-md font-semibold text-on-surface mt-2">No FAQs match your filters</p>
+                <p class="text-body-sm text-on-surface-variant mt-1">Adjust your search or add a new FAQ entry.</p>
+              </div>
+
+              <!-- FAQ Pagination -->
+              <div id="faq-pagination" class="px-4 py-3 border-t border-outline-variant/50 bg-surface-container-low/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-body-sm">
+                <span id="faq-pagination-info" class="text-on-surface-variant">Showing 1–4 of 6 FAQs</span>
+                <div class="flex items-center gap-1.5">
+                  <button id="faq-prev-page" type="button" class="px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-medium hover:bg-surface-container-low disabled:opacity-40 disabled:pointer-events-none">Previous</button>
+                  <div id="faq-page-numbers" class="flex items-center gap-1"></div>
+                  <button id="faq-next-page" type="button" class="px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-medium hover:bg-surface-container-low disabled:opacity-40 disabled:pointer-events-none">Next</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- CENTERED MODAL: ADD / EDIT HERO BANNER     -->
+  <!-- ========================================== -->
+  <div id="modal-hero-form" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-inverse-surface/60 backdrop-blur-sm">
+    <div class="bg-surface-container-lowest rounded-2xl shadow-2xl w-full max-w-2xl max-h-[921px] flex flex-col overflow-hidden border border-outline-variant/50" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-outline-variant/50 flex items-center justify-between bg-surface-container-low">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">view_carousel</span>
+          </div>
+          <div>
+            <h3 id="hero-modal-title" class="text-title-md font-bold text-on-surface">Add New Hero Banner</h3>
+            <p class="text-caption text-on-surface-variant">Configure homepage slider banner, schedule, and optional CTA buttons</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-hero-form&#39;)" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high" aria-label="Close modal">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <form id="hero-form" class="p-6 overflow-y-auto space-y-4">
+        <input type="hidden" id="hero-edit-id">
+
+        <div>
+          <label for="hero-input-heading" class="block text-label-sm font-semibold text-on-surface mb-1">Hero Heading <span class="text-error">*</span></label>
+          <input id="hero-input-heading" type="text" required placeholder="e.g., Instant Banking &amp; AePS Services at Your Doorstep" class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+
+        <div>
+          <label for="hero-input-desc" class="block text-label-sm font-semibold text-on-surface mb-1">Short Description <span class="text-error">*</span></label>
+          <textarea id="hero-input-desc" rows="2" required placeholder="Concise value proposition displayed below the hero heading..." class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+        </div>
+
+        <!-- Banner Image Upload (Cloudinary) or URL + Preview / Replace / Remove -->
+        <div class="bg-surface-container-low/70 rounded-xl p-4 border border-outline-variant/60 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-label-sm font-semibold text-on-surface">Banner Image (Cloudinary Upload / URL) <span class="text-error">*</span></label>
+            <div class="flex items-center gap-2">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-on-primary text-caption font-semibold cursor-pointer hover:bg-primary-container transition-colors">
+                <span class="material-symbols-outlined text-sm">cloud_upload</span>
+                <span>Upload Image</span>
+                <input id="hero-file-upload" type="file" accept="image/*" class="hidden">
+              </label>
+              <button id="btn-hero-replace-img" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-caption font-semibold hover:bg-surface-container-high">
+                <span class="material-symbols-outlined text-sm">swap_horiz</span>Replace
+              </button>
+              <button id="btn-hero-remove-img" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-error/30 bg-error-container/40 text-error text-caption font-semibold hover:bg-error-container">
+                <span class="material-symbols-outlined text-sm">delete</span>Remove
+              </button>
+            </div>
+          </div>
+
+          <input id="hero-input-image-url" type="url" placeholder="Paste Cloudinary or HTTPS image URL (e.g., https://res.cloudinary.com/...)" class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+
+          <div id="hero-image-preview-wrap" class="hidden relative rounded-lg overflow-hidden border border-outline-variant bg-inverse-surface/10 h-40">
+            <img id="hero-image-preview" src alt="Banner preview" class="w-full h-full object-cover">
+            <span id="hero-cloudinary-badge" class="hidden absolute bottom-2 left-2 px-2 py-0.5 rounded bg-inverse-surface text-inverse-on-surface text-caption font-semibold">Cloudinary CDN</span>
+          </div>
+        </div>
+
+        <!-- Optional Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="hero-input-btn1-text" class="block text-label-sm font-semibold text-on-surface mb-1">Button 1 Text <span class="text-caption font-normal text-on-surface-variant">(optional)</span></label>
+            <input id="hero-input-btn1-text" type="text" placeholder="e.g., Explore Services" class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div>
+            <label for="hero-input-btn1-url" class="block text-label-sm font-semibold text-on-surface mb-1">Button 1 Destination URL <span class="text-caption font-normal text-on-surface-variant">(optional)</span></label>
+            <input id="hero-input-btn1-url" type="text" placeholder="e.g., #services or /apply" class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div>
+            <label for="hero-input-btn2-text" class="block text-label-sm font-semibold text-on-surface mb-1">Button 2 Text <span class="text-caption font-normal text-on-surface-variant">(optional)</span></label>
+            <input id="hero-input-btn2-text" type="text" placeholder="e.g., Become a Partner" class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div>
+            <label for="hero-input-btn2-url" class="block text-label-sm font-semibold text-on-surface mb-1">Button 2 Destination URL <span class="text-caption font-normal text-on-surface-variant">(optional)</span></label>
+            <input id="hero-input-btn2-url" type="text" placeholder="e.g., #contact or /partner" class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <!-- Schedule & Order & Status -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="hero-input-start" class="block text-label-sm font-semibold text-on-surface mb-1">Start Date &amp; Time <span class="text-error">*</span></label>
+            <input id="hero-input-start" type="datetime-local" required class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div>
+            <label for="hero-input-end" class="block text-label-sm font-semibold text-on-surface mb-1">End Date &amp; Time <span class="text-error">*</span></label>
+            <input id="hero-input-end" type="datetime-local" required class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div>
+            <label for="hero-input-order" class="block text-label-sm font-semibold text-on-surface mb-1">Display Order <span class="text-error">*</span></label>
+            <input id="hero-input-order" type="number" min="1" value="1" required class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div>
+            <label for="hero-input-status" class="block text-label-sm font-semibold text-on-surface mb-1">Status <span class="text-error">*</span></label>
+            <select id="hero-input-status" class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Draft">Draft</option>
+              <option value="Published">Published</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <div class="px-6 py-4 border-t border-outline-variant/50 bg-surface-container-low flex items-center justify-end gap-3">
+        <button type="button" onclick="closeModal(&#39;modal-hero-form&#39;)" class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-label-md font-semibold hover:bg-surface-container-high">Cancel</button>
+        <button type="submit" form="hero-form" class="px-5 py-2 rounded-lg bg-primary text-on-primary text-label-md font-semibold hover:bg-primary-container shadow-sm">Save Hero Banner</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- CENTERED MODAL: VIEW HERO BANNER           -->
+  <!-- ========================================== -->
+  <div id="modal-hero-view" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-inverse-surface/60 backdrop-blur-sm">
+    <div class="bg-surface-container-lowest rounded-2xl shadow-2xl w-full max-w-xl overflow-hidden border border-outline-variant/50">
+      <div class="px-6 py-4 border-b border-outline-variant/50 flex items-center justify-between bg-surface-container-low">
+        <h3 class="text-title-md font-bold text-on-surface">Hero Banner Details</h3>
+        <button type="button" onclick="closeModal(&#39;modal-hero-view&#39;)" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high" aria-label="Close modal">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <div id="hero-view-body" class="p-6 space-y-4 max-h-[768px] overflow-y-auto" data-stitch-vh="max-h-[768px]===max-h-[75vh]">
+        <!-- Populated via JS -->
+      </div>
+      <div class="px-6 py-3.5 border-t border-outline-variant/50 bg-surface-container-low flex justify-end">
+        <button type="button" onclick="closeModal(&#39;modal-hero-view&#39;)" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-label-md font-semibold hover:bg-primary-container">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- CENTERED MODAL: PREVIEW HOMEPAGE SLIDER    -->
+  <!-- ========================================== -->
+  <div id="modal-hero-preview" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-inverse-surface/60 backdrop-blur-sm">
+    <div class="bg-surface-container-lowest rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden border border-outline-variant/50">
+      <div class="px-6 py-4 border-b border-outline-variant/50 flex items-center justify-between bg-surface-container-low">
+        <div>
+          <h3 class="text-title-md font-bold text-on-surface">Homepage Hero Slider Preview</h3>
+          <p class="text-caption text-on-surface-variant">Reflects active non-expired banners sorted by Display Order</p>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-hero-preview&#39;)" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high" aria-label="Close preview">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <div id="hero-slider-preview-stage" class="p-6">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- CENTERED MODAL: ADD / EDIT FAQ             -->
+  <!-- ========================================== -->
+  <div id="modal-faq-form" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-inverse-surface/60 backdrop-blur-sm">
+    <div class="bg-surface-container-lowest rounded-2xl shadow-2xl w-full max-w-xl max-h-[921px] flex flex-col overflow-hidden border border-outline-variant/50" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-outline-variant/50 flex items-center justify-between bg-surface-container-low">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">quiz</span>
+          </div>
+          <div>
+            <h3 id="faq-modal-title" class="text-title-md font-bold text-on-surface">Add New FAQ</h3>
+            <p class="text-caption text-on-surface-variant">Create or update a frequently asked question for the homepage accordion</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-faq-form&#39;)" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high" aria-label="Close modal">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <form id="faq-form" class="p-6 overflow-y-auto space-y-4">
+        <input type="hidden" id="faq-edit-id">
+        <div>
+          <label for="faq-input-question" class="block text-label-sm font-semibold text-on-surface mb-1">Question <span class="text-error">*</span></label>
+          <input id="faq-input-question" type="text" required placeholder="e.g., How can I verify my UPAY SERVICES certificate?" class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <div>
+          <label for="faq-input-answer" class="block text-label-sm font-semibold text-on-surface mb-1">Answer <span class="text-error">*</span></label>
+          <textarea id="faq-input-answer" rows="4" required placeholder="Provide a clear, accurate answer..." class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-1">
+            <label for="faq-input-category" class="block text-label-sm font-semibold text-on-surface mb-1">FAQ Category <span class="text-error">*</span></label>
+            <select id="faq-input-category" required class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary"></select>
+          </div>
+          <div>
+            <label for="faq-input-order" class="block text-label-sm font-semibold text-on-surface mb-1">Display Order <span class="text-error">*</span></label>
+            <input id="faq-input-order" type="number" min="1" value="1" required class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div>
+            <label for="faq-input-status" class="block text-label-sm font-semibold text-on-surface mb-1">Status <span class="text-error">*</span></label>
+            <select id="faq-input-status" class="w-full px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Published">Published</option>
+              <option value="Draft">Draft</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <div class="px-6 py-4 border-t border-outline-variant/50 bg-surface-container-low flex items-center justify-end gap-3">
+        <button type="button" onclick="closeModal(&#39;modal-faq-form&#39;)" class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-label-md font-semibold hover:bg-surface-container-high">Cancel</button>
+        <button type="submit" form="faq-form" class="px-5 py-2 rounded-lg bg-primary text-on-primary text-label-md font-semibold hover:bg-primary-container shadow-sm">Save FAQ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- CENTERED MODAL: VIEW FAQ                   -->
+  <!-- ========================================== -->
+  <div id="modal-faq-view" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-inverse-surface/60 backdrop-blur-sm">
+    <div class="bg-surface-container-lowest rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden border border-outline-variant/50">
+      <div class="px-6 py-4 border-b border-outline-variant/50 flex items-center justify-between bg-surface-container-low">
+        <h3 class="text-title-md font-bold text-on-surface">FAQ Details</h3>
+        <button type="button" onclick="closeModal(&#39;modal-faq-view&#39;)" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high" aria-label="Close modal">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <div id="faq-view-body" class="p-6 space-y-4"></div>
+      <div class="px-6 py-3.5 border-t border-outline-variant/50 bg-surface-container-low flex justify-end">
+        <button type="button" onclick="closeModal(&#39;modal-faq-view&#39;)" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-label-md font-semibold hover:bg-primary-container">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- CENTERED MODAL: FAQ CATEGORY MANAGEMENT    -->
+  <!-- ========================================== -->
+  <div id="modal-faq-categories" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-inverse-surface/60 backdrop-blur-sm">
+    <div class="bg-surface-container-lowest rounded-2xl shadow-2xl w-full max-w-2xl max-h-[921px] flex flex-col overflow-hidden border border-outline-variant/50" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-outline-variant/50 flex items-center justify-between bg-surface-container-low">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">category</span>
+          </div>
+          <div>
+            <h3 class="text-title-md font-bold text-on-surface">FAQ Category Management</h3>
+            <p class="text-caption text-on-surface-variant">Add, edit, reorder, and activate/deactivate FAQ categories</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-faq-categories&#39;)" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high" aria-label="Close modal">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5">
+        <!-- Add / Edit Category Form -->
+        <form id="category-form" class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/60 space-y-3">
+          <input type="hidden" id="cat-edit-id">
+          <div class="flex items-center justify-between">
+            <span id="cat-form-heading" class="text-label-sm font-bold text-on-surface">Add New Category</span>
+            <button id="btn-cat-reset" type="button" class="hidden text-caption font-semibold text-primary hover:underline">Cancel Edit</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-6">
+              <label for="cat-input-name" class="block text-caption font-semibold text-on-surface-variant mb-1">Category Name</label>
+              <input id="cat-input-name" type="text" required placeholder="e.g., Banking &amp; AePS" class="w-full px-3 py-1.5 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <div class="sm:col-span-2">
+              <label for="cat-input-order" class="block text-caption font-semibold text-on-surface-variant mb-1">Order</label>
+              <input id="cat-input-order" type="number" min="1" value="1" required class="w-full px-3 py-1.5 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <div class="sm:col-span-2">
+              <label for="cat-input-status" class="block text-caption font-semibold text-on-surface-variant mb-1">Status</label>
+              <select id="cat-input-status" class="w-full px-2 py-1.5 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit" class="w-full px-3 py-1.5 rounded-lg bg-primary text-on-primary text-label-sm font-semibold hover:bg-primary-container whitespace-nowrap">Save</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Category Table -->
+        <div class="rounded-xl border border-outline-variant/60 overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant/60 text-caption font-semibold uppercase tracking-wider text-on-surface-variant">
+                <th class="px-4 py-2.5">Category Name</th>
+                <th class="px-4 py-2.5 text-center">Display Order</th>
+                <th class="px-4 py-2.5 text-center">FAQs</th>
+                <th class="px-4 py-2.5">Status</th>
+                <th class="px-4 py-2.5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="category-table-body" class="divide-y divide-outline-variant/40 text-body-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-outline-variant/50 bg-surface-container-low flex justify-end">
+        <button type="button" onclick="closeModal(&#39;modal-faq-categories&#39;)" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-label-md font-semibold hover:bg-primary-container">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- CENTERED MODAL: PREVIEW HOMEPAGE FAQ       -->
+  <!-- ========================================== -->
+  <div id="modal-faq-preview" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-inverse-surface/60 backdrop-blur-sm">
+    <div class="bg-surface-container-lowest rounded-2xl shadow-2xl w-full max-w-2xl max-h-[870px] flex flex-col overflow-hidden border border-outline-variant/50" data-stitch-vh="max-h-[870px]===max-h-[85vh]">
+      <div class="px-6 py-4 border-b border-outline-variant/50 flex items-center justify-between bg-surface-container-low">
+        <div>
+          <h3 class="text-title-md font-bold text-on-surface">Homepage FAQ Accordion Preview</h3>
+          <p class="text-caption text-on-surface-variant">Displays only Published FAQs in active categories, ordered by Display Order</p>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-faq-preview&#39;)" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high" aria-label="Close preview">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <div id="faq-preview-stage" class="p-6 overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-lg text-body-sm font-medium">
+    <span class="material-symbols-outlined text-secondary-fixed text-lg">check_circle</span>
+    <span id="toast-message">Action completed</span>
+  </div>
+
+  <script data-stitch-original-script="f8921b43ab247da6===../../images/hero_banner_1.jpg|||6f0b489963411994===../../images/hero_banner_2.jpg|||b20a1b8dec0c0d16===../../images/hero_banner_3.jpg|||f8921b43ab247da6===../../images/hero_banner_1.jpg|||f8921b43ab247da6===../../images/hero_banner_1.jpg">
+    // Mobile sidebar toggle
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('btn-open-sidebar').addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    });
+    const closeSidebar = () => {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    };
+    document.getElementById('btn-close-sidebar').addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+
+    // Role switcher (permission guard)
+    const roleSwitcher = document.getElementById('role-switcher');
+    const headerRoleLabel = document.getElementById('header-role-label');
+    const headerRoleBadge = document.getElementById('header-role-badge');
+    const permissionDenied = document.getElementById('permission-denied-state');
+    const moduleContent = document.getElementById('module-content');
+
+    roleSwitcher.addEventListener('change', (e) => {
+      const role = e.target.value;
+      headerRoleLabel.textContent = role;
+      headerRoleBadge.textContent = role === 'Super Admin' ? 'Root' : role === 'Admin' ? 'Ops' : 'View';
+      if (role === 'Staff') {
+        moduleContent.classList.add('hidden');
+        permissionDenied.classList.remove('hidden');
+      } else {
+        permissionDenied.classList.add('hidden');
+        moduleContent.classList.remove('hidden');
+      }
+    });
+
+    // Toast helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    // Modal helpers
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    // Tab switching (Hero Section Management vs FAQ Management)
+    const tabBtnHero = document.getElementById('tab-btn-hero');
+    const tabBtnFaq = document.getElementById('tab-btn-faq');
+    const sectionHero = document.getElementById('section-hero');
+    const sectionFaq = document.getElementById('section-faq');
+
+    function switchMainTab(tab) {
+      if (tab === 'hero') {
+        sectionHero.classList.remove('hidden');
+        sectionFaq.classList.add('hidden');
+        tabBtnHero.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-lg text-label-md font-semibold bg-primary text-on-primary shadow-sm transition-colors whitespace-nowrap';
+        tabBtnFaq.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-lg text-label-md font-semibold text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors whitespace-nowrap';
+      } else {
+        sectionFaq.classList.remove('hidden');
+        sectionHero.classList.add('hidden');
+        tabBtnFaq.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-lg text-label-md font-semibold bg-primary text-on-primary shadow-sm transition-colors whitespace-nowrap';
+        tabBtnHero.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-lg text-label-md font-semibold text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors whitespace-nowrap';
+      }
+    }
+    tabBtnHero.addEventListener('click', () => switchMainTab('hero'));
+    tabBtnFaq.addEventListener('click', () => switchMainTab('faq'));
+
+    // =====================================================
+    // HERO SECTION DATA & LOGIC
+    // =====================================================
+    let heroBanners = [
+      {
+        id: 'HERO-101',
+        heading: 'Digital Banking & Instant AePS Services Across India',
+        shortDesc: 'Empowering retail centres with Aadhaar Enabled Payment System, domestic money transfer, and micro-ATM.',
+        imageUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrBB3lPyIS-ftQUnzp5oPjBMtGP6GRu7wAA9JkIkozqKGEcBez3n_a_lwRNBmaUVs_zMiz9r_K3Y30si8WEk-YHtx_Bq-jeW6UzsEtqBXWG3UxIpY2oQ-lap-PLwDProVQPDPqs_wSd2fBQEf3xcwC2KrLDgn_uJpeglR-3tc4vbYK4j0mTxeivdtcUHKCrtqaCxMXBTLvf4d075H5Po20Cg6id0rNOCR7trzM6PLVEkV_1om70mS00c',
+        btn1Text: 'Explore Services',
+        btn1Url: '#services',
+        btn2Text: 'Become a Partner',
+        btn2Url: '#partner',
+        startDate: '2026-10-01T00:00',
+        endDate: '2027-03-31T23:59',
+        order: 1,
+        status: 'Published',
+        cloudinary: true
+      },
+      {
+        id: 'HERO-102',
+        heading: 'Zero-Downtime BBPS Utility & Bill Payments',
+        shortDesc: 'Electricity, water, FASTag, and DTH recharges with instant settlement and transparent commission.',
+        imageUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrD349pClMGLW7dWDloMyiKoUMu6hGHxZZbgQOXzxSrHRMankKY77h6AethSKAJLW4Rme0K6_SE22elVKS3HrU09Urqwjzunh7HOTwjA-vtsG6ju1ISAsz50MNIJw7KoSjMyMZ1HVuHFiTUv9HmPgxr0_S1nATlXQ0lkCM6MA1efhNHu12ZnvPhZTRXSoYbrg4wXtOqqS0AfHBXLj4-unOgrTGoQBJ2TrCek2eivTCeDTVWt1dYPVkw',
+        btn1Text: 'View BBPS Tariff',
+        btn1Url: '#bbps',
+        btn2Text: '',
+        btn2Url: '',
+        startDate: '2026-11-15T09:00',
+        endDate: '2027-02-28T23:59',
+        order: 2,
+        status: 'Published',
+        cloudinary: true
+      },
+      {
+        id: 'HERO-103',
+        heading: 'Republic Day Retailer Commission Booster',
+        shortDesc: 'Special festive payout slab for verified UPAY SERVICES banking correspondents.',
+        imageUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrAeKNfu4ylz_l4m2wvQP5kycgPj-qp9NMTBaRqEe4KFwoP5RJa_vwDKyJsv7aGAoGEOYUxOrewZpxUClz879mzJ8Y9thzPsGikiTewCrdho151DIeXaRKS2cLLMhHH5TFGd3dm1FxoCasHP2A496V9ggSalCZjFFfCMXHjMNYs6ldsyMopO4RFxZ0JrH4yIMgh-drLZEyvwMiKkd0TVFU6UixfrSYNl0OKq7qDN0UPP_XgIxhRGvZJM',
+        btn1Text: 'Check Offer Details',
+        btn1Url: '#offers',
+        btn2Text: 'Download Flyer',
+        btn2Url: '#flyer',
+        startDate: '2027-01-20T00:00',
+        endDate: '2027-01-31T23:59',
+        order: 3,
+        status: 'Scheduled',
+        cloudinary: true
+      },
+      {
+        id: 'HERO-104',
+        heading: 'Monsoon Insurance & Loan Facilitation Drive',
+        shortDesc: 'Completed seasonal campaign for rural micro-insurance onboarding.',
+        imageUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrBB3lPyIS-ftQUnzp5oPjBMtGP6GRu7wAA9JkIkozqKGEcBez3n_a_lwRNBmaUVs_zMiz9r_K3Y30si8WEk-YHtx_Bq-jeW6UzsEtqBXWG3UxIpY2oQ-lap-PLwDProVQPDPqs_wSd2fBQEf3xcwC2KrLDgn_uJpeglR-3tc4vbYK4j0mTxeivdtcUHKCrtqaCxMXBTLvf4d075H5Po20Cg6id0rNOCR7trzM6PLVEkV_1om70mS00c',
+        btn1Text: '',
+        btn1Url: '',
+        btn2Text: '',
+        btn2Url: '',
+        startDate: '2026-06-01T00:00',
+        endDate: '2026-08-31T23:59',
+        order: 4,
+        status: 'Inactive',
+        cloudinary: false
+      }
+    ];
+
+    function isBannerExpired(b) {
+      return new Date(b.endDate) < new Date('2026-12-03T02:00');
+    }
+
+    function formatDateShort(dt) {
+      if (!dt) return '—';
+      const d = new Date(dt);
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function getStatusBadge(status, expired) {
+      if (expired && status === 'Published') {
+        return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-semibold bg-error-container text-on-error-container">Expired</span>';
+      }
+      const map = {
+        'Published': 'bg-secondary-fixed text-on-secondary-fixed',
+        'Scheduled': 'bg-primary-fixed text-on-primary-fixed',
+        'Draft': 'bg-tertiary-fixed text-on-tertiary-fixed',
+        'Inactive': 'bg-error-container text-on-error-container'
+      };
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-semibold ${map[status] || 'bg-surface-container-high text-on-surface'}">${status}</span>`;
+    }
+
+    function renderHeroSection() {
+      const query = document.getElementById('hero-search').value.trim().toLowerCase();
+      const statusFilter = document.getElementById('hero-filter-status').value;
+      const validityFilter = document.getElementById('hero-filter-validity').value;
+
+      const sorted = [...heroBanners].sort((a, b) => a.order - b.order);
+      const filtered = sorted.filter(b => {
+        const matchQ = !query || b.id.toLowerCase().includes(query) || b.heading.toLowerCase().includes(query);
+        const matchS = statusFilter === 'ALL' || b.status === statusFilter;
+        const expired = isBannerExpired(b);
+        const matchV = validityFilter === 'ALL' || (validityFilter === 'EXPIRED' ? expired : !expired);
+        return matchQ && matchS && matchV;
+      });
+
+      // Stats
+      const publishedCount = heroBanners.filter(b => b.status === 'Published' && !isBannerExpired(b)).length;
+      const scheduledCount = heroBanners.filter(b => b.status === 'Scheduled').length;
+      const draftCount = heroBanners.filter(b => b.status === 'Draft').length;
+      const inactiveCount = heroBanners.filter(b => b.status === 'Inactive' || isBannerExpired(b)).length;
+
+      document.getElementById('stat-hero-total').textContent = heroBanners.length;
+      document.getElementById('tab-count-hero').textContent = heroBanners.length;
+      document.getElementById('stat-hero-published').textContent = publishedCount;
+      document.getElementById('stat-hero-scheduled').textContent = scheduledCount;
+      document.getElementById('stat-hero-draft').textContent = draftCount;
+      document.getElementById('stat-hero-inactive').textContent = inactiveCount;
+      document.getElementById('hero-live-count-pill').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span><span>${publishedCount} Active on Homepage</span>`;
+
+      const tbody = document.getElementById('hero-table-body');
+      const emptyState = document.getElementById('hero-empty-state');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      tbody.innerHTML = filtered.map(b => {
+        const expired = isBannerExpired(b);
+        const isActive = b.status === 'Published';
+        return `
+          <tr class="hover:bg-surface-container-low/60 transition-colors">
+            <td class="px-3 py-3 font-semibold text-primary whitespace-nowrap">${b.id}</td>
+            <td class="px-3 py-3">
+              <div class="w-20 h-11 rounded-lg overflow-hidden border border-outline-variant/60 bg-surface-container-low">
+                <img src="${b.imageUrl}" alt="${b.heading}" class="w-full h-full object-cover">
+              </div>
+            </td>
+            <td class="px-3 py-3 font-semibold text-on-surface max-w-[150px]">
+              <div class="line-clamp-2">${b.heading}</div>
+            </td>
+            <td class="px-3 py-3 text-on-surface-variant max-w-[165px]">
+              <div class="line-clamp-2">${b.shortDesc}</div>
+            </td>
+            <td class="px-3 py-3 text-on-surface-variant whitespace-nowrap">${formatDateShort(b.startDate)}</td>
+            <td class="px-3 py-3 whitespace-nowrap ${expired ? 'text-error font-medium' : 'text-on-surface-variant'}">${formatDateShort(b.endDate)}</td>
+            <td class="px-3 py-3 text-center">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-surface-container-low font-bold text-on-surface">${b.order}</span>
+            </td>
+            <td class="px-3 py-3 whitespace-nowrap">${getStatusBadge(b.status, expired)}</td>
+            <td class="px-3 py-3 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" onclick="viewHero('${b.id}')" title="View" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-lg">visibility</span>
+                </button>
+                <button type="button" onclick="editHero('${b.id}')" title="Edit" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-lg">edit</span>
+                </button>
+                <button type="button" onclick="toggleHeroStatus('${b.id}')" title="${isActive ? 'Deactivate' : 'Activate'}" class="px-2.5 py-1 rounded-lg text-caption font-semibold ${isActive ? 'bg-error-container/60 text-error hover:bg-error-container' : 'bg-secondary-fixed/70 text-on-secondary-fixed hover:bg-secondary-fixed'} transition-colors">
+                  ${isActive ? 'Deactivate' : 'Activate'}
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Image Preview / Upload / Replace / Remove in Hero Modal
+    const heroImgInput = document.getElementById('hero-input-image-url');
+    const heroFileUpload = document.getElementById('hero-file-upload');
+    const heroImgWrap = document.getElementById('hero-image-preview-wrap');
+    const heroImgEl = document.getElementById('hero-image-preview');
+    const heroCloudBadge = document.getElementById('hero-cloudinary-badge');
+    const btnHeroReplace = document.getElementById('btn-hero-replace-img');
+    const btnHeroRemove = document.getElementById('btn-hero-remove-img');
+
+    function updateHeroImagePreview(url, isCloudinary = false) {
+      if (url && url.trim()) {
+        heroImgEl.src = url.trim();
+        heroImgWrap.classList.remove('hidden');
+        btnHeroReplace.classList.remove('hidden');
+        btnHeroRemove.classList.remove('hidden');
+        if (isCloudinary) heroCloudBadge.classList.remove('hidden');
+        else heroCloudBadge.classList.add('hidden');
+      } else {
+        heroImgEl.src = '';
+        heroImgWrap.classList.add('hidden');
+        btnHeroReplace.classList.add('hidden');
+        btnHeroRemove.classList.add('hidden');
+        heroCloudBadge.classList.add('hidden');
+      }
+    }
+
+    heroImgInput.addEventListener('input', (e) => {
+      updateHeroImagePreview(e.target.value, e.target.value.includes('cloudinary.com'));
+    });
+
+    heroFileUpload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const slug = file.name.replace(/[^a-z0-9.]/gi, '_').toLowerCase();
+      const cloudUrl = `https://res.cloudinary.com/upay-services/image/upload/v1733200000/hero/${slug}`;
+      heroImgInput.value = cloudUrl;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        heroImgEl.src = ev.target.result;
+        heroImgWrap.classList.remove('hidden');
+        btnHeroReplace.classList.remove('hidden');
+        btnHeroRemove.classList.remove('hidden');
+        heroCloudBadge.classList.remove('hidden');
+        showToast('Uploaded to Cloudinary & URL saved');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    btnHeroReplace.addEventListener('click', () => heroFileUpload.click());
+    btnHeroRemove.addEventListener('click', () => {
+      heroImgInput.value = '';
+      heroFileUpload.value = '';
+      updateHeroImagePreview('');
+    });
+
+    document.getElementById('btn-add-hero').addEventListener('click', () => {
+      document.getElementById('hero-modal-title').textContent = 'Add New Hero Banner';
+      document.getElementById('hero-form').reset();
+      document.getElementById('hero-edit-id').value = '';
+      document.getElementById('hero-input-order').value = heroBanners.length + 1;
+      document.getElementById('hero-input-status').value = 'Published';
+      updateHeroImagePreview('');
+      openModal('modal-hero-form');
+    });
+
+    function editHero(id) {
+      const b = heroBanners.find(x => x.id === id);
+      if (!b) return;
+      document.getElementById('hero-modal-title').textContent = `Edit Hero Banner (${b.id})`;
+      document.getElementById('hero-edit-id').value = b.id;
+      document.getElementById('hero-input-heading').value = b.heading;
+      document.getElementById('hero-input-desc').value = b.shortDesc;
+      document.getElementById('hero-input-image-url').value = b.imageUrl;
+      document.getElementById('hero-input-btn1-text').value = b.btn1Text || '';
+      document.getElementById('hero-input-btn1-url').value = b.btn1Url || '';
+      document.getElementById('hero-input-btn2-text').value = b.btn2Text || '';
+      document.getElementById('hero-input-btn2-url').value = b.btn2Url || '';
+      document.getElementById('hero-input-start').value = b.startDate;
+      document.getElementById('hero-input-end').value = b.endDate;
+      document.getElementById('hero-input-order').value = b.order;
+      document.getElementById('hero-input-status').value = b.status;
+      updateHeroImagePreview(b.imageUrl, b.cloudinary);
+      openModal('modal-hero-form');
+    }
+
+    document.getElementById('hero-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('hero-edit-id').value;
+      const imageUrl = document.getElementById('hero-input-image-url').value.trim() || 'https://lh3.googleusercontent.com/aida/ALJJyrBB3lPyIS-ftQUnzp5oPjBMtGP6GRu7wAA9JkIkozqKGEcBez3n_a_lwRNBmaUVs_zMiz9r_K3Y30si8WEk-YHtx_Bq-jeW6UzsEtqBXWG3UxIpY2oQ-lap-PLwDProVQPDPqs_wSd2fBQEf3xcwC2KrLDgn_uJpeglR-3tc4vbYK4j0mTxeivdtcUHKCrtqaCxMXBTLvf4d075H5Po20Cg6id0rNOCR7trzM6PLVEkV_1om70mS00c';
+      const payload = {
+        heading: document.getElementById('hero-input-heading').value.trim(),
+        shortDesc: document.getElementById('hero-input-desc').value.trim(),
+        imageUrl,
+        btn1Text: document.getElementById('hero-input-btn1-text').value.trim(),
+        btn1Url: document.getElementById('hero-input-btn1-url').value.trim(),
+        btn2Text: document.getElementById('hero-input-btn2-text').value.trim(),
+        btn2Url: document.getElementById('hero-input-btn2-url').value.trim(),
+        startDate: document.getElementById('hero-input-start').value,
+        endDate: document.getElementById('hero-input-end').value,
+        order: parseInt(document.getElementById('hero-input-order').value, 10) || 1,
+        status: document.getElementById('hero-input-status').value,
+        cloudinary: imageUrl.includes('cloudinary.com')
+      };
+
+      if (editId) {
+        const idx = heroBanners.findIndex(x => x.id === editId);
+        if (idx !== -1) heroBanners[idx] = { ...heroBanners[idx], ...payload };
+        showToast(`Hero banner ${editId} updated`);
+      } else {
+        const nextId = `HERO-${101 + heroBanners.length}`;
+        heroBanners.push({ id: nextId, ...payload });
+        showToast(`Hero banner ${nextId} created`);
+      }
+      closeModal('modal-hero-form');
+      renderHeroSection();
+    });
+
+    function viewHero(id) {
+      const b = heroBanners.find(x => x.id === id);
+      if (!b) return;
+      const btn1Valid = b.btn1Text && b.btn1Url;
+      const btn2Valid = b.btn2Text && b.btn2Url;
+      document.getElementById('hero-view-body').innerHTML = `
+        <div class="rounded-xl overflow-hidden border border-outline-variant/60 h-44 bg-surface-container-low">
+          <img src="${b.imageUrl}" alt="${b.heading}" class="w-full h-full object-cover">
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-label-sm font-bold text-primary">${b.id} • Order #${b.order}</span>
+          ${getStatusBadge(b.status, isBannerExpired(b))}
+        </div>
+        <div>
+          <h4 class="text-title-md font-bold text-on-surface">${b.heading}</h4>
+          <p class="text-body-sm text-on-surface-variant mt-1">${b.shortDesc}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-body-sm bg-surface-container-low p-3 rounded-xl">
+          <div><span class="text-caption text-on-surface-variant block">Start Date</span><span class="font-semibold">${formatDateShort(b.startDate)}</span></div>
+          <div><span class="text-caption text-on-surface-variant block">End Date</span><span class="font-semibold">${formatDateShort(b.endDate)}</span></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${btn1Valid ? `<span class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-caption font-semibold">${b.btn1Text} → ${b.btn1Url}</span>` : ''}
+          ${btn2Valid ? `<span class="px-3 py-1.5 rounded-lg border border-outline-variant text-on-surface text-caption font-semibold">${b.btn2Text} → ${b.btn2Url}</span>` : ''}
+          ${!btn1Valid && !btn2Valid ? '<span class="text-caption text-on-surface-variant">No CTA buttons configured (hidden on homepage)</span>' : ''}
+        </div>
+      `;
+      openModal('modal-hero-view');
+    }
+
+    function toggleHeroStatus(id) {
+      const b = heroBanners.find(x => x.id === id);
+      if (!b) return;
+      b.status = b.status === 'Published' ? 'Inactive' : 'Published';
+      renderHeroSection();
+      showToast(`${b.id} set to ${b.status}`);
+    }
+
+    // Preview Homepage Slider (demonstrating all homepage rules)
+    let previewSlideIdx = 0;
+    document.getElementById('btn-preview-hero-slider').addEventListener('click', () => {
+      previewSlideIdx = 0;
+      renderHeroSliderPreview();
+      openModal('modal-hero-preview');
+    });
+
+    function renderHeroSliderPreview() {
+      const activeBanners = [...heroBanners]
+        .filter(b => b.status === 'Published' && !isBannerExpired(b))
+        .sort((a, b) => a.order - b.order);
+
+      const stage = document.getElementById('hero-slider-preview-stage');
+      if (activeBanners.length === 0) {
+        stage.innerHTML = `<div class="py-12 text-center text-on-surface-variant">No active, non-expired hero banners are currently published.</div>`;
+        return;
+      }
+      if (previewSlideIdx >= activeBanners.length) previewSlideIdx = 0;
+      const current = activeBanners[previewSlideIdx];
+      const showControls = activeBanners.length > 1;
+      const btn1 = current.btn1Text && current.btn1Url;
+      const btn2 = current.btn2Text && current.btn2Url;
+
+      stage.innerHTML = `
+        <div class="relative rounded-2xl overflow-hidden h-72 bg-primary text-on-primary">
+          <img src="${current.imageUrl}" alt="${current.heading}" class="w-full h-full object-cover opacity-40">
+          <div class="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/75 to-transparent p-8 flex flex-col justify-center max-w-xl">
+            <span class="text-caption uppercase tracking-wider text-primary-fixed font-semibold mb-2">Slide ${previewSlideIdx + 1} of ${activeBanners.length} • Order #${current.order}</span>
+            <h4 class="text-headline-sm font-bold text-on-primary leading-snug">${current.heading}</h4>
+            <p class="text-body-sm text-primary-fixed mt-2">${current.shortDesc}</p>
+            ${(btn1 || btn2) ? `
+              <div class="flex flex-wrap items-center gap-3 mt-5">
+                ${btn1 ? `<span class="px-4 py-2 rounded-lg bg-surface-container-lowest text-primary text-label-sm font-bold">${current.btn1Text}</span>` : ''}
+                ${btn2 ? `<span class="px-4 py-2 rounded-lg border border-primary-fixed/60 text-on-primary text-label-sm font-semibold">${current.btn2Text}</span>` : ''}
+              </div>
+            ` : ''}
+          </div>
+          ${showControls ? `
+            <button type="button" onclick="prevPreviewSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center shadow-md hover:bg-primary-fixed">
+              <span class="material-symbols-outlined text-xl">chevron_left</span>
+            </button>
+            <button type="button" onclick="nextPreviewSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center shadow-md hover:bg-primary-fixed">
+              <span class="material-symbols-outlined text-xl">chevron_right</span>
+            </button>
+          ` : ''}
+        </div>
+        <p class="text-caption text-on-surface-variant mt-3 text-center">
+          ${showControls ? 'Multiple active banners detected — slider controls enabled.' : 'Single active banner detected — slider controls automatically hidden.'}
+        </p>
+      `;
+    }
+    function prevPreviewSlide() {
+      const count = heroBanners.filter(b => b.status === 'Published' && !isBannerExpired(b)).length;
+      previewSlideIdx = (previewSlideIdx - 1 + count) % count;
+      renderHeroSliderPreview();
+    }
+    function nextPreviewSlide() {
+      const count = heroBanners.filter(b => b.status === 'Published' && !isBannerExpired(b)).length;
+      previewSlideIdx = (previewSlideIdx + 1) % count;
+      renderHeroSliderPreview();
+    }
+
+    document.getElementById('hero-search').addEventListener('input', renderHeroSection);
+    document.getElementById('hero-filter-status').addEventListener('change', renderHeroSection);
+    document.getElementById('hero-filter-validity').addEventListener('change', renderHeroSection);
+
+    // =====================================================
+    // FAQ & CATEGORY DATA & LOGIC
+    // =====================================================
+    let faqCategories = [
+      { id: 'CAT-1', name: 'Banking & AePS', order: 1, status: 'Active' },
+      { id: 'CAT-2', name: 'BBPS & Utility Bills', order: 2, status: 'Active' },
+      { id: 'CAT-3', name: 'Certificates & Verification', order: 3, status: 'Active' },
+      { id: 'CAT-4', name: 'Partner Onboarding', order: 4, status: 'Active' }
+    ];
+
+    let faqs = [
+      { id: 'FAQ-201', question: 'What documents are required to become a UPAY SERVICES Banking Correspondent?', answer: 'Applicants need a valid PAN card, Aadhaar card, active bank account passbook or cancelled cheque, and shop/branch address proof.', categoryId: 'CAT-4', order: 1, status: 'Published' },
+      { id: 'FAQ-202', question: 'How fast are AePS cash withdrawal settlements processed?', answer: 'AePS settlements are processed in real time to your UPAY wallet, with instant IMPS/NEFT bank payout support 24x7.', categoryId: 'CAT-1', order: 1, status: 'Published' },
+      { id: 'FAQ-203', question: 'How can I verify an official UPAY SERVICES certificate online?', answer: 'Visit the Public Certificate Verification portal on our website and enter the unique Certificate ID printed on the document.', categoryId: 'CAT-3', order: 1, status: 'Published' },
+      { id: 'FAQ-204', question: 'Which utility bills can customers pay through UPAY BBPS?', answer: 'Customers can pay electricity, water, piped gas, broadband, postpaid mobile, DTH, and FASTag recharges across 20,000+ billers.', categoryId: 'CAT-2', order: 1, status: 'Published' },
+      { id: 'FAQ-205', question: 'What is the daily transaction limit for Domestic Money Transfer (DMT)?', answer: 'Under RBI guidelines, a verified sender can transfer up to ₹25,000 per month per mobile number across supported banks.', categoryId: 'CAT-1', order: 2, status: 'Draft' },
+      { id: 'FAQ-206', question: 'Are legacy micro-ATM devices from 2022 still supported?', answer: 'Legacy devices without updated L1 RD service firmware are deprecated and replaced with certified L1 biometric terminals.', categoryId: 'CAT-1', order: 3, status: 'Inactive' }
+    ];
+
+    let faqPage = 1;
+    const faqPageSize = 4;
+
+    function getCategoryName(catId) {
+      const cat = faqCategories.find(c => c.id === catId);
+      return cat ? cat.name : 'Uncategorized';
+    }
+
+    function populateCategoryDropdowns() {
+      const sortedCats = [...faqCategories].sort((a, b) => a.order - b.order);
+      const filterEl = document.getElementById('faq-filter-category');
+      const currentFilter = filterEl.value;
+      filterEl.innerHTML = '<option value="ALL">All Categories</option>' +
+        sortedCats.map(c => `<option value="${c.id}">${c.name}${c.status === 'Inactive' ? ' (Inactive)' : ''}</option>`).join('');
+      if ([...filterEl.options].some(o => o.value === currentFilter)) filterEl.value = currentFilter;
+
+      const formEl = document.getElementById('faq-input-category');
+      formEl.innerHTML = sortedCats
+        .filter(c => c.status === 'Active')
+        .map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    }
+
+    function renderFaqSection() {
+      populateCategoryDropdowns();
+      const query = document.getElementById('faq-search').value.trim().toLowerCase();
+      const catFilter = document.getElementById('faq-filter-category').value;
+      const statusFilter = document.getElementById('faq-filter-status').value;
+
+      const sorted = [...faqs].sort((a, b) => a.order - b.order);
+      const filtered = sorted.filter(f => {
+        const matchQ = !query || f.id.toLowerCase().includes(query) || f.question.toLowerCase().includes(query);
+        const matchC = catFilter === 'ALL' || f.categoryId === catFilter;
+        const matchS = statusFilter === 'ALL' || f.status === statusFilter;
+        return matchQ && matchC && matchS;
+      });
+
+      const publishedCount = faqs.filter(f => f.status === 'Published' && faqCategories.find(c => c.id === f.categoryId)?.status === 'Active').length;
+      const draftCount = faqs.filter(f => f.status === 'Draft').length;
+      const inactiveCount = faqs.filter(f => f.status === 'Inactive').length;
+
+      document.getElementById('stat-faq-total').textContent = faqs.length;
+      document.getElementById('tab-count-faq').textContent = faqs.length;
+      document.getElementById('stat-faq-published').textContent = publishedCount;
+      document.getElementById('stat-faq-draft').textContent = draftCount;
+      document.getElementById('stat-faq-inactive').textContent = inactiveCount;
+      document.getElementById('stat-faq-categories').textContent = faqCategories.length;
+      document.getElementById('faq-live-count-pill').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span><span>${publishedCount} Published on Homepage</span>`;
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / faqPageSize));
+      if (faqPage > totalPages) faqPage = totalPages;
+      const startIdx = (faqPage - 1) * faqPageSize;
+      const pageItems = filtered.slice(startIdx, startIdx + faqPageSize);
+
+      const tbody = document.getElementById('faq-table-body');
+      const emptyState = document.getElementById('faq-empty-state');
+      const pagination = document.getElementById('faq-pagination');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        pagination.classList.add('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+      pagination.classList.remove('hidden');
+
+      tbody.innerHTML = pageItems.map(f => {
+        const isPub = f.status === 'Published';
+        return `
+          <tr class="hover:bg-surface-container-low/60 transition-colors">
+            <td class="px-4 py-3 font-semibold text-primary whitespace-nowrap">${f.id}</td>
+            <td class="px-4 py-3 font-medium text-on-surface max-w-md">
+              <div class="line-clamp-2">${f.question}</div>
+            </td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <span class="px-2.5 py-1 rounded-lg bg-surface-container-low text-on-surface text-caption font-semibold">${getCategoryName(f.categoryId)}</span>
+            </td>
+            <td class="px-4 py-3 text-center">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-surface-container-low font-bold text-on-surface">${f.order}</span>
+            </td>
+            <td class="px-4 py-3 whitespace-nowrap">${getStatusBadge(f.status, false)}</td>
+            <td class="px-4 py-3 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" onclick="viewFaq('${f.id}')" title="View" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-lg">visibility</span>
+                </button>
+                <button type="button" onclick="editFaq('${f.id}')" title="Edit" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-lg">edit</span>
+                </button>
+                <button type="button" onclick="toggleFaqStatus('${f.id}')" class="px-2.5 py-1 rounded-lg text-caption font-semibold ${isPub ? 'bg-error-container/60 text-error hover:bg-error-container' : 'bg-secondary-fixed/70 text-on-secondary-fixed hover:bg-secondary-fixed'} transition-colors">
+                  ${isPub ? 'Deactivate' : 'Activate'}
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('faq-pagination-info').textContent = `Showing ${startIdx + 1}–${Math.min(startIdx + faqPageSize, filtered.length)} of ${filtered.length} FAQs`;
+      document.getElementById('faq-prev-page').disabled = faqPage === 1;
+      document.getElementById('faq-next-page').disabled = faqPage === totalPages;
+
+      const pageNums = document.getElementById('faq-page-numbers');
+      pageNums.innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1).map(p => `
+        <button type="button" onclick="goFaqPage(${p})" class="w-8 h-8 rounded-lg text-caption font-semibold ${p === faqPage ? 'bg-primary text-on-primary' : 'bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low'}">${p}</button>
+      `).join('');
+    }
+
+    function goFaqPage(p) { faqPage = p; renderFaqSection(); }
+    document.getElementById('faq-prev-page').addEventListener('click', () => { if (faqPage > 1) { faqPage--; renderFaqSection(); } });
+    document.getElementById('faq-next-page').addEventListener('click', () => { faqPage++; renderFaqSection(); });
+    document.getElementById('faq-search').addEventListener('input', () => { faqPage = 1; renderFaqSection(); });
+    document.getElementById('faq-filter-category').addEventListener('change', () => { faqPage = 1; renderFaqSection(); });
+    document.getElementById('faq-filter-status').addEventListener('change', () => { faqPage = 1; renderFaqSection(); });
+
+    document.getElementById('btn-add-faq').addEventListener('click', () => {
+      document.getElementById('faq-modal-title').textContent = 'Add New FAQ';
+      document.getElementById('faq-form').reset();
+      document.getElementById('faq-edit-id').value = '';
+      document.getElementById('faq-input-order').value = faqs.length + 1;
+      document.getElementById('faq-input-status').value = 'Published';
+      openModal('modal-faq-form');
+    });
+
+    function editFaq(id) {
+      const f = faqs.find(x => x.id === id);
+      if (!f) return;
+      document.getElementById('faq-modal-title').textContent = `Edit FAQ (${f.id})`;
+      document.getElementById('faq-edit-id').value = f.id;
+      document.getElementById('faq-input-question').value = f.question;
+      document.getElementById('faq-input-answer').value = f.answer;
+      document.getElementById('faq-input-category').value = f.categoryId;
+      document.getElementById('faq-input-order').value = f.order;
+      document.getElementById('faq-input-status').value = f.status;
+      openModal('modal-faq-form');
+    }
+
+    document.getElementById('faq-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('faq-edit-id').value;
+      const payload = {
+        question: document.getElementById('faq-input-question').value.trim(),
+        answer: document.getElementById('faq-input-answer').value.trim(),
+        categoryId: document.getElementById('faq-input-category').value,
+        order: parseInt(document.getElementById('faq-input-order').value, 10) || 1,
+        status: document.getElementById('faq-input-status').value
+      };
+      if (editId) {
+        const idx = faqs.findIndex(x => x.id === editId);
+        if (idx !== -1) faqs[idx] = { ...faqs[idx], ...payload };
+        showToast(`FAQ ${editId} updated`);
+      } else {
+        const nextId = `FAQ-${201 + faqs.length}`;
+        faqs.push({ id: nextId, ...payload });
+        showToast(`FAQ ${nextId} created`);
+      }
+      closeModal('modal-faq-form');
+      renderFaqSection();
+    });
+
+    function viewFaq(id) {
+      const f = faqs.find(x => x.id === id);
+      if (!f) return;
+      document.getElementById('faq-view-body').innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-label-sm font-bold text-primary">${f.id} • ${getCategoryName(f.categoryId)}</span>
+          ${getStatusBadge(f.status, false)}
+        </div>
+        <div>
+          <span class="text-caption uppercase tracking-wider text-on-surface-variant font-semibold">Question</span>
+          <h4 class="text-title-md font-bold text-on-surface mt-1">${f.question}</h4>
+        </div>
+        <div class="bg-surface-container-low p-4 rounded-xl">
+          <span class="text-caption uppercase tracking-wider text-on-surface-variant font-semibold block mb-1">Answer</span>
+          <p class="text-body-sm text-on-surface">${f.answer}</p>
+        </div>
+        <div class="text-caption text-on-surface-variant">Display Order: <span class="font-semibold text-on-surface">#${f.order}</span></div>
+      `;
+      openModal('modal-faq-view');
+    }
+
+    function toggleFaqStatus(id) {
+      const f = faqs.find(x => x.id === id);
+      if (!f) return;
+      f.status = f.status === 'Published' ? 'Inactive' : 'Published';
+      renderFaqSection();
+      showToast(`${f.id} set to ${f.status}`);
+    }
+
+    // FAQ Category Management
+    document.getElementById('btn-manage-categories').addEventListener('click', () => {
+      resetCategoryForm();
+      renderCategoriesTable();
+      openModal('modal-faq-categories');
+    });
+
+    function resetCategoryForm() {
+      document.getElementById('cat-edit-id').value = '';
+      document.getElementById('cat-form-heading').textContent = 'Add New Category';
+      document.getElementById('btn-cat-reset').classList.add('hidden');
+      document.getElementById('cat-input-name').value = '';
+      document.getElementById('cat-input-order').value = faqCategories.length + 1;
+      document.getElementById('cat-input-status').value = 'Active';
+    }
+    document.getElementById('btn-cat-reset').addEventListener('click', resetCategoryForm);
+
+    function renderCategoriesTable() {
+      const sorted = [...faqCategories].sort((a, b) => a.order - b.order);
+      document.getElementById('category-table-body').innerHTML = sorted.map(c => {
+        const count = faqs.filter(f => f.categoryId === c.id).length;
+        const active = c.status === 'Active';
+        return `
+          <tr>
+            <td class="px-4 py-2.5 font-semibold text-on-surface">${c.name}</td>
+            <td class="px-4 py-2.5 text-center font-bold">${c.order}</td>
+            <td class="px-4 py-2.5 text-center text-on-surface-variant">${count}</td>
+            <td class="px-4 py-2.5">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-caption font-semibold ${active ? 'bg-secondary-fixed text-on-secondary-fixed' : 'bg-error-container text-on-error-container'}">${c.status}</span>
+            </td>
+            <td class="px-4 py-2.5 text-right whitespace-nowrap">
+              <button type="button" onclick="editCategory('${c.id}')" class="p-1 rounded text-primary hover:bg-surface-container-high" title="Edit">
+                <span class="material-symbols-outlined text-lg">edit</span>
+              </button>
+              <button type="button" onclick="toggleCategoryStatus('${c.id}')" class="ml-1 px-2 py-1 rounded text-caption font-semibold ${active ? 'bg-error-container/60 text-error' : 'bg-secondary-fixed/70 text-on-secondary-fixed'}">
+                ${active ? 'Deactivate' : 'Activate'}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function editCategory(id) {
+      const c = faqCategories.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('cat-edit-id').value = c.id;
+      document.getElementById('cat-form-heading').textContent = `Edit Category (${c.name})`;
+      document.getElementById('btn-cat-reset').classList.remove('hidden');
+      document.getElementById('cat-input-name').value = c.name;
+      document.getElementById('cat-input-order').value = c.order;
+      document.getElementById('cat-input-status').value = c.status;
+    }
+
+    function toggleCategoryStatus(id) {
+      const c = faqCategories.find(x => x.id === id);
+      if (!c) return;
+      c.status = c.status === 'Active' ? 'Inactive' : 'Active';
+      renderCategoriesTable();
+      renderFaqSection();
+      showToast(`${c.name} marked ${c.status}`);
+    }
+
+    document.getElementById('category-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('cat-edit-id').value;
+      const payload = {
+        name: document.getElementById('cat-input-name').value.trim(),
+        order: parseInt(document.getElementById('cat-input-order').value, 10) || 1,
+        status: document.getElementById('cat-input-status').value
+      };
+      if (editId) {
+        const idx = faqCategories.findIndex(x => x.id === editId);
+        if (idx !== -1) faqCategories[idx] = { ...faqCategories[idx], ...payload };
+        showToast('Category updated');
+      } else {
+        faqCategories.push({ id: `CAT-${faqCategories.length + 1}`, ...payload });
+        showToast('Category added');
+      }
+      resetCategoryForm();
+      renderCategoriesTable();
+      renderFaqSection();
+    });
+
+    // Preview Homepage FAQ Accordion
+    document.getElementById('btn-preview-faq-accordion').addEventListener('click', () => {
+      const activeCatIds = [...faqCategories].filter(c => c.status === 'Active').sort((a, b) => a.order - b.order).map(c => c.id);
+      const publishedFaqs = faqs
+        .filter(f => f.status === 'Published' && activeCatIds.includes(f.categoryId))
+        .sort((a, b) => {
+          const catDiff = activeCatIds.indexOf(a.categoryId) - activeCatIds.indexOf(b.categoryId);
+          return catDiff !== 0 ? catDiff : a.order - b.order;
+        });
+
+      const stage = document.getElementById('faq-preview-stage');
+      if (publishedFaqs.length === 0) {
+        stage.innerHTML = `<div class="py-10 text-center text-on-surface-variant">No published FAQs available. The FAQ section is automatically hidden on the homepage.</div>`;
+      } else {
+        stage.innerHTML = publishedFaqs.map((f, idx) => `
+          <details class="group rounded-xl border border-outline-variant/60 bg-surface-container-low/50 p-4" ${idx === 0 ? 'open' : ''}>
+            <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-semibold text-on-surface text-body-md">
+              <span>${f.question}</span>
+              <span class="material-symbols-outlined text-primary group-open:rotate-180 transition-transform">expand_more</span>
+            </summary>
+            <div class="mt-2.5 pt-2.5 border-t border-outline-variant/40 text-body-sm text-on-surface-variant">
+              <span class="inline-block px-2 py-0.5 rounded bg-primary-fixed/60 text-on-primary-fixed text-caption font-semibold mb-1.5">${getCategoryName(f.categoryId)}</span>
+              <p>${f.answer}</p>
+            </div>
+          </details>
+        `).join('');
+      }
+      openModal('modal-faq-preview');
+    });
+
+    // Initial render
+    renderHeroSection();
+    renderFaqSection();
+  </script>
+
+
+</body></html>

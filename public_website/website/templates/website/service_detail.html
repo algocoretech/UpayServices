@@ -1,0 +1,64 @@
+{% extends "website/base.html" %}
+
+{% block content %}
+<div class="breadcrumb-bar">
+  <div class="container">
+    <a href="{% url 'home' %}">Home</a> &rsaquo; <a href="{% url 'services' %}">Our Services</a> &rsaquo; {{ service.name }}
+  </div>
+</div>
+
+<section class="section">
+  <div class="container container-narrow">
+    <span class="badge badge-primary mb-4">{{ service.category.name }}</span>
+    <h1 class="h1">{{ service.name }}</h1>
+    <p class="lead">{{ service.short_description }}</p>
+
+    {% if service.introduction %}
+      <div class="card mt-6">
+        <h2 class="h3">Overview</h2>
+        <p class="text-muted">{{ service.introduction|linebreaksbr }}</p>
+      </div>
+    {% endif %}
+
+    {% if service.eligibility %}
+      <div class="card mt-4">
+        <h2 class="h3">Eligibility</h2>
+        <p class="text-muted">{{ service.eligibility|linebreaksbr }}</p>
+      </div>
+    {% endif %}
+
+    {% if service.required_documents %}
+      <div class="card mt-4">
+        <h2 class="h3">Required Documents</h2>
+        <p class="text-muted">{{ service.required_documents|linebreaksbr }}</p>
+      </div>
+    {% endif %}
+
+    {% if service.process_steps %}
+      <div class="card mt-4">
+        <h2 class="h3">Process</h2>
+        <p class="text-muted">{{ service.process_steps|linebreaksbr }}</p>
+      </div>
+    {% endif %}
+
+    {% if service.fees_note or service.processing_time %}
+      <div class="grid grid-2 mt-4">
+        {% if service.fees_note %}<div class="card"><h2 class="h3">Fees</h2><p class="text-muted">{{ service.fees_note|linebreaksbr }}</p></div>{% endif %}
+        {% if service.processing_time %}<div class="card"><h2 class="h3">Estimated Processing Time</h2><p class="text-muted">{{ service.processing_time }}</p></div>{% endif %}
+      </div>
+    {% endif %}
+
+    {% if service.important_notes or service.disclaimer %}
+      <div class="alert alert-info mt-6">
+        {% if service.important_notes %}<p>{{ service.important_notes|linebreaksbr }}</p>{% endif %}
+        {% if service.disclaimer %}<p><small>{{ service.disclaimer }}</small></p>{% endif %}
+      </div>
+    {% endif %}
+
+    <div class="flex-row mt-6">
+      <a class="btn btn-primary" href="{% url 'contact' %}">Enquire / Apply</a>
+      <a class="btn btn-outline" href="{% url 'services' %}">Back to All Services</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

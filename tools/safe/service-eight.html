@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="doc-title">Birth Certificate All-In-One Affidavits Portal</title>
+    <!-- Google Hindi Devanagari Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Noto Sans Devanagari', 'Times New Roman', Times, serif; background-color: #e2e8f0; padding: 20px; color: #000; }
+        
+        /* Input Control Panel */
+        .input-card {
+            max-width: 1100px;
+            margin: 0 auto 30px auto;
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+            font-family: Arial, sans-serif;
+        }
+        .input-card h2 { 
+            font-size: 19px; 
+            margin-bottom: 15px; 
+            color: #0f172a; 
+            border-bottom: 2px solid #0f172a; 
+            padding-bottom: 8px; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+        .full { grid-column: 1 / -1; }
+        label { font-size: 12px; font-weight: bold; color: #334155; display: block; margin-bottom: 4px; }
+        input[type="text"], input[type="date"], input[type="number"], select { 
+            width: 100%; 
+            padding: 8px 10px; 
+            border: 1px solid #cbd5e1; 
+            border-radius: 5px; 
+            font-size: 13px; 
+            font-family: Arial, sans-serif;
+            outline: none;
+        }
+        input:focus, select:focus { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,0.15); }
+
+        /* Master Hindi Toggle Bar */
+        .hindi-toggle-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #eff6ff;
+            border: 1px solid #93c5fd;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+        .hindi-toggle-bar input { width: 19px; height: 19px; cursor: pointer; }
+        .hindi-toggle-bar label { font-size: 13px; font-weight: bold; color: #1e40af; margin: 0; cursor: pointer; }
+        .hindi-subhint { font-size: 11px; color: #3b82f6; margin-left: auto; }
+
+        /* Optional Hindi Inputs Container */
+        .hindi-box { display: none; margin-top: 4px; }
+        .hindi-box input { font-family: 'Noto Sans Devanagari', Arial, sans-serif; background-color: #fdfefe; border-color: #93c5fd; }
+
+        /* Document Selector Checkboxes */
+        .doc-selector-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+        .doc-selector-title { font-size: 13px; font-weight: bold; color: #0f172a; margin-bottom: 8px; }
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            padding: 8px 10px;
+            border-radius: 5px;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+        }
+        .checkbox-container input { width: 17px; height: 17px; cursor: pointer; }
+        .checkbox-container label { font-size: 12px; font-weight: bold; color: #1e293b; margin: 0; cursor: pointer; }
+
+        /* Conditional Details Sections */
+        .conditional-section {
+            display: none;
+            background: #fafafa;
+            padding: 14px;
+            border-radius: 6px;
+            border: 1px dashed #94a3b8;
+            margin-top: 12px;
+        }
+        .conditional-section h3 { font-size: 14px; color: #0369a1; margin-bottom: 10px; }
+
+        /* Action Buttons */
+        .btn-container { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .btn { 
+            padding: 9px 14px; 
+            border: none; 
+            border-radius: 5px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            font-size: 13px; 
+            color: #fff; 
+            transition: opacity 0.2s; 
+        }
+        .btn:hover { opacity: 0.9; }
+        
+        .btn-all { background: #0f172a; }
+        .btn-child { background: #2563eb; }
+        .btn-father { background: #0d9488; }
+        .btn-mother { background: #ea580c; }
+        .btn-delay { background: #dc2626; }
+        .btn-wit1 { background: #7c3aed; }
+        .btn-wit2 { background: #6366f1; }
+        .btn-landlord { background: #059669; }
+        .btn-hospital { background: #4f46e5; }
+
+        /* Document Container & Single A4 Pages */
+        .document-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .page {
+            background: #ffffff;
+            width: 210mm;
+            height: 297mm;
+            max-height: 297mm;
+            margin: 0 auto;
+            box-shadow: 0 0 12px rgba(0,0,0,0.18);
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #000;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+            padding-left: 22mm;
+            padding-right: 22mm;
+            padding-bottom: 15mm;
+        }
+
+        /* Top Stamp Margins */
+        .stamp-page {
+            padding-top: 95mm;
+        }
+
+        /* Typography & Table Styling */
+        .aff-title {
+            text-align: center;
+            font-weight: 700;
+            font-size: 15pt;
+            text-decoration: underline;
+            margin-bottom: 14px;
+        }
+        p { text-align: justify; margin-bottom: 9px; }
+        .fill-data { font-weight: bold; }
+        .aff-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 10.5pt;
+        }
+        .aff-table th, .aff-table td {
+            border: 1px solid #000;
+            padding: 6px 8px;
+            text-align: center;
+        }
+        .aff-table th { background-color: #f8fafc; font-weight: 700; }
+        .aff-sig {
+            text-align: right;
+            margin-top: 18px;
+            font-weight: 700;
+            padding-right: 5px;
+        }
+        .aff-divider {
+            border-top: 1px dashed #000;
+            margin-top: 16px;
+            margin-bottom: 12px;
+        }
+        .aff-verif {
+            text-align: justify;
+            line-height: 1.45;
+        }
+        ol { margin-left: 20px; text-align: justify; }
+        ol li { margin-bottom: 6px; }
+
+        /* Dynamic Print Filtering Class */
+        body.print-child .page:not(.doc-child) { display: none !important; }
+        body.print-father .page:not(.doc-father) { display: none !important; }
+        body.print-mother .page:not(.doc-mother) { display: none !important; }
+        body.print-delay .page:not(.doc-delay) { display: none !important; }
+        body.print-wit1 .page:not(.doc-wit1) { display: none !important; }
+        body.print-wit2 .page:not(.doc-wit2) { display: none !important; }
+        body.print-landlord .page:not(.doc-landlord) { display: none !important; }
+        body.print-hospital .page:not(.doc-hospital) { display: none !important; }
+
+        .hidden-doc { display: none !important; }
+
+        @media print {
+            @page { size: A4 portrait; margin: 0; }
+            html, body { background: none; padding: 0 !important; margin: 0 !important; }
+            .no-print { display: none !important; }
+            .document-container { gap: 0 !important; }
+            .page {
+                margin: 0 !important;
+                box-shadow: none !important;
+                width: 210mm !important;
+                height: 297mm !important;
+                max-height: 297mm !important;
+                break-after: page;
+                page-break-after: always;
+                overflow: hidden;
+            }
+            .page:last-child { break-after: auto; page-break-after: auto; }
+            .aff-table th, .aff-table td { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- INPUT FORM SECTION -->
+<div class="input-card no-print">
+    <h2>
+        <span>Birth Certificate All-In-One Affidavits Portal</span>
+    </h2>
+
+    <!-- MASTER HINDI ACTIVATION TICK -->
+    <div class="hindi-toggle-bar">
+        <input type="checkbox" id="chk_enableHindi" onchange="toggleHindiMaster()">
+        <label for="chk_enableHindi">Hindi Names Enable Karein (Bracket () me Hindi aane ke liye tick karein)</label>
+        <span class="hindi-subhint">Default: Sirf English Name print hoga</span>
+    </div>
+    
+    <!-- MASTER DETAILS GRID -->
+    <div class="grid">
+        <div>
+            <label>स्टांप पेपर टॉप मार्जिन (Top Margin in mm)</label>
+            <input type="number" id="in_topMargin" value="95" min="20" max="150" oninput="updateAllMargins()">
+        </div>
+        <div>
+            <label>कार्यालय / नगर निगम (Authority)</label>
+            <input type="text" id="in_authority" value="कार्यालय जन्म एंवम नगर निगम गुरुग्राम" oninput="sync()">
+        </div>
+
+        <!-- Father Name -->
+        <div>
+            <label>Father Name</label>
+            <input type="text" id="in_fatherEng" value="Rajesh Kumar" placeholder="English Name" oninput="sync()">
+            <div class="hindi-box">
+                <input type="text" id="in_fatherHindi" class="hindi-translit" value="राजेश कुमार" placeholder="वैकल्पिक हिंदी नाम" oninput="sync()">
+            </div>
+        </div>
+
+        <!-- Grandfather Name -->
+        <div>
+            <label>Grandfather Name (पिता के पिता)</label>
+            <input type="text" id="in_grandEng" value="Rattan Lal" placeholder="English Name" oninput="sync()">
+            <div class="hindi-box">
+                <input type="text" id="in_grandHindi" class="hindi-translit" value="रतन लाल" placeholder="वैकल्पिक हिंदी नाम" oninput="sync()">
+            </div>
+        </div>
+
+        <!-- Mother Name -->
+        <div>
+            <label>Mother Name</label>
+            <input type="text" id="in_motherEng" value="Manisha Rani" placeholder="English Name" oninput="sync()">
+            <div class="hindi-box">
+                <input type="text" id="in_motherHindi" class="hindi-translit" value="मनीषा रानी" placeholder="वैकल्पिक हिंदी नाम" oninput="sync()">
+            </div>
+        </div>
+
+        <!-- Child Name -->
+        <div>
+            <label>Child Correct Name</label>
+            <input type="text" id="in_childEng" value="Natasha Sankhla" placeholder="English Name" oninput="sync()">
+            <div class="hindi-box">
+                <input type="text" id="in_childHindi" class="hindi-translit" value="नताशा सांखला" placeholder="वैकल्पिक हिंदी नाम" oninput="sync()">
+            </div>
+        </div>
+
+        <div class="full">
+            <label>Residential Address (निवासी पता)</label>
+            <input type="text" id="in_address" value="H. No. 559, 8, Behal(106), Bhiwani, Haryana-127028" oninput="sync()">
+        </div>
+
+        <div>
+            <label>Child Gender (लिंग)</label>
+            <select id="in_childGender" onchange="sync()">
+                <option value="पुत्री">पुत्री (Daughter)</option>
+                <option value="पुत्र">पुत्र (Son)</option>
+            </select>
+        </div>
+        <div>
+            <label>Date of Birth (जन्म तिथि)</label>
+            <input type="text" id="in_dob" value="29-11-2024" oninput="sync()">
+        </div>
+        <div>
+            <label>Place of Birth (जन्म स्थान)</label>
+            <input type="text" id="in_birthPlace" value="Civil Hospital, at Gurugram, Haryana" oninput="sync()">
+        </div>
+        <div>
+            <label>Reg. No. (जन्म रजिस्ट्रेशन नं०)</label>
+            <input type="text" id="in_regNo" value="B202406901700006666" oninput="sync()">
+        </div>
+        <div>
+            <label>Reg. Date (रजिस्ट्रेशन तिथि)</label>
+            <input type="text" id="in_regDate" value="01-12-2024" oninput="sync()">
+        </div>
+    </div>
+
+    <!-- DOCUMENT SELECTOR CHECKBOXES -->
+    <div class="doc-selector-box">
+        <div class="doc-selector-title">आवश्यक शपथ पत्र चुनें (Select Documents To Generate):</div>
+        <div class="checkbox-grid">
+            <div class="checkbox-container">
+                <input type="checkbox" id="chk_child" checked onchange="toggleDocs()">
+                <label for="chk_child">1. Child Name Correction (Father Applicant)</label>
+            </div>
+            <div class="checkbox-container">
+                <input type="checkbox" id="chk_father" onchange="toggleDocs()">
+                <label for="chk_father">2. Father Name Correction (Father Applicant)</label>
+            </div>
+            <div class="checkbox-container">
+                <input type="checkbox" id="chk_mother" onchange="toggleDocs()">
+                <label for="chk_mother">3. Mother Name Correction (Mother Applicant)</label>
+            </div>
+            <div class="checkbox-container">
+                <input type="checkbox" id="chk_delay" onchange="toggleDocs()">
+                <label for="chk_delay">4. Delay Birth Registration</label>
+            </div>
+            <div class="checkbox-container">
+                <input type="checkbox" id="chk_wit1" onchange="toggleDocs()">
+                <label for="chk_wit1">5. Witness 1 Affidavit</label>
+            </div>
+            <div class="checkbox-container">
+                <input type="checkbox" id="chk_wit2" onchange="toggleDocs()">
+                <label for="chk_wit2">6. Witness 2 Affidavit</label>
+            </div>
+            <div class="checkbox-container">
+                <input type="checkbox" id="chk_landlord" onchange="toggleDocs()">
+                <label for="chk_landlord">7. Landlord (मकान मालिक) Aff.</label>
+            </div>
+            <div class="checkbox-container">
+                <input type="checkbox" id="chk_hospital" onchange="toggleDocs()">
+                <label for="chk_hospital">8. Hospital Correction Aff.</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- SPECIFIC CONDITIONAL INPUT FIELDS -->
+    <div id="sec-correction-inputs" class="conditional-section" style="display:block;">
+        <h3>नाम संशोधन विवरण (गलत दर्ज नाम - Wrong Name Entry)</h3>
+        <div class="grid">
+            <div>
+                <label>Child Wrong Name in Doc</label>
+                <input type="text" id="in_wrongChildEng" value="Natasha Sakhla" placeholder="English Name" oninput="sync()">
+                <div class="hindi-box">
+                    <input type="text" id="in_wrongChildHindi" class="hindi-translit" value="" placeholder="Optional Hindi" oninput="sync()">
+                </div>
+            </div>
+            <div>
+                <label>Father Wrong Name in Doc</label>
+                <input type="text" id="in_wrongFatherEng" value="Rajesh" placeholder="English Name" oninput="sync()">
+                <div class="hindi-box">
+                    <input type="text" id="in_wrongFatherHindi" class="hindi-translit" value="" placeholder="Optional Hindi" oninput="sync()">
+                </div>
+            </div>
+            <div>
+                <label>Mother Wrong Name in Doc</label>
+                <input type="text" id="in_wrongMotherEng" value="Manisha" placeholder="English Name" oninput="sync()">
+                <div class="hindi-box">
+                    <input type="text" id="in_wrongMotherHindi" class="hindi-translit" value="" placeholder="Optional Hindi" oninput="sync()">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WITNESS 1 DETAILS -->
+    <div id="sec-wit1-inputs" class="conditional-section">
+        <h3>Witness 1 (गवाह 1 विवरण)</h3>
+        <div class="grid">
+            <div><label>Witness 1 Name</label><input type="text" id="in_w1Name" value="Ajay Kumar" oninput="sync()"></div>
+            <div><label>Witness 1 Father/Husband (S/D/W/o)</label><input type="text" id="in_w1Father" value="Rajendra Bhagat" oninput="sync()"></div>
+            <div class="full"><label>Witness 1 Address</label><input type="text" id="in_w1Address" value="H. No. 449, Satguru Enclave, Maruti Gate No. 1, Molahera, Gurugram, Haryana - 122015" oninput="sync()"></div>
+        </div>
+    </div>
+
+    <!-- WITNESS 2 DETAILS -->
+    <div id="sec-wit2-inputs" class="conditional-section">
+        <h3>Witness 2 (गवाह 2 विवरण)</h3>
+        <div class="grid">
+            <div><label>Witness 2 Name</label><input type="text" id="in_w2Name" value="Suresh Sharma" oninput="sync()"></div>
+            <div><label>Witness 2 Father/Husband (S/D/W/o)</label><input type="text" id="in_w2Father" value="Ram Kishan Sharma" oninput="sync()"></div>
+            <div class="full"><label>Witness 2 Address</label><input type="text" id="in_w2Address" value="H. No. 452, Satguru Enclave, Maruti Gate No. 1, Molahera, Gurugram, Haryana - 122015" oninput="sync()"></div>
+        </div>
+    </div>
+
+    <!-- LANDLORD DETAILS -->
+    <div id="sec-landlord-inputs" class="conditional-section">
+        <h3>Landlord (मकान मालिक विवरण)</h3>
+        <div class="grid">
+            <div><label>Landlord Name</label><input type="text" id="in_llName" value="Mangal Singh" oninput="sync()"></div>
+            <div><label>Landlord Father (S/D/W/o)</label><input type="text" id="in_llFather" value="Munshi Ram" oninput="sync()"></div>
+            <div class="full"><label>Landlord Address</label><input type="text" id="in_llAddress" value="133, Near Sayyad Baba, Carterpuri, Gurugram, Haryana - 122017" oninput="sync()"></div>
+        </div>
+    </div>
+
+    <!-- HOSPITAL DETAILS -->
+    <div id="sec-hospital-inputs" class="conditional-section">
+        <h3>Hospital Details (अस्पताल विवरण - English)</h3>
+        <div class="grid">
+            <div><label>Doctor Name</label><input type="text" id="in_hospDoc" value="Dr. Pooja Arora" oninput="sync()"></div>
+            <div><label>Hospital Name</label><input type="text" id="in_hospName" value="Lal Superspeciality Hospital" oninput="sync()"></div>
+            <div class="full"><label>Hospital Address</label><input type="text" id="in_hospAddr" value="625/20 Main Madan Puri Road, Near Pataudi Chowk, Gurgaon, Haryana" oninput="sync()"></div>
+        </div>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="btn-container">
+        <button class="btn btn-all" onclick="triggerPrint('all')">Print / Save All Selected</button>
+        <button class="btn btn-child" id="btn-child" onclick="triggerPrint('child')">Child Name Aff.</button>
+        <button class="btn btn-father" id="btn-father" onclick="triggerPrint('father')" style="display:none;">Father Name Aff.</button>
+        <button class="btn btn-mother" id="btn-mother" onclick="triggerPrint('mother')" style="display:none;">Mother Name Aff.</button>
+        <button class="btn btn-delay" id="btn-delay" onclick="triggerPrint('delay')" style="display:none;">Delay Case Aff.</button>
+        <button class="btn btn-wit1" id="btn-wit1" onclick="triggerPrint('wit1')" style="display:none;">Witness 1 Aff.</button>
+        <button class="btn btn-wit2" id="btn-wit2" onclick="triggerPrint('wit2')" style="display:none;">Witness 2 Aff.</button>
+        <button class="btn btn-landlord" id="btn-landlord" onclick="triggerPrint('landlord')" style="display:none;">Landlord Aff.</button>
+        <button class="btn btn-hospital" id="btn-hospital" onclick="triggerPrint('hospital')" style="display:none;">Hospital Aff.</button>
+    </div>
+</div>
+
+<!-- ALL DOCUMENTS CONTAINER -->
+<div class="document-container">
+
+    <!-- 1. CHILD NAME CORRECTION AFFIDAVIT (FATHER IS APPLICANT) -->
+    <div class="page stamp-page doc-child" id="page-child">
+        <div class="aff-title">हलफनामा (बच्चे का नाम संशोधन)</div>
+        <p>मैं, <span class="fill-data out_father">Rajesh Kumar</span> S/D/W/o Sh. <span class="fill-data out_grandfather">Rattan Lal</span> R/o <span class="fill-data out_address">H. No. 559, 8, Behal(106), Bhiwani, Haryana-127028</span>, का निवासी हूँ जो कि मैं निम्न हलफन बयान करता हूँ:-</p>
+        
+        <p>1. यह है कि मेरी <span class="fill-data out_childGender">पुत्री</span> <span class="fill-data out_child">Natasha Sankhla</span> जिसकी जन्म तिथि <span class="fill-data out_dob">29-11-2024</span> जन्म प्रमाण पत्र मैंने <span class="fill-data out_authority">कार्यालय जन्म एंवम नगर निगम गुरुग्राम</span> से प्राप्त किया है। जन्म स्थान <span class="fill-data out_birthPlace">Civil Hospital, at Gurugram, Haryana</span> जन्म रजिस्ट्रेशन नं० <span class="fill-data out_regNo">B202406901700006666</span> व रजिस्ट्रेशन तिथि <span class="fill-data out_regDate">01-12-2024</span> है।</p>
+        
+        <p>2. जन्म प्रमाण पत्र में निम्नलिखित बदलाव / उर्फ लगाने की आवश्यकता है:-</p>
+        
+        <table class="aff-table">
+            <thead>
+                <tr>
+                    <th>विवरण</th>
+                    <th>दर्ज है (गलत)</th>
+                    <th>करवाना है (सही)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>बच्चे का नाम</b></td>
+                    <td><span class="fill-data out_wrongChild">Natasha Sakhla</span></td>
+                    <td><span class="fill-data out_child">Natasha Sankhla</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>3. मैं जन्म एंवम के सभी नियमों की पालना करूंगा तथा मैं शपथ लेता हूँ कि जन्म प्रमाण पत्र में बदलाव कि कार्यवाही के लिए मैं स्वंम जिम्मेदार रहूँगा तथा भविष्य में विभाग पर किसी भी प्रकार का क्लेम नही करूंगा ना ही विभाग की कोई जिम्मेवारी होगी।</p>
+
+        <div class="aff-sig">शपथकर्ता</div>
+
+        <div class="aff-divider"></div>
+        <p class="aff-verif"><b>तसदीक:-</b> यह तसदीक कि जाती है कि मेरे द्वारा दिया गया बयान मेरे ज्ञान व इल्म के अनुसार ठीक व दुरुस्त है इसमें कुछ भी छिपाया नही गया है ।</p>
+        <div class="aff-sig">शपथकर्ता</div>
+    </div>
+
+    <!-- 2. FATHER NAME CORRECTION AFFIDAVIT (FATHER IS APPLICANT) -->
+    <div class="page stamp-page doc-father hidden-doc" id="page-father">
+        <div class="aff-title">हलफनामा (पिता का नाम संशोधन)</div>
+        <p>मैं, <span class="fill-data out_father">Rajesh Kumar</span> S/D/W/o Sh. <span class="fill-data out_grandfather">Rattan Lal</span> R/o <span class="fill-data out_address">H. No. 559, 8, Behal(106), Bhiwani, Haryana-127028</span>, का निवासी हूँ जो कि मैं निम्न हलफन बयान करता हूँ:-</p>
+        
+        <p>1. यह है कि मेरे/मेरी <span class="fill-data out_childGender">पुत्री</span> <span class="fill-data out_child">Natasha Sankhla</span> जिसकी जन्म तिथि <span class="fill-data out_dob">29-11-2024</span> जन्म प्रमाण पत्र मैंने <span class="fill-data out_authority">कार्यालय जन्म एंवम नगर निगम गुरुग्राम</span> से प्राप्त किया है। जन्म स्थान <span class="fill-data out_birthPlace">Civil Hospital, at Gurugram, Haryana</span> जन्म रजिस्ट्रेशन नं० <span class="fill-data out_regNo">B202406901700006666</span> व रजिस्ट्रेशन तिथि <span class="fill-data out_regDate">01-12-2024</span> है।</p>
+        
+        <p>2. उक्त जन्म प्रमाण पत्र में लिपिकीय त्रुटिवश पिता का नाम गलत दर्ज हो गया है, जिसे निम्नलिखित अनुसार संशोधित करने की आवश्यकता है:-</p>
+        
+        <table class="aff-table">
+            <thead>
+                <tr>
+                    <th>विवरण</th>
+                    <th>दर्ज है (गलत)</th>
+                    <th>करवाना है (सही)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>पिता का नाम</b></td>
+                    <td><span class="fill-data out_wrongFather">Rajesh</span></td>
+                    <td><span class="fill-data out_father">Rajesh Kumar</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>3. मैं जन्म एवं मृत्यु पंजीकरण के सभी नियमों की पालना करूंगा तथा मैं शपथ लेता हूँ कि पिता के नाम में बदलाव की कार्यवाही के लिए मैं स्वयं जिम्मेदार रहूँगा तथा भविष्य में विभाग पर किसी भी प्रकार का दावा प्रस्तुत नहीं करूंगा।</p>
+
+        <div class="aff-sig">शपथकर्ता</div>
+
+        <div class="aff-divider"></div>
+        <p class="aff-verif"><b>तसदीक:-</b> यह तसदीक कि जाती है कि मेरे द्वारा दिया गया बयान मेरे ज्ञान व इल्म के अनुसार ठीक व दुरुस्त है इसमें कुछ भी छिपाया नही गया है ।</p>
+        <div class="aff-sig">शपथकर्ता</div>
+    </div>
+
+    <!-- 3. MOTHER NAME CORRECTION AFFIDAVIT (MOTHER IS APPLICANT) -->
+    <div class="page stamp-page doc-mother hidden-doc" id="page-mother">
+        <div class="aff-title">हलफनामा (माता का नाम संशोधन)</div>
+        <p>मैं, <span class="fill-data out_mother">Manisha Rani</span> W/o Sh. <span class="fill-data out_father">Rajesh Kumar</span> R/o <span class="fill-data out_address">H. No. 559, 8, Behal(106), Bhiwani, Haryana-127028</span>, की निवासी हूँ जो कि मैं निम्न हलफन बयान करती हूँ:-</p>
+        
+        <p>1. यह है कि मेरे/मेरी <span class="fill-data out_childGender">पुत्री</span> <span class="fill-data out_child">Natasha Sankhla</span> जिसकी जन्म तिथि <span class="fill-data out_dob">29-11-2024</span> जन्म प्रमाण पत्र मैंने <span class="fill-data out_authority">कार्यालय जन्म एंवम नगर निगम गुरुग्राम</span> से प्राप्त किया है। जन्म स्थान <span class="fill-data out_birthPlace">Civil Hospital, at Gurugram, Haryana</span> जन्म रजिस्ट्रेशन नं० <span class="fill-data out_regNo">B202406901700006666</span> व रजिस्ट्रेशन तिथि <span class="fill-data out_regDate">01-12-2024</span> है।</p>
+        
+        <p>2. उक्त जन्म प्रमाण पत्र में त्रुटिवश माता का नाम गलत दर्ज हो गया है, जिसे निम्नलिखित अनुसार संशोधित करने की आवश्यकता है:-</p>
+        
+        <table class="aff-table">
+            <thead>
+                <tr>
+                    <th>विवरण</th>
+                    <th>दर्ज है (गलत)</th>
+                    <th>करवाना है (सही)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>माता का नाम</b></td>
+                    <td><span class="fill-data out_wrongMother">Manisha</span></td>
+                    <td><span class="fill-data out_mother">Manisha Rani</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>3. मैं जन्म एवं मृत्यु पंजीकरण के सभी नियमों की पालना करूंगी तथा शपथ लेती हूँ कि जन्म प्रमाण पत्र में माता के नाम में संशोधन की कार्यवाही हेतु मैं स्वयं जिम्मेदार रहूंगी तथा विभाग की कोई कानूनी जिम्मेदारी नहीं होगी।</p>
+
+        <div class="aff-sig">शपथकर्ता (माता)</div>
+
+        <div class="aff-divider"></div>
+        <p class="aff-verif"><b>तसदीक:-</b> यह तसदीक की जाती है कि मेरे द्वारा दिया गया बयान मेरे ज्ञान व इल्म के अनुसार ठीक व दुरुस्त है इसमें कुछ भी छिपाया नही गया है ।</p>
+        <div class="aff-sig">शपथकर्ता (माता)</div>
+    </div>
+
+    <!-- 4. DELAY BIRTH REGISTRATION AFFIDAVIT -->
+    <div class="page stamp-page doc-delay hidden-doc" id="page-delay">
+        <div class="aff-title">शपथ पत्र (विलंब जन्म पंजीकरण हेतु - 1 वर्ष से अधिक)</div>
+        <p>मैं, <span class="fill-data out_father">Rajesh Kumar</span> S/D/W/o Sh. <span class="fill-data out_grandfather">Rattan Lal</span> R/o <span class="fill-data out_address">H. No. 559, 8, Behal(106), Bhiwani, Haryana-127028</span>, शपथपूर्वक निम्नलिखित बयान करता हूँ:-</p>
+        
+        <ol>
+            <li>यह कि मैं उपरोक्त पते का स्थायी निवासी हूँ।</li>
+            <li>यह कि मेरे घर एक <span class="fill-data out_childGender">पुत्री</span> का जन्म दिनांक <span class="fill-data out_dob">29-11-2024</span> को स्थान <span class="fill-data out_birthPlace">Civil Hospital, at Gurugram, Haryana</span> में हुआ था, जिसका नाम <span class="fill-data out_child">Natasha Sankhla</span> रखा गया है।</li>
+            <li>यह कि उस बच्चे के पिता का नाम <span class="fill-data out_father">Rajesh Kumar</span> एवं माता का नाम <span class="fill-data out_mother">Manisha Rani</span> है।</li>
+            <li>यह कि घरेलू व्यस्तता एवं अज्ञानतावश मैं नियत 1 वर्ष की समयावधि के भीतर बच्चे का जन्म पंजीकरण संबंधित कार्यालय में नहीं करवा सका।</li>
+            <li>यह कि उक्त बच्चे का जन्म पंजीकरण भारत में अन्य किसी भी स्थान या नगर निगम/पंचायत में नहीं कराया गया है।</li>
+            <li>यह कि मैं सक्षम अधिकारी से प्रार्थना करता हूँ कि मेरे बच्चे का जन्म पंजीकरण विलंब नियमों के अंतर्गत दर्ज करने की कृपा करें।</li>
+        </ol>
+
+        <div class="aff-sig">शपथकर्ता</div>
+
+        <div class="aff-divider"></div>
+        <p class="aff-verif"><b>तसदीक:-</b> यह तसदीक की जाती है कि मेरे द्वारा दिया गया उपरोक्त बयान मेरे ज्ञान एवं विश्वास के अनुसार पूर्णतः सत्य एवं सही है तथा इसमें कोई तथ्य छिपाया नहीं गया है।</p>
+        <div class="aff-sig">शपथकर्ता</div>
+    </div>
+
+    <!-- 5. WITNESS 1 AFFIDAVIT -->
+    <div class="page stamp-page doc-wit1 hidden-doc" id="page-wit1">
+        <div class="aff-title">गवाह के लिए शपथ पत्र (Witness 1)</div>
+        
+        <p>मैं, <span class="fill-data out_w1Name">Ajay Kumar</span>, S/D/W/o <span class="fill-data out_w1Father">Rajendra Bhagat</span>, निवासी – <span class="fill-data out_w1Address">H. No. 449, Satguru Enclave, Maruti Gate No. 1, Molahera, Gurugram, Haryana - 122015</span>, शपथपूर्वक यह बयान करता हूँ कि:</p>
+
+        <p>यह कि दिनांक <span class="fill-data out_dob">29-11-2024</span> को एक बच्चे का जन्म हुआ था। उस बच्चे के पिता का नाम <span class="fill-data out_father">Rajesh Kumar</span> तथा माता का नाम <span class="fill-data out_mother">Manisha Rani</span> है।</p>
+
+        <p>यह भी सत्य है कि उक्त परिवार मेरे पड़ोसी हैं और मेरे ही मकान/क्षेत्र में निवास करते हैं। मुझे उनके परिवार और बच्चे के जन्म की पूरी जानकारी है।</p>
+
+        <p>मैं यह शपथ पत्र अपनी जानकारी और विश्वास के अनुसार सत्य एवं सही दे रहा हूँ।</p>
+
+        <div class="aff-sig">शपथकर्ता</div>
+
+        <div class="aff-divider"></div>
+        <p class="aff-verif"><b>तसदीक:-</b> यह तसदीक कि जाती है कि मेरे द्वारा दिया गया बयान मेरे ज्ञान व इल्म के अनुसार ठीक व दुरुस्त है इसमें कुछ भी छिपाया नही गया है ।</p>
+        <div class="aff-sig">शपथकर्ता</div>
+    </div>
+
+    <!-- 6. WITNESS 2 AFFIDAVIT -->
+    <div class="page stamp-page doc-wit2 hidden-doc" id="page-wit2">
+        <div class="aff-title">गवाह के लिए शपथ पत्र (Witness 2)</div>
+        
+        <p>मैं, <span class="fill-data out_w2Name">Suresh Sharma</span>, S/D/W/o <span class="fill-data out_w2Father">Ram Kishan Sharma</span>, निवासी – <span class="fill-data out_w2Address">H. No. 452, Satguru Enclave, Maruti Gate No. 1, Molahera, Gurugram, Haryana - 122015</span>, शपथपूर्वक यह बयान करता हूँ कि:</p>
+
+        <p>यह कि दिनांक <span class="fill-data out_dob">29-11-2024</span> को एक बच्चे का जन्म हुआ था। उस बच्चे के पिता का नाम <span class="fill-data out_father">Rajesh Kumar</span> तथा माता का नाम <span class="fill-data out_mother">Manisha Rani</span> है।</p>
+
+        <p>यह भी सत्य है कि उक्त परिवार मेरे पड़ोसी हैं और मेरे ही मकान/क्षेत्र में निवास करते हैं। मुझे उनके परिवार और बच्चे के जन्म की पूरी जानकारी है।</p>
+
+        <p>मैं यह शपथ पत्र अपनी जानकारी और विश्वास के अनुसार सत्य एवं सही दे रहा हूँ।</p>
+
+        <div class="aff-sig">शपथकर्ता</div>
+
+        <div class="aff-divider"></div>
+        <p class="aff-verif"><b>तसदीक:-</b> यह तसदीक कि जाती है कि मेरे द्वारा दिया गया बयान मेरे ज्ञान व इल्म के अनुसार ठीक व दुरुस्त है इसमें कुछ भी छिपाया नही गया है ।</p>
+        <div class="aff-sig">शपथकर्ता</div>
+    </div>
+
+    <!-- 7. LANDLORD AFFIDAVIT -->
+    <div class="page stamp-page doc-landlord hidden-doc" id="page-landlord">
+        <div class="aff-title">जन्म संबंधी शपथ पत्र (मकान मालिक)</div>
+        
+        <p>मैं, <span class="fill-data out_llName">Mangal Singh</span>, S/D/W/o <span class="fill-data out_llFather">Munshi Ram</span>, निवासी <span class="fill-data out_llAddress">133, Near Sayyad Baba, Carterpuri, Gurugram, Haryana - 122017</span>, शपथपूर्वक यह घोषणा करता हूँ कि:</p>
+
+        <ol>
+            <li>कि दिनांक <span class="fill-data out_dob">29-11-2024</span> को मेरे निवास स्थान पर एक बच्चे का जन्म हुआ था।</li>
+            <li>कि उस बच्चे के पिता का नाम <span class="fill-data out_father">Rajesh Kumar</span> है।</li>
+            <li>कि उस बच्चे की माता का नाम <span class="fill-data out_mother">Manisha Rani</span> है।</li>
+            <li>कि उपरोक्त व्यक्ति (<span class="fill-data out_father">Rajesh Kumar</span> एवं <span class="fill-data out_mother">Manisha Rani</span>) जन्म के समय मेरे घर पर किरायेदार के रूप में रह रहे थे।</li>
+            <li>कि यह शपथ पत्र जन्म प्रमाण के उद्देश्य से संबंधित विभाग में प्रस्तुत करने हेतु बनाया गया है।</li>
+        </ol>
+
+        <p>मैं यह घोषित करता हूँ कि उपरोक्त सभी जानकारी मेरे ज्ञान एवं विश्वास के अनुसार सत्य एवं सही है।</p>
+
+        <div class="aff-sig">
+            शपथकर्ता (Deponent)<br>
+            (<span class="fill-data out_llName">Mangal Singh</span>)<br>
+            हस्ताक्षर: ____________________
+        </div>
+
+        <div class="aff-divider"></div>
+        <div style="text-align: right; font-weight: bold; margin-bottom: 6px;">सत्यापन</div>
+        <p class="aff-verif">यह सत्यापित किया जाता है कि इस शपथ पत्र की सभी सामग्री मेरे ज्ञान एवं विश्वास के अनुसार सत्य एवं सही है तथा इसमें कुछ भी छुपाया नहीं गया है।</p>
+        
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 15px;">
+            <div>
+                <b>स्थान:</b> <span class="fill-data out_authority">गुरुग्राम</span><br><br>
+                <b>दिनांक:</b> ....................
+            </div>
+            <div style="text-align: right; font-weight: bold;">
+                शपथकर्ता (Deponent)<br><br>
+                हस्ताक्षर: ____________________
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. HOSPITAL CORRECTION AFFIDAVIT -->
+    <div class="page stamp-page doc-hospital hidden-doc" id="page-hospital" style="font-family: Arial, Helvetica, sans-serif;">
+        <div class="aff-title" style="font-size: 14pt; letter-spacing: 0.5px;">AFFIDAVIT (HOSPITAL RECORD)</div>
+        
+        <p>I, <span class="fill-data out_hospDoc">Dr. Pooja Arora</span>, M/s <span class="fill-data out_hospName">Lal Superspeciality Hospital</span> at <span class="fill-data out_hospAddr">625/20 Main Madan Puri Road, Near Pataudi Chowk, Gurgaon, Haryana</span>, do hereby solemnly affirm and declare as under:</p>
+
+        <ol>
+            <li>That our patient <span class="fill-data out_motherEngOnly">Mrs. Manisha Rani</span> W/o <span class="fill-data out_fatherEngOnly">Sh. Vikas</span> R/o <span class="fill-data out_address">H. No. 559, 8, Behal(106), Bhiwani, Haryana-127028</span>, had delivered a <span class="fill-data out_childGender">Male baby</span> on <span class="fill-data out_dob">29-11-2024</span>.</li>
+            <li>That due to our's (Hospital) mistake Baby's Mother's name was entered as <span class="fill-data out_wrongMotherEngOnly">Manisha</span>, in Municipal record which is incorrect.</li>
+            <li>That correct Baby's Mother Name is <span class="fill-data out_motherEngOnly">Manisha Rani</span>.</li>
+            <li>That it is requested the above incorrect detail be rectified as stated and the Birth event registered correctly at <span class="fill-data out_authority">कार्यालय जन्म एंवम नगर निगम गुरुग्राम</span>.</li>
+        </ol>
+
+        <div class="aff-sig" style="margin-top: 30px;">Deponent</div>
+
+        <div class="aff-divider"></div>
+        <p style="margin-bottom: 6px;"><b>Verification:</b></p>
+        <p class="aff-verif">Verified that the above statement are true and correct to the best of my knowledge and belief and nothing has been concealed there in at all.</p>
+        
+        <div class="aff-sig" style="margin-top: 30px;">Deponent</div>
+    </div>
+
+</div>
+
+<script>
+    function toggleHindiMaster() {
+        const isEnabled = document.getElementById('chk_enableHindi').checked;
+        document.querySelectorAll('.hindi-box').forEach(box => {
+            box.style.display = isEnabled ? 'block' : 'none';
+        });
+        sync();
+    }
+
+    async function convertToHindi(word) {
+        if (!word || !/^[A-Za-z]+$/.test(word)) return word;
+        try {
+            const url = `https://inputtools.google.com/request?text=${encodeURIComponent(word)}&itc=hi-t-i0-und&num=1`;
+            const res = await fetch(url);
+            const data = await res.json();
+            if (data[0] === 'SUCCESS') {
+                return data[1][0][1][0];
+            }
+        } catch (e) {
+            console.error(e);
+        }
+        return word;
+    }
+
+    document.querySelectorAll('.hindi-translit').forEach(input => {
+        input.addEventListener('keydown', async function(e) {
+            if (e.key === ' ' || e.code === 'Space') {
+                const cursorPos = this.selectionStart;
+                const textBeforeCursor = this.value.substring(0, cursorPos);
+                const words = textBeforeCursor.split(' ');
+                const lastWord = words[words.length - 1];
+
+                if (lastWord && /^[A-Za-z]+$/.test(lastWord)) {
+                    e.preventDefault();
+                    const hindiWord = await convertToHindi(lastWord);
+                    words[words.length - 1] = hindiWord;
+                    const newTextBefore = words.join(' ') + ' ';
+                    const textAfterCursor = this.value.substring(cursorPos);
+                    this.value = newTextBefore + textAfterCursor;
+                    this.selectionStart = this.selectionEnd = newTextBefore.length;
+                    sync();
+                }
+            }
+        });
+    });
+
+    function updateAllMargins() {
+        let marginVal = document.getElementById('in_topMargin').value || 95;
+        document.querySelectorAll('.stamp-page').forEach(page => {
+            page.style.paddingTop = marginVal + 'mm';
+        });
+    }
+
+    function toggleDocs() {
+        const isChild = document.getElementById('chk_child').checked;
+        const isFather = document.getElementById('chk_father').checked;
+        const isMother = document.getElementById('chk_mother').checked;
+        const isDelay = document.getElementById('chk_delay').checked;
+        const isWit1 = document.getElementById('chk_wit1').checked;
+        const isWit2 = document.getElementById('chk_wit2').checked;
+        const isLandlord = document.getElementById('chk_landlord').checked;
+        const isHospital = document.getElementById('chk_hospital').checked;
+
+        document.getElementById('page-child').classList.toggle('hidden-doc', !isChild);
+        document.getElementById('page-father').classList.toggle('hidden-doc', !isFather);
+        document.getElementById('page-mother').classList.toggle('hidden-doc', !isMother);
+        document.getElementById('page-delay').classList.toggle('hidden-doc', !isDelay);
+        document.getElementById('page-wit1').classList.toggle('hidden-doc', !isWit1);
+        document.getElementById('page-wit2').classList.toggle('hidden-doc', !isWit2);
+        document.getElementById('page-landlord').classList.toggle('hidden-doc', !isLandlord);
+        document.getElementById('page-hospital').classList.toggle('hidden-doc', !isHospital);
+
+        document.getElementById('btn-child').style.display = isChild ? 'inline-block' : 'none';
+        document.getElementById('btn-father').style.display = isFather ? 'inline-block' : 'none';
+        document.getElementById('btn-mother').style.display = isMother ? 'inline-block' : 'none';
+        document.getElementById('btn-delay').style.display = isDelay ? 'inline-block' : 'none';
+        document.getElementById('btn-wit1').style.display = isWit1 ? 'inline-block' : 'none';
+        document.getElementById('btn-wit2').style.display = isWit2 ? 'inline-block' : 'none';
+        document.getElementById('btn-landlord').style.display = isLandlord ? 'inline-block' : 'none';
+        document.getElementById('btn-hospital').style.display = isHospital ? 'inline-block' : 'none';
+
+        document.getElementById('sec-correction-inputs').style.display = (isChild || isFather || isMother || isHospital) ? 'block' : 'none';
+        document.getElementById('sec-wit1-inputs').style.display = isWit1 ? 'block' : 'none';
+        document.getElementById('sec-wit2-inputs').style.display = isWit2 ? 'block' : 'none';
+        document.getElementById('sec-landlord-inputs').style.display = isLandlord ? 'block' : 'none';
+        document.getElementById('sec-hospital-inputs').style.display = isHospital ? 'block' : 'none';
+
+        sync();
+    }
+
+    function triggerPrint(type) {
+        const checkMap = {
+            'child': 'chk_child',
+            'father': 'chk_father',
+            'mother': 'chk_mother',
+            'delay': 'chk_delay',
+            'wit1': 'chk_wit1',
+            'wit2': 'chk_wit2',
+            'landlord': 'chk_landlord',
+            'hospital': 'chk_hospital'
+        };
+
+        if (checkMap[type]) {
+            const chk = document.getElementById(checkMap[type]);
+            if (!chk.checked) { chk.checked = true; toggleDocs(); }
+        }
+
+        const childName = (document.getElementById('in_childEng').value || 'Birth').replace(/\s+/g, '_');
+        const originalTitle = document.title;
+
+        document.body.classList.remove('print-child', 'print-father', 'print-mother', 'print-delay', 'print-wit1', 'print-wit2', 'print-landlord', 'print-hospital');
+
+        if (type === 'all') {
+            document.title = "Full_Birth_Affidavits_Set_" + childName;
+        } else {
+            document.body.classList.add('print-' + type);
+            document.title = type.toUpperCase() + "_Affidavit_" + childName;
+        }
+
+        setTimeout(() => {
+            window.print();
+            setTimeout(() => {
+                document.body.classList.remove('print-child', 'print-father', 'print-mother', 'print-delay', 'print-wit1', 'print-wit2', 'print-landlord', 'print-hospital');
+                document.title = originalTitle;
+            }, 1000);
+        }, 100);
+    }
+
+    function getFormattedName(engVal, hndVal) {
+        engVal = (engVal || '').trim();
+        hndVal = (hndVal || '').trim();
+        const isHindiActive = document.getElementById('chk_enableHindi').checked;
+
+        if (isHindiActive && hndVal) {
+            return engVal ? `${engVal} (${hndVal})` : hndVal;
+        }
+        return engVal || '________';
+    }
+
+    function sync() {
+        const fatherFormatted = getFormattedName(document.getElementById('in_fatherEng').value, document.getElementById('in_fatherHindi').value);
+        const grandFormatted = getFormattedName(document.getElementById('in_grandEng').value, document.getElementById('in_grandHindi').value);
+        const motherFormatted = getFormattedName(document.getElementById('in_motherEng').value, document.getElementById('in_motherHindi').value);
+        const childFormatted = getFormattedName(document.getElementById('in_childEng').value, document.getElementById('in_childHindi').value);
+
+        const wrongChildFormatted = getFormattedName(document.getElementById('in_wrongChildEng').value, document.getElementById('in_wrongChildHindi').value);
+        const wrongFatherFormatted = getFormattedName(document.getElementById('in_wrongFatherEng').value, document.getElementById('in_wrongFatherHindi').value);
+        const wrongMotherFormatted = getFormattedName(document.getElementById('in_wrongMotherEng').value, document.getElementById('in_wrongMotherHindi').value);
+
+        const map = {
+            'out_father': fatherFormatted,
+            'out_grandfather': grandFormatted,
+            'out_mother': motherFormatted,
+            'out_child': childFormatted,
+
+            'out_fatherEngOnly': document.getElementById('in_fatherEng').value || '________',
+            'out_motherEngOnly': document.getElementById('in_motherEng').value || '________',
+
+            'out_wrongChild': wrongChildFormatted,
+            'out_wrongFather': wrongFatherFormatted,
+            'out_wrongMother': wrongMotherFormatted,
+            'out_wrongMotherEngOnly': document.getElementById('in_wrongMotherEng').value || '________',
+
+            'out_address': document.getElementById('in_address').value,
+            'out_childGender': document.getElementById('in_childGender').value,
+            'out_dob': document.getElementById('in_dob').value,
+            'out_birthPlace': document.getElementById('in_birthPlace').value,
+            'out_regNo': document.getElementById('in_regNo').value,
+            'out_regDate': document.getElementById('in_regDate').value,
+            'out_authority': document.getElementById('in_authority').value,
+
+            'out_w1Name': document.getElementById('in_w1Name').value,
+            'out_w1Father': document.getElementById('in_w1Father').value,
+            'out_w1Address': document.getElementById('in_w1Address').value,
+
+            'out_w2Name': document.getElementById('in_w2Name').value,
+            'out_w2Father': document.getElementById('in_w2Father').value,
+            'out_w2Address': document.getElementById('in_w2Address').value,
+
+            'out_llName': document.getElementById('in_llName').value,
+            'out_llFather': document.getElementById('in_llFather').value,
+            'out_llAddress': document.getElementById('in_llAddress').value,
+
+            'out_hospDoc': document.getElementById('in_hospDoc').value,
+            'out_hospName': document.getElementById('in_hospName').value,
+            'out_hospAddr': document.getElementById('in_hospAddr').value
+        };
+
+        for (let cls in map) {
+            let els = document.getElementsByClassName(cls);
+            for (let i = 0; i < els.length; i++) {
+                els[i].innerText = map[cls] !== undefined && map[cls] !== '' ? map[cls] : '________';
+            }
+        }
+    }
+
+    updateAllMargins();
+    sync();
+</script>
+
+</body>
+</html>

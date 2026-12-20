@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UPAY SERVICES — Public Certificate Verification</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+      body { overscroll-behavior: none; }
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container": "#eaedff",
+            "secondary-fixed": "#89fb8c",
+            "on-primary-fixed": "#001b3e",
+            "tertiary-container": "#843300",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-container": "#007523",
+            "outline-variant": "#c2c6d3",
+            "inverse-surface": "#283044",
+            "on-tertiary-fixed": "#351000",
+            "inverse-on-surface": "#eef0ff",
+            "inverse-primary": "#a9c7ff",
+            "on-surface": "#131b2e",
+            "surface-container-highest": "#dae2fd",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#ffb694",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#a9c7ff",
+            "tertiary": "#5f2300",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "outline": "#737782",
+            "surface-variant": "#dae2fd",
+            "surface-container-high": "#e2e7ff",
+            "secondary-container": "#89fb8c",
+            "primary": "#00356d",
+            "surface-tint": "#255eaa",
+            "background": "#faf8ff",
+            "on-tertiary-container": "#ffa87f",
+            "secondary": "#006e20",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#6dde73",
+            "on-secondary-fixed": "#002105",
+            "surface": "#faf8ff",
+            "primary-container": "#014b96",
+            "on-background": "#131b2e",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "surface-container-low": "#f2f3ff",
+            "tertiary-fixed": "#ffdbcc",
+            "surface-dim": "#d2d9f4",
+            "on-primary-container": "#99beff",
+            "on-error-container": "#93000a",
+            "surface-bright": "#faf8ff",
+            "on-primary-fixed-variant": "#00468c",
+            "on-secondary-fixed-variant": "#005316",
+            "on-primary": "#ffffff"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            body: ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "headline-lg": ["2rem", { lineHeight: "2.5rem", letterSpacing: "-0.015em", fontWeight: "700" }],
+            "headline-md": ["1.5rem", { lineHeight: "2rem", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "title-md": ["1rem", { lineHeight: "1.5rem", letterSpacing: "0em", fontWeight: "600" }],
+            "body-md": ["0.875rem", { lineHeight: "1.375rem", letterSpacing: "0em", fontWeight: "400" }],
+            "body-sm": ["0.75rem", { lineHeight: "1.125rem", letterSpacing: "0.01em", fontWeight: "400" }],
+            "label-md": ["0.875rem", { lineHeight: "1.25rem", letterSpacing: "0.01em", fontWeight: "500" }],
+            "label-sm": ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.02em", fontWeight: "600" }],
+            "caption": ["0.6875rem", { lineHeight: "0.875rem", letterSpacing: "0.03em", fontWeight: "500" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body text-body-md text-on-surface antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Public Portal Header -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant/50 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-xl">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-title-md font-bold text-primary leading-tight">UPAY SERVICES</span>
+          <span class="text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Credential Verification</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-caption text-on-surface-variant">
+        <span class="material-symbols-outlined text-base text-secondary">verified_user</span>
+        <span class="font-semibold text-on-surface">Public Registry Lookup</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div class="text-center space-y-2 max-w-2xl mx-auto">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant text-caption font-semibold">
+        <span class="material-symbols-outlined text-sm">qr_code_scanner</span>
+        Official Credential Check
+      </span>
+      <h1 class="text-headline-lg font-bold text-on-surface">Verify a UPAY SERVICES Certificate</h1>
+      <p class="text-body-md text-on-surface-variant">
+        Enter a Certificate ID or scan a certificate QR code to confirm authenticity. Only public verification details are displayed.
+      </p>
+    </div>
+
+    <!-- Search & QR Scan Card -->
+    <section class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 shadow-sm p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+          <input id="pub-verify-input" type="text" value="UPAY-INT-2026-084" placeholder="Enter Certificate ID (e.g. UPAY-INT-2026-084)" class="w-full pl-10 pr-4 py-2.5 bg-surface-container-low rounded-lg border border-outline-variant/60 font-mono text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20">
+        </div>
+        <button id="btn-pub-verify" type="button" class="px-5 py-2.5 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold shadow-sm transition-colors whitespace-nowrap">
+          Verify Certificate
+        </button>
+        <button id="btn-qr-scan" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-surface-container-high text-primary hover:bg-surface-container-highest rounded-lg text-label-md font-semibold transition-colors whitespace-nowrap">
+          <span class="material-symbols-outlined text-lg">qr_code_scanner</span>
+          Scan QR Code
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <span class="text-caption text-on-surface-variant font-semibold">Sample States:</span>
+        <button type="button" onclick="verifyPublic(&#39;UPAY-INT-2026-084&#39;)" class="px-2.5 py-1 rounded bg-secondary-fixed/50 text-on-secondary-container text-caption font-semibold">Valid Certificate</button>
+        <button type="button" onclick="verifyPublic(&#39;UPAY-INT-2026-079&#39;)" class="px-2.5 py-1 rounded bg-error-container text-on-error-container text-caption font-semibold">Revoked Certificate</button>
+        <button type="button" onclick="verifyPublic(&#39;INVALID-123&#39;)" class="px-2.5 py-1 rounded bg-tertiary-fixed text-tertiary-container text-caption font-semibold">Invalid Format</button>
+        <button type="button" onclick="verifyPublic(&#39;UPAY-EMP-2026-999&#39;)" class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant text-caption font-semibold">Not Found</button>
+      </div>
+    </section>
+
+    <!-- Verification Result Panel -->
+    <section id="pub-verify-result" class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 shadow-sm p-6">
+      <!-- Populated by JS -->
+    </section>
+  </main>
+
+  <footer class="border-t border-outline-variant/40 bg-surface-container-lowest py-5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-caption text-on-surface-variant">
+      <span>UPAY SERVICES — Public Certificate Verification Portal</span>
+      <span>Private employee &amp; intern documents are never exposed publicly.</span>
+    </div>
+  </footer>
+
+  <script>
+    const publicRegistry = {
+      'UPAY-INT-2026-084': { name: 'Aarav Kulkarni', type: 'Internship Certificate', org: 'UPAY SERVICES', issueDate: '2026-11-28', status: 'Valid' },
+      'UPAY-EMP-2026-042': { name: 'Rajesh Varma', type: 'Employee Certificate (Excellence Award)', org: 'UPAY SERVICES', issueDate: '2026-11-25', status: 'Valid' },
+      'UPAY-EXP-2026-020': { name: 'Ananya Sharma', type: 'Experience Letter', org: 'UPAY SERVICES', issueDate: '2026-11-04', status: 'Valid' },
+      'UPAY-INT-2026-079': { name: 'Vikramaditya Rao', type: 'Internship Certificate', org: 'UPAY SERVICES', issueDate: '2026-09-10', status: 'Revoked' }
+    };
+
+    function verifyPublic(overrideId) {
+      const input = document.getElementById('pub-verify-input');
+      const id = (overrideId || input.value || '').trim().toUpperCase();
+      input.value = id;
+      const box = document.getElementById('pub-verify-result');
+
+      if (!/^UPAY-(INT|EMP|EXP)-\d{4}-\d{3}$/.test(id)) {
+        box.innerHTML = `
+          <div class="flex items-start gap-3 p-4 rounded-xl bg-tertiary-fixed/50 border border-tertiary-container/30">
+            <span class="material-symbols-outlined text-2xl text-tertiary-container">warning</span>
+            <div class="space-y-1">
+              <h2 class="text-title-md font-bold text-tertiary-container">Invalid Certificate</h2>
+              <p class="text-body-sm text-on-surface-variant">The Certificate ID format is invalid. Please check the ID printed on your document (e.g. UPAY-INT-2026-084).</p>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const rec = publicRegistry[id];
+      if (!rec) {
+        box.innerHTML = `
+          <div class="flex items-start gap-3 p-4 rounded-xl bg-surface-container-low border border-outline-variant/60">
+            <span class="material-symbols-outlined text-2xl text-outline">search_off</span>
+            <div class="space-y-1">
+              <h2 class="text-title-md font-bold text-on-surface">Certificate Not Found</h2>
+              <p class="text-body-sm text-on-surface-variant">No issued credential was found for <span class="font-mono font-semibold">${id}</span>.</p>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (rec.status === 'Revoked') {
+        box.innerHTML = `
+          <div class="flex items-start gap-3 p-4 rounded-xl bg-error-container/70 border border-error/30">
+            <span class="material-symbols-outlined text-2xl text-error">cancel</span>
+            <div class="space-y-1">
+              <h2 class="text-title-md font-bold text-on-error-container">Certificate Revoked</h2>
+              <p class="text-body-sm text-on-error-container">Credential <span class="font-mono font-semibold">${id}</span> has been revoked by UPAY SERVICES and is no longer valid.</p>
+            </div>
+          </div>`;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-3 p-4 rounded-xl bg-secondary-fixed/40 border border-secondary/30">
+            <span class="material-symbols-outlined text-2xl text-secondary">verified</span>
+            <div>
+              <h2 class="text-title-md font-bold text-on-secondary-container">Valid Certificate</h2>
+              <p class="text-caption text-on-secondary-container">This credential is authentic and active in the UPAY SERVICES registry.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-body-sm">
+            <div class="p-3.5 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Recipient Name</span><strong class="text-on-surface">${rec.name}</strong></div>
+            <div class="p-3.5 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Certificate Type</span><strong class="text-on-surface">${rec.type}</strong></div>
+            <div class="p-3.5 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Issuing Organization</span><strong class="text-on-surface">${rec.org}</strong></div>
+            <div class="p-3.5 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Issue Date</span><strong class="text-on-surface tabular-nums">${rec.issueDate}</strong></div>
+          </div>
+        </div>`;
+    }
+
+    document.getElementById('btn-pub-verify').addEventListener('click', () => verifyPublic());
+    document.getElementById('btn-qr-scan').addEventListener('click', () => verifyPublic('UPAY-EMP-2026-042'));
+    verifyPublic('UPAY-INT-2026-084');
+  </script>
+
+
+</body></html>

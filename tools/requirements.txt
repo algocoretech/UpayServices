@@ -1,0 +1,8 @@
+Django>=5.0,<7.0
+djangorestframework>=3.15
+PyMySQL>=1.1
+cryptography>=42.0
+firebase-admin>=6.5
+requests>=2.31
+gunicorn>=21.2
+whitenoise>=6.6

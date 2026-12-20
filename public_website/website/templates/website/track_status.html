@@ -1,0 +1,86 @@
+{% extends "website/base.html" %}
+
+{% block content %}
+<div class="breadcrumb-bar">
+  <div class="container">
+    <a href="{% url 'home' %}">Home</a> &rsaquo; <a href="{% url 'tracking:track_entry' %}">Track Application</a> &rsaquo; Application Status
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="stepper">
+      <div class="step-item is-done">
+        <span class="material-symbols-outlined">check_circle</span>
+        <div><strong>Step 1</strong><div><small>Application Number Verified</small></div></div>
+      </div>
+      <div class="step-item is-done">
+        <span class="material-symbols-outlined">check_circle</span>
+        <div><strong>Step 2</strong><div><small>Mobile Verified ({{ application.masked_mobile }})</small></div></div>
+      </div>
+      <div class="step-item is-current">
+        <span class="material-symbols-outlined">verified</span>
+        <div><strong>Step 3</strong><div><small>Application Status</small></div></div>
+      </div>
+    </div>
+
+    <div class="card mb-6">
+      <div class="flex-row" style="justify-content:space-between;">
+        <div>
+          <span class="badge badge-success mb-2">Application Status</span>
+          <h1 class="h2">{{ application.status }}</h1>
+          {% if application.status_label %}<p class="text-muted"><strong>{{ application.status_label }}</strong></p>{% endif %}
+          {% if application.status_message %}<p class="text-muted">{{ application.status_message }}</p>{% endif %}
+        </div>
+        <div>
+          <small class="text-muted">Application Reference</small>
+          <div class="h3">{{ application.application_number }}</div>
+          <small class="text-muted">Last Updated: {{ application.last_updated_at }}</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="split-12">
+      <div class="col-8">
+        <div class="card">
+          <h2 class="h3 mb-4">Application Details</h2>
+          <div class="grid grid-2">
+            <div><small class="text-muted">Service Name</small><div><strong>{{ application.service_name|default:"Not available" }}</strong></div></div>
+            <div><small class="text-muted">Sub-Service</small><div><strong>{{ application.sub_service_name|default:"Not available" }}</strong></div></div>
+            <div><small class="text-muted">Entry Date</small><div><strong>{{ application.entry_date|default:"—" }}</strong></div></div>
+            {% if application.department_office %}
+              <div><small class="text-muted">Department / Processing Office</small><div><strong>{{ application.department_office }}</strong></div></div>
+            {% endif %}
+            {% if application.expected_completion_date %}
+              <div><small class="text-muted">Expected Completion Date</small><div><strong>{{ application.expected_completion_date }}</strong></div></div>
+            {% endif %}
+            {% if application.mode_of_payment %}
+              <div><small class="text-muted">Mode of Payment</small><div><strong>{{ application.mode_of_payment }}</strong></div></div>
+            {% endif %}
+            {% if application.payment_reference_masked %}
+              <div><small class="text-muted">Payment Reference</small><div><strong>{{ application.payment_reference_masked }}</strong></div></div>
+            {% endif %}
+          </div>
+          {% if application.service_description %}
+            <div class="mt-4">
+              <small class="text-muted">Service Description</small>
+              <p class="text-muted">{{ application.service_description }}</p>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="col-4">
+        <div class="card">
+          <h2 class="h3">Need Help with This Application?</h2>
+          <p class="text-muted">If you have a question about this application, contact UPAY SERVICES and quote your application reference number.</p>
+          <div class="flex-row mt-4">
+            <a class="btn btn-primary" href="{% url 'contact' %}">Contact Support</a>
+            <a class="btn btn-outline" href="{% url 'tracking:track_change' %}">Track Another Application</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

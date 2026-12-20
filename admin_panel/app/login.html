@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>UPAY SERVICES — Admin Panel Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <script src="config/runtime-config.js"></script>
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface antialiased">
+  <main class="w-full min-h-screen flex items-center justify-center p-space-md bg-surface-container-low">
+    <div class="w-full max-w-5xl mx-auto my-auto py-space-md sm:py-space-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 rounded-xl bg-surface-container-lowest shadow-xl overflow-hidden">
+        <!-- LEFT COLUMN: Brand Identity -->
+        <div class="lg:col-span-6 bg-primary p-space-lg sm:p-space-2xl text-on-primary flex flex-col justify-between relative overflow-hidden min-h-[320px] lg:min-h-[520px]">
+          <div class="absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-primary-container opacity-40 blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-12 -top-12 w-64 h-64 rounded-full bg-surface-tint opacity-20 blur-2xl pointer-events-none"></div>
+          <div class="absolute right-12 top-1/2 -translate-y-1/2 w-48 h-48 rounded-full border border-white/10 pointer-events-none"></div>
+          <div class="relative z-10 flex flex-col">
+            <div class="flex items-center gap-space-md">
+              <div class="w-14 h-14 rounded-lg bg-surface-container-lowest p-space-xs flex items-center justify-center shadow-md overflow-hidden shrink-0">
+                <img alt="UPAY SERVICES Official Seal" class="w-full h-full object-contain" src="assets/logo_light_icon.svg">
+              </div>
+            </div>
+            <div class="mt-space-2xl">
+              <h1 class="font-display-md text-display-md text-white leading-tight">UPAY SERVICES Admin Panel</h1>
+              <p class="font-body-md text-body-md text-surface-container-high mt-space-md max-w-md">
+                Manage your website, services, customer inquiries and administrative activities from one place.
+              </p>
+            </div>
+          </div>
+          <div class="relative z-10 mt-space-xl pt-space-lg text-primary-fixed/80">
+            <p class="font-caption text-caption">&copy; 2026 UPAY SERVICES. All rights reserved.</p>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Login Form -->
+        <div class="lg:col-span-6 bg-surface-container-lowest p-space-lg sm:p-space-2xl flex flex-col justify-center">
+          <div class="w-full max-w-md mx-auto">
+            <div class="flex flex-col">
+              <h2 class="font-headline-lg text-headline-lg text-on-surface">Welcome Back</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-space-xxs">
+                Sign in to access your administration portal.
+              </p>
+            </div>
+
+            <div id="login-alert" class="hidden mt-4 p-3 rounded-lg bg-error-container text-on-error-container text-body-sm flex items-start gap-2" role="alert">
+              <span class="material-symbols-outlined text-lg shrink-0">error</span>
+              <div class="flex-1">
+                <p id="login-alert-text" class="font-medium"></p>
+                <button id="resend-firebase-verify-btn" type="button" class="hidden mt-2 text-label-sm font-semibold underline text-primary">
+                  Resend Firebase Email Verification Link
+                </button>
+              </div>
+            </div>
+
+            <form class="mt-space-xl space-y-space-md" id="admin-login-form">
+              <div class="flex flex-col gap-space-xxs">
+                <label class="font-label-md text-label-md text-on-surface font-medium" for="admin-email">Email Address</label>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-outline text-xl pointer-events-none">mail</span>
+                  <input class="w-full h-11 pl-10 pr-space-md bg-surface rounded text-on-surface font-body-md text-body-md border border-outline-variant/50 focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary shadow-sm placeholder:text-outline transition-all" id="admin-email" name="email" placeholder="admin@upayservices.com" required type="email" autocomplete="username">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-space-xxs">
+                <label class="font-label-md text-label-md text-on-surface font-medium" for="admin-password">Password</label>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-outline text-xl pointer-events-none">lock</span>
+                  <input class="w-full h-11 pl-10 pr-11 bg-surface rounded text-on-surface font-body-md text-body-md border border-outline-variant/50 focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary shadow-sm placeholder:text-outline transition-all" id="admin-password" name="password" placeholder="••••••••••••" required type="password" autocomplete="current-password">
+                  <button aria-label="Toggle password visibility" class="absolute right-3 p-1 text-outline hover:text-on-surface transition-colors flex items-center justify-center" id="toggle-pwd-btn" type="button">
+                    <span class="material-symbols-outlined text-lg" id="pwd-icon">visibility</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end pt-space-xxs">
+                <a class="font-label-sm text-label-sm text-primary hover:underline font-semibold transition-all" href="forgot-password.html">
+                  Forgot Password?
+                </a>
+              </div>
+
+              <div class="pt-space-xs">
+                <button class="w-full h-11 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold rounded flex items-center justify-center gap-space-xs shadow-md active:scale-[0.99] transition-all disabled:opacity-60" id="submit-signin" type="submit">
+                  <span id="submit-signin-text">Login</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="js/pages/login.js"></script>
+</body>
+</html>

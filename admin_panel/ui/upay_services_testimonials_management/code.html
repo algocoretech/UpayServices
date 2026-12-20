@@ -1,0 +1,1108 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="shell-type" content="web_dashboard">
+  <title>UPAY SERVICES — Testimonials Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container": "#eaedff",
+            "secondary-fixed": "#89fb8c",
+            "on-primary-fixed": "#001b3e",
+            "tertiary-container": "#843300",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-container": "#007523",
+            "outline-variant": "#c2c6d3",
+            "inverse-surface": "#283044",
+            "on-tertiary-fixed": "#351000",
+            "inverse-on-surface": "#eef0ff",
+            "inverse-primary": "#a9c7ff",
+            "on-surface": "#131b2e",
+            "surface-container-highest": "#dae2fd",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#ffb694",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#a9c7ff",
+            "tertiary": "#5f2300",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "outline": "#737782",
+            "surface-variant": "#dae2fd",
+            "surface-container-high": "#e2e7ff",
+            "secondary-container": "#89fb8c",
+            "primary": "#00356d",
+            "surface-tint": "#255eaa",
+            "background": "#faf8ff",
+            "on-tertiary-container": "#ffa87f",
+            "secondary": "#006e20",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#6dde73",
+            "on-secondary-fixed": "#002105",
+            "surface": "#faf8ff",
+            "primary-container": "#014b96",
+            "on-background": "#131b2e",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "surface-container-low": "#f2f3ff",
+            "tertiary-fixed": "#ffdbcc",
+            "surface-dim": "#d2d9f4",
+            "on-primary-container": "#99beff",
+            "on-error-container": "#93000a",
+            "surface-bright": "#faf8ff",
+            "on-primary-fixed-variant": "#00468c",
+            "on-secondary-fixed-variant": "#005316",
+            "on-primary": "#ffffff"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xxs": "0.125rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-2xl": "3rem"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Inter", "sans-serif"],
+            headline: ["Inter", "sans-serif"],
+            title: ["Inter", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+            label: ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "display-md": ["2.25rem", { lineHeight: "2.75rem", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-lg": ["2rem", { lineHeight: "2.5rem", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "headline-md": ["1.5rem", { lineHeight: "2rem", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-sm": ["1.25rem", { lineHeight: "1.75rem", letterSpacing: "0em", fontWeight: "600" }],
+            "title-md": ["1rem", { lineHeight: "1.5rem", letterSpacing: "0em", fontWeight: "600" }],
+            "body-md": ["0.875rem", { lineHeight: "1.375rem", letterSpacing: "0em", fontWeight: "400" }],
+            "body-sm": ["0.75rem", { lineHeight: "1.125rem", letterSpacing: "0.01em", fontWeight: "400" }],
+            "label-md": ["0.875rem", { lineHeight: "1.25rem", letterSpacing: "0.01em", fontWeight: "500" }],
+            "label-sm": ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.02em", fontWeight: "600" }],
+            "caption": ["0.6875rem", { lineHeight: "0.875rem", letterSpacing: "0.03em", fontWeight: "500" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body text-body-md text-on-surface antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-inverse-surface/50 z-40 hidden lg:hidden"></div>
+
+  <!-- Admin Sidebar -->
+  <aside id="admin-sidebar" class="fixed left-0 top-0 min-h-[1024px] w-72 bg-primary text-on-primary z-50 flex flex-col shadow-[0_1px_8px_rgba(0,0,0,0.08)] -translate-x-full lg:translate-x-0 transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-16 flex items-center justify-between px-6 bg-primary-container/40">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary font-bold shadow-sm flex-shrink-0">
+          <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-title-md font-bold tracking-tight text-on-primary leading-tight">UPAY SERVICES</span>
+          <span class="text-caption text-primary-fixed-dim uppercase tracking-wider font-semibold">Enterprise Portal</span>
+        </div>
+      </div>
+      <button id="btn-close-sidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-primary-fixed hover:bg-primary-container/50" aria-label="Close navigation">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-space-sm py-space-md">
+      <nav class="space-y-space-xs">
+        <div class="px-3 pb-1 pt-2 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Main</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="dashboard" href="#">
+          <span class="material-symbols-outlined text-xl">dashboard</span>
+          <span class="flex-1">Dashboard</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Platform Operations</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="website-management" href="#">
+          <span class="material-symbols-outlined text-xl">web</span>
+          <span class="flex-1">Website Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="hero-faq-management" href="#">
+          <span class="material-symbols-outlined text-xl">view_carousel</span>
+          <span class="flex-1">Hero &amp; FAQ Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="announcement-management" href="#">
+          <span class="material-symbols-outlined text-xl">campaign</span>
+          <span class="flex-1">Announcement Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="offers-management" href="#">
+          <span class="material-symbols-outlined text-xl">local_offer</span>
+          <span class="flex-1">Offers Management</span>
+        </a>
+        <a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary font-semibold shadow-sm rounded-lg text-label-md" data-path="testimonials-management" href="#">
+          <span class="material-symbols-outlined text-xl">reviews</span>
+          <span class="flex-1">Testimonials Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="leadership-team-management" href="#">
+          <span class="material-symbols-outlined text-xl">diversity_3</span>
+          <span class="flex-1">Leadership &amp; Team</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="gallery-management" href="#">
+          <span class="material-symbols-outlined text-xl">photo_library</span>
+          <span class="flex-1">Gallery Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="branch-management" href="#">
+          <span class="material-symbols-outlined text-xl">store</span>
+          <span class="flex-1">Branch Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="employee-management" href="#">
+          <span class="material-symbols-outlined text-xl">badge</span>
+          <span class="flex-1">Employee Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="intern-management" href="#">
+          <span class="material-symbols-outlined text-xl">school</span>
+          <span class="flex-1">Intern Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="customer-management" href="#">
+          <span class="material-symbols-outlined text-xl">group</span>
+          <span class="flex-1">Customer Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="certificate-management" href="#">
+          <span class="material-symbols-outlined text-xl">verified_user</span>
+          <span class="flex-1">Certificate Management</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Governance &amp; Controls</div>
+        <a class="flex items-center justify-between gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="user-and-access-roles" href="#">
+          <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+          <span class="flex-1">User &amp; Access Roles</span>
+          <span class="px-1.5 py-0.5 rounded text-caption uppercase tracking-wider font-semibold bg-tertiary-container text-on-primary">Super Admin</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="administrative-control" href="#">
+          <span class="material-symbols-outlined text-xl">tune</span>
+          <span class="flex-1">Administrative Control</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-space-sm bg-primary-container/30">
+      <div class="flex items-center justify-between px-3 py-2 text-primary-fixed-dim text-caption">
+        <span>Node: PROD-IND-01</span>
+        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-caption text-on-secondary font-semibold bg-secondary">ACTIVE</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Shell Wrapper -->
+  <div class="lg:pl-72">
+    <!-- Top Fixed Header -->
+    <header class="fixed top-0 left-0 lg:left-72 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-4 sm:px-space-xl flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-1 max-w-md">
+        <button id="btn-open-sidebar" type="button" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" aria-label="Open navigation">
+          <span class="material-symbols-outlined text-xl">menu</span>
+        </button>
+        <div class="relative w-full hidden sm:block">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+          <input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary/30 placeholder:text-outline transition-colors" placeholder="Search transactions, users, certificates..." type="text">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-space-md">
+        <div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded bg-secondary-fixed/30 text-on-secondary-container text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          <span>Core Banking API: 99.98%</span>
+        </div>
+        <button aria-label="Notifications" class="relative p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" type="button">
+          <span class="material-symbols-outlined text-xl">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-tertiary-container rounded-full"></span>
+        </button>
+        <div class="h-6 w-px bg-outline-variant/60"></div>
+        <div class="flex items-center gap-3 pl-1">
+          <div class="flex flex-col text-right hidden sm:flex">
+            <div class="flex items-center justify-end gap-1.5">
+              <span class="text-label-md text-on-surface font-semibold leading-tight" id="header-role-label">Super Admin</span>
+              <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary text-caption uppercase tracking-wider font-semibold" id="header-role-badge">Root</span>
+            </div>
+            <span class="text-caption text-on-surface-variant leading-none">admin@upayservices.com</span>
+          </div>
+          <div class="relative group">
+            <button class="flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full" type="button">
+              <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary text-label-sm font-bold flex items-center justify-center ring-2 ring-primary/20">SA</div>
+              <span class="material-symbols-outlined text-on-surface-variant text-lg group-hover:text-on-surface transition-colors">expand_more</span>
+            </button>
+            <div class="absolute right-0 mt-2 w-56 bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.08)] py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+              <div class="px-4 py-2 border-b border-surface-container-low">
+                <div class="flex items-center justify-between mb-0.5">
+                  <p class="text-label-md font-semibold text-on-surface">UPAY Administrator</p>
+                  <span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-primary text-caption font-semibold">Super Admin</span>
+                </div>
+                <p class="text-caption text-on-surface-variant truncate">admin@upayservices.com</p>
+              </div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="profile-settings" href="#">
+                <span class="material-symbols-outlined text-base">manage_accounts</span>Profile Settings
+              </a>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="user-and-access-roles" href="#">
+                <span class="material-symbols-outlined text-base">security</span>Security Audit &amp; Roles
+              </a>
+              <div class="h-px bg-surface-container-high my-1"></div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-error hover:bg-error-container/30" data-path="login" href="#">
+                <span class="material-symbols-outlined text-base">logout</span>Sign Out
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative pt-16 bg-surface min-h-[1024px] px-4 sm:px-space-xl py-space-lg pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="max-w-7xl mx-auto space-y-space-lg pt-space-md">
+
+        <!-- Page Title & Actions -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-caption text-on-surface-variant">
+              <span>Portal</span>
+              <span>/</span>
+              <span>Platform Operations</span>
+              <span>/</span>
+              <span class="text-on-surface font-semibold">Testimonials Management</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-headline-md font-bold tracking-tight text-on-surface">Testimonials Management</h1>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-container text-caption font-semibold">
+                <span class="material-symbols-outlined text-sm">verified</span>
+                Verified Feedback Only
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-surface-container-low border border-outline-variant/60">
+              <span class="text-caption text-on-surface-variant font-semibold px-2">Role View:</span>
+              <button type="button" data-role="super_admin" class="tst-role-btn px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary transition-colors">Super Admin</button>
+              <button type="button" data-role="admin" class="tst-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors">Admin</button>
+              <button type="button" data-role="staff" class="tst-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors">Staff</button>
+            </div>
+            <button id="btn-add-testimonial" type="button" class="inline-flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold shadow-sm transition-colors">
+              <span class="material-symbols-outlined text-base">add_comment</span>
+              Add New Testimonial
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. Dashboard Summary Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Total Testimonials</span>
+              <p id="stat-total" class="text-headline-lg font-bold text-on-surface tabular-nums">6</p>
+              <span class="text-caption text-primary font-medium">Verified submissions</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">reviews</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Published Testimonials</span>
+              <p id="stat-published" class="text-headline-lg font-bold text-secondary tabular-nums">3</p>
+              <span class="text-caption text-secondary font-medium">Live on Home Page</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-secondary-fixed/50 text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">check_circle</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Pending Approval</span>
+              <p id="stat-pending" class="text-headline-lg font-bold text-primary tabular-nums">1</p>
+              <span class="text-caption text-on-surface-variant">Awaiting verification</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">hourglass_top</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Draft Testimonials</span>
+              <p id="stat-draft" class="text-headline-lg font-bold text-tertiary tabular-nums">1</p>
+              <span class="text-caption text-on-surface-variant">Saved internally</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-tertiary-fixed/70 text-on-tertiary-fixed-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">edit_note</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Inactive Testimonials</span>
+              <p id="stat-inactive" class="text-headline-lg font-bold text-error tabular-nums">1</p>
+              <span class="text-caption text-on-surface-variant">Hidden from public</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">visibility_off</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Testimonials Listing Table -->
+        <section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden">
+          <div class="p-space-md border-b border-surface-container flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1">
+              <div class="relative flex-1 min-w-[200px] max-w-xs">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+                <input id="tst-search" type="text" placeholder="Search by customer, ID, or review..." class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg border border-outline-variant/50 focus:outline-none focus:ring-2 focus:ring-primary/20">
+              </div>
+              <select id="tst-rating-filter" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-3 rounded-lg border border-outline-variant/50">
+                <option value="ALL">All Ratings</option>
+                <option value="5">5 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="3">3 Stars</option>
+                <option value="2">2 Stars</option>
+                <option value="1">1 Star</option>
+              </select>
+              <select id="tst-service-filter" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-3 rounded-lg border border-outline-variant/50">
+                <option value="ALL">All Services</option>
+                <option value="MSME Udyam Registration">MSME Udyam Registration</option>
+                <option value="GST Filing &amp; Compliance">GST Filing &amp; Compliance</option>
+                <option value="PAN Card &amp; e-KYC">PAN Card &amp; e-KYC</option>
+                <option value="Utility Bill Payments">Utility Bill Payments</option>
+              </select>
+              <select id="tst-status-filter" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-3 rounded-lg border border-outline-variant/50">
+                <option value="ALL">All Statuses</option>
+                <option value="Published">Published</option>
+                <option value="Pending Approval">Pending Approval</option>
+                <option value="Draft">Draft</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+            <span id="role-permission-note" class="text-caption text-on-surface-variant font-medium">Super Admin: Full moderation, publish &amp; display order control</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-label-sm border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low text-on-surface-variant text-label-sm uppercase tracking-wider">
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">Testimonial ID</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">Customer Photo</th>
+                  <th class="py-2.5 px-1.5 font-semibold">Customer Name</th>
+                  <th class="py-2.5 px-1.5 font-semibold">Service Name</th>
+                  <th class="py-2.5 px-1.5 font-semibold">Review / Feedback</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">Rating</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">Date</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap text-center">Status</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tst-table-body" class="divide-y divide-surface-container"></tbody>
+            </table>
+          </div>
+
+          <div id="tst-empty-state" class="hidden p-space-xl text-center space-y-2">
+            <span class="material-symbols-outlined text-3xl text-outline">reviews</span>
+            <p class="text-label-md font-semibold text-on-surface">No testimonials match your filters</p>
+            <p class="text-body-sm text-on-surface-variant">Clear your search or filter selections to view all verified testimonials.</p>
+          </div>
+
+          <div class="p-space-md border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p id="tst-pagination-info" class="text-caption text-on-surface-variant tabular-nums">Showing 6 of 6 testimonials</p>
+            <div class="flex items-center gap-1.5">
+              <button type="button" class="px-2.5 py-1 rounded bg-surface-container text-on-surface text-caption font-semibold cursor-not-allowed" disabled>Previous</button>
+              <button type="button" class="px-2.5 py-1 rounded bg-primary-container text-on-primary text-caption font-bold">1</button>
+              <button type="button" class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high text-caption font-semibold">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Public Home Page — Live Testimonials Section Preview -->
+        <section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm p-space-md space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-title-md font-bold text-on-surface">Public Home Page — Live Testimonials Section Preview</h2>
+              <p class="text-caption text-on-surface-variant">Only Published testimonials appear in display order, without internal notes or admin metadata. Section hides when none are published.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-surface-container-low border border-outline-variant/60">
+                <button type="button" id="btn-view-cards" onclick="setPreviewMode(&#39;cards&#39;)" class="px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary whitespace-nowrap">Card Grid</button>
+                <button type="button" id="btn-view-slider" onclick="setPreviewMode(&#39;slider&#39;)" class="px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface whitespace-nowrap">Slider</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="preview-tst-section" class="space-y-3">
+            <div id="tst-slider-bar" class="hidden flex items-center justify-between">
+              <span id="tst-slider-counter" class="text-caption font-mono text-on-surface-variant tabular-nums">1 / 3</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="prevSlide()" class="p-1 rounded-lg bg-surface-container-low border border-outline-variant/60 text-on-surface hover:bg-surface-container" aria-label="Previous testimonial">
+                  <span class="material-symbols-outlined text-base">chevron_left</span>
+                </button>
+                <button type="button" onclick="nextSlide()" class="p-1 rounded-lg bg-surface-container-low border border-outline-variant/60 text-on-surface hover:bg-surface-container" aria-label="Next testimonial">
+                  <span class="material-symbols-outlined text-base">chevron_right</span>
+                </button>
+              </div>
+            </div>
+            <div id="public-tst-container"></div>
+          </div>
+
+          <div id="preview-tst-hidden" class="hidden p-4 rounded-xl bg-surface-container-low border border-dashed border-outline-variant text-center text-caption text-on-surface-variant">
+            No published testimonials are available — the Testimonials section is automatically hidden on the public Home Page.
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: ADD / EDIT TESTIMONIAL (Centered Popup Modal) -->
+  <div id="modal-tst-form" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-tst-form&#39;)">
+    <div class="w-full max-w-2xl bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 flex flex-col max-h-[921px] overflow-hidden" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-6 py-4 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">reviews</span>
+          </div>
+          <div>
+            <h3 id="modal-tst-title" class="text-title-md font-bold text-on-surface">Add New Testimonial</h3>
+            <p class="text-caption text-on-surface-variant">Enter verified customer feedback, optional photo, rating, and display order</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-tst-form&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-5">
+        <input type="hidden" id="edit-tst-id" value>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Customer Name</label>
+            <input id="f-tst-name" type="text" placeholder="e.g. Rajesh Kulkarni" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Customer Designation <span class="text-on-surface-variant font-normal">(Optional)</span></label>
+            <input id="f-tst-role" type="text" placeholder="e.g. Founder, Kulkarni Traders" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+          </div>
+        </div>
+
+        <!-- Customer Photo (Cloudinary Upload / URL + Preview, Replace, Remove) -->
+        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/60 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-label-sm font-bold text-primary uppercase tracking-wider">Customer Photo <span class="text-on-surface-variant font-normal normal-case">(Optional)</span></span>
+            <span class="text-caption text-on-surface-variant">Saves returned Cloudinary URL</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+            <div class="space-y-2">
+              <label class="flex items-center justify-center gap-2 p-2.5 rounded-lg bg-surface-container-lowest border-2 border-dashed border-outline-variant hover:border-primary cursor-pointer text-caption font-semibold text-primary">
+                <span class="material-symbols-outlined text-lg">cloud_upload</span>
+                <span>Upload Photo (Cloudinary)</span>
+                <input id="f-tst-file" type="file" accept="image/*" class="hidden">
+              </label>
+              <input id="f-tst-photo-url" type="url" placeholder="Or paste Cloudinary Photo URL..." class="w-full px-3 py-2 bg-surface-container-lowest rounded-lg border border-outline-variant/60 text-caption text-on-surface">
+            </div>
+            <div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/50">
+              <div id="photo-preview-box" class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center overflow-hidden shrink-0">
+                <span class="material-symbols-outlined text-outline text-xl">person</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <button type="button" onclick="document.getElementById(&#39;f-tst-file&#39;).click()" class="px-2.5 py-1 rounded bg-primary-fixed/60 text-primary text-caption font-semibold hover:bg-primary-fixed">Replace</button>
+                <button type="button" onclick="removeCustomerPhoto()" class="px-2.5 py-1 rounded bg-error-container text-on-error-container text-caption font-semibold">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Select Service <span class="text-on-surface-variant font-normal">(Optional)</span></label>
+            <select id="f-tst-service" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+              <option value>General / Not Specified</option>
+              <option value="MSME Udyam Registration">MSME Udyam Registration</option>
+              <option value="GST Filing &amp; Compliance">GST Filing &amp; Compliance</option>
+              <option value="PAN Card &amp; e-KYC">PAN Card &amp; e-KYC</option>
+              <option value="Utility Bill Payments">Utility Bill Payments</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Rating (1 to 5 Stars)</label>
+            <div id="star-selector" class="flex items-center gap-1 py-1.5">
+              <button type="button" onclick="setFormRating(1)" class="star-pick p-0.5 text-tertiary-container"><span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;">star</span></button>
+              <button type="button" onclick="setFormRating(2)" class="star-pick p-0.5 text-tertiary-container"><span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;">star</span></button>
+              <button type="button" onclick="setFormRating(3)" class="star-pick p-0.5 text-tertiary-container"><span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;">star</span></button>
+              <button type="button" onclick="setFormRating(4)" class="star-pick p-0.5 text-tertiary-container"><span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;">star</span></button>
+              <button type="button" onclick="setFormRating(5)" class="star-pick p-0.5 text-tertiary-container"><span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;">star</span></button>
+              <span id="f-tst-rating-label" class="ml-2 text-caption font-semibold text-on-surface-variant tabular-nums">5 / 5</span>
+            </div>
+            <input type="hidden" id="f-tst-rating" value="5">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-label-sm font-semibold text-on-surface mb-1">Customer Feedback / Review</label>
+          <textarea id="f-tst-review" rows="3" placeholder="Enter genuine customer feedback verified by the team..." class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Review Date</label>
+            <input id="f-tst-date" type="date" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface tabular-nums">
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Display Order</label>
+            <input id="f-tst-order" type="number" min="1" value="1" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface tabular-nums">
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Status</label>
+            <select id="f-tst-status" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+              <option value="Draft">Draft</option>
+              <option value="Published">Published</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-surface-container-low border-t border-surface-container flex items-center justify-end gap-3">
+        <button type="button" onclick="closeModal(&#39;modal-tst-form&#39;)" class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface-variant hover:text-on-surface text-label-md font-semibold">Cancel</button>
+        <button type="button" onclick="saveTestimonial()" class="px-5 py-2 rounded-lg bg-primary-container text-on-primary hover:bg-primary text-label-md font-semibold shadow-sm">Save Testimonial</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: VIEW TESTIMONIAL DETAILS -->
+  <div id="modal-tst-view" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-tst-view&#39;)">
+    <div class="w-full max-w-lg bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 overflow-hidden">
+      <div class="px-6 py-4 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <div>
+          <h3 id="view-tst-title" class="text-title-md font-bold text-on-surface">Testimonial Details</h3>
+          <p id="view-tst-meta" class="text-caption text-on-surface-variant font-mono">TST-301</p>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-tst-view&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <div id="view-tst-body" class="p-6 space-y-4 text-body-sm"></div>
+      <div class="px-6 py-4 bg-surface-container-low border-t border-surface-container flex justify-end">
+        <button type="button" onclick="closeModal(&#39;modal-tst-view&#39;)" class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-md font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CONFIRM DEACTIVATE -->
+  <div id="modal-tst-confirm" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-tst-confirm&#39;)">
+    <div class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 overflow-hidden">
+      <div class="p-6 space-y-3">
+        <div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">visibility_off</span>
+        </div>
+        <h3 class="text-title-md font-bold text-on-surface">Deactivate Testimonial?</h3>
+        <p id="confirm-tst-text" class="text-body-sm text-on-surface-variant">Deactivating hides this testimonial from the public Home Page Testimonials section.</p>
+      </div>
+      <div class="px-6 py-3.5 bg-surface-container-low border-t border-surface-container flex justify-end gap-2.5">
+        <button type="button" onclick="closeModal(&#39;modal-tst-confirm&#39;)" class="px-4 py-1.5 rounded-lg border border-outline-variant text-on-surface-variant text-label-md font-semibold">Cancel</button>
+        <button type="button" id="btn-confirm-deactivate" class="px-4 py-1.5 rounded-lg bg-error text-on-error text-label-md font-semibold">Confirm Deactivate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="tst-toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl text-body-sm font-medium">
+    <span class="material-symbols-outlined text-secondary-fixed text-lg">check_circle</span>
+    <span id="tst-toast-msg">Testimonial saved.</span>
+  </div>
+
+  <script data-stitch-original-script="7b8a140c0cee4967===../../images/avatar_cust_1.jpg|||3b76e27371ec8c4a===../../images/avatar_cust_2.jpg|||c6fc3469e0919588===../../images/avatar_cust_3.jpg|||7b8a140c0cee4967===../../images/avatar_cust_1.jpg">
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('btn-open-sidebar')?.addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    });
+    const closeSidebar = () => {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    };
+    document.getElementById('btn-close-sidebar')?.addEventListener('click', closeSidebar);
+    backdrop?.addEventListener('click', closeSidebar);
+
+    let currentRole = 'super_admin';
+    let previewMode = 'cards';
+    let currentSlide = 0;
+    let pendingTargetId = null;
+
+    const testimonials = [
+      {
+        id: 'TST-301',
+        name: 'Rajesh Kulkarni',
+        designation: 'Founder, Kulkarni Agro Traders',
+        photoUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrABgv4vMD08AfFud3oyGP5mmq1sNzAJ9TShfCLqOU_VYxMNCE4uYrH-w4-NdvZ_V7_BC1wOcLPCbw7qfKD-qFPzvFccvNu71e_besrdjh5YQ1fHySYa3Li8O_HHP0vaLLY4plPYPZPRwUPKO8pOTZ22Nd3aPNQuarK2muJgOUCRNfW6mkCJ44DtgDdopf5TwnozjuzrBdfk-IFGrV_BE5C_rEW4mUzJ617WJFUJJl6lxlXrzrDFCaGz',
+        service: 'MSME Udyam Registration',
+        review: 'The Mumbai Central desk completed our MSME Udyam registration and GST setup in a single visit with clear documentation.',
+        rating: 5,
+        date: '2026-11-28',
+        order: 1,
+        status: 'Published'
+      },
+      {
+        id: 'TST-302',
+        name: 'Sneha Deshmukh',
+        designation: 'Director, Deshmukh Textiles',
+        photoUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrCFuYNL3pkPFdQ5D32yB32SyU296KiFcHK7ljcf9HC_zt5yCek0sXLVFZyoIV5177kdDXVHgRz0LAQ_BBGEBdnajjBexyNdHbpaqqa8fqPLACRXPpzMN0WmO_oz4v16MwUOus0zJ00u4oGEnMU1s_5Xdgj0pBTKoXRxP5RfV0GX45gxJ-d5-H2NKAhltcKCwD3eMC7IFmSOqKie5DxqHiWZLSWgULFTYp85Uw8nomZIHBadmgdvZkU',
+        service: 'GST Filing & Compliance',
+        review: 'Consistent monthly GST filing reminders and quick turnaround whenever we needed compliance certificates.',
+        rating: 5,
+        date: '2026-11-24',
+        order: 2,
+        status: 'Published'
+      },
+      {
+        id: 'TST-303',
+        name: 'Arvind Menon',
+        designation: 'Independent Tax Consultant',
+        photoUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrBaDXdVEaRanXypoMmIfx87QUjetDmFw9dTZQWOS8GmoVj7yS3Pub8oMFybXhcPcMARfkKTSciOBkpn6X76pLN3KaNUWTFzQ7F9-goWfAiSm8IoiwtNP83jtQlCWcuDaluZSXYuWbiRywB2XKWHgaIHfVyXx6SklES3JcFLJ_rCXBlcNS6ZxuNP4iJveqXt7Q4LFDzc4tuM2Tvqpe8gJbpHegFK23j6_WL2CM1F32-RBG3R',
+        service: 'PAN Card & e-KYC',
+        review: 'e-KYC verification and PAN correction tracking worked smoothly without repeated branch follow-ups.',
+        rating: 4,
+        date: '2026-11-19',
+        order: 3,
+        status: 'Published'
+      },
+      {
+        id: 'TST-304',
+        name: 'Priya Nair',
+        designation: 'Owner, Nair Stationery Mart',
+        photoUrl: '',
+        service: 'Utility Bill Payments',
+        review: 'Instant receipt generation for commercial electricity and broadband bill settlements.',
+        rating: 5,
+        date: '2026-12-01',
+        order: 4,
+        status: 'Pending Approval'
+      },
+      {
+        id: 'TST-305',
+        name: 'Vikram Joshi',
+        designation: '',
+        photoUrl: '',
+        service: 'MSME Udyam Registration',
+        review: 'Draft feedback entry awaiting verification call with customer.',
+        rating: 4,
+        date: '2026-12-02',
+        order: 5,
+        status: 'Draft'
+      },
+      {
+        id: 'TST-306',
+        name: 'Manish Tiwari',
+        designation: 'Partner, Tiwari Logistics',
+        photoUrl: '',
+        service: 'GST Filing & Compliance',
+        review: 'Helpful assistance during annual GST reconciliation.',
+        rating: 4,
+        date: '2026-10-12',
+        order: 6,
+        status: 'Inactive'
+      }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById('tst-toast');
+      document.getElementById('tst-toast-msg').innerText = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 3000);
+    }
+
+    function renderStars(count) {
+      let html = '<div class="inline-flex items-center gap-0.5 text-tertiary-container">';
+      for (let i = 1; i <= 5; i++) {
+        html += i <= count
+          ? '<span class="material-symbols-outlined text-sm" style="font-variation-settings: \'FILL\' 1;">star</span>'
+          : '<span class="material-symbols-outlined text-sm text-outline-variant">star</span>';
+      }
+      return html + '</div>';
+    }
+
+    function statusBadge(st) {
+      if (st === 'Published') return '<span class="px-2 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-container text-caption font-semibold">Published</span>';
+      if (st === 'Pending Approval') return '<span class="px-2 py-0.5 rounded-full bg-primary-fixed/70 text-primary text-caption font-semibold">Pending Approval</span>';
+      if (st === 'Draft') return '<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed/70 text-on-tertiary-fixed-variant text-caption font-semibold">Draft</span>';
+      return '<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-caption font-semibold">Inactive</span>';
+    }
+
+    function avatarMarkup(t, sizeClass = 'w-9 h-9') {
+      if (t.photoUrl) {
+        return `<img src="${t.photoUrl}" alt="${t.name}" class="${sizeClass} rounded-full object-cover border border-outline-variant/60 shrink-0">`;
+      }
+      const initials = t.name.split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase();
+      return `<div class="${sizeClass} rounded-full bg-primary-fixed/70 text-primary text-caption font-bold flex items-center justify-center shrink-0">${initials}</div>`;
+    }
+
+    function updateCards() {
+      document.getElementById('stat-total').innerText = testimonials.length;
+      document.getElementById('stat-published').innerText = testimonials.filter(t => t.status === 'Published').length;
+      document.getElementById('stat-pending').innerText = testimonials.filter(t => t.status === 'Pending Approval').length;
+      document.getElementById('stat-draft').innerText = testimonials.filter(t => t.status === 'Draft').length;
+      document.getElementById('stat-inactive').innerText = testimonials.filter(t => t.status === 'Inactive').length;
+    }
+
+    function renderTable() {
+      const q = document.getElementById('tst-search').value.toLowerCase();
+      const rFilter = document.getElementById('tst-rating-filter').value;
+      const svFilter = document.getElementById('tst-service-filter').value;
+      const stFilter = document.getElementById('tst-status-filter').value;
+
+      const filtered = testimonials
+        .filter(t => {
+          const matchQ = t.id.toLowerCase().includes(q) || t.name.toLowerCase().includes(q) || t.review.toLowerCase().includes(q);
+          const matchR = rFilter === 'ALL' || String(t.rating) === rFilter;
+          const matchSv = svFilter === 'ALL' || t.service === svFilter;
+          const matchSt = stFilter === 'ALL' || t.status === stFilter;
+          return matchQ && matchR && matchSv && matchSt;
+        })
+        .sort((a, b) => a.order - b.order);
+
+      const tbody = document.getElementById('tst-table-body');
+      const empty = document.getElementById('tst-empty-state');
+
+      if (!filtered.length) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        tbody.innerHTML = filtered.map(t => {
+          const canManage = currentRole !== 'staff';
+          return `
+            <tr class="hover:bg-surface-container-low/60 transition-colors">
+              <td class="py-2.5 px-1.5 font-mono text-caption font-bold text-primary whitespace-nowrap">${t.id}</td>
+              <td class="py-2.5 px-1.5 whitespace-nowrap">${avatarMarkup(t)}</td>
+              <td class="py-2.5 px-1.5">
+                <div class="font-semibold text-on-surface">${t.name}</div>
+                <div class="text-caption text-on-surface-variant">${t.designation ? `${t.designation} • ` : ''}Order #${t.order}</div>
+              </td>
+              <td class="py-2.5 px-1.5 text-caption text-on-surface font-medium">${t.service || 'General'}</td>
+              <td class="py-2.5 px-1.5 text-caption text-on-surface-variant max-w-xs">${t.review}</td>
+              <td class="py-2.5 px-1.5 whitespace-nowrap">${renderStars(t.rating)}</td>
+              <td class="py-2.5 px-1.5 tabular-nums text-caption text-on-surface-variant whitespace-nowrap">${t.date}</td>
+              <td class="py-2.5 px-1.5 text-center whitespace-nowrap">${statusBadge(t.status)}</td>
+              <td class="py-2.5 px-1.5 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-0.5">
+                  <button type="button" onclick="openViewModal('${t.id}')" class="p-1 rounded hover:bg-surface-container text-primary" title="View"><span class="material-symbols-outlined text-base">visibility</span></button>
+                  ${canManage ? `
+                    <button type="button" onclick="openEditModal('${t.id}')" class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary" title="Edit"><span class="material-symbols-outlined text-base">edit</span></button>
+                    ${t.status !== 'Published' ? `<button type="button" onclick="publishTestimonial('${t.id}')" class="p-1 rounded hover:bg-secondary-fixed/40 text-secondary" title="Publish"><span class="material-symbols-outlined text-base">publish</span></button>` : ''}
+                    ${t.status !== 'Inactive' ? `<button type="button" onclick="openDeactivateModal('${t.id}')" class="p-1 rounded hover:bg-error-container/50 text-on-surface-variant hover:text-error" title="Deactivate"><span class="material-symbols-outlined text-base">visibility_off</span></button>` : ''}
+                  ` : ''}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('tst-pagination-info').innerText = `Showing ${filtered.length} of ${testimonials.length} testimonials`;
+      updateCards();
+      renderHomepagePreview();
+    }
+
+    function renderPublicCard(t) {
+      return `
+        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/50 flex flex-col justify-between gap-3 h-full">
+          <div class="space-y-2.5">
+            ${renderStars(t.rating)}
+            <p class="text-body-sm text-on-surface text-balance">"${t.review}"</p>
+          </div>
+          <div class="flex items-center gap-3 pt-2 border-t border-outline-variant/40">
+            ${avatarMarkup(t, 'w-10 h-10')}
+            <div class="min-w-0">
+              <p class="text-label-md font-bold text-on-surface">${t.name}</p>
+              ${t.designation ? `<p class="text-caption text-on-surface-variant truncate">${t.designation}</p>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHomepagePreview() {
+      const published = testimonials.filter(t => t.status === 'Published').sort((a, b) => a.order - b.order);
+      const sec = document.getElementById('preview-tst-section');
+      const hiddenNote = document.getElementById('preview-tst-hidden');
+      const container = document.getElementById('public-tst-container');
+      const sliderBar = document.getElementById('tst-slider-bar');
+
+      if (!published.length) {
+        sec.classList.add('hidden');
+        hiddenNote.classList.remove('hidden');
+        return;
+      }
+
+      sec.classList.remove('hidden');
+      hiddenNote.classList.add('hidden');
+
+      if (previewMode === 'cards') {
+        sliderBar.classList.add('hidden');
+        container.className = 'grid grid-cols-1 md:grid-cols-3 gap-space-md items-stretch';
+        container.innerHTML = published.map(renderPublicCard).join('');
+      } else {
+        sliderBar.classList.remove('hidden');
+        if (currentSlide >= published.length) currentSlide = 0;
+        document.getElementById('tst-slider-counter').innerText = `${currentSlide + 1} / ${published.length}`;
+        container.className = 'grid grid-cols-1';
+        container.innerHTML = renderPublicCard(published[currentSlide]);
+      }
+    }
+
+    function setPreviewMode(mode) {
+      previewMode = mode;
+      document.getElementById('btn-view-cards').className = mode === 'cards'
+        ? 'px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary whitespace-nowrap'
+        : 'px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface whitespace-nowrap';
+      document.getElementById('btn-view-slider').className = mode === 'slider'
+        ? 'px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary whitespace-nowrap'
+        : 'px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface whitespace-nowrap';
+      renderHomepagePreview();
+    }
+
+    function nextSlide() {
+      const count = testimonials.filter(t => t.status === 'Published').length;
+      if (count > 0) { currentSlide = (currentSlide + 1) % count; renderHomepagePreview(); }
+    }
+    function prevSlide() {
+      const count = testimonials.filter(t => t.status === 'Published').length;
+      if (count > 0) { currentSlide = (currentSlide - 1 + count) % count; renderHomepagePreview(); }
+    }
+
+    function setFormRating(val) {
+      document.getElementById('f-tst-rating').value = val;
+      document.getElementById('f-tst-rating-label').innerText = `${val} / 5`;
+      document.querySelectorAll('#star-selector .star-pick span').forEach((sp, idx) => {
+        if (idx < val) {
+          sp.style.fontVariationSettings = "'FILL' 1";
+          sp.classList.remove('text-outline-variant');
+        } else {
+          sp.style.fontVariationSettings = "'FILL' 0";
+          sp.classList.add('text-outline-variant');
+        }
+      });
+    }
+
+    function updatePhotoPreview(url) {
+      const box = document.getElementById('photo-preview-box');
+      if (url) {
+        box.innerHTML = `<img src="${url}" alt="Customer preview" class="w-full h-full object-cover">`;
+      } else {
+        box.innerHTML = '<span class="material-symbols-outlined text-outline text-xl">person</span>';
+      }
+    }
+
+    function removeCustomerPhoto() {
+      document.getElementById('f-tst-photo-url').value = '';
+      document.getElementById('f-tst-file').value = '';
+      updatePhotoPreview('');
+    }
+
+    document.getElementById('f-tst-photo-url').addEventListener('input', e => updatePhotoPreview(e.target.value.trim()));
+    document.getElementById('f-tst-file').addEventListener('change', e => {
+      if (e.target.files && e.target.files[0]) {
+        const cloudinaryUrl = 'https://lh3.googleusercontent.com/aida/ALJJyrABgv4vMD08AfFud3oyGP5mmq1sNzAJ9TShfCLqOU_VYxMNCE4uYrH-w4-NdvZ_V7_BC1wOcLPCbw7qfKD-qFPzvFccvNu71e_besrdjh5YQ1fHySYa3Li8O_HHP0vaLLY4plPYPZPRwUPKO8pOTZ22Nd3aPNQuarK2muJgOUCRNfW6mkCJ44DtgDdopf5TwnozjuzrBdfk-IFGrV_BE5C_rEW4mUzJ617WJFUJJl6lxlXrzrDFCaGz';
+        document.getElementById('f-tst-photo-url').value = cloudinaryUrl;
+        updatePhotoPreview(cloudinaryUrl);
+        showToast('Photo uploaded to Cloudinary and URL saved.');
+      }
+    });
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('btn-add-testimonial').addEventListener('click', () => {
+      document.getElementById('edit-tst-id').value = '';
+      document.getElementById('modal-tst-title').innerText = 'Add New Testimonial';
+      ['f-tst-name','f-tst-role','f-tst-photo-url','f-tst-review'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('f-tst-service').value = '';
+      document.getElementById('f-tst-date').value = '2026-12-03';
+      document.getElementById('f-tst-order').value = testimonials.length + 1;
+      document.getElementById('f-tst-status').value = 'Draft';
+      setFormRating(5);
+      updatePhotoPreview('');
+      openModal('modal-tst-form');
+    });
+
+    function openEditModal(id) {
+      const t = testimonials.find(x => x.id === id);
+      if (!t) return;
+      document.getElementById('edit-tst-id').value = t.id;
+      document.getElementById('modal-tst-title').innerText = `Edit Testimonial — ${t.id}`;
+      document.getElementById('f-tst-name').value = t.name;
+      document.getElementById('f-tst-role').value = t.designation || '';
+      document.getElementById('f-tst-photo-url').value = t.photoUrl || '';
+      document.getElementById('f-tst-service').value = t.service || '';
+      document.getElementById('f-tst-review').value = t.review;
+      document.getElementById('f-tst-date').value = t.date;
+      document.getElementById('f-tst-order').value = t.order;
+      document.getElementById('f-tst-status').value = t.status === 'Pending Approval' ? 'Draft' : t.status;
+      setFormRating(t.rating);
+      updatePhotoPreview(t.photoUrl || '');
+      openModal('modal-tst-form');
+    }
+
+    function saveTestimonial() {
+      const name = document.getElementById('f-tst-name').value.trim();
+      const review = document.getElementById('f-tst-review').value.trim();
+      if (!name || !review) {
+        showToast('Please enter Customer Name and Feedback.');
+        return;
+      }
+      const editId = document.getElementById('edit-tst-id').value;
+      const payload = {
+        id: editId || `TST-${301 + testimonials.length}`,
+        name,
+        designation: document.getElementById('f-tst-role').value.trim(),
+        photoUrl: document.getElementById('f-tst-photo-url').value.trim(),
+        service: document.getElementById('f-tst-service').value,
+        review,
+        rating: parseInt(document.getElementById('f-tst-rating').value, 10) || 5,
+        date: document.getElementById('f-tst-date').value,
+        order: parseInt(document.getElementById('f-tst-order').value, 10) || 1,
+        status: document.getElementById('f-tst-status').value
+      };
+
+      if (editId) {
+        const idx = testimonials.findIndex(x => x.id === editId);
+        if (idx !== -1) testimonials[idx] = payload;
+        showToast(`${editId} updated successfully.`);
+      } else {
+        testimonials.unshift(payload);
+        showToast(`${payload.id} saved.`);
+      }
+      closeModal('modal-tst-form');
+      renderTable();
+    }
+
+    function publishTestimonial(id) {
+      const t = testimonials.find(x => x.id === id);
+      if (t) {
+        t.status = 'Published';
+        showToast(`${t.id} published to Home Page.`);
+        renderTable();
+      }
+    }
+
+    function openViewModal(id) {
+      const t = testimonials.find(x => x.id === id);
+      if (!t) return;
+      document.getElementById('view-tst-title').innerText = t.name;
+      document.getElementById('view-tst-meta').innerText = `${t.id} • Order #${t.order} • ${t.date}`;
+      document.getElementById('view-tst-body').innerHTML = `
+        <div class="flex items-center gap-3">
+          ${avatarMarkup(t, 'w-12 h-12')}
+          <div>
+            <p class="font-bold text-on-surface">${t.name}</p>
+            <p class="text-caption text-on-surface-variant">${t.designation || 'Verified Customer'}</p>
+          </div>
+          <div class="ml-auto">${statusBadge(t.status)}</div>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
+          <span class="text-caption font-semibold text-on-surface-variant">${t.service || 'General Service'}</span>
+          ${renderStars(t.rating)}
+        </div>
+        <p class="text-on-surface">"${t.review}"</p>
+      `;
+      openModal('modal-tst-view');
+    }
+
+    function openDeactivateModal(id) {
+      pendingTargetId = id;
+      const t = testimonials.find(x => x.id === id);
+      document.getElementById('confirm-tst-text').innerText = `Deactivating "${t?.name}"'s testimonial removes it from the public Home Page Testimonials section.`;
+      openModal('modal-tst-confirm');
+    }
+
+    document.getElementById('btn-confirm-deactivate').addEventListener('click', () => {
+      const t = testimonials.find(x => x.id === pendingTargetId);
+      if (t) { t.status = 'Inactive'; showToast(`${t.id} deactivated.`); }
+      closeModal('modal-tst-confirm');
+      renderTable();
+    });
+
+    document.querySelectorAll('.tst-role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentRole = btn.dataset.role;
+        document.querySelectorAll('.tst-role-btn').forEach(b => {
+          b.className = b === btn
+            ? 'tst-role-btn px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary transition-colors'
+            : 'tst-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors';
+        });
+        const addBtn = document.getElementById('btn-add-testimonial');
+        const note = document.getElementById('role-permission-note');
+        const headerLabel = document.getElementById('header-role-label');
+        const headerBadge = document.getElementById('header-role-badge');
+        if (currentRole === 'staff') {
+          addBtn.classList.add('hidden');
+          note.innerText = 'Staff: Read-only view (cannot add, edit, publish, or deactivate testimonials)';
+          headerLabel.innerText = 'Staff Member';
+          headerBadge.innerText = 'Staff';
+        } else if (currentRole === 'admin') {
+          addBtn.classList.remove('hidden');
+          note.innerText = 'Admin: Add, edit, publish & manage testimonial display order';
+          headerLabel.innerText = 'Admin';
+          headerBadge.innerText = 'Admin';
+        } else {
+          addBtn.classList.remove('hidden');
+          note.innerText = 'Super Admin: Full moderation, publish & display order control';
+          headerLabel.innerText = 'Super Admin';
+          headerBadge.innerText = 'Root';
+        }
+        renderTable();
+      });
+    });
+
+    document.getElementById('tst-search').addEventListener('input', renderTable);
+    document.getElementById('tst-rating-filter').addEventListener('change', renderTable);
+    document.getElementById('tst-service-filter').addEventListener('change', renderTable);
+    document.getElementById('tst-status-filter').addEventListener('change', renderTable);
+
+    renderTable();
+  </script>
+
+
+</body></html>

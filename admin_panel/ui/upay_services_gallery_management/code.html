@@ -1,0 +1,1092 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="shell-type" content="web_dashboard">
+  <title>UPAY SERVICES — Gallery Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container": "#eaedff",
+            "secondary-fixed": "#89fb8c",
+            "on-primary-fixed": "#001b3e",
+            "tertiary-container": "#843300",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-container": "#007523",
+            "outline-variant": "#c2c6d3",
+            "inverse-surface": "#283044",
+            "on-tertiary-fixed": "#351000",
+            "inverse-on-surface": "#eef0ff",
+            "inverse-primary": "#a9c7ff",
+            "on-surface": "#131b2e",
+            "surface-container-highest": "#dae2fd",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#ffb694",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#a9c7ff",
+            "tertiary": "#5f2300",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "outline": "#737782",
+            "surface-variant": "#dae2fd",
+            "surface-container-high": "#e2e7ff",
+            "secondary-container": "#89fb8c",
+            "primary": "#00356d",
+            "surface-tint": "#255eaa",
+            "background": "#faf8ff",
+            "on-tertiary-container": "#ffa87f",
+            "secondary": "#006e20",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#6dde73",
+            "on-secondary-fixed": "#002105",
+            "surface": "#faf8ff",
+            "primary-container": "#014b96",
+            "on-background": "#131b2e",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "surface-container-low": "#f2f3ff",
+            "tertiary-fixed": "#ffdbcc",
+            "surface-dim": "#d2d9f4",
+            "on-primary-container": "#99beff",
+            "on-error-container": "#93000a",
+            "surface-bright": "#faf8ff",
+            "on-primary-fixed-variant": "#00468c",
+            "on-secondary-fixed-variant": "#005316",
+            "on-primary": "#ffffff"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xxs": "0.125rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-2xl": "3rem"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Inter", "sans-serif"],
+            headline: ["Inter", "sans-serif"],
+            title: ["Inter", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+            label: ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "display-md": ["2.25rem", { lineHeight: "2.75rem", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-lg": ["2rem", { lineHeight: "2.5rem", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "headline-md": ["1.5rem", { lineHeight: "2rem", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-sm": ["1.25rem", { lineHeight: "1.75rem", letterSpacing: "0em", fontWeight: "600" }],
+            "title-md": ["1rem", { lineHeight: "1.5rem", letterSpacing: "0em", fontWeight: "600" }],
+            "body-md": ["0.875rem", { lineHeight: "1.375rem", letterSpacing: "0em", fontWeight: "400" }],
+            "body-sm": ["0.75rem", { lineHeight: "1.125rem", letterSpacing: "0.01em", fontWeight: "400" }],
+            "label-md": ["0.875rem", { lineHeight: "1.25rem", letterSpacing: "0.01em", fontWeight: "500" }],
+            "label-sm": ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.02em", fontWeight: "600" }],
+            "caption": ["0.6875rem", { lineHeight: "0.875rem", letterSpacing: "0.03em", fontWeight: "500" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body text-body-md text-on-surface antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-inverse-surface/50 z-40 hidden lg:hidden"></div>
+
+  <!-- Admin Sidebar -->
+  <aside id="admin-sidebar" class="fixed left-0 top-0 min-h-[1024px] w-72 bg-primary text-on-primary z-50 flex flex-col shadow-[0_1px_8px_rgba(0,0,0,0.08)] -translate-x-full lg:translate-x-0 transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-16 flex items-center justify-between px-6 bg-primary-container/40">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary font-bold shadow-sm flex-shrink-0">
+          <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-title-md font-bold tracking-tight text-on-primary leading-tight">UPAY SERVICES</span>
+          <span class="text-caption text-primary-fixed-dim uppercase tracking-wider font-semibold">Enterprise Portal</span>
+        </div>
+      </div>
+      <button id="btn-close-sidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-primary-fixed hover:bg-primary-container/50" aria-label="Close navigation">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-space-sm py-space-md">
+      <nav class="space-y-space-xs">
+        <div class="px-3 pb-1 pt-2 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Main</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="dashboard" href="#">
+          <span class="material-symbols-outlined text-xl">dashboard</span>
+          <span class="flex-1">Dashboard</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Platform Operations</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="website-management" href="#">
+          <span class="material-symbols-outlined text-xl">web</span>
+          <span class="flex-1">Website Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="hero-faq-management" href="#">
+          <span class="material-symbols-outlined text-xl">view_carousel</span>
+          <span class="flex-1">Hero &amp; FAQ Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="announcement-management" href="#">
+          <span class="material-symbols-outlined text-xl">campaign</span>
+          <span class="flex-1">Announcement Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="offers-management" href="#">
+          <span class="material-symbols-outlined text-xl">local_offer</span>
+          <span class="flex-1">Offers Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="testimonials-management" href="#">
+          <span class="material-symbols-outlined text-xl">reviews</span>
+          <span class="flex-1">Testimonials Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="leadership-team-management" href="#">
+          <span class="material-symbols-outlined text-xl">diversity_3</span>
+          <span class="flex-1">Leadership &amp; Team</span>
+        </a>
+        <a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary font-semibold shadow-sm rounded-lg text-label-md" data-path="gallery-management" href="#">
+          <span class="material-symbols-outlined text-xl">photo_library</span>
+          <span class="flex-1">Gallery Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="branch-management" href="#">
+          <span class="material-symbols-outlined text-xl">store</span>
+          <span class="flex-1">Branch Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="employee-management" href="#">
+          <span class="material-symbols-outlined text-xl">badge</span>
+          <span class="flex-1">Employee Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="intern-management" href="#">
+          <span class="material-symbols-outlined text-xl">school</span>
+          <span class="flex-1">Intern Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="customer-management" href="#">
+          <span class="material-symbols-outlined text-xl">group</span>
+          <span class="flex-1">Customer Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="certificate-management" href="#">
+          <span class="material-symbols-outlined text-xl">verified_user</span>
+          <span class="flex-1">Certificate Management</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Governance &amp; Controls</div>
+        <a class="flex items-center justify-between gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="user-and-access-roles" href="#">
+          <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+          <span class="flex-1">User &amp; Access Roles</span>
+          <span class="px-1.5 py-0.5 rounded text-caption uppercase tracking-wider font-semibold bg-tertiary-container text-on-primary">Super Admin</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="administrative-control" href="#">
+          <span class="material-symbols-outlined text-xl">tune</span>
+          <span class="flex-1">Administrative Control</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-space-sm bg-primary-container/30">
+      <div class="flex items-center justify-between px-3 py-2 text-primary-fixed-dim text-caption">
+        <span>Node: PROD-IND-01</span>
+        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-caption text-on-secondary font-semibold bg-secondary">ACTIVE</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Shell Wrapper -->
+  <div class="lg:pl-72">
+    <!-- Top Fixed Header -->
+    <header class="fixed top-0 left-0 lg:left-72 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-4 sm:px-space-xl flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-1 max-w-md">
+        <button id="btn-open-sidebar" type="button" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" aria-label="Open navigation">
+          <span class="material-symbols-outlined text-xl">menu</span>
+        </button>
+        <div class="relative w-full hidden sm:block">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+          <input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary/30 placeholder:text-outline transition-colors" placeholder="Search transactions, users, certificates..." type="text">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-space-md">
+        <div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded bg-secondary-fixed/30 text-on-secondary-container text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          <span>Core Banking API: 99.98%</span>
+        </div>
+        <button aria-label="Notifications" class="relative p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" type="button">
+          <span class="material-symbols-outlined text-xl">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-tertiary-container rounded-full"></span>
+        </button>
+        <div class="h-6 w-px bg-outline-variant/60"></div>
+        <div class="flex items-center gap-3 pl-1">
+          <div class="flex flex-col text-right hidden sm:flex">
+            <div class="flex items-center justify-end gap-1.5">
+              <span class="text-label-md text-on-surface font-semibold leading-tight" id="header-role-label">Super Admin</span>
+              <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary text-caption uppercase tracking-wider font-semibold" id="header-role-badge">Root</span>
+            </div>
+            <span class="text-caption text-on-surface-variant leading-none">admin@upayservices.com</span>
+          </div>
+          <div class="relative group">
+            <button class="flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full" type="button">
+              <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary text-label-sm font-bold flex items-center justify-center ring-2 ring-primary/20">SA</div>
+              <span class="material-symbols-outlined text-on-surface-variant text-lg group-hover:text-on-surface transition-colors">expand_more</span>
+            </button>
+            <div class="absolute right-0 mt-2 w-56 bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.08)] py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+              <div class="px-4 py-2 border-b border-surface-container-low">
+                <div class="flex items-center justify-between mb-0.5">
+                  <p class="text-label-md font-semibold text-on-surface">UPAY Administrator</p>
+                  <span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-primary text-caption font-semibold">Super Admin</span>
+                </div>
+                <p class="text-caption text-on-surface-variant truncate">admin@upayservices.com</p>
+              </div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="profile-settings" href="#">
+                <span class="material-symbols-outlined text-base">manage_accounts</span>Profile Settings
+              </a>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="user-and-access-roles" href="#">
+                <span class="material-symbols-outlined text-base">security</span>Security Audit &amp; Roles
+              </a>
+              <div class="h-px bg-surface-container-high my-1"></div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-error hover:bg-error-container/30" data-path="login" href="#">
+                <span class="material-symbols-outlined text-base">logout</span>Sign Out
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative pt-16 bg-surface min-h-[1024px] px-4 sm:px-space-xl py-space-lg pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="max-w-7xl mx-auto space-y-space-lg pt-space-md">
+
+        <!-- Page Title & Actions -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-caption text-on-surface-variant">
+              <span>Portal</span>
+              <span>/</span>
+              <span>Platform Operations</span>
+              <span>/</span>
+              <span class="text-on-surface font-semibold">Gallery Management</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-headline-md font-bold tracking-tight text-on-surface">Gallery Management</h1>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-container text-caption font-semibold">
+                <span class="material-symbols-outlined text-sm">sync</span>
+                Synced with About Us Gallery
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-surface-container-low border border-outline-variant/60">
+              <span class="text-caption text-on-surface-variant font-semibold px-2">Role View:</span>
+              <button type="button" data-role="super_admin" class="gal-role-btn px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary transition-colors">Super Admin</button>
+              <button type="button" data-role="admin" class="gal-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors">Admin</button>
+              <button type="button" data-role="staff" class="gal-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors">Staff</button>
+            </div>
+            <button id="btn-create-album" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-surface-container-lowest border border-outline-variant/70 text-on-surface hover:bg-surface-container-low rounded-lg text-label-md font-semibold transition-colors">
+              <span class="material-symbols-outlined text-base">create_new_folder</span>
+              Create New Album
+            </button>
+            <button id="btn-add-image" type="button" class="inline-flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold shadow-sm transition-colors">
+              <span class="material-symbols-outlined text-base">add_photo_alternate</span>
+              Add New Image
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. Dashboard Summary Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Total Images</span>
+              <p id="stat-total-images" class="text-headline-lg font-bold text-on-surface tabular-nums">6</p>
+              <span class="text-caption text-primary font-medium">Cloudinary gallery assets</span>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-xl">photo_library</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Active Images</span>
+              <p id="stat-active-images" class="text-headline-lg font-bold text-secondary tabular-nums">4</p>
+              <span class="text-caption text-secondary font-medium">Visible on About Us</span>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-secondary-fixed/50 text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-xl">check_circle</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Hidden Images</span>
+              <p id="stat-hidden-images" class="text-headline-lg font-bold text-error tabular-nums">2</p>
+              <span class="text-caption text-on-surface-variant">Hidden or inactive</span>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-xl">visibility_off</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Total Albums</span>
+              <p id="stat-total-albums" class="text-headline-lg font-bold text-primary tabular-nums">4</p>
+              <span class="text-caption text-on-surface-variant">Categorized collections</span>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-xl">folder_open</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section Switcher: Gallery Images / Albums -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-surface-container-low border border-outline-variant/60">
+            <button type="button" id="tab-images" onclick="switchSection(&#39;images&#39;)" class="px-4 py-1.5 rounded-lg text-label-sm font-semibold bg-primary-container text-on-primary">Gallery Images</button>
+            <button type="button" id="tab-albums" onclick="switchSection(&#39;albums&#39;)" class="px-4 py-1.5 rounded-lg text-label-sm font-semibold text-on-surface-variant hover:text-on-surface">Albums &amp; Categories</button>
+          </div>
+          <span id="role-permission-note" class="text-caption text-on-surface-variant font-medium">Super Admin: Full multi-upload, album management &amp; display order control</span>
+        </div>
+
+        <!-- 2. Gallery Images Grid Listing -->
+        <section id="panel-images" class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden">
+          <div class="p-space-md border-b border-surface-container flex flex-wrap items-center gap-2.5">
+            <div class="relative flex-1 min-w-[200px] max-w-xs">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+              <input id="gal-search" type="text" placeholder="Search by image title..." class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg border border-outline-variant/50 focus:outline-none focus:ring-2 focus:ring-primary/20">
+            </div>
+            <select id="gal-album-filter" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-3 rounded-lg border border-outline-variant/50"></select>
+            <select id="gal-status-filter" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-3 rounded-lg border border-outline-variant/50">
+              <option value="ALL">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+              <option value="Hidden">Hidden on Website</option>
+            </select>
+          </div>
+
+          <div id="gal-grid" class="p-space-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-md"></div>
+
+          <div id="gal-empty-state" class="hidden p-space-xl text-center space-y-2">
+            <span class="material-symbols-outlined text-3xl text-outline">photo_library</span>
+            <p class="text-label-md font-semibold text-on-surface">No gallery images match your filters</p>
+            <p class="text-body-sm text-on-surface-variant">Clear your search or filter selections to view all gallery images.</p>
+          </div>
+
+          <div class="p-space-md border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p id="gal-pagination-info" class="text-caption text-on-surface-variant tabular-nums">Showing 6 of 6 images</p>
+            <div class="flex items-center gap-1.5">
+              <button type="button" class="px-2.5 py-1 rounded bg-surface-container text-on-surface text-caption font-semibold cursor-not-allowed" disabled>Previous</button>
+              <button type="button" class="px-2.5 py-1 rounded bg-primary-container text-on-primary text-caption font-bold">1</button>
+              <button type="button" class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high text-caption font-semibold">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Albums / Categories Management Panel -->
+        <section id="panel-albums" class="hidden bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden">
+          <div class="p-space-md border-b border-surface-container flex items-center justify-between">
+            <h2 class="text-title-md font-bold text-on-surface">Albums &amp; Categories</h2>
+            <span class="text-caption text-on-surface-variant">Control album order, cover images, and active visibility</span>
+          </div>
+          <div id="albums-grid" class="p-space-md grid grid-cols-1 md:grid-cols-2 gap-space-md"></div>
+        </section>
+
+        <!-- 5. Public Website Integration — About Us -> Gallery Live Preview -->
+        <section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm p-space-md space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-title-md font-bold text-on-surface">About Us → Gallery Live Preview</h2>
+              <p class="text-caption text-on-surface-variant">Active, website-visible images appear in display order. Click any photo to open the Lightbox view. Section hides when empty.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant text-caption font-semibold self-start">Lightbox Enabled</span>
+          </div>
+
+          <div id="public-album-pills" class="flex flex-wrap items-center gap-2"></div>
+          <div id="public-gallery-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-space-md"></div>
+          <div id="public-gallery-hidden" class="hidden p-4 rounded-xl bg-surface-container-low border border-dashed border-outline-variant text-center text-caption text-on-surface-variant">
+            No active, website-visible images are available — the Gallery section is automatically hidden on the About Us page.
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: ADD / EDIT IMAGE (Centered Popup Modal with Multi-Upload) -->
+  <div id="modal-img-form" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-img-form&#39;)">
+    <div class="w-full max-w-2xl bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 flex flex-col max-h-[921px] overflow-hidden" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-6 py-4 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">add_photo_alternate</span>
+          </div>
+          <div>
+            <h3 id="modal-img-title" class="text-title-md font-bold text-on-surface">Add New Image</h3>
+            <p class="text-caption text-on-surface-variant">Upload one or multiple images via Cloudinary or paste a URL</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-img-form&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-5">
+        <input type="hidden" id="edit-img-id" value>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Image Title</label>
+            <input id="f-img-title" type="text" placeholder="e.g. Mumbai Facilitation Center" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Select Album / Category</label>
+            <select id="f-img-album" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface"></select>
+          </div>
+        </div>
+
+        <!-- Cloudinary Upload (Multiple allowed on Add) + URL + Preview / Replace / Remove -->
+        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/60 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-label-sm font-bold text-primary uppercase tracking-wider">Upload Image (Cloudinary)</span>
+            <span id="multi-upload-hint" class="text-caption text-on-surface-variant">Multiple images supported</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+            <div class="space-y-2">
+              <label class="flex items-center justify-center gap-2 p-2.5 rounded-lg bg-surface-container-lowest border-2 border-dashed border-outline-variant hover:border-primary cursor-pointer text-caption font-semibold text-primary">
+                <span class="material-symbols-outlined text-lg">cloud_upload</span>
+                <span>Upload Image(s)</span>
+                <input id="f-img-file" type="file" accept="image/*" multiple class="hidden">
+              </label>
+              <input id="f-img-url" type="url" placeholder="Or paste Image URL (optional)..." class="w-full px-3 py-2 bg-surface-container-lowest rounded-lg border border-outline-variant/60 text-caption text-on-surface">
+            </div>
+            <div class="flex items-center gap-3 p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/50">
+              <div id="gal-img-preview" class="w-24 h-14 rounded bg-surface-container flex items-center justify-center overflow-hidden shrink-0">
+                <span class="material-symbols-outlined text-outline text-xl">image</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <button type="button" onclick="document.getElementById(&#39;f-img-file&#39;).click()" class="px-2.5 py-1 rounded bg-primary-fixed/60 text-primary text-caption font-semibold hover:bg-primary-fixed">Replace Image</button>
+                <button type="button" onclick="removeSelectedImage()" class="px-2.5 py-1 rounded bg-error-container text-on-error-container text-caption font-semibold">Remove Image</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-label-sm font-semibold text-on-surface mb-1">Image Description <span class="text-on-surface-variant font-normal">(Optional)</span></label>
+          <textarea id="f-img-desc" rows="2" placeholder="Brief caption shown in the Lightbox view..." class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Display Order</label>
+            <input id="f-img-order" type="number" min="1" value="1" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface tabular-nums">
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Website Visibility</label>
+            <select id="f-img-visibility" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+              <option value="Show">Show</option>
+              <option value="Hide">Hide</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Status</label>
+            <select id="f-img-status" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-surface-container-low border-t border-surface-container flex items-center justify-end gap-3">
+        <button type="button" onclick="closeModal(&#39;modal-img-form&#39;)" class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface-variant hover:text-on-surface text-label-md font-semibold">Cancel</button>
+        <button type="button" onclick="saveImage()" class="px-5 py-2 rounded-lg bg-primary-container text-on-primary hover:bg-primary text-label-md font-semibold shadow-sm">Save Image</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CREATE / EDIT ALBUM (Centered Popup Modal) -->
+  <div id="modal-album-form" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-album-form&#39;)">
+    <div class="w-full max-w-lg bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 overflow-hidden">
+      <div class="px-6 py-4 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <h3 id="modal-album-title" class="text-title-md font-bold text-on-surface">Create New Album</h3>
+        <button type="button" onclick="closeModal(&#39;modal-album-form&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <input type="hidden" id="edit-album-id" value>
+        <div>
+          <label class="block text-label-sm font-semibold text-on-surface mb-1">Album Name</label>
+          <input id="f-alb-name" type="text" placeholder="e.g. Branch Offices &amp; Desks" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+        </div>
+        <div>
+          <label class="block text-label-sm font-semibold text-on-surface mb-1">Album Description <span class="text-on-surface-variant font-normal">(Optional)</span></label>
+          <textarea id="f-alb-desc" rows="2" placeholder="Photos from UPAY SERVICES regional branches..." class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface"></textarea>
+        </div>
+        <div>
+          <label class="block text-label-sm font-semibold text-on-surface mb-1">Cover Image URL <span class="text-on-surface-variant font-normal">(Optional)</span></label>
+          <input id="f-alb-cover" type="url" placeholder="https://res.cloudinary.com/..." class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Display Order</label>
+            <input id="f-alb-order" type="number" min="1" value="1" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface tabular-nums">
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Status</label>
+            <select id="f-alb-status" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-surface-container-low border-t border-surface-container flex justify-end gap-3">
+        <button type="button" onclick="closeModal(&#39;modal-album-form&#39;)" class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface-variant text-label-md font-semibold">Cancel</button>
+        <button type="button" onclick="saveAlbum()" class="px-5 py-2 rounded-lg bg-primary-container text-on-primary text-label-md font-semibold">Save Album</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: LIGHTBOX VIEW (Centered Popup Modal) -->
+  <div id="modal-lightbox" class="fixed inset-0 bg-inverse-surface/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-lightbox&#39;)">
+    <div class="w-full max-w-3xl bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 overflow-hidden">
+      <div class="px-6 py-3.5 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <div>
+          <h3 id="lb-title" class="text-title-md font-bold text-on-surface">Image Title</h3>
+          <p id="lb-album" class="text-caption text-primary font-semibold">Album Name</p>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-lightbox&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <div class="bg-inverse-surface flex items-center justify-center max-h-[665px] overflow-hidden" data-stitch-vh="max-h-[665px]===max-h-[65vh]">
+        <img id="lb-img" src alt="Gallery preview" class="w-full max-h-[665px] object-contain" data-stitch-vh="max-h-[665px]===max-h-[65vh]">
+      </div>
+      <div class="px-6 py-3.5 bg-surface-container-lowest flex items-center justify-between gap-4">
+        <p id="lb-desc" class="text-body-sm text-on-surface-variant"></p>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="stepLightbox(-1)" class="p-1.5 rounded-lg bg-surface-container-low border border-outline-variant/60 hover:bg-surface-container"><span class="material-symbols-outlined text-lg">chevron_left</span></button>
+          <button type="button" onclick="stepLightbox(1)" class="p-1.5 rounded-lg bg-surface-container-low border border-outline-variant/60 hover:bg-surface-container"><span class="material-symbols-outlined text-lg">chevron_right</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: CONFIRM HIDE / DEACTIVATE -->
+  <div id="modal-gal-confirm" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-gal-confirm&#39;)">
+    <div class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 overflow-hidden">
+      <div class="p-6 space-y-3">
+        <div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">visibility_off</span>
+        </div>
+        <h3 class="text-title-md font-bold text-on-surface">Hide or Deactivate Image?</h3>
+        <p id="confirm-gal-text" class="text-body-sm text-on-surface-variant">Deactivating or hiding preserves referenced image records while removing them from the public About Us Gallery.</p>
+      </div>
+      <div class="px-6 py-3.5 bg-surface-container-low border-t border-surface-container flex justify-end gap-2.5">
+        <button type="button" onclick="closeModal(&#39;modal-gal-confirm&#39;)" class="px-4 py-1.5 rounded-lg border border-outline-variant text-on-surface-variant text-label-md font-semibold">Cancel</button>
+        <button type="button" id="btn-confirm-deactivate" class="px-4 py-1.5 rounded-lg bg-error text-on-error text-label-md font-semibold">Deactivate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="gal-toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl text-body-sm font-medium">
+    <span class="material-symbols-outlined text-secondary-fixed text-lg">check_circle</span>
+    <span id="gal-toast-msg">Saved.</span>
+  </div>
+
+  <script data-stitch-original-script="8b28559e6f0e1005===../../images/gallery_office.jpg|||b0f99a19569d3480===../../images/gallery_camp.jpg|||33df6641683cb0d1===../../images/gallery_team.jpg|||29a272f19c0235d5===../../images/gallery_award.jpg|||8b28559e6f0e1005===../../images/gallery_office.jpg|||b0f99a19569d3480===../../images/gallery_camp.jpg|||33df6641683cb0d1===../../images/gallery_team.jpg|||29a272f19c0235d5===../../images/gallery_award.jpg|||8b28559e6f0e1005===../../images/gallery_office.jpg|||29a272f19c0235d5===../../images/gallery_award.jpg|||8b28559e6f0e1005===../../images/gallery_office.jpg|||8b28559e6f0e1005===../../images/gallery_office.jpg|||8b28559e6f0e1005===../../images/gallery_office.jpg">
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('btn-open-sidebar')?.addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    });
+    const closeSidebar = () => {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    };
+    document.getElementById('btn-close-sidebar')?.addEventListener('click', closeSidebar);
+    backdrop?.addEventListener('click', closeSidebar);
+
+    let currentRole = 'super_admin';
+    let publicAlbumFilter = 'ALL';
+    let lightboxIndex = 0;
+    let pendingImageId = null;
+
+    const albums = [
+      { id: 'ALB-1', name: 'Branch Offices', desc: 'Customer facilitation desks and regional service centers.', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrBscN1eDIyxVWxo6T5x7fWkrndIDOCY9-LI-LUarmezYD8fXan0I-Fmzag5geomfQfNWt-CuwAmQkg8rh-1wpNCpJ9QTFDy1WZsrlFBKdC2Qa45LMgGblY0-eQ-ueSQpjStvIwXoHr-3ACs5jfyKEd6OG0BfutAc5gzIbUtWSoO5hrrD4rM2hlgGTTlyeRNwk5k0D-d6vXkrUXuhS298MSEBZa2-X_V59SwquQMMIrSZSMb5r62jNK5GQ', order: 1, status: 'Active' },
+      { id: 'ALB-2', name: 'MSME Camps', desc: 'Community outreach and digital registration workshops.', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrAaAYLUWt8dyEvQBnOcz8nRxW8dHODu69IVyXJL3a5MO1gcenQ8-8ZOXjCqUkWFYye_XY1WD4wGfbm4crKwGiyKuylxAfVDcC5G4iVJxPNQCljfLaDVMHbIJZkm24XsDMSFbZCi2wnQGRmMwxQh55A-g63xK_mUdgJ0lxW6wexf55tTikP2U-iUx5lUNgob9D99F01pMXPWo_FNC0jLi1DajZak2u_iqcuLRuPw_ygHpVXXghnU', order: 2, status: 'Active' },
+      { id: 'ALB-3', name: 'Team & Culture', desc: 'Internal operations workshops and training sessions.', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrAfSNDINbtghs8WKitkZN84xwN00-SIzS0nhPla746rNmpVtZFtYpGYgI2_xWBuAK9GOqbtEAPxlUT05r5tMa_lfADQCaNQdVZtvBhZocbLcEvuxd-QUgoapgl5D8eL86hpNsA3WTTktSV7pDAMajC2BrcWxnLy99FR8RDPQessa0XKVdhjMKtgcdcEUnQQZrYMU8aWM6UBY96m-9AJWZUex35x3eoEwk5lKno82aHW2iXmb1hx', order: 3, status: 'Active' },
+      { id: 'ALB-4', name: 'Awards & Events', desc: 'Annual fintech recognition and partner summits.', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCQj2T8E0Tul6GnIZLX1pT_9M5bkneLQrcRnSNW8XHenyGdJx9GVV7mC0Lg-oZTMAMwRw3QfZZ-LROZSmAhDEIoCmqaU_pcyEcHjTVZIUDFPehj8wECnGEzZu-OmKy7OxtWf8p_TiGj765yCIlYKVtZSk2vx_EsCFW3L5337WDi37oFxOL1-zmPRJOZ2cOe1gnRQpFrVKzHgRlFDJKrN3PKO3PX40np1zEdZyVWFWpz1k2SfpZkIqWl', order: 4, status: 'Active' }
+    ];
+
+    const images = [
+      { id: 'IMG-501', title: 'Mumbai Central Facilitation Desk', album: 'Branch Offices', url: 'https://lh3.googleusercontent.com/aida/ALJJyrBscN1eDIyxVWxo6T5x7fWkrndIDOCY9-LI-LUarmezYD8fXan0I-Fmzag5geomfQfNWt-CuwAmQkg8rh-1wpNCpJ9QTFDy1WZsrlFBKdC2Qa45LMgGblY0-eQ-ueSQpjStvIwXoHr-3ACs5jfyKEd6OG0BfutAc5gzIbUtWSoO5hrrD4rM2hlgGTTlyeRNwk5k0D-d6vXkrUXuhS298MSEBZa2-X_V59SwquQMMIrSZSMb5r62jNK5GQ', desc: 'Main citizen reception and e-KYC desk at Worli, Mumbai.', date: '2026-11-28', order: 1, visibility: 'Show', status: 'Active' },
+      { id: 'IMG-502', title: 'MSME Udyam Outreach Workshop', album: 'MSME Camps', url: 'https://lh3.googleusercontent.com/aida/ALJJyrAaAYLUWt8dyEvQBnOcz8nRxW8dHODu69IVyXJL3a5MO1gcenQ8-8ZOXjCqUkWFYye_XY1WD4wGfbm4crKwGiyKuylxAfVDcC5G4iVJxPNQCljfLaDVMHbIJZkm24XsDMSFbZCi2wnQGRmMwxQh55A-g63xK_mUdgJ0lxW6wexf55tTikP2U-iUx5lUNgob9D99F01pMXPWo_FNC0jLi1DajZak2u_iqcuLRuPw_ygHpVXXghnU', desc: 'Entrepreneurs completing guided MSME registration in Pune.', date: '2026-11-25', order: 2, visibility: 'Show', status: 'Active' },
+      { id: 'IMG-503', title: 'Operations & Compliance Briefing', album: 'Team & Culture', url: 'https://lh3.googleusercontent.com/aida/ALJJyrAfSNDINbtghs8WKitkZN84xwN00-SIzS0nhPla746rNmpVtZFtYpGYgI2_xWBuAK9GOqbtEAPxlUT05r5tMa_lfADQCaNQdVZtvBhZocbLcEvuxd-QUgoapgl5D8eL86hpNsA3WTTktSV7pDAMajC2BrcWxnLy99FR8RDPQessa0XKVdhjMKtgcdcEUnQQZrYMU8aWM6UBY96m-9AJWZUex35x3eoEwk5lKno82aHW2iXmb1hx', desc: 'Weekly compliance review with regional coordinators.', date: '2026-11-20', order: 3, visibility: 'Show', status: 'Active' },
+      { id: 'IMG-504', title: 'National FinTech Service Award', album: 'Awards & Events', url: 'https://lh3.googleusercontent.com/aida/ALJJyrCQj2T8E0Tul6GnIZLX1pT_9M5bkneLQrcRnSNW8XHenyGdJx9GVV7mC0Lg-oZTMAMwRw3QfZZ-LROZSmAhDEIoCmqaU_pcyEcHjTVZIUDFPehj8wECnGEzZu-OmKy7OxtWf8p_TiGj765yCIlYKVtZSk2vx_EsCFW3L5337WDi37oFxOL1-zmPRJOZ2cOe1gnRQpFrVKzHgRlFDJKrN3PKO3PX40np1zEdZyVWFWpz1k2SfpZkIqWl', desc: 'UPAY SERVICES recognized for citizen facilitation excellence.', date: '2026-11-15', order: 4, visibility: 'Show', status: 'Active' },
+      { id: 'IMG-505', title: 'Bengaluru Desk Renovation Preview', album: 'Branch Offices', url: 'https://lh3.googleusercontent.com/aida/ALJJyrBscN1eDIyxVWxo6T5x7fWkrndIDOCY9-LI-LUarmezYD8fXan0I-Fmzag5geomfQfNWt-CuwAmQkg8rh-1wpNCpJ9QTFDy1WZsrlFBKdC2Qa45LMgGblY0-eQ-ueSQpjStvIwXoHr-3ACs5jfyKEd6OG0BfutAc5gzIbUtWSoO5hrrD4rM2hlgGTTlyeRNwk5k0D-d6vXkrUXuhS298MSEBZa2-X_V59SwquQMMIrSZSMb5r62jNK5GQ', desc: 'Internal preview before public launch.', date: '2026-12-01', order: 5, visibility: 'Hide', status: 'Active' },
+      { id: 'IMG-506', title: 'Archived 2025 Partner Meet', album: 'Awards & Events', url: 'https://lh3.googleusercontent.com/aida/ALJJyrCQj2T8E0Tul6GnIZLX1pT_9M5bkneLQrcRnSNW8XHenyGdJx9GVV7mC0Lg-oZTMAMwRw3QfZZ-LROZSmAhDEIoCmqaU_pcyEcHjTVZIUDFPehj8wECnGEzZu-OmKy7OxtWf8p_TiGj765yCIlYKVtZSk2vx_EsCFW3L5337WDi37oFxOL1-zmPRJOZ2cOe1gnRQpFrVKzHgRlFDJKrN3PKO3PX40np1zEdZyVWFWpz1k2SfpZkIqWl', desc: 'Deactivated historical event photo.', date: '2025-10-10', order: 6, visibility: 'Hide', status: 'Inactive' }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById('gal-toast');
+      document.getElementById('gal-toast-msg').innerText = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 3000);
+    }
+
+    function switchSection(sec) {
+      const isImg = sec === 'images';
+      document.getElementById('panel-images').classList.toggle('hidden', !isImg);
+      document.getElementById('panel-albums').classList.toggle('hidden', isImg);
+      document.getElementById('tab-images').className = isImg
+        ? 'px-4 py-1.5 rounded-lg text-label-sm font-semibold bg-primary-container text-on-primary'
+        : 'px-4 py-1.5 rounded-lg text-label-sm font-semibold text-on-surface-variant hover:text-on-surface';
+      document.getElementById('tab-albums').className = !isImg
+        ? 'px-4 py-1.5 rounded-lg text-label-sm font-semibold bg-primary-container text-on-primary'
+        : 'px-4 py-1.5 rounded-lg text-label-sm font-semibold text-on-surface-variant hover:text-on-surface';
+    }
+
+    function syncAlbumSelects() {
+      const filterEl = document.getElementById('gal-album-filter');
+      const formEl = document.getElementById('f-img-album');
+      const currentF = filterEl.value || 'ALL';
+      filterEl.innerHTML = '<option value="ALL">All Albums</option>' + albums.map(a => `<option value="${a.name}">${a.name}</option>`).join('');
+      filterEl.value = currentF;
+      formEl.innerHTML = albums.filter(a => a.status === 'Active').map(a => `<option value="${a.name}">${a.name}</option>`).join('');
+    }
+
+    function updateCards() {
+      document.getElementById('stat-total-images').innerText = images.length;
+      document.getElementById('stat-active-images').innerText = images.filter(i => i.status === 'Active' && i.visibility === 'Show').length;
+      document.getElementById('stat-hidden-images').innerText = images.filter(i => i.status === 'Inactive' || i.visibility === 'Hide').length;
+      document.getElementById('stat-total-albums').innerText = albums.length;
+    }
+
+    function renderGallery() {
+      syncAlbumSelects();
+      const q = document.getElementById('gal-search').value.toLowerCase();
+      const albFilter = document.getElementById('gal-album-filter').value;
+      const stFilter = document.getElementById('gal-status-filter').value;
+
+      const filtered = images
+        .filter(i => {
+          const matchQ = i.title.toLowerCase().includes(q) || (i.desc || '').toLowerCase().includes(q);
+          const matchA = albFilter === 'ALL' || i.album === albFilter;
+          const matchS = stFilter === 'ALL'
+            || (stFilter === 'Hidden' ? i.visibility === 'Hide' : i.status === stFilter);
+          return matchQ && matchA && matchS;
+        })
+        .sort((a, b) => a.order - b.order);
+
+      const grid = document.getElementById('gal-grid');
+      const empty = document.getElementById('gal-empty-state');
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        const canManage = currentRole !== 'staff';
+        grid.innerHTML = filtered.map(img => {
+          const badge = img.status === 'Active' && img.visibility === 'Show'
+            ? '<span class="px-2 py-0.5 rounded-full bg-secondary text-on-secondary text-caption font-semibold shadow-sm">Active</span>'
+            : `<span class="px-2 py-0.5 rounded-full bg-error text-on-error text-caption font-semibold shadow-sm">${img.status === 'Inactive' ? 'Inactive' : 'Hidden'}</span>`;
+          return `
+            <div class="rounded-xl bg-surface-container-low border border-outline-variant/50 overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative h-40 bg-surface-container cursor-pointer" onclick="openLightboxById('${img.id}')">
+                  <img src="${img.url}" alt="${img.title}" class="w-full h-full object-cover">
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-inverse-surface text-inverse-on-surface font-mono text-caption font-bold shadow-sm">#${img.order}</span>
+                  <div class="absolute top-2 right-2">${badge}</div>
+                </div>
+                <div class="p-3.5 space-y-1">
+                  <h3 class="text-label-md font-bold text-on-surface truncate">${img.title}</h3>
+                  <p class="text-caption text-primary font-semibold">${img.album}</p>
+                  <p class="text-caption text-on-surface-variant tabular-nums">Uploaded: ${img.date}</p>
+                </div>
+              </div>
+              <div class="px-3.5 py-2.5 bg-surface-container-lowest border-t border-outline-variant/40 flex items-center justify-between">
+                <button type="button" onclick="openLightboxById('${img.id}')" class="inline-flex items-center gap-1 text-caption font-semibold text-primary hover:underline">
+                  <span class="material-symbols-outlined text-sm">visibility</span>View
+                </button>
+                ${canManage ? `
+                  <div class="flex items-center gap-1">
+                    <button type="button" onclick="openEditImage('${img.id}')" class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary" title="Edit"><span class="material-symbols-outlined text-base">edit</span></button>
+                    <button type="button" onclick="toggleVisibility('${img.id}')" class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary" title="${img.visibility === 'Show' ? 'Hide' : 'Show'}"><span class="material-symbols-outlined text-base">${img.visibility === 'Show' ? 'visibility_off' : 'visibility'}</span></button>
+                    <button type="button" onclick="openConfirmDeactivate('${img.id}')" class="p-1 rounded hover:bg-error-container/50 text-on-surface-variant hover:text-error" title="Deactivate"><span class="material-symbols-outlined text-base">delete</span></button>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('gal-pagination-info').innerText = `Showing ${filtered.length} of ${images.length} images`;
+      updateCards();
+      renderAlbums();
+      renderPublicGallery();
+    }
+
+    function renderAlbums() {
+      const container = document.getElementById('albums-grid');
+      const canManage = currentRole !== 'staff';
+      container.innerHTML = albums.sort((a, b) => a.order - b.order).map(a => {
+        const count = images.filter(i => i.album === a.name).length;
+        return `
+          <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/50 flex gap-4 items-center">
+            <img src="${a.cover || 'https://lh3.googleusercontent.com/aida/ALJJyrBscN1eDIyxVWxo6T5x7fWkrndIDOCY9-LI-LUarmezYD8fXan0I-Fmzag5geomfQfNWt-CuwAmQkg8rh-1wpNCpJ9QTFDy1WZsrlFBKdC2Qa45LMgGblY0-eQ-ueSQpjStvIwXoHr-3ACs5jfyKEd6OG0BfutAc5gzIbUtWSoO5hrrD4rM2hlgGTTlyeRNwk5k0D-d6vXkrUXuhS298MSEBZa2-X_V59SwquQMMIrSZSMb5r62jNK5GQ'}" alt="${a.name}" class="w-20 h-16 rounded-lg object-cover shrink-0 border border-outline-variant/50">
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-label-md font-bold text-on-surface truncate">${a.name}</h3>
+                <span class="px-2 py-0.5 rounded-full text-caption font-semibold ${a.status === 'Active' ? 'bg-secondary-fixed/50 text-on-secondary-container' : 'bg-error-container text-on-error-container'}">${a.status}</span>
+              </div>
+              <p class="text-caption text-on-surface-variant truncate">${a.desc || 'Gallery album'}</p>
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-caption font-mono text-primary font-semibold">Order #${a.order} • ${count} images</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="filterByAlbum('${a.name}')" class="text-caption font-semibold text-primary hover:underline">Manage Images</button>
+                  ${canManage ? `<button type="button" onclick="openEditAlbum('${a.id}')" class="text-caption font-semibold text-on-surface-variant hover:text-primary">Edit</button>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterByAlbum(name) {
+      document.getElementById('gal-album-filter').value = name;
+      switchSection('images');
+      renderGallery();
+    }
+
+    function getPublicImages() {
+      const activeAlbums = albums.filter(a => a.status === 'Active').map(a => a.name);
+      return images
+        .filter(i => i.status === 'Active' && i.visibility === 'Show' && activeAlbums.includes(i.album))
+        .filter(i => publicAlbumFilter === 'ALL' || i.album === publicAlbumFilter)
+        .sort((a, b) => a.order - b.order);
+    }
+
+    function renderPublicGallery() {
+      const activeAlbums = albums.filter(a => a.status === 'Active').sort((a, b) => a.order - b.order);
+      const pillsEl = document.getElementById('public-album-pills');
+      const gridEl = document.getElementById('public-gallery-grid');
+      const hiddenEl = document.getElementById('public-gallery-hidden');
+
+      const allVisible = images.filter(i => i.status === 'Active' && i.visibility === 'Show');
+      if (!allVisible.length) {
+        pillsEl.classList.add('hidden');
+        gridEl.classList.add('hidden');
+        hiddenEl.classList.remove('hidden');
+        return;
+      }
+
+      gridEl.classList.remove('hidden');
+      hiddenEl.classList.add('hidden');
+
+      if (activeAlbums.length > 0) {
+        pillsEl.classList.remove('hidden');
+        pillsEl.innerHTML = [
+          `<button type="button" onclick="setPublicAlbum('ALL')" class="px-3 py-1 rounded-full text-caption font-semibold ${publicAlbumFilter === 'ALL' ? 'bg-primary-container text-on-primary' : 'bg-surface-container-low text-on-surface-variant'}">All Photos</button>`,
+          ...activeAlbums.map(a => `<button type="button" onclick="setPublicAlbum('${a.name}')" class="px-3 py-1 rounded-full text-caption font-semibold ${publicAlbumFilter === a.name ? 'bg-primary-container text-on-primary' : 'bg-surface-container-low text-on-surface-variant'}">${a.name}</button>`)
+        ].join('');
+      } else {
+        pillsEl.classList.add('hidden');
+      }
+
+      const list = getPublicImages();
+      gridEl.innerHTML = list.map((img, idx) => `
+        <button type="button" onclick="openLightbox(${idx})" class="group text-left rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/50 focus:outline-none">
+          <div class="h-32 overflow-hidden">
+            <img src="${img.url}" alt="${img.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200">
+          </div>
+          <div class="p-2.5">
+            <p class="text-caption font-bold text-on-surface truncate">${img.title}</p>
+            <p class="text-caption text-primary truncate">${img.album}</p>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function setPublicAlbum(alb) {
+      publicAlbumFilter = alb;
+      renderPublicGallery();
+    }
+
+    function openLightbox(idx) {
+      const list = getPublicImages();
+      if (!list.length) return;
+      lightboxIndex = idx;
+      const item = list[lightboxIndex];
+      document.getElementById('lb-title').innerText = item.title;
+      document.getElementById('lb-album').innerText = item.album;
+      document.getElementById('lb-img').src = item.url;
+      document.getElementById('lb-desc').innerText = item.desc || '';
+      openModal('modal-lightbox');
+    }
+
+    function openLightboxById(id) {
+      const item = images.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('lb-title').innerText = item.title;
+      document.getElementById('lb-album').innerText = item.album;
+      document.getElementById('lb-img').src = item.url;
+      document.getElementById('lb-desc').innerText = item.desc || '';
+      openModal('modal-lightbox');
+    }
+
+    function stepLightbox(dir) {
+      const list = getPublicImages();
+      if (!list.length) return;
+      lightboxIndex = (lightboxIndex + dir + list.length) % list.length;
+      openLightbox(lightboxIndex);
+    }
+
+    function updateImagePreview(url) {
+      const box = document.getElementById('gal-img-preview');
+      box.innerHTML = url
+        ? `<img src="${url}" alt="Preview" class="w-full h-full object-cover">`
+        : '<span class="material-symbols-outlined text-outline text-xl">image</span>';
+    }
+
+    function removeSelectedImage() {
+      document.getElementById('f-img-url').value = '';
+      document.getElementById('f-img-file').value = '';
+      updateImagePreview('');
+    }
+
+    document.getElementById('f-img-url').addEventListener('input', e => updateImagePreview(e.target.value.trim()));
+    document.getElementById('f-img-file').addEventListener('change', e => {
+      if (e.target.files && e.target.files.length > 0) {
+        const cloudinaryUrl = 'https://lh3.googleusercontent.com/aida/ALJJyrBscN1eDIyxVWxo6T5x7fWkrndIDOCY9-LI-LUarmezYD8fXan0I-Fmzag5geomfQfNWt-CuwAmQkg8rh-1wpNCpJ9QTFDy1WZsrlFBKdC2Qa45LMgGblY0-eQ-ueSQpjStvIwXoHr-3ACs5jfyKEd6OG0BfutAc5gzIbUtWSoO5hrrD4rM2hlgGTTlyeRNwk5k0D-d6vXkrUXuhS298MSEBZa2-X_V59SwquQMMIrSZSMb5r62jNK5GQ';
+        document.getElementById('f-img-url').value = cloudinaryUrl;
+        updateImagePreview(cloudinaryUrl);
+        showToast(e.target.files.length > 1
+          ? `${e.target.files.length} images uploaded to Cloudinary.`
+          : 'Image uploaded to Cloudinary and URL saved.');
+      }
+    });
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('btn-add-image').addEventListener('click', () => {
+      document.getElementById('edit-img-id').value = '';
+      document.getElementById('modal-img-title').innerText = 'Add New Image';
+      ['f-img-title','f-img-url','f-img-desc'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('f-img-order').value = images.length + 1;
+      document.getElementById('f-img-visibility').value = 'Show';
+      document.getElementById('f-img-status').value = 'Active';
+      updateImagePreview('');
+      openModal('modal-img-form');
+    });
+
+    function openEditImage(id) {
+      const img = images.find(i => i.id === id);
+      if (!img) return;
+      document.getElementById('edit-img-id').value = img.id;
+      document.getElementById('modal-img-title').innerText = `Edit Image — ${img.id}`;
+      document.getElementById('f-img-title').value = img.title;
+      document.getElementById('f-img-album').value = img.album;
+      document.getElementById('f-img-url').value = img.url;
+      document.getElementById('f-img-desc').value = img.desc || '';
+      document.getElementById('f-img-order').value = img.order;
+      document.getElementById('f-img-visibility').value = img.visibility;
+      document.getElementById('f-img-status').value = img.status;
+      updateImagePreview(img.url);
+      openModal('modal-img-form');
+    }
+
+    function saveImage() {
+      const title = document.getElementById('f-img-title').value.trim();
+      const url = document.getElementById('f-img-url').value.trim();
+      if (!title || !url) {
+        showToast('Please provide an Image Title and upload or paste an Image URL.');
+        return;
+      }
+      const editId = document.getElementById('edit-img-id').value;
+      const payload = {
+        id: editId || `IMG-${501 + images.length}`,
+        title,
+        album: document.getElementById('f-img-album').value,
+        url,
+        desc: document.getElementById('f-img-desc').value.trim(),
+        date: '2026-12-03',
+        order: parseInt(document.getElementById('f-img-order').value, 10) || 1,
+        visibility: document.getElementById('f-img-visibility').value,
+        status: document.getElementById('f-img-status').value
+      };
+
+      if (editId) {
+        const idx = images.findIndex(x => x.id === editId);
+        if (idx !== -1) images[idx] = payload;
+        showToast(`${editId} updated.`);
+      } else {
+        images.unshift(payload);
+        showToast(`${payload.id} added to gallery.`);
+      }
+      closeModal('modal-img-form');
+      renderGallery();
+    }
+
+    function toggleVisibility(id) {
+      const img = images.find(i => i.id === id);
+      if (img) {
+        img.visibility = img.visibility === 'Show' ? 'Hide' : 'Show';
+        showToast(`${img.id} visibility set to ${img.visibility}.`);
+        renderGallery();
+      }
+    }
+
+    function openConfirmDeactivate(id) {
+      pendingImageId = id;
+      const img = images.find(i => i.id === id);
+      document.getElementById('confirm-gal-text').innerText = `Deactivating "${img?.title}" hides it from the About Us Gallery while preserving referenced records.`;
+      openModal('modal-gal-confirm');
+    }
+
+    document.getElementById('btn-confirm-deactivate').addEventListener('click', () => {
+      const img = images.find(i => i.id === pendingImageId);
+      if (img) { img.status = 'Inactive'; img.visibility = 'Hide'; showToast(`${img.id} deactivated.`); }
+      closeModal('modal-gal-confirm');
+      renderGallery();
+    });
+
+    document.getElementById('btn-create-album').addEventListener('click', () => {
+      document.getElementById('edit-album-id').value = '';
+      document.getElementById('modal-album-title').innerText = 'Create New Album';
+      ['f-alb-name','f-alb-desc','f-alb-cover'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('f-alb-order').value = albums.length + 1;
+      document.getElementById('f-alb-status').value = 'Active';
+      openModal('modal-album-form');
+    });
+
+    function openEditAlbum(id) {
+      const a = albums.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('edit-album-id').value = a.id;
+      document.getElementById('modal-album-title').innerText = `Edit Album — ${a.name}`;
+      document.getElementById('f-alb-name').value = a.name;
+      document.getElementById('f-alb-desc').value = a.desc || '';
+      document.getElementById('f-alb-cover').value = a.cover || '';
+      document.getElementById('f-alb-order').value = a.order;
+      document.getElementById('f-alb-status').value = a.status;
+      openModal('modal-album-form');
+    }
+
+    function saveAlbum() {
+      const name = document.getElementById('f-alb-name').value.trim();
+      if (!name) { showToast('Please enter an Album Name.'); return; }
+      const editId = document.getElementById('edit-album-id').value;
+      const payload = {
+        id: editId || `ALB-${albums.length + 1}`,
+        name,
+        desc: document.getElementById('f-alb-desc').value.trim(),
+        cover: document.getElementById('f-alb-cover').value.trim() || 'https://lh3.googleusercontent.com/aida/ALJJyrBscN1eDIyxVWxo6T5x7fWkrndIDOCY9-LI-LUarmezYD8fXan0I-Fmzag5geomfQfNWt-CuwAmQkg8rh-1wpNCpJ9QTFDy1WZsrlFBKdC2Qa45LMgGblY0-eQ-ueSQpjStvIwXoHr-3ACs5jfyKEd6OG0BfutAc5gzIbUtWSoO5hrrD4rM2hlgGTTlyeRNwk5k0D-d6vXkrUXuhS298MSEBZa2-X_V59SwquQMMIrSZSMb5r62jNK5GQ',
+        order: parseInt(document.getElementById('f-alb-order').value, 10) || 1,
+        status: document.getElementById('f-alb-status').value
+      };
+      if (editId) {
+        const idx = albums.findIndex(x => x.id === editId);
+        if (idx !== -1) albums[idx] = payload;
+        showToast(`Album "${name}" updated.`);
+      } else {
+        albums.push(payload);
+        showToast(`Album "${name}" created.`);
+      }
+      closeModal('modal-album-form');
+      renderGallery();
+    }
+
+    document.querySelectorAll('.gal-role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentRole = btn.dataset.role;
+        document.querySelectorAll('.gal-role-btn').forEach(b => {
+          b.className = b === btn
+            ? 'gal-role-btn px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary transition-colors'
+            : 'gal-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors';
+        });
+        const addBtn = document.getElementById('btn-add-image');
+        const albBtn = document.getElementById('btn-create-album');
+        const note = document.getElementById('role-permission-note');
+        const headerLabel = document.getElementById('header-role-label');
+        const headerBadge = document.getElementById('header-role-badge');
+        if (currentRole === 'staff') {
+          addBtn.classList.add('hidden');
+          albBtn.classList.add('hidden');
+          note.innerText = 'Staff: Read-only gallery view (cannot upload, edit, or hide images)';
+          headerLabel.innerText = 'Staff Member';
+          headerBadge.innerText = 'Staff';
+        } else if (currentRole === 'admin') {
+          addBtn.classList.remove('hidden');
+          albBtn.classList.remove('hidden');
+          note.innerText = 'Admin: Upload gallery images, manage albums & display order';
+          headerLabel.innerText = 'Admin';
+          headerBadge.innerText = 'Admin';
+        } else {
+          addBtn.classList.remove('hidden');
+          albBtn.classList.remove('hidden');
+          note.innerText = 'Super Admin: Full multi-upload, album management & display order control';
+          headerLabel.innerText = 'Super Admin';
+          headerBadge.innerText = 'Root';
+        }
+        renderGallery();
+      });
+    });
+
+    document.getElementById('gal-search').addEventListener('input', renderGallery);
+    document.getElementById('gal-album-filter').addEventListener('change', renderGallery);
+    document.getElementById('gal-status-filter').addEventListener('change', renderGallery);
+
+    renderGallery();
+  </script>
+
+
+</body></html>

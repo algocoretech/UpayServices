@@ -1,0 +1,36 @@
+{% extends "website/base.html" %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="split-12" style="align-items:center;">
+      <div class="col-7">
+        <span class="badge badge-primary mb-4">
+          <span class="material-symbols-outlined" style="font-size:16px;">{{ error.icon }}</span>
+          HTTP {{ error.code }} &bull; {{ error.subtitle }}
+        </span>
+        <h1 class="h1">{{ error.title }}</h1>
+        <p class="lead">{{ error.description }}</p>
+        <div class="alert alert-info mt-4">
+          {{ error.guidance }}
+        </div>
+        <div class="flex-row mt-6">
+          <a class="btn btn-primary" href="{% url 'home' %}">Go to Homepage</a>
+          {% if error.secondary_action == 'retry' %}
+            <button type="button" class="btn btn-outline" onclick="window.location.reload()">Try Again</button>
+          {% else %}
+            <button type="button" class="btn btn-outline" onclick="window.history.back()">Go Back</button>
+          {% endif %}
+        </div>
+        <p class="text-muted mt-4"><small>Need assistance? <a href="{% url 'contact' %}">Contact Us</a></small></p>
+      </div>
+      <div class="col-5">
+        <div class="error-visual-card">
+          <span class="material-symbols-outlined" style="font-size:64px;color:var(--color-primary);">{{ error.icon }}</span>
+          <div class="error-code-display">{{ error.code }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

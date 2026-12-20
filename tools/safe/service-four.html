@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Offline Affidavit Generator</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px 25px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 { text-align: center; margin-top: 0; }
+    fieldset { margin-bottom: 15px; border-radius: 6px; }
+    legend { font-weight: bold; padding: 0 5px; }
+    label { display: block; margin-top: 8px; font-size: 14px; }
+    input, textarea, select {
+      width: 100%; padding: 6px 8px; margin-top: 2px;
+      box-sizing: border-box; font-size: 14px;
+    }
+    .row { display: flex; gap: 10px; }
+    .row .col { flex: 1; }
+    button {
+      padding: 10px 18px; font-size: 16px; border: none;
+      border-radius: 5px; cursor: pointer;
+      background: #0078d4; color: #fff; margin-top: 10px;
+    }
+    button:hover { opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Offline Affidavit Generator</h1>
+
+    <!-- Groom Details -->
+    <fieldset>
+      <legend>Groom Details</legend>
+      <label>Groom Name</label>
+      <input id="groomName" value="Gaurav Yadav" />
+      <label>Groom Father Name</label>
+      <input id="groomFather" value="Jagmohan" />
+      <label>Groom Address (R/o)</label>
+      <textarea id="groomAddress">House no -1189P Second Floor Sector 9, Gurgaon, Haryana-122001</textarea>
+    </fieldset>
+
+    <!-- Bride Details -->
+    <fieldset>
+      <legend>Bride Details</legend>
+      <label>Bride Name</label>
+      <input id="brideName" value="Kushaldeep" />
+      <label>Bride Father Name</label>
+      <input id="brideFather" value="Gurmail Singh" />
+      <label>Bride Address (R/o)</label>
+      <textarea id="brideAddress">51/A Lane no 2 F Hathibadkala New Cantt Road Salawaal Dehradun City Dehradun Uttarakhand 248001</textarea>
+    </fieldset>
+
+    <!-- Marriage Details -->
+    <fieldset>
+      <legend>Marriage Details</legend>
+      <div class="row">
+        <div class="col">
+          <label>Marriage Date (e.g. 04 Dec 2024)</label>
+          <input id="marriageDate" value="04 Dec 2024" />
+        </div>
+        <div class="col">
+          <label>Place / Venue</label>
+          <input id="venue" value="NIMAI GREENS CLUB HOUSE" />
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Witness – Bride Side -->
+    <fieldset>
+      <legend>Witness – Bride Side</legend>
+      <label>Witness Name</label>
+      <input id="wBrideName" value="Gurmail Singh" />
+
+      <div class="row">
+        <div class="col">
+          <label>Witness Gender</label>
+          <select id="wBrideGender">
+            <option value="Male" selected>Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+        <div class="col">
+          <label>Father/Husband Relation (for Female)</label>
+          <select id="wBrideFHRelation" disabled>
+            <option value="D/o.">D/o.</option>
+            <option value="W/o.">W/o.</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Relation with Bride</label>
+      <input id="wBrideRelation" value="Father" />
+      <label>Witness Father Name</label>
+      <input id="wBrideFather" value="Najar Singh" />
+      <label>Witness Address (R/o)</label>
+      <textarea id="wBrideAddress">Risalia Khera Po Resella Khera Disst Sirsa Haryana 125103</textarea>
+    </fieldset>
+
+    <!-- Witness – Groom Side -->
+    <fieldset>
+      <legend>Witness – Groom Side</legend>
+      <label>Witness Name</label>
+      <input id="wGroomName" value="Garima Yadav" />
+
+      <div class="row">
+        <div class="col">
+          <label>Witness Gender</label>
+          <select id="wGroomGender">
+            <option value="Male" selected>Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+        <div class="col">
+          <label>Father/Husband Relation (for Female)</label>
+          <select id="wGroomFHRelation" disabled>
+            <option value="D/o.">D/o.</option>
+            <option value="W/o.">W/o.</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Relation with Groom</label>
+      <input id="wGroomRelation" value="Sister" />
+      <label>Witness Father Name</label>
+      <input id="wGroomFather" value="Jagmohan" />
+      <label>Witness Address (R/o)</label>
+      <textarea id="wGroomAddress">House no -1189P Second Floor Sector 9, Gurgaon, Haryana-122001</textarea>
+    </fieldset>
+
+    <!-- Late Registration Details -->
+    <fieldset>
+      <legend>Late Registration Delay</legend>
+      <div class="row">
+        <div class="col">
+          <label>Years</label>
+          <input id="delayYears" type="number" value="0" />
+        </div>
+        <div class="col">
+          <label>Months</label>
+          <input id="delayMonths" type="number" value="0" />
+        </div>
+        <div class="col">
+          <label>Days</label>
+          <input id="delayDays" type="number" value="0" />
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Common -->
+    <fieldset>
+      <legend>Common</legend>
+      <div class="row">
+        <div class="col">
+          <label>Place (City)</label>
+          <input id="placeInput" value="Gurugram" />
+        </div>
+        <div class="col">
+          <label>Verification Date (auto, editable)</label>
+          <input id="verifyDate" placeholder="Auto today" />
+        </div>
+      </div>
+    </fieldset>
+
+    <button onclick="generatePDF()">Generate PDF</button>
+  </div>
+
+  <script>
+    // ---- Auto date helper ----
+    function formatDate(d) {
+      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      let day = d.getDate();
+      if (day < 10) day = "0" + day;
+      return `${day} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    // "04 Dec 2024" / "4 December 2024" type string ko Date me convert
+    function parseDMYMonthString(str) {
+      if (!str) return null;
+      const parts = str.trim().split(/\s+/);
+      if (parts.length < 3) return null;
+      const day = parseInt(parts[0], 10);
+      if (isNaN(day)) return null;
+      const monStr = parts[1].toLowerCase().slice(0,3);
+      const year = parseInt(parts[2], 10);
+      if (isNaN(year)) return null;
+
+      const map = {
+        jan:0,feb:1,mar:2,apr:3,may:4,jun:5,
+        jul:6,aug:7,sep:8,oct:9,nov:10,dec:11
+      };
+      const m = map[monStr];
+      if (m == null) return null;
+      return new Date(year, m, day);
+    }
+
+    // Marriage Date & Verification Date se delay (Y/M/D) auto-calc
+    function updateDelayFromDates() {
+      const mStr = document.getElementById("marriageDate").value.trim();
+      const vStr = document.getElementById("verifyDate").value.trim();
+      const mDate = parseDMYMonthString(mStr);
+      const vDate = parseDMYMonthString(vStr);
+
+      if (!mDate || !vDate) return;
+      if (vDate < mDate) return; // agar galti se verification pehle ka diya ho to skip
+
+      let y = vDate.getFullYear() - mDate.getFullYear();
+      let m = vDate.getMonth() - mDate.getMonth();
+      let d = vDate.getDate() - mDate.getDate();
+
+      if (d < 0) {
+        // previous month se days lene padenge
+        m -= 1;
+        const prevMonth = new Date(vDate.getFullYear(), vDate.getMonth(), 0);
+        d += prevMonth.getDate();
+      }
+      if (m < 0) {
+        y -= 1;
+        m += 12;
+      }
+
+      document.getElementById("delayYears").value = y;
+      document.getElementById("delayMonths").value = m;
+      document.getElementById("delayDays").value = d;
+    }
+
+    // Witness gender control (Male -> S/o, Female -> D/o./W/o.)
+    function setupWitnessGenderControls(prefix) {
+      const genderEl   = document.getElementById(prefix + "Gender");
+      const fhRelEl    = document.getElementById(prefix + "FHRelation");
+      if (!genderEl || !fhRelEl) return;
+
+      function updateState() {
+        if (genderEl.value === "Female") {
+          fhRelEl.disabled = false;
+        } else {
+          fhRelEl.disabled = true;
+        }
+      }
+
+      genderEl.addEventListener("change", updateState);
+      updateState();
+    }
+
+    // Page load par Verification Date auto-fill + listeners set
+    window.onload = function() {
+      const input = document.getElementById("verifyDate");
+      if (input && !input.value) {
+        const today = new Date();
+        input.value = formatDate(today);
+      }
+
+      // Witness gender setups
+      setupWitnessGenderControls("wBride");
+      setupWitnessGenderControls("wGroom");
+
+      // Pehli baar bhi delay calculate karo
+      updateDelayFromDates();
+
+      // Jab marriage date ya verification date badle to dobara calc
+      const mInput = document.getElementById("marriageDate");
+      const vInput = document.getElementById("verifyDate");
+      if (mInput) {
+        mInput.addEventListener("change", updateDelayFromDates);
+        mInput.addEventListener("blur", updateDelayFromDates);
+      }
+      if (vInput) {
+        vInput.addEventListener("change", updateDelayFromDates);
+        vInput.addEventListener("blur", updateDelayFromDates);
+      }
+    };
+
+    function generatePDF() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert("jsPDF load nahi hua. Internet on karke page reload karo.");
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: "pt", format: "a4" });
+
+      // ---------- FORM VALUES ----------
+      const gName   = document.getElementById("groomName").value.trim();
+      const gFather = document.getElementById("groomFather").value.trim();
+      const gAddr   = document.getElementById("groomAddress").value.trim();
+
+      const bName   = document.getElementById("brideName").value.trim();
+      const bFather = document.getElementById("brideFather").value.trim();
+      const bAddr   = document.getElementById("brideAddress").value.trim();
+
+      const mDate   = document.getElementById("marriageDate").value.trim();
+      const venue   = document.getElementById("venue").value.trim();
+
+      const wBName      = document.getElementById("wBrideName").value.trim();
+      const wBRelation  = document.getElementById("wBrideRelation").value.trim();
+      const wBFather    = document.getElementById("wBrideFather").value.trim();
+      const wBAddr      = document.getElementById("wBrideAddress").value.trim();
+      const wBGender    = document.getElementById("wBrideGender").value;
+      const wBFHRelSel  = document.getElementById("wBrideFHRelation");
+      let wBFHRel       = "S/o";
+      if (wBGender === "Female" && wBFHRelSel && !wBFHRelSel.disabled) {
+        wBFHRel = wBFHRelSel.value || "D/o.";
+      }
+
+      const wGName      = document.getElementById("wGroomName").value.trim();
+      const wGRelation  = document.getElementById("wGroomRelation").value.trim();
+      const wGFather    = document.getElementById("wGroomFather").value.trim();
+      const wGAddr      = document.getElementById("wGroomAddress").value.trim();
+      const wGGender    = document.getElementById("wGroomGender").value;
+      const wGFHRelSel  = document.getElementById("wGroomFHRelation");
+      let wGFHRel       = "S/o";
+      if (wGGender === "Female" && wGFHRelSel && !wGFHRelSel.disabled) {
+        wGFHRel = wGFHRelSel.value || "D/o.";
+      }
+
+      const dY = document.getElementById("delayYears").value || "0";
+      const dM = document.getElementById("delayMonths").value || "0";
+      const dD = document.getElementById("delayDays").value || "0";
+
+      const placeVal = document.getElementById("placeInput").value.trim();
+      const vDateVal = (document.getElementById("verifyDate").value.trim() || "________");
+
+      const marginX = 50;
+      const lineH   = 11;
+
+      function addRichParagraph(parts, startY) {
+        const maxWidth = doc.internal.pageSize.getWidth() - marginX * 2;
+        const maxX = marginX + maxWidth;
+        let x = marginX;
+        let y = startY;
+
+        for (const part of parts) {
+          const words = part.text.split(/\s+/);
+          doc.setFont("Times", part.bold ? "Bold" : "Normal");
+          for (let i = 0; i < words.length; i++) {
+            if (!words[i]) continue;
+            let wordText = (x === marginX ? words[i] : " " + words[i]);
+            let w = doc.getTextWidth(wordText);
+            if (x + w > maxX) {
+              y += lineH;
+              x = marginX;
+              wordText = words[i];
+              w = doc.getTextWidth(wordText);
+            }
+            doc.text(wordText, x, y);
+            x += w;
+          }
+        }
+        doc.setFont("Times", "Normal");
+        return y + lineH;
+      }
+
+      function addParagraph(text, startY, bold = false) {
+        const maxWidth = doc.internal.pageSize.getWidth() - marginX * 2;
+        const lines = doc.splitTextToSize(text, maxWidth);
+        doc.setFont("Times", bold ? "Bold" : "Normal");
+        doc.text(lines, marginX, startY);
+        doc.setFont("Times", "Normal");
+        return startY + lines.length * lineH;
+      }
+
+      function addTitle(title) {
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const topMargin = 350; // upar stamp ke liye blank
+        doc.setFont("Times", "Bold");
+        doc.setFontSize(16);
+        const w = doc.getTextWidth(title);
+        doc.text(title, (pageWidth - w) / 2, topMargin);
+        doc.setFont("Times", "Normal");
+        doc.setFontSize(12);
+      }
+
+      function addVerificationBlock(startY) {
+        const leftX  = marginX;
+        const rightX = doc.internal.pageSize.getWidth() - 120;
+
+        const headingY = startY;
+        const paraY    = headingY + 25;
+        const placeY   = headingY + 90;
+        const dateY    = headingY + 110;
+
+        doc.setFont("Times", "Bold");
+        doc.text("VERIFICATION:", leftX, headingY);
+        doc.text("DEPONENT", rightX, headingY);
+
+        doc.setFont("Times", "Normal");
+        const text =
+          "Verified that the above statement of mine is true and correct to the best of my knowledge and belief and nothing has been concealed therein at all.";
+        const lines = doc.splitTextToSize(text, 450);
+        doc.text(lines, leftX, paraY);
+
+        doc.text("Place: ", leftX, placeY);
+        const pw = doc.getTextWidth("Place: ");
+        doc.setFont("Times", "Bold");
+        if (placeVal) doc.text(placeVal, leftX + pw, placeY);
+
+        doc.setFont("Times", "Normal");
+        doc.text("Dated: ", leftX, dateY);
+        const dw = doc.getTextWidth("Dated: ");
+        doc.setFont("Times", "Bold");
+        doc.text(vDateVal, leftX + dw, dateY);
+
+        doc.setFont("Times", "Normal");
+        doc.text("DEPONENT", rightX, dateY);
+
+        return dateY + 40;
+      }
+
+      // ========== PAGE 1: GROOM ==========
+      addTitle("Affidavit Groom");
+      let y = 380;
+
+      y = addRichParagraph([
+        { text: "I,", bold: false },
+        { text: " " + gName, bold: true },
+        { text: " S/o Sh.", bold: false },
+        { text: " " + gFather, bold: true },
+        { text: " R/o", bold: false },
+        { text: " " + gAddr, bold: true },
+        { text: " do hereby solemnly affirm and declare as under:-", bold: false }
+      ], y + 10);
+
+      y = addRichParagraph([
+        { text: "1. That Smt", bold: false },
+        { text: " " + bName, bold: true },
+        { text: " is my Wife.", bold: false }
+      ], y + 15);
+
+      y = addRichParagraph([
+        { text: "2. That the marriage of Sh.", bold: false },
+        { text: " " + gName, bold: true },
+        { text: " was celebrated on", bold: false },
+        { text: " " + mDate, bold: true },
+        { text: " at", bold: false },
+        { text: " " + venue, bold: true },
+        { text: " with Smt", bold: false },
+        { text: " " + bName, bold: true },
+        { text: " D/o Sh.", bold: false },
+        { text: " " + bFather, bold: true },
+        { text: " according to Hindu rites and ceremonies in the presence of the members of both the family.", bold: false }
+      ], y + 10);
+
+      y = addParagraph("3. That both were major at the time of marriage.", y + 10);
+      y = addRichParagraph([
+        { text: "4. That both are living as Husband and Wife at", bold: false },
+        { text: " " + gAddr + ".", bold: true }
+      ], y + 10);
+      y = addParagraph("5. That neither parties has a spouse living at the time of marriage.", y + 10);
+      y = addParagraph("6. That the parties are in good relation with each other and there are not strained relationships between the parties.", y + 10);
+      y = addParagraph("7. That our marriage has not been registered earlier anywhere in India/abroad.", y + 10);
+
+      addVerificationBlock(y + 60);
+
+      // ========== PAGE 2: BRIDE ==========
+      doc.addPage();
+      addTitle("Affidavit Bride");
+      y = 380;
+
+      y = addRichParagraph([
+        { text: "I, Smt", bold: false },
+        { text: " " + bName, bold: true },
+        { text: " D/o Sh.", bold: false },
+        { text: " " + bFather, bold: true },
+        { text: " R/o", bold: false },
+        { text: " " + bAddr, bold: true },
+        { text: " do hereby solemnly affirm and declare as under:-", bold: false }
+      ], y + 10);
+
+      y = addRichParagraph([
+        { text: "1. That Sh.", bold: false },
+        { text: " " + gName, bold: true },
+        { text: " is my Husband.", bold: false }
+      ], y + 15);
+
+      y = addRichParagraph([
+        { text: "2. That the marriage of Smt", bold: false },
+        { text: " " + bName, bold: true },
+        { text: " was celebrated on", bold: false },
+        { text: " " + mDate, bold: true },
+        { text: " at", bold: false },
+        { text: " " + venue, bold: true },
+        { text: " with Sh", bold: false },
+        { text: " " + gName, bold: true },
+        { text: " S/o Sh.", bold: false },
+        { text: " " + gFather, bold: true },
+        { text: " R/o", bold: false },
+        { text: " " + gAddr, bold: true },
+        { text: " according to Hindu rites and ceremonies in the presence of the members of both the family.", bold: false }
+      ], y + 10);
+
+      y = addParagraph("3. That both were major at the time of marriage.", y + 10);
+      y = addRichParagraph([
+        { text: "4. That both are living as Husband and Wife at", bold: false },
+        { text: " " + gAddr + ".", bold: true }
+      ], y + 10);
+      y = addParagraph("5. That neither parties has a spouse living at the time of marriage.", y + 10);
+      y = addParagraph("6. That the parties are in good relation with each other and there are not strained relationships between the parties.", y + 10);
+      y = addParagraph("7. That our marriage has not been registered earlier anywhere in India/abroad.", y + 10);
+
+      addVerificationBlock(y + 60);
+
+      // ========== PAGE 3: WITNESS – BRIDE ==========
+      doc.addPage();
+      addTitle("Affidavit - Witness of Bride Side");
+      y = 380;
+
+      y = addRichParagraph([
+        { text: "I,", bold: false },
+        { text: " " + wBName, bold: true },
+        { text: " " + wBFHRel + " Sh.", bold: false },
+        { text: " " + wBFather, bold: true },
+        { text: " R/o", bold: false },
+        { text: " " + wBAddr, bold: true },
+        { text: " do hereby solemnly affirm and declare as under:-", bold: false }
+      ], y + 10);
+
+      y = addRichParagraph([
+        { text: "1. That Smt", bold: false },
+        { text: " " + bName, bold: true },
+        { text: " is my", bold: false },
+        { text: " " + wBRelation + ".", bold: true }
+      ], y + 15);
+
+      y = addRichParagraph([
+        { text: "2. That the marriage of Sh.", bold: false },
+        { text: " " + gName, bold: true },
+        { text: " was held with Smt", bold: false },
+        { text: " " + bName, bold: true },
+        { text: " D/o Sh.", bold: false },
+        { text: " " + bFather, bold: true },
+        { text: " R/o", bold: false },
+        { text: " " + gAddr, bold: true },
+        { text: " on", bold: false },
+        { text: " " + mDate, bold: true },
+        { text: " at", bold: false },
+        { text: " " + venue, bold: true },
+        { text: " according to Hindu rites and ceremonies in the presence of the members of both the families and I was also present.", bold: false }
+      ], y + 10);
+
+      y = addParagraph("3. That both were major at the time of marriage.", y + 10);
+      y = addRichParagraph([
+        { text: "4. That both are living as Husband and Wife at", bold: false },
+        { text: " " + gAddr + ".", bold: true }
+      ], y + 10);
+      y = addParagraph("5. That neither parties has a spouse living at the time of marriage.", y + 10);
+      y = addParagraph("6. That the parties are in good relation with each other and there are not strained relationships between the parties.", y + 10);
+
+      addVerificationBlock(y + 60);
+
+      // ========== PAGE 4: WITNESS – GROOM ==========
+      doc.addPage();
+      addTitle("Affidavit - Witness of Groom Side");
+      y = 380;
+
+      y = addRichParagraph([
+        { text: "I,", bold: false },
+        { text: " " + wGName, bold: true },
+        { text: " " + wGFHRel + " Sh.", bold: false },
+        { text: " " + wGFather, bold: true },
+        { text: " R/o", bold: false },
+        { text: " " + wGAddr, bold: true },
+        { text: " do hereby solemnly affirm and declare as under:-", bold: false }
+      ], y + 10);
+
+      y = addRichParagraph([
+        { text: "1. That Sh.", bold: false },
+        { text: " " + gName, bold: true },
+        { text: " is my", bold: false },
+        { text: " " + wGRelation + ".", bold: true }
+      ], y + 15);
+
+      y = addRichParagraph([
+        { text: "2. That the marriage of Smt", bold: false },
+        { text: " " + bName, bold: true },
+        { text: " was held with", bold: false },
+        { text: " " + gName, bold: true },
+        { text: " S/o Sh.", bold: false },
+        { text: " " + gFather, bold: true },
+        { text: " R/o", bold: false },
+        { text: " " + gAddr, bold: true },
+        { text: " on", bold: false },
+        { text: " " + mDate, bold: true },
+        { text: " at", bold: false },
+        { text: " " + venue, bold: true },
+        { text: " according to Hindu rites and ceremonies in the presence of the members of both the families and I was also present.", bold: false }
+      ], y + 10);
+
+      y = addParagraph("3. That both were major at the time of marriage.", y + 10);
+      y = addRichParagraph([
+        { text: "4. That both are living as Husband and Wife at", bold: false },
+        { text: " " + gAddr + ".", bold: true }
+      ], y + 10);
+      y = addParagraph("5. That neither parties has a spouse living at the time of marriage.", y + 10);
+      y = addParagraph("6. That the parties are in good relation with each other and there are not strained relationships between the parties.", y + 10);
+
+      addVerificationBlock(y + 60);
+
+      // ========== PAGE 5: LATE REGISTRATION ==========
+      doc.addPage();
+      addTitle("Affidavit - Late Marriage Registration");
+      y = 380;
+
+      y = addRichParagraph([
+        { text: "I,", bold: false },
+        { text: " " + gName, bold: true },
+        { text: " S/o Sh.", bold: false },
+        { text: " " + gFather, bold: true },
+        { text: " R/o", bold: false },
+        { text: " " + gAddr, bold: true },
+        { text: " do hereby solemnly affirm and declare as under:-", bold: false }
+      ], y + 10);
+
+      y = addRichParagraph([
+        { text: "1. That the marriage of Sh.", bold: false },
+        { text: " " + gName, bold: true },
+        { text: " was celebrated on", bold: false },
+        { text: " " + mDate, bold: true },
+        { text: " at", bold: false },
+        { text: " " + venue, bold: true },
+        { text: " with Smt", bold: false },
+        { text: " " + bName, bold: true },
+        { text: " D/o Sh.", bold: false },
+        { text: " " + bFather, bold: true },
+        { text: " according to Hindu rites and ceremonies in the presence of the members of both the family.", bold: false }
+      ], y + 15);
+
+      y = addParagraph("2. That both were major at the time of marriage.", y + 10);
+
+      y = addRichParagraph([
+        { text: "3. That I am applying for a Marriage registration which was delayed. Over", bold: false },
+        { text: ` ${dY} Years ${dM} Months ${dD} Days`, bold: true },
+        { text: ", due to the reason of non-awarmness of the Govt. rules that marriage registration should be done within 3 Months.", bold: false }
+      ], y + 10);
+
+      y = addParagraph("4. That our marriage has not been registered earlier anywhere in India/abroad.", y + 10);
+      y = addParagraph("5. That my marriage may be registered please.", y + 10);
+      y = addParagraph("6. That the parties are in good relation with each other and there are not strained relationships between the parties.", y + 10);
+      y = addParagraph("7. That this is my true statement.", y + 10);
+
+      addVerificationBlock(y + 60);
+
+      const fileName =
+        "Affidavits_" +
+        (gName || "Groom").replace(/\s+/g, "_") +
+        "_" +
+        (bName || "Bride").replace(/\s+/g, "_") +
+        ".pdf";
+
+      doc.save(fileName);
+    }
+  </script>
+</body>
+</html>

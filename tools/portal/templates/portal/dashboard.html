@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard — UPAY Tools</title>
+  {% include "portal/_brand_favicon.html" %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand img { height: 40px; width: auto; display: block; object-fit: contain; }
+    .brand-divider { width: 1px; height: 24px; background: #e2e8f0; }
+    .brand-sub { font-size: 12px; color: #475569; font-weight: 600; }
+    .user-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .user-pill {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 9999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      color: #334155;
+      font-weight: 500;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+    .btn-outline { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-primary { background: #014b96; color: #ffffff; border-color: #014b96; }
+    .btn-primary:hover { background: #00356d; }
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+      flex: 1;
+    }
+    .hero-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .hero-row h1 { margin: 0 0 4px; font-size: 26px; font-weight: 700; color: #00356d; }
+    .hero-row p { margin: 0; font-size: 14px; color: #475569; }
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #ffffff;
+    }
+    .search-box .material-symbols-outlined {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      font-size: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .tool-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .tool-card:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+      box-shadow: 0 10px 20px -8px rgba(1, 75, 150, 0.14);
+    }
+    .tool-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: #014b96;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tool-title { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: #0f172a; }
+    .tool-desc { margin: 0; font-size: 13px; color: #475569; line-height: 1.5; }
+    .tool-slug { font-size: 11px; color: #64748b; font-family: monospace; }
+    .empty-state {
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 40px 20px;
+      text-align: center;
+      color: #475569;
+      display: none;
+    }
+    .empty-state.show { display: block; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    }
+    .modal h2 { margin: 0 0 6px; font-size: 18px; color: #00356d; }
+    .modal p { margin: 0 0 16px; font-size: 13px; color: #475569; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .alert {
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .alert.show { display: block; }
+    .alert-error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'portal:dashboard' %}">
+      <img src="{% url 'portal:logo' %}" alt="UPAY SERVICES">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <div class="brand-sub">Tools Workspace</div>
+    </a>
+    <div class="user-actions">
+      <span class="user-pill">{{ profile.full_name|default:profile.email }}</span>
+      <button type="button" class="btn btn-outline" id="openPwdModalBtn">
+        <span class="material-symbols-outlined" style="font-size:17px;">key</span>
+        <span>Change Password</span>
+      </button>
+      <button type="button" class="btn btn-danger" id="logoutBtn">
+        <span class="material-symbols-outlined" style="font-size:17px;">logout</span>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-row">
+      <div>
+        <h1>Available Utilities &amp; Calculators</h1>
+        <p>Select any active UPAY utility below to open it in an isolated workspace.</p>
+      </div>
+      <div class="search-box">
+        <span class="material-symbols-outlined">search</span>
+        <input id="toolSearchInput" type="search" placeholder="Search tools..." aria-label="Search tools">
+      </div>
+    </div>
+
+    <div id="toolsGrid" class="grid">
+      {% for tool in tools %}
+        <article class="tool-card" data-search="{{ tool.name|lower }} {{ tool.description|lower }} {{ tool.slug|lower }}">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
+              <div class="tool-icon">
+                <span class="material-symbols-outlined">build_circle</span>
+              </div>
+              <span class="tool-slug">/{{ tool.slug }}</span>
+            </div>
+            <h2 class="tool-title">{{ tool.name }}</h2>
+            <p class="tool-desc">{{ tool.description|default:"Authorized UPAY service tool." }}</p>
+          </div>
+          <a href="{% url 'portal:tool_detail' tool.slug %}" class="btn btn-primary open-tool-link" style="justify-content:center;">
+            <span>Open Tool</span>
+            <span class="material-symbols-outlined" style="font-size:17px;">arrow_forward</span>
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div id="toolsEmptyState" class="empty-state {% if not tools %}show{% endif %}">
+      <span class="material-symbols-outlined" style="font-size:36px;color:#94a3b8;margin-bottom:8px;">inventory_2</span>
+      <h2 style="margin:0 0 6px;font-size:18px;color:#0f172a;">No tools available</h2>
+      <p style="margin:0;font-size:14px;">No active tools matched your query or none have been published yet.</p>
+    </div>
+  </main>
+
+  <div id="changePwdModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwdModalTitle">
+    <div class="modal">
+      <h2 id="pwdModalTitle">Change Password</h2>
+      <p>Re-enter your current password to verify your identity before updating.</p>
+      <div id="pwdAlert" class="alert"></div>
+      <form id="changePwdForm" novalidate>
+        <div class="field">
+          <label for="curPwd">Current Password</label>
+          <input id="curPwd" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="field">
+          <label for="newPwd">New Password</label>
+          <input id="newPwd" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <div class="field">
+          <label for="cnfPwd">Confirm New Password</label>
+          <input id="cnfPwd" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn-outline" id="closePwdModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="savePwdBtn">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  {% include "portal/_common_loading.html" %}
+
+  <script>
+    (function () {
+      function getCookie(name) {
+        const value = "; " + document.cookie;
+        const parts = value.split("; " + name + "=");
+        if (parts.length === 2) return parts.pop().split(";").shift();
+        return "";
+      }
+
+      const searchInput = document.getElementById("toolSearchInput");
+      const cards = Array.from(document.querySelectorAll(".tool-card"));
+      const emptyState = document.getElementById("toolsEmptyState");
+
+      searchInput.addEventListener("input", function () {
+        const q = searchInput.value.trim().toLowerCase();
+        let visible = 0;
+        cards.forEach(function (card) {
+          const hay = card.getAttribute("data-search") || "";
+          const match = !q || hay.indexOf(q) !== -1;
+          card.style.display = match ? "" : "none";
+          if (match) visible += 1;
+        });
+        emptyState.classList.toggle("show", visible === 0);
+      });
+
+      document.querySelectorAll(".open-tool-link").forEach(function (link) {
+        link.addEventListener("click", function () {
+          window.UpayLoadingOverlay.show("Opening Tool...", "Preparing your sandboxed tool workspace.");
+        });
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", async function () {
+        window.UpayLoadingOverlay.show("Signing Out...", "Ending your Tools session safely.");
+        try {
+          const resp = await fetch("{% url 'portal:auth_logout' %}", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "X-CSRFToken": getCookie("upay_tools_csrftoken") }
+          });
+          const data = await resp.json().catch(function () { return {}; });
+          window.location.href = data.redirect_url || "{% url 'portal:login' %}";
+        } catch (err) {
+          window.location.href = "{% url 'portal:login' %}";
+        }
+      });
+
+      const modal = document.getElementById("changePwdModal");
+      const pwdAlert = document.getElementById("pwdAlert");
+      function setPwdAlert(type, msg) {
+        pwdAlert.className = "alert show alert-" + type;
+        pwdAlert.textContent = msg;
+      }
+
+      document.getElementById("openPwdModalBtn").addEventListener("click", function () {
+        pwdAlert.className = "alert";
+        pwdAlert.textContent = "";
+        modal.classList.add("open");
+      });
+
+      document.getElementById("closePwdModalBtn").addEventListener("click", function () {
+        modal.classList.remove("open");
+        document.getElementById("changePwdForm").reset();
+      });
+
+      document.getElementById("changePwdForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const current_password = document.getElementById("curPwd").value;
+        const new_password = document.getElementById("newPwd").value;
+        const confirm_password = document.getElementById("cnfPwd").value;
+        if (!current_password || !new_password || !confirm_password) {
+          setPwdAlert("error", "All password fields are required.");
+          return;
+        }
+        window.UpayLoadingOverlay.show("Updating Password...", "Reauthenticating and updating your Firebase password.");
+        try {
+          const resp = await fetch("{% url 'portal:auth_change_password' %}", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRFToken": getCookie("upay_tools_csrftoken")
+            },
+            body: JSON.stringify({
+              current_password: current_password,
+              new_password: new_password,
+              confirm_password: confirm_password
+            })
+          });
+          const data = await resp.json().catch(function () { return {}; });
+          if (!resp.ok || !data.ok) {
+            setPwdAlert("error", data.message || "Failed to update password.");
+            return;
+          }
+          setPwdAlert("success", data.message || "Password updated. Redirecting to sign in...");
+          setTimeout(function () {
+            window.location.href = data.redirect_url || "{% url 'portal:login' %}";
+          }, 1200);
+        } catch (err) {
+          setPwdAlert("error", "Network error while updating password.");
+        } finally {
+          window.UpayLoadingOverlay.hide();
+          document.getElementById("curPwd").value = "";
+          document.getElementById("newPwd").value = "";
+          document.getElementById("cnfPwd").value = "";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

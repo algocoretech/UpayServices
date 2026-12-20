@@ -1,0 +1,166 @@
+(function () {
+  function getCookie(name) {
+    const match = document.cookie.match(new RegExp('(^|; )' + name + '=([^;]+)'));
+    return match ? decodeURIComponent(match[2]) : '';
+  }
+
+  async function hydrateBranchesAndFaqs() {
+    const branchesGrid = document.getElementById('contactBranchesGrid');
+    const faqsWrap = document.getElementById('contactFaqsList');
+    if (!branchesGrid && !faqsWrap) return;
+
+    try {
+      const res = await fetch('/api/branches/');
+      if (!res.ok) throw new Error('Failed to load branches');
+      const data = await res.json();
+
+      if (branchesGrid) {
+        const branches = data.branches || [];
+        if (!branches.length) {
+          branchesGrid.innerHTML = '<div class="card"><p class="text-muted">Branch directory details will appear here once published in the Admin Panel.</p></div>';
+        } else {
+          const esc = window.UPAY.escHtml;
+          branchesGrid.innerHTML = branches
+            .map((b) => {
+              const addrParts = [b.address_line, b.locality, b.city, b.state, b.pin_code].filter(Boolean).join(', ');
+              return `
+              <article class="card">
+                ${b.photo_url ? `<img src="${esc(b.photo_url)}" alt="${esc(b.name)}" loading="lazy" style="width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:1rem;">` : ''}
+                <h3 class="h3">${esc(b.name)}${b.code ? ` <small class="text-muted">(${esc(b.code)})</small>` : ''}</h3>
+                <p class="text-muted">${esc(addrParts)}</p>
+                ${b.working_hours ? `<p class="mt-2"><small><strong>Hours:</strong> ${esc(b.working_hours)}${b.weekly_off ? ` (Closed: ${esc(b.weekly_off)})` : ''}</small></p>` : ''}
+                ${b.public_contact_person ? `<p class="mt-2"><small><strong>Contact Person:</strong> ${esc(b.public_contact_person)}</small></p>` : ''}
+                <div class="flex-row mt-4">
+                  ${b.map_url ? `<a class="btn btn-outline btn-sm" href="${esc(b.map_url)}" target="_blank" rel="noopener noreferrer">Map</a>` : ''}
+                  ${b.phone ? `<a class="btn btn-primary btn-sm" href="tel:${esc(b.phone)}">Call</a>` : ''}
+                  ${b.whatsapp ? `<a class="btn btn-secondary btn-sm" href="https://wa.me/${esc(b.whatsapp.replace(/\D/g, ''))}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ''}
+                </div>
+              </article>`;
+            })
+            .join('');
+        }
+      }
+
+      if (faqsWrap && data.faqs && data.faqs.length) {
+        window.UPAY.renderFaqs(faqsWrap, data.faqs);
+      }
+    } catch (err) {
+      if (branchesGrid) {
+        branchesGrid.innerHTML = '<div class="alert alert-error">Unable to load branch directory right now.</div>';
+      }
+    }
+  }
+
+  async function populateServiceCategories() {
+    const select = document.getElementById('inquiryServiceCategory');
+    if (!select) return;
+    try {
+      const res = await fetch('/api/services/');
+      const data = await res.json();
+      const cats = data.categories || [];
+      cats.forEach((c) => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = c.name;
+        select.appendChild(opt);
+      });
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  function initCaptchaRefresh() {
+    const btn = document.getElementById('refreshCaptchaBtn');
+    const wrap = document.getElementById('captchaSvgWrap');
+    if (!btn || !wrap) return;
+
+    btn.addEventListener('click', async () => {
+      try {
+        const res = await fetch('/api/captcha/');
+        const data = await res.json();
+        if (data.ok && data.svg) {
+          wrap.innerHTML = data.svg;
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    });
+  }
+
+  function initInquiryForm() {
+    const form = document.getElementById('contactInquiryForm');
+    if (!form) return;
+    const statusBox = document.getElementById('inquiryStatusBox');
+    const submitBtn = document.getElementById('inquirySubmitBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (form.dataset.submitting === '1') return;
+      statusBox.className = 'alert hidden';
+      statusBox.textContent = '';
+
+      const payload = {
+        full_name: document.getElementById('inquiryFullName').value.trim(),
+        mobile_number: document.getElementById('inquiryMobile').value.replace(/\D/g, ''),
+        email: document.getElementById('inquiryEmail').value.trim(),
+        service_category_id: Number(document.getElementById('inquiryServiceCategory').value),
+        message: document.getElementById('inquiryMessage').value.trim(),
+        captcha_code: document.getElementById('inquiryCaptchaCode').value.trim(),
+        privacy_consent: document.getElementById('inquiryPrivacyConsent').checked,
+      };
+
+      form.dataset.submitting = '1';
+      if (submitBtn) submitBtn.disabled = true;
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 20000);
+      if (window.UPAYLoading) {
+        window.UPAYLoading.show({
+          mode: 'common',
+          title: 'Submitting Inquiry...',
+          desc: 'Please wait while we securely record your inquiry.',
+          refText: 'Contact Inquiry',
+          onCancel: () => controller.abort(),
+        });
+      }
+      try {
+        const res = await fetch('/api/inquiries/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCookie('csrftoken'),
+          },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          statusBox.className = 'alert alert-success';
+          statusBox.innerHTML = `<strong>${window.UPAY.escHtml(data.message)}</strong><br>Reference ID: <code>${window.UPAY.escHtml(data.reference_id)}</code>`;
+          form.reset();
+          const refreshBtn = document.getElementById('refreshCaptchaBtn');
+          if (refreshBtn) refreshBtn.click();
+        } else {
+          statusBox.className = 'alert alert-error';
+          statusBox.textContent = data.message || 'We could not submit your inquiry. Please check the information and try again.';
+        }
+      } catch (err) {
+        statusBox.className = 'alert alert-error';
+        statusBox.textContent = err && err.name === 'AbortError'
+          ? 'Inquiry submission timed out or was cancelled. Please try again.'
+          : 'We could not submit your inquiry right now. Please try again.';
+      } finally {
+        clearTimeout(timeoutId);
+        form.dataset.submitting = '0';
+        if (submitBtn) submitBtn.disabled = false;
+        if (window.UPAYLoading) window.UPAYLoading.hide();
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    hydrateBranchesAndFaqs();
+    populateServiceCategories();
+    initCaptchaRefresh();
+    initInquiryForm();
+  });
+})();

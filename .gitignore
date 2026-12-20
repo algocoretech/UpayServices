@@ -1,0 +1,66 @@
+# Environment & Secrets (never commit real secrets; keep *.env.example templates tracked)
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.production.example
+*-firebase-adminsdk-*.json
+*service-account*.json
+*service_account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.csr
+*.jks
+
+# Python environments & bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Node / Frontend generated config & build artifacts
+node_modules/
+dist/
+build/
+admin_panel/app/config/runtime-config.js
+
+# Databases, dumps, backups, logs & temporary files
+*.sqlite3
+*.sqlite
+*.db
+*.sql.gz
+*.sql.bz2
+*.dump
+*.dump.gz
+*dump*.sql
+*backup*.sql
+*export*.sql
+dumps/
+backups/
+*.bak
+*.log
+*.tmp
+*.swp
+*~
+
+# Django collected static & runtime upload/tool storage
+staticfiles/
+public_website/staticfiles/
+tools/staticfiles/
+public_website/media/
+.upay_tools_storage/
+tools_storage/
+
+# OS & Editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

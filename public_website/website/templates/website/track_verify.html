@@ -1,0 +1,96 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="breadcrumb-bar">
+  <div class="container">
+    <a href="{% url 'home' %}">Home</a> &rsaquo; <a href="{% url 'tracking:track_entry' %}">Track Application</a> &rsaquo; Step 2: Identity Verification
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="stepper">
+      <div class="step-item is-done">
+        <span class="material-symbols-outlined">check_circle</span>
+        <div>
+          <strong>Step 1: Application Number</strong>
+          <div><small>{{ locked_app_number }}</small></div>
+        </div>
+      </div>
+      <div class="step-item is-current">
+        <span class="material-symbols-outlined">smartphone</span>
+        <div>
+          <strong>Step 2: Mobile Verification</strong>
+          <div><small>In Progress</small></div>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="material-symbols-outlined">assignment_turned_in</span>
+        <div>
+          <strong>Step 3: Application Status</strong>
+          <div><small>Pending Verification</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="split-12">
+      <div class="col-7">
+        <div class="card">
+          <h1 class="h2">Verify Your Registered Mobile Number</h1>
+          <p class="text-muted">Enter the mobile number registered with your application to view its current status. Make sure the number matches the details provided when the application was submitted.</p>
+
+          <form id="trackingVerifyForm" data-flow="flow_a" class="mt-6" novalidate>
+            {% csrf_token %}
+            <div class="form-group">
+              <div class="flex-row" style="justify-content:space-between;">
+                <label class="form-label" for="lockedAppNumber">Application Number (Locked)</label>
+                <a href="{% url 'tracking:track_change' %}"><small>Change Application Number</small></a>
+              </div>
+              <input id="lockedAppNumber" type="text" class="form-control" value="{{ locked_app_number }}" readonly aria-readonly="true">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="trackMobileInput">Registered Mobile Number *</label>
+              <div class="input-prefix-group">
+                <span class="input-prefix">+91</span>
+                <input id="trackMobileInput" name="mobile_number" type="tel" class="form-control" required maxlength="10" pattern="[6-9][0-9]{9}" placeholder="Enter 10-Digit Mobile Number">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-row">
+                <input id="trackConsentCheck" type="checkbox" required>
+                <span>I confirm that I am the applicant or an authorised representative.</span>
+              </label>
+            </div>
+
+            <div id="trackVerifyError" class="alert alert-error mb-4 hidden" role="alert"></div>
+
+            <div class="flex-row">
+              <button id="trackVerifySubmitBtn" type="submit" class="btn btn-primary">Verify and Track Application</button>
+              <a class="btn btn-outline" href="{% url 'home' %}">Return to Homepage</a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-5">
+        <div class="card">
+          <h2 class="h3">Help &amp; Security Policy</h2>
+          <p class="text-muted"><strong>Mobile Verification:</strong> We verify the registered mobile number against the application record.</p>
+          <p class="text-muted mt-2"><strong>Attempt Limits:</strong> After 5 consecutive failed attempts, tracking is paused for 30 minutes. Further unsuccessful attempts may trigger a 24-hour protection block.</p>
+          <p class="text-muted mt-2"><strong>Forgot details?</strong> Please check your application acknowledgement or contact UPAY SERVICES support.</p>
+          <div class="mt-4">
+            <a class="btn btn-outline btn-sm" href="{% url 'contact' %}">Contact Support</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/tracking.js' %}"></script>
+{% endblock %}

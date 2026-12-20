@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>UPAY SERVICES — Admin Portal</title>
+  <script src="config/runtime-config.js"></script>
+</head>
+<body>
+  <script type="module">
+    import { api } from "./js/services/api.js";
+    (async () => {
+      try {
+        await api.get("/api/admin/auth/me/", { skipAuthRedirect: true });
+        window.location.replace("dashboard.html");
+      } catch {
+        window.location.replace("login.html");
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,909 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="shell-type" content="web_dashboard">
+  <title>UPAY SERVICES — Administrative Control</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container": "#eaedff",
+            "secondary-fixed": "#89fb8c",
+            "on-primary-fixed": "#001b3e",
+            "tertiary-container": "#843300",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-container": "#007523",
+            "outline-variant": "#c2c6d3",
+            "inverse-surface": "#283044",
+            "on-tertiary-fixed": "#351000",
+            "inverse-on-surface": "#eef0ff",
+            "inverse-primary": "#a9c7ff",
+            "on-surface": "#131b2e",
+            "surface-container-highest": "#dae2fd",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#ffb694",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#a9c7ff",
+            "tertiary": "#5f2300",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "outline": "#737782",
+            "surface-variant": "#dae2fd",
+            "surface-container-high": "#e2e7ff",
+            "secondary-container": "#89fb8c",
+            "primary": "#00356d",
+            "surface-tint": "#255eaa",
+            "background": "#faf8ff",
+            "on-tertiary-container": "#ffa87f",
+            "secondary": "#006e20",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#6dde73",
+            "on-secondary-fixed": "#002105",
+            "surface": "#faf8ff",
+            "primary-container": "#014b96",
+            "on-background": "#131b2e",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "surface-container-low": "#f2f3ff",
+            "tertiary-fixed": "#ffdbcc",
+            "surface-dim": "#d2d9f4",
+            "on-primary-container": "#99beff",
+            "on-error-container": "#93000a",
+            "surface-bright": "#faf8ff",
+            "on-primary-fixed-variant": "#00468c",
+            "on-secondary-fixed-variant": "#005316",
+            "on-primary": "#ffffff"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xxs": "0.125rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-2xl": "3rem"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Inter", "sans-serif"],
+            headline: ["Inter", "sans-serif"],
+            title: ["Inter", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+            label: ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "display-md": ["2.25rem", { lineHeight: "2.75rem", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-lg": ["2rem", { lineHeight: "2.5rem", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "headline-md": ["1.5rem", { lineHeight: "2rem", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-sm": ["1.25rem", { lineHeight: "1.75rem", letterSpacing: "0em", fontWeight: "600" }],
+            "title-md": ["1rem", { lineHeight: "1.5rem", letterSpacing: "0em", fontWeight: "600" }],
+            "body-md": ["0.875rem", { lineHeight: "1.375rem", letterSpacing: "0em", fontWeight: "400" }],
+            "body-sm": ["0.75rem", { lineHeight: "1.125rem", letterSpacing: "0.01em", fontWeight: "400" }],
+            "label-md": ["0.875rem", { lineHeight: "1.25rem", letterSpacing: "0.01em", fontWeight: "500" }],
+            "label-sm": ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.02em", fontWeight: "600" }],
+            "caption": ["0.6875rem", { lineHeight: "0.875rem", letterSpacing: "0.03em", fontWeight: "500" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body text-body-md text-on-surface antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-inverse-surface/50 z-40 hidden lg:hidden"></div>
+
+  <!-- Admin Sidebar -->
+  <aside id="admin-sidebar" class="fixed left-0 top-0 min-h-[1024px] w-72 bg-primary text-on-primary z-50 flex flex-col shadow-[0_1px_8px_rgba(0,0,0,0.08)] -translate-x-full lg:translate-x-0 transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-16 flex items-center justify-between px-6 bg-primary-container/40">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary font-bold shadow-sm flex-shrink-0">
+          <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-title-md font-bold tracking-tight text-on-primary leading-tight">UPAY SERVICES</span>
+          <span class="text-caption text-primary-fixed-dim uppercase tracking-wider font-semibold">Enterprise Portal</span>
+        </div>
+      </div>
+      <button id="btn-close-sidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-primary-fixed hover:bg-primary-container/50" aria-label="Close navigation">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-space-sm py-space-md">
+      <nav class="space-y-space-xs">
+        <div class="px-3 pb-1 pt-2 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Main</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="dashboard" href="#">
+          <span class="material-symbols-outlined text-xl">dashboard</span>
+          <span class="flex-1">Dashboard</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Platform Operations</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="website-management" href="#">
+          <span class="material-symbols-outlined text-xl">web</span>
+          <span class="flex-1">Website Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="hero-faq-management" href="#">
+          <span class="material-symbols-outlined text-xl">view_carousel</span>
+          <span class="flex-1">Hero &amp; FAQ Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="announcement-management" href="#">
+          <span class="material-symbols-outlined text-xl">campaign</span>
+          <span class="flex-1">Announcement Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="offers-management" href="#">
+          <span class="material-symbols-outlined text-xl">local_offer</span>
+          <span class="flex-1">Offers Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="testimonials-management" href="#">
+          <span class="material-symbols-outlined text-xl">reviews</span>
+          <span class="flex-1">Testimonials Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="leadership-team-management" href="#">
+          <span class="material-symbols-outlined text-xl">diversity_3</span>
+          <span class="flex-1">Leadership &amp; Team</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="gallery-management" href="#">
+          <span class="material-symbols-outlined text-xl">photo_library</span>
+          <span class="flex-1">Gallery Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="branch-management" href="#">
+          <span class="material-symbols-outlined text-xl">store</span>
+          <span class="flex-1">Branch Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="employee-management" href="#">
+          <span class="material-symbols-outlined text-xl">badge</span>
+          <span class="flex-1">Employee Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="intern-management" href="#">
+          <span class="material-symbols-outlined text-xl">school</span>
+          <span class="flex-1">Intern Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="customer-management" href="#">
+          <span class="material-symbols-outlined text-xl">group</span>
+          <span class="flex-1">Customer Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="certificate-management" href="#">
+          <span class="material-symbols-outlined text-xl">verified_user</span>
+          <span class="flex-1">Certificate Management</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Governance &amp; Controls</div>
+        <a class="flex items-center justify-between gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="user-and-access-roles" href="#">
+          <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+          <span class="flex-1">User &amp; Access Roles</span>
+          <span class="px-1.5 py-0.5 rounded text-caption uppercase tracking-wider font-semibold bg-tertiary-container text-on-primary">Super Admin</span>
+        </a>
+        <a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary font-semibold shadow-sm rounded-lg text-label-md" data-path="administrative-control" href="#">
+          <span class="material-symbols-outlined text-xl">tune</span>
+          <span class="flex-1">Administrative Control</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-space-sm bg-primary-container/30">
+      <div class="flex items-center justify-between px-3 py-2 text-primary-fixed-dim text-caption">
+        <span>Node: PROD-IND-01</span>
+        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-caption text-on-secondary font-semibold bg-secondary">ACTIVE</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Shell Wrapper -->
+  <div class="lg:pl-72">
+    <!-- Top Fixed Header -->
+    <header class="fixed top-0 left-0 lg:left-72 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-4 sm:px-space-xl flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-1 max-w-md">
+        <button id="btn-open-sidebar" type="button" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" aria-label="Open navigation">
+          <span class="material-symbols-outlined text-xl">menu</span>
+        </button>
+        <div class="relative w-full hidden sm:block">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+          <input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary/30 placeholder:text-outline transition-colors" placeholder="Search transactions, users, certificates..." type="text">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-space-md">
+        <div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded bg-secondary-fixed/30 text-on-secondary-container text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          <span>Core Banking API: 99.98%</span>
+        </div>
+        <button aria-label="Notifications" class="relative p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" type="button">
+          <span class="material-symbols-outlined text-xl">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-tertiary-container rounded-full"></span>
+        </button>
+        <div class="h-6 w-px bg-outline-variant/60"></div>
+        <div class="flex items-center gap-3 pl-1">
+          <div class="flex flex-col text-right hidden sm:flex">
+            <div class="flex items-center justify-end gap-1.5">
+              <span class="text-label-md text-on-surface font-semibold leading-tight" id="header-role-label">Super Admin</span>
+              <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary text-caption uppercase tracking-wider font-semibold" id="header-role-badge">Root</span>
+            </div>
+            <span class="text-caption text-on-surface-variant leading-none">admin@upayservices.com</span>
+          </div>
+          <div class="relative group">
+            <button class="flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full" type="button">
+              <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary text-label-sm font-bold flex items-center justify-center ring-2 ring-primary/20">SA</div>
+              <span class="material-symbols-outlined text-on-surface-variant text-lg group-hover:text-on-surface transition-colors">expand_more</span>
+            </button>
+            <div class="absolute right-0 mt-2 w-56 bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.08)] py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+              <div class="px-4 py-2 border-b border-surface-container-low">
+                <div class="flex items-center justify-between mb-0.5">
+                  <p class="text-label-md font-semibold text-on-surface">UPAY Administrator</p>
+                  <span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-primary text-caption font-semibold">Super Admin</span>
+                </div>
+                <p class="text-caption text-on-surface-variant truncate">admin@upayservices.com</p>
+              </div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="profile-settings" href="#">
+                <span class="material-symbols-outlined text-base">manage_accounts</span>Profile Settings
+              </a>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="user-and-access-roles" href="#">
+                <span class="material-symbols-outlined text-base">security</span>Security Audit &amp; Roles
+              </a>
+              <div class="h-px bg-surface-container-high my-1"></div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-error hover:bg-error-container/30" data-path="login" href="#">
+                <span class="material-symbols-outlined text-base">logout</span>Sign Out
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative pt-16 bg-surface min-h-[1024px] px-4 sm:px-space-xl py-space-lg pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="max-w-7xl mx-auto space-y-space-lg pt-space-md">
+
+        <!-- Page Title & Role Preview Switcher -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-caption text-on-surface-variant">
+              <span>Portal</span>
+              <span>/</span>
+              <span>Governance &amp; Controls</span>
+              <span>/</span>
+              <span class="text-on-surface font-semibold">Administrative Control</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-headline-md font-bold tracking-tight text-on-surface">Administrative Control</h1>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-tertiary-container text-caption font-semibold">
+                <span class="material-symbols-outlined text-sm">shield_lock</span>
+                Super Admin Only
+              </span>
+            </div>
+          </div>
+
+          <!-- Role Preview & State Controls -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-surface-container-low border border-outline-variant/60">
+              <span class="text-caption text-on-surface-variant font-semibold px-2">Role View:</span>
+              <button type="button" data-role="super_admin" class="ctrl-role-btn px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary transition-colors">Super Admin</button>
+              <button type="button" data-role="admin" class="ctrl-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors">Admin</button>
+              <button type="button" data-role="staff" class="ctrl-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors">Staff</button>
+            </div>
+            <button id="btn-refresh-logs" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-lowest border border-outline-variant/70 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg text-label-sm transition-colors">
+              <span class="material-symbols-outlined text-base">sync</span>
+              Refresh Feed
+            </button>
+          </div>
+        </div>
+
+        <!-- Restricted Access Notice (Admin / Staff) -->
+        <section id="restricted-panel" class="hidden bg-surface-container-lowest rounded-xl border border-error/30 p-space-xl text-center shadow-sm">
+          <div class="max-w-md mx-auto space-y-3">
+            <div class="w-12 h-12 rounded-full bg-error-container text-on-error-container flex items-center justify-center mx-auto">
+              <span class="material-symbols-outlined text-2xl">lock</span>
+            </div>
+            <h2 class="text-headline-sm font-bold text-on-surface">Access Restricted — Super Admin Only</h2>
+            <p class="text-body-md text-on-surface-variant">
+              Only Super Admin can access the complete Administrative Control module, approve protected requests, and inspect Admin and Staff activity logs.
+            </p>
+            <button type="button" onclick="setControlRole(&#39;super_admin&#39;)" class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-md font-semibold hover:bg-primary transition-colors">
+              Switch to Super Admin View
+            </button>
+          </div>
+        </section>
+
+        <!-- Super Admin Control Workspace -->
+        <div id="control-workspace" class="space-y-space-lg">
+
+          <!-- 1. Summary Cards -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+            <div class="bg-surface-container-lowest rounded-xl p-space-md border border-tertiary-container/30 shadow-sm flex items-start justify-between">
+              <div class="space-y-1">
+                <span class="text-label-sm text-on-surface-variant">Pending Approval Requests</span>
+                <p id="stat-pending" class="text-headline-lg font-bold text-tertiary-container tabular-nums">3</p>
+                <span class="text-caption text-tertiary-container font-semibold">Requires Super Admin review</span>
+              </div>
+              <div class="w-10 h-10 rounded-lg bg-tertiary-fixed/70 text-tertiary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl">pending_actions</span>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between">
+              <div class="space-y-1">
+                <span class="text-label-sm text-on-surface-variant">Approved Requests</span>
+                <p id="stat-approved" class="text-headline-lg font-bold text-secondary tabular-nums">24</p>
+                <span class="text-caption text-on-surface-variant">Logged in activity history</span>
+              </div>
+              <div class="w-10 h-10 rounded-lg bg-secondary-fixed/50 text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl">task_alt</span>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between">
+              <div class="space-y-1">
+                <span class="text-label-sm text-on-surface-variant">Rejected Requests</span>
+                <p id="stat-rejected" class="text-headline-lg font-bold text-error tabular-nums">5</p>
+                <span class="text-caption text-on-surface-variant">Declined protected changes</span>
+              </div>
+              <div class="w-10 h-10 rounded-lg bg-error-container text-on-error-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl">cancel</span>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between">
+              <div class="space-y-1">
+                <span class="text-label-sm text-on-surface-variant">Total Administrative Activities</span>
+                <p id="stat-activities" class="text-headline-lg font-bold text-on-surface tabular-nums">312</p>
+                <span class="text-caption text-primary font-medium">Complete Admin &amp; Staff audit</span>
+              </div>
+              <div class="w-10 h-10 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl">history</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Loading Banner -->
+          <div id="loading-banner" class="hidden bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-space-lg text-center space-y-2">
+            <div class="w-7 h-7 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
+            <p class="text-body-sm text-on-surface-variant font-medium">Refreshing approval queue and activity logs...</p>
+          </div>
+
+          <!-- SECTION 1: APPROVAL REQUESTS -->
+          <section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden">
+            <div class="p-space-md border-b border-surface-container flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-title-md font-bold text-on-surface">Approval Requests</h2>
+                <p class="text-caption text-on-surface-variant">Protected hide, remove, or permission change requests submitted by Admins for Super Admin review.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="relative min-w-[200px]">
+                  <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+                  <input id="req-search" type="text" placeholder="Search ID, user, action..." class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg border border-outline-variant/50 focus:outline-none focus:ring-2 focus:ring-primary/20">
+                </div>
+                <select id="req-status-filter" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-2.5 rounded-lg border border-outline-variant/50">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Approved">Approved</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+                <select id="req-module-filter" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-2.5 rounded-lg border border-outline-variant/50">
+                  <option value="ALL">All Modules</option>
+                  <option value="Website Management">Website Management</option>
+                  <option value="User &amp; Access Roles">User &amp; Access Roles</option>
+                  <option value="Customer Management">Customer Management</option>
+                </select>
+                <input id="req-date-filter" type="date" aria-label="Filter by request date" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-2.5 rounded-lg border border-outline-variant/50">
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-body-sm border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant text-label-sm uppercase tracking-wider">
+                    <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Request ID</th>
+                    <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Requested By</th>
+                    <th class="py-2.5 px-2 font-semibold whitespace-nowrap">User Role</th>
+                    <th class="py-2.5 px-2 font-semibold">Requested Action</th>
+                    <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Related Module</th>
+                    <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Request Date</th>
+                    <th class="py-2.5 px-2 font-semibold whitespace-nowrap text-center">Status</th>
+                    <th class="py-2.5 px-2 font-semibold whitespace-nowrap text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="req-table-body" class="divide-y divide-surface-container"></tbody>
+              </table>
+            </div>
+
+            <div id="req-empty-state" class="hidden p-space-xl text-center space-y-2">
+              <span class="material-symbols-outlined text-3xl text-outline">inbox</span>
+              <p class="text-label-md font-semibold text-on-surface">No approval requests match your filters</p>
+              <p class="text-body-sm text-on-surface-variant">Clear your search or reset status, module, and date filters.</p>
+            </div>
+          </section>
+
+          <!-- SECTION 2: ADMINISTRATIVE ACTIVITY LOGS -->
+          <section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden">
+            <div class="p-space-md border-b border-surface-container space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-title-md font-bold text-on-surface">Administrative Activity Logs</h2>
+                  <p class="text-caption text-on-surface-variant">Complete activity history across Super Admin, Admin, and Staff operations. Sensitive credentials are never shown.</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="relative flex-1 min-w-[200px] max-w-xs">
+                  <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+                  <input id="log-search" type="text" placeholder="Search by user or activity..." class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg border border-outline-variant/50 focus:outline-none focus:ring-2 focus:ring-primary/20">
+                </div>
+                <select id="log-role-filter" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-2.5 rounded-lg border border-outline-variant/50">
+                  <option value="ALL">All Roles</option>
+                  <option value="Super Admin">Super Admin</option>
+                  <option value="Admin">Admin</option>
+                  <option value="Staff">Staff</option>
+                </select>
+                <select id="log-module-filter" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-2.5 rounded-lg border border-outline-variant/50">
+                  <option value="ALL">All Modules</option>
+                  <option value="Website Management">Website Management</option>
+                  <option value="Customer Management">Customer Management</option>
+                  <option value="Certificate Management">Certificate Management</option>
+                  <option value="User &amp; Access Roles">User &amp; Access Roles</option>
+                  <option value="Administrative Control">Administrative Control</option>
+                </select>
+                <select id="log-type-filter" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-2.5 rounded-lg border border-outline-variant/50">
+                  <option value="ALL">All Activity Types</option>
+                  <option value="Created">Created / Issued</option>
+                  <option value="Updated">Updated / Modified</option>
+                  <option value="Approval">Approval Decision</option>
+                </select>
+                <input id="log-date-from" type="date" aria-label="From date" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-2.5 rounded-lg border border-outline-variant/50">
+                <input id="log-date-to" type="date" aria-label="To date" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-2.5 rounded-lg border border-outline-variant/50">
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-body-sm border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant text-label-sm uppercase tracking-wider">
+                    <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Activity ID</th>
+                    <th class="py-2.5 px-2 font-semibold whitespace-nowrap">User Name</th>
+                    <th class="py-2.5 px-2 font-semibold whitespace-nowrap">User Role</th>
+                    <th class="py-2.5 px-2 font-semibold">Action Performed</th>
+                    <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Related Module</th>
+                    <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Record Reference</th>
+                    <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Date &amp; Time</th>
+                    <th class="py-2.5 px-2 font-semibold whitespace-nowrap text-center">Result</th>
+                    <th class="py-2.5 px-2 font-semibold whitespace-nowrap text-right">Details</th>
+                  </tr>
+                </thead>
+                <tbody id="log-table-body" class="divide-y divide-surface-container"></tbody>
+              </table>
+            </div>
+
+            <div id="log-empty-state" class="hidden p-space-xl text-center space-y-2">
+              <span class="material-symbols-outlined text-3xl text-outline">history_toggle_off</span>
+              <p class="text-label-md font-semibold text-on-surface">No activity logs match your filters</p>
+              <p class="text-body-sm text-on-surface-variant">Try clearing the date range or selecting All Modules.</p>
+            </div>
+
+            <div class="p-space-md border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-3">
+              <p id="log-pagination-info" class="text-caption text-on-surface-variant tabular-nums">Showing 1–7 of 7 records</p>
+              <div class="flex items-center gap-1.5">
+                <button type="button" class="px-2.5 py-1 rounded bg-surface-container text-on-surface text-caption font-semibold cursor-not-allowed" disabled>Previous</button>
+                <button type="button" class="px-2.5 py-1 rounded bg-primary-container text-on-primary text-caption font-bold">1</button>
+                <button type="button" class="px-2.5 py-1 rounded bg-surface-container text-on-surface hover:bg-surface-container-high text-caption font-semibold">2</button>
+                <button type="button" class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high text-caption font-semibold">Next</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: REQUEST DETAILS POPUP -->
+  <div id="modal-req-details" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-req-details&#39;)">
+    <div class="w-full max-w-xl bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 flex flex-col max-h-[921px] overflow-hidden" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-6 py-4 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-tertiary-fixed text-tertiary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">pending_actions</span>
+          </div>
+          <div>
+            <h3 class="text-title-md font-bold text-on-surface">Approval Request Details</h3>
+            <p id="req-modal-id" class="text-caption font-mono text-primary font-semibold">REQ-8902</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-req-details&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-4 text-body-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Request ID</span><strong id="det-req-id" class="font-mono text-on-surface">REQ-8902</strong></div>
+          <div class="p-3 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Current Status</span><strong id="det-req-status" class="text-on-surface">Pending</strong></div>
+          <div class="p-3 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Requesting User</span><strong id="det-req-user" class="text-on-surface">Rajesh Varma (Admin)</strong></div>
+          <div class="p-3 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Request Date</span><strong id="det-req-date" class="tabular-nums text-on-surface">2026-12-01</strong></div>
+        </div>
+        <div class="p-3.5 rounded-lg bg-surface-container-low space-y-1">
+          <span class="block text-caption text-on-surface-variant">Requested Action</span>
+          <p id="det-req-action" class="font-semibold text-on-surface"></p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-surface-container-low space-y-1">
+          <span class="block text-caption text-on-surface-variant">Affected Module or Record</span>
+          <p id="det-req-affected" class="font-semibold text-on-surface"></p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-surface-container-low space-y-1">
+          <span class="block text-caption text-on-surface-variant">Reason for Request</span>
+          <p id="det-req-reason" class="text-on-surface-variant leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div id="req-modal-footer" class="px-6 py-4 bg-surface-container-low border-t border-surface-container flex items-center justify-end gap-3">
+        <button type="button" onclick="closeModal(&#39;modal-req-details&#39;)" class="px-4 py-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded-lg text-label-md font-semibold">Close</button>
+        <button id="btn-reject-req" type="button" class="px-4 py-2 bg-error text-on-error hover:opacity-90 rounded-lg text-label-md font-semibold">Reject Request</button>
+        <button id="btn-approve-req" type="button" class="px-4 py-2 bg-secondary text-on-secondary hover:opacity-90 rounded-lg text-label-md font-semibold">Approve Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ACTIVITY LOG DETAILS POPUP -->
+  <div id="modal-log-details" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-log-details&#39;)">
+    <div class="w-full max-w-lg bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <div>
+          <h3 class="text-title-md font-bold text-on-surface">Activity Record Details</h3>
+          <p id="log-det-id" class="text-caption font-mono text-primary font-semibold">ACT-9041</p>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-log-details&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <div class="p-6 space-y-3 text-body-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">User Name</span><strong id="log-det-user" class="text-on-surface"></strong></div>
+          <div class="p-3 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">User Role</span><strong id="log-det-role" class="text-on-surface"></strong></div>
+          <div class="p-3 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Related Module</span><strong id="log-det-mod" class="text-on-surface"></strong></div>
+          <div class="p-3 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Record Reference</span><strong id="log-det-ref" class="font-mono text-on-surface"></strong></div>
+          <div class="p-3 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Date &amp; Time</span><strong id="log-det-time" class="tabular-nums text-on-surface"></strong></div>
+          <div class="p-3 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Activity Result</span><strong id="log-det-res" class="text-on-surface"></strong></div>
+        </div>
+        <div class="p-3.5 rounded-lg bg-surface-container-low space-y-1">
+          <span class="block text-caption text-on-surface-variant">Action Performed</span>
+          <p id="log-det-action" class="font-semibold text-on-surface"></p>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 bg-surface-container-low border-t border-surface-container flex justify-end">
+        <button type="button" onclick="closeModal(&#39;modal-log-details&#39;)" class="px-4 py-2 bg-primary-container text-on-primary rounded-lg text-label-md font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CONFIRMATION DIALOG -->
+  <div id="modal-confirm" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-confirm&#39;)">
+    <div class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 p-6 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-primary-fixed text-primary flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-xl">verified_user</span>
+        </div>
+        <div class="space-y-1">
+          <h3 id="confirm-title" class="text-title-md font-bold text-on-surface">Confirm Decision</h3>
+          <p id="confirm-message" class="text-body-sm text-on-surface-variant"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeModal(&#39;modal-confirm&#39;)" class="px-4 py-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded-lg text-label-md font-semibold">Cancel</button>
+        <button id="confirm-proceed-btn" type="button" class="px-4 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg bg-inverse-surface text-inverse-on-surface text-label-md">
+    <span id="toast-icon" class="material-symbols-outlined text-lg text-secondary-fixed">check_circle</span>
+    <span id="toast-text">Action completed</span>
+  </div>
+
+  <script>
+    let approvalRequests = [
+      { id: 'REQ-8902', by: 'Rajesh Varma', role: 'Admin', action: 'De-list Municipal Property Tax service', module: 'Website Management', affected: 'Service SRV-107 (Municipal Property Tax Lodgement)', reason: 'State ULB portal scheduled for 48-hour maintenance.', date: '2026-12-01', status: 'Pending' },
+      { id: 'REQ-8901', by: 'Pooja Nair', role: 'Admin', action: 'Hide Delete Inquiry control for Staff', module: 'User & Access Roles', affected: 'Staff Role — Customer Management', reason: 'Prevent accidental deletion of active customer inquiries.', date: '2026-11-30', status: 'Pending' },
+      { id: 'REQ-8899', by: 'Rajesh Varma', role: 'Admin', action: 'Remove Legacy Utility Banner', module: 'Website Management', affected: 'Homepage Hero Slot #3', reason: 'Replaced by updated BBPS 2026 campaign banner.', date: '2026-11-29', status: 'Pending' },
+      { id: 'REQ-8894', by: 'Pooja Nair', role: 'Admin', action: 'Enable Follow-up Reassignment for Staff', module: 'Customer Management', affected: 'Inquiry Follow-up Queue', reason: 'Allow shift leads to balance overdue follow-ups.', date: '2026-11-26', status: 'Approved' },
+      { id: 'REQ-8890', by: 'Rajesh Varma', role: 'Admin', action: 'Disable Branch Contact Number Display', module: 'Website Management', affected: 'Branch Directory — Pune West', reason: 'Duplicate landline number pending verification.', date: '2026-11-22', status: 'Rejected' }
+    ];
+
+    let activityLogs = [
+      { id: 'ACT-9041', user: 'Arvind Menon', role: 'Super Admin', action: 'Certificate issued for Aarav Kulkarni', module: 'Certificate Management', ref: 'UPAY-INT-2026-084', time: '2026-12-02 09:30', date: '2026-12-02', type: 'Created', result: 'Success' },
+      { id: 'ACT-9040', user: 'Rajesh Varma', role: 'Admin', action: 'Service added or updated (Udyam MSME)', module: 'Website Management', ref: 'SRV-101', time: '2026-12-02 09:12', date: '2026-12-02', type: 'Updated', result: 'Success' },
+      { id: 'ACT-9039', user: 'Amit Saxena', role: 'Staff', action: 'Customer inquiry status changed to Completed', module: 'Customer Management', ref: 'INQ-2026-114', time: '2026-12-01 17:45', date: '2026-12-01', type: 'Updated', result: 'Success' },
+      { id: 'ACT-9038', user: 'Pooja Nair', role: 'Admin', action: 'Staff account created (Siddharth Malhotra)', module: 'User & Access Roles', ref: 'USR-106', time: '2026-12-01 16:10', date: '2026-12-01', type: 'Created', result: 'Success' },
+      { id: 'ACT-9037', user: 'Pooja Nair', role: 'Admin', action: 'Permission change requested for Staff role', module: 'User & Access Roles', ref: 'REQ-8901', time: '2026-11-30 14:22', date: '2026-11-30', type: 'Approval', result: 'Pending Review' },
+      { id: 'ACT-9036', user: 'Rajesh Varma', role: 'Admin', action: 'Branch information modified (Mumbai Central)', module: 'Website Management', ref: 'BR-MUM-02', time: '2026-11-29 11:05', date: '2026-11-29', type: 'Updated', result: 'Success' },
+      { id: 'ACT-9035', user: 'Arvind Menon', role: 'Super Admin', action: 'Website content updated (Homepage Notice)', module: 'Website Management', ref: 'CMS-HOME-04', time: '2026-11-28 18:20', date: '2026-11-28', type: 'Updated', result: 'Success' }
+    ];
+
+    let activeReqId = null;
+    let pendingConfirm = null;
+
+    // Sidebar Mobile Toggle
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('btn-open-sidebar').addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    });
+    const closeSidebar = () => {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    };
+    document.getElementById('btn-close-sidebar').addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+
+    // Role Switcher
+    function setControlRole(role) {
+      document.querySelectorAll('.ctrl-role-btn').forEach(btn => {
+        const active = btn.dataset.role === role;
+        btn.classList.toggle('bg-primary-container', active);
+        btn.classList.toggle('text-on-primary', active);
+        btn.classList.toggle('text-on-surface-variant', !active);
+      });
+      const restricted = role !== 'super_admin';
+      document.getElementById('restricted-panel').classList.toggle('hidden', !restricted);
+      document.getElementById('control-workspace').classList.toggle('hidden', restricted);
+      document.getElementById('header-role-label').innerText = role === 'super_admin' ? 'Super Admin' : (role === 'admin' ? 'Admin' : 'Staff');
+      document.getElementById('header-role-badge').innerText = role === 'super_admin' ? 'Root' : 'Restricted';
+    }
+    document.querySelectorAll('.ctrl-role-btn').forEach(btn => {
+      btn.addEventListener('click', () => setControlRole(btn.dataset.role));
+    });
+
+    function updateSummaryCards() {
+      const pending = approvalRequests.filter(r => r.status === 'Pending').length;
+      const approved = approvalRequests.filter(r => r.status === 'Approved').length + 23;
+      const rejected = approvalRequests.filter(r => r.status === 'Rejected').length + 4;
+      document.getElementById('stat-pending').innerText = pending;
+      document.getElementById('stat-approved').innerText = approved;
+      document.getElementById('stat-rejected').innerText = rejected;
+      document.getElementById('stat-activities').innerText = 305 + activityLogs.length;
+    }
+
+    function renderRequests() {
+      const q = document.getElementById('req-search').value.toLowerCase();
+      const st = document.getElementById('req-status-filter').value;
+      const mod = document.getElementById('req-module-filter').value;
+      const dt = document.getElementById('req-date-filter').value;
+
+      const filtered = approvalRequests.filter(r =>
+        (r.id.toLowerCase().includes(q) || r.by.toLowerCase().includes(q) || r.action.toLowerCase().includes(q)) &&
+        (st === 'ALL' || r.status === st) &&
+        (mod === 'ALL' || r.module === mod) &&
+        (!dt || r.date === dt)
+      );
+
+      const tbody = document.getElementById('req-table-body');
+      const empty = document.getElementById('req-empty-state');
+      if (!filtered.length) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      tbody.innerHTML = filtered.map(r => {
+        const rowClass = r.status === 'Pending' ? 'bg-tertiary-fixed/15 hover:bg-tertiary-fixed/25' : 'hover:bg-surface-container-low/60';
+        const badge = r.status === 'Pending'
+          ? '<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-tertiary-container text-caption font-semibold">Pending</span>'
+          : (r.status === 'Approved'
+            ? '<span class="px-2 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-container text-caption font-semibold">Approved</span>'
+            : '<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-caption font-semibold">Rejected</span>');
+        return `
+          <tr class="${rowClass} transition-colors">
+            <td class="py-2.5 px-2 font-mono text-caption font-bold text-primary whitespace-nowrap">${r.id}</td>
+            <td class="py-2.5 px-2 font-semibold text-on-surface whitespace-nowrap">${r.by}</td>
+            <td class="py-2.5 px-2 text-on-surface-variant whitespace-nowrap">${r.role}</td>
+            <td class="py-2.5 px-2 text-on-surface">${r.action}</td>
+            <td class="py-2.5 px-2 text-on-surface-variant whitespace-nowrap">${r.module}</td>
+            <td class="py-2.5 px-2 tabular-nums text-on-surface-variant whitespace-nowrap">${r.date}</td>
+            <td class="py-2.5 px-2 text-center whitespace-nowrap">${badge}</td>
+            <td class="py-2.5 px-2 text-right whitespace-nowrap">
+              <button type="button" onclick="openReqDetails('${r.id}')" class="px-2.5 py-1 rounded bg-surface-container text-primary hover:bg-surface-container-high text-caption font-semibold">View Details</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderLogs() {
+      const q = document.getElementById('log-search').value.toLowerCase();
+      const role = document.getElementById('log-role-filter').value;
+      const mod = document.getElementById('log-module-filter').value;
+      const type = document.getElementById('log-type-filter').value;
+      const from = document.getElementById('log-date-from').value;
+      const to = document.getElementById('log-date-to').value;
+
+      const filtered = activityLogs.filter(a =>
+        (a.user.toLowerCase().includes(q) || a.action.toLowerCase().includes(q) || a.id.toLowerCase().includes(q)) &&
+        (role === 'ALL' || a.role === role) &&
+        (mod === 'ALL' || a.module === mod) &&
+        (type === 'ALL' || a.type === type) &&
+        (!from || a.date >= from) &&
+        (!to || a.date <= to)
+      );
+
+      const tbody = document.getElementById('log-table-body');
+      const empty = document.getElementById('log-empty-state');
+      if (!filtered.length) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        tbody.innerHTML = filtered.map(a => {
+          const resBadge = a.result === 'Success'
+            ? '<span class="px-2 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-container text-caption font-semibold">Success</span>'
+            : (a.result === 'Rejected'
+              ? '<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-caption font-semibold">Rejected</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-tertiary-container text-caption font-semibold">' + a.result + '</span>');
+          return `
+            <tr class="hover:bg-surface-container-low/60 transition-colors">
+              <td class="py-2.5 px-2 font-mono text-caption font-bold text-primary whitespace-nowrap">${a.id}</td>
+              <td class="py-2.5 px-2 font-semibold text-on-surface whitespace-nowrap">${a.user}</td>
+              <td class="py-2.5 px-2 text-on-surface-variant whitespace-nowrap">${a.role}</td>
+              <td class="py-2.5 px-2 text-on-surface">${a.action}</td>
+              <td class="py-2.5 px-2 text-on-surface-variant whitespace-nowrap">${a.module}</td>
+              <td class="py-2.5 px-2 font-mono text-caption text-on-surface-variant whitespace-nowrap">${a.ref}</td>
+              <td class="py-2.5 px-2 tabular-nums text-on-surface-variant whitespace-nowrap">${a.time}</td>
+              <td class="py-2.5 px-2 text-center whitespace-nowrap">${resBadge}</td>
+              <td class="py-2.5 px-2 text-right whitespace-nowrap">
+                <button type="button" onclick="openLogDetails('${a.id}')" class="p-1.5 rounded hover:bg-surface-container text-primary" title="View Details"><span class="material-symbols-outlined text-base">visibility</span></button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+      document.getElementById('log-pagination-info').innerText = `Showing ${filtered.length} of ${activityLogs.length} records`;
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openReqDetails(id) {
+      const r = approvalRequests.find(x => x.id === id);
+      if (!r) return;
+      activeReqId = id;
+      document.getElementById('req-modal-id').innerText = r.id;
+      document.getElementById('det-req-id').innerText = r.id;
+      document.getElementById('det-req-status').innerText = r.status;
+      document.getElementById('det-req-user').innerText = `${r.by} (${r.role})`;
+      document.getElementById('det-req-date').innerText = r.date;
+      document.getElementById('det-req-action').innerText = r.action;
+      document.getElementById('det-req-affected').innerText = `${r.module} — ${r.affected}`;
+      document.getElementById('det-req-reason').innerText = r.reason;
+
+      const isPending = r.status === 'Pending';
+      document.getElementById('btn-approve-req').classList.toggle('hidden', !isPending);
+      document.getElementById('btn-reject-req').classList.toggle('hidden', !isPending);
+      openModal('modal-req-details');
+    }
+
+    function openLogDetails(id) {
+      const a = activityLogs.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('log-det-id').innerText = a.id;
+      document.getElementById('log-det-user').innerText = a.user;
+      document.getElementById('log-det-role').innerText = a.role;
+      document.getElementById('log-det-mod').innerText = a.module;
+      document.getElementById('log-det-ref').innerText = a.ref;
+      document.getElementById('log-det-time').innerText = a.time;
+      document.getElementById('log-det-res').innerText = a.result;
+      document.getElementById('log-det-action').innerText = a.action;
+      openModal('modal-log-details');
+    }
+
+    function confirmDecision(outcome) {
+      const r = approvalRequests.find(x => x.id === activeReqId);
+      if (!r) return;
+      document.getElementById('confirm-title').innerText = `${outcome === 'Approved' ? 'Approve' : 'Reject'} Request ${r.id}`;
+      document.getElementById('confirm-message').innerText = `Are you sure you want to mark "${r.action}" as ${outcome}? This decision will be recorded in the Administrative Activity Logs.`;
+      pendingConfirm = () => {
+        r.status = outcome;
+        activityLogs.unshift({
+          id: 'ACT-' + (9042 + activityLogs.length),
+          user: 'Arvind Menon',
+          role: 'Super Admin',
+          action: `${outcome} request: ${r.action}`,
+          module: 'Administrative Control',
+          ref: r.id,
+          time: '2026-12-02 09:58',
+          date: '2026-12-02',
+          type: 'Approval',
+          result: outcome === 'Approved' ? 'Success' : 'Rejected'
+        });
+        closeModal('modal-req-details');
+        updateSummaryCards();
+        renderRequests();
+        renderLogs();
+        showToast(`Request ${r.id} ${outcome.toLowerCase()} and logged.`, outcome === 'Approved' ? 'success' : 'error');
+      };
+      openModal('modal-confirm');
+    }
+
+    document.getElementById('btn-approve-req').addEventListener('click', () => confirmDecision('Approved'));
+    document.getElementById('btn-reject-req').addEventListener('click', () => confirmDecision('Rejected'));
+    document.getElementById('confirm-proceed-btn').addEventListener('click', () => {
+      closeModal('modal-confirm');
+      if (pendingConfirm) pendingConfirm();
+      pendingConfirm = null;
+    });
+
+    document.getElementById('btn-refresh-logs').addEventListener('click', () => {
+      const b = document.getElementById('loading-banner');
+      b.classList.remove('hidden');
+      setTimeout(() => {
+        b.classList.add('hidden');
+        showToast('Approval queue and activity logs synchronized.', 'success');
+      }, 600);
+    });
+
+    let toastTimer;
+    function showToast(msg, type = 'success') {
+      const b = document.getElementById('toast-banner');
+      const ic = document.getElementById('toast-icon');
+      document.getElementById('toast-text').innerText = msg;
+      ic.innerText = type === 'error' ? 'error' : 'check_circle';
+      ic.className = type === 'error' ? 'material-symbols-outlined text-lg text-error-container' : 'material-symbols-outlined text-lg text-secondary-fixed';
+      b.classList.remove('hidden');
+      b.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { b.classList.add('hidden'); b.classList.remove('flex'); }, 3000);
+    }
+
+    ['req-search', 'req-status-filter', 'req-module-filter', 'req-date-filter'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderRequests);
+      document.getElementById(id).addEventListener('change', renderRequests);
+    });
+    ['log-search', 'log-role-filter', 'log-module-filter', 'log-type-filter', 'log-date-from', 'log-date-to'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderLogs);
+      document.getElementById(id).addEventListener('change', renderLogs);
+    });
+
+    updateSummaryCards();
+    renderRequests();
+    renderLogs();
+  </script>
+
+
+</body></html>

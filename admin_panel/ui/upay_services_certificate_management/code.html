@@ -1,0 +1,1635 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="shell-type" content="web_dashboard">
+  <title>UPAY SERVICES — Certificate Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container": "#eaedff",
+            "secondary-fixed": "#89fb8c",
+            "on-primary-fixed": "#001b3e",
+            "tertiary-container": "#843300",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-container": "#007523",
+            "outline-variant": "#c2c6d3",
+            "inverse-surface": "#283044",
+            "on-tertiary-fixed": "#351000",
+            "inverse-on-surface": "#eef0ff",
+            "inverse-primary": "#a9c7ff",
+            "on-surface": "#131b2e",
+            "surface-container-highest": "#dae2fd",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#ffb694",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#a9c7ff",
+            "tertiary": "#5f2300",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "outline": "#737782",
+            "surface-variant": "#dae2fd",
+            "surface-container-high": "#e2e7ff",
+            "secondary-container": "#89fb8c",
+            "primary": "#00356d",
+            "surface-tint": "#255eaa",
+            "background": "#faf8ff",
+            "on-tertiary-container": "#ffa87f",
+            "secondary": "#006e20",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#6dde73",
+            "on-secondary-fixed": "#002105",
+            "surface": "#faf8ff",
+            "primary-container": "#014b96",
+            "on-background": "#131b2e",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "surface-container-low": "#f2f3ff",
+            "tertiary-fixed": "#ffdbcc",
+            "surface-dim": "#d2d9f4",
+            "on-primary-container": "#99beff",
+            "on-error-container": "#93000a",
+            "surface-bright": "#faf8ff",
+            "on-primary-fixed-variant": "#00468c",
+            "on-secondary-fixed-variant": "#005316",
+            "on-primary": "#ffffff"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xxs": "0.125rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-2xl": "3rem"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Inter", "sans-serif"],
+            headline: ["Inter", "sans-serif"],
+            title: ["Inter", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+            label: ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "display-md": ["2.25rem", { lineHeight: "2.75rem", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-lg": ["2rem", { lineHeight: "2.5rem", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "headline-md": ["1.5rem", { lineHeight: "2rem", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-sm": ["1.25rem", { lineHeight: "1.75rem", letterSpacing: "0em", fontWeight: "600" }],
+            "title-md": ["1rem", { lineHeight: "1.5rem", letterSpacing: "0em", fontWeight: "600" }],
+            "body-md": ["0.875rem", { lineHeight: "1.375rem", letterSpacing: "0em", fontWeight: "400" }],
+            "body-sm": ["0.75rem", { lineHeight: "1.125rem", letterSpacing: "0.01em", fontWeight: "400" }],
+            "label-md": ["0.875rem", { lineHeight: "1.25rem", letterSpacing: "0.01em", fontWeight: "500" }],
+            "label-sm": ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.02em", fontWeight: "600" }],
+            "caption": ["0.6875rem", { lineHeight: "0.875rem", letterSpacing: "0.03em", fontWeight: "500" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body text-body-md text-on-surface antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-inverse-surface/50 z-40 hidden lg:hidden"></div>
+
+  <!-- Admin Sidebar -->
+  <aside id="admin-sidebar" class="fixed left-0 top-0 min-h-[1024px] w-72 bg-primary text-on-primary z-50 flex flex-col shadow-[0_1px_8px_rgba(0,0,0,0.08)] -translate-x-full lg:translate-x-0 transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-16 flex items-center justify-between px-6 bg-primary-container/40">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary font-bold shadow-sm flex-shrink-0">
+          <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-title-md font-bold tracking-tight text-on-primary leading-tight">UPAY SERVICES</span>
+          <span class="text-caption text-primary-fixed-dim uppercase tracking-wider font-semibold">Enterprise Portal</span>
+        </div>
+      </div>
+      <button id="btn-close-sidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-primary-fixed hover:bg-primary-container/50" aria-label="Close navigation">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-space-sm py-space-md">
+      <nav class="space-y-space-xs">
+        <div class="px-3 pb-1 pt-2 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Main</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="dashboard" href="#">
+          <span class="material-symbols-outlined text-xl">dashboard</span>
+          <span class="flex-1">Dashboard</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Platform Operations</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="website-management" href="#">
+          <span class="material-symbols-outlined text-xl">web</span>
+          <span class="flex-1">Website Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="hero-faq-management" href="#">
+          <span class="material-symbols-outlined text-xl">view_carousel</span>
+          <span class="flex-1">Hero &amp; FAQ Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="announcement-management" href="#">
+          <span class="material-symbols-outlined text-xl">campaign</span>
+          <span class="flex-1">Announcement Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="offers-management" href="#">
+          <span class="material-symbols-outlined text-xl">local_offer</span>
+          <span class="flex-1">Offers Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="testimonials-management" href="#">
+          <span class="material-symbols-outlined text-xl">reviews</span>
+          <span class="flex-1">Testimonials Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="leadership-team-management" href="#">
+          <span class="material-symbols-outlined text-xl">diversity_3</span>
+          <span class="flex-1">Leadership &amp; Team</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="gallery-management" href="#">
+          <span class="material-symbols-outlined text-xl">photo_library</span>
+          <span class="flex-1">Gallery Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="branch-management" href="#">
+          <span class="material-symbols-outlined text-xl">store</span>
+          <span class="flex-1">Branch Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="employee-management" href="#">
+          <span class="material-symbols-outlined text-xl">badge</span>
+          <span class="flex-1">Employee Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="intern-management" href="#">
+          <span class="material-symbols-outlined text-xl">school</span>
+          <span class="flex-1">Intern Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="customer-management" href="#">
+          <span class="material-symbols-outlined text-xl">group</span>
+          <span class="flex-1">Customer Management</span>
+        </a>
+        <a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary font-semibold shadow-sm rounded-lg text-label-md" data-path="certificate-management" href="#">
+          <span class="material-symbols-outlined text-xl">verified_user</span>
+          <span class="flex-1">Certificate Management</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Governance &amp; Controls</div>
+        <a class="flex items-center justify-between gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="user-and-access-roles" href="#">
+          <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+          <span class="flex-1">User &amp; Access Roles</span>
+          <span class="px-1.5 py-0.5 rounded text-caption uppercase tracking-wider font-semibold bg-tertiary-container text-on-primary">Super Admin</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="administrative-control" href="#">
+          <span class="material-symbols-outlined text-xl">tune</span>
+          <span class="flex-1">Administrative Control</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-space-sm bg-primary-container/30">
+      <div class="flex items-center justify-between px-3 py-2 text-primary-fixed-dim text-caption">
+        <span>Node: PROD-IND-01</span>
+        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-caption text-on-secondary font-semibold bg-secondary">ACTIVE</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Shell Wrapper -->
+  <div class="lg:pl-72">
+    <!-- Top Fixed Header -->
+    <header class="fixed top-0 left-0 lg:left-72 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-4 sm:px-space-xl flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-1 max-w-md">
+        <button id="btn-open-sidebar" type="button" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" aria-label="Open navigation">
+          <span class="material-symbols-outlined text-xl">menu</span>
+        </button>
+        <div class="relative w-full hidden sm:block">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+          <input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary/30 placeholder:text-outline transition-colors" placeholder="Search transactions, users, certificates..." type="text">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-space-md">
+        <div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded bg-secondary-fixed/30 text-on-secondary-container text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          <span>Core Banking API: 99.98%</span>
+        </div>
+        <button aria-label="Notifications" class="relative p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" type="button">
+          <span class="material-symbols-outlined text-xl">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-tertiary-container rounded-full"></span>
+        </button>
+        <div class="h-6 w-px bg-outline-variant/60"></div>
+        <div class="flex items-center gap-3 pl-1">
+          <div class="flex flex-col text-right hidden sm:flex">
+            <div class="flex items-center justify-end gap-1.5">
+              <span class="text-label-md text-on-surface font-semibold leading-tight" id="header-role-label">Super Admin</span>
+              <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary text-caption uppercase tracking-wider font-semibold" id="header-role-badge">Root</span>
+            </div>
+            <span class="text-caption text-on-surface-variant leading-none">admin@upayservices.com</span>
+          </div>
+          <div class="relative group">
+            <button class="flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full" type="button">
+              <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary text-label-sm font-bold flex items-center justify-center ring-2 ring-primary/20">SA</div>
+              <span class="material-symbols-outlined text-on-surface-variant text-lg group-hover:text-on-surface transition-colors">expand_more</span>
+            </button>
+            <div class="absolute right-0 mt-2 w-56 bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.08)] py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+              <div class="px-4 py-2 border-b border-surface-container-low">
+                <div class="flex items-center justify-between mb-0.5">
+                  <p class="text-label-md font-semibold text-on-surface">UPAY Administrator</p>
+                  <span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-primary text-caption font-semibold">Super Admin</span>
+                </div>
+                <p class="text-caption text-on-surface-variant truncate">admin@upayservices.com</p>
+              </div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="profile-settings" href="#">
+                <span class="material-symbols-outlined text-base">manage_accounts</span>Profile Settings
+              </a>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="user-and-access-roles" href="#">
+                <span class="material-symbols-outlined text-base">security</span>Security Audit &amp; Roles
+              </a>
+              <div class="h-px bg-surface-container-high my-1"></div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-error hover:bg-error-container/30" data-path="login" href="#">
+                <span class="material-symbols-outlined text-base">logout</span>Sign Out
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative pt-16 bg-surface min-h-[1024px] px-4 sm:px-space-xl py-space-lg pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="max-w-7xl mx-auto space-y-space-lg pt-space-md">
+
+        <!-- Page Title & Access Control Bar -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-caption text-on-surface-variant">
+              <span>Portal</span>
+              <span>/</span>
+              <span>Platform Operations</span>
+              <span>/</span>
+              <span class="text-on-surface font-semibold">Certificate Management</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-headline-md font-bold tracking-tight text-on-surface">Certificate Management</h1>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-tertiary-container text-caption font-semibold">
+                <span class="material-symbols-outlined text-sm">shield_lock</span>
+                Super Admin Only
+              </span>
+            </div>
+          </div>
+
+          <!-- Role Access Preview & Utility Controls -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-surface-container-low border border-outline-variant/60">
+              <span class="text-caption text-on-surface-variant font-semibold px-2">Role View:</span>
+              <button type="button" data-role="super_admin" class="role-switch-btn px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary transition-colors">Super Admin</button>
+              <button type="button" data-role="admin" class="role-switch-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors">Admin</button>
+              <button type="button" data-role="staff" class="role-switch-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors">Staff</button>
+            </div>
+            <button id="btn-simulate-loading" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-lowest border border-outline-variant/70 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg text-label-sm transition-colors">
+              <span class="material-symbols-outlined text-base">sync</span>
+              Refresh Registry
+            </button>
+          </div>
+        </div>
+
+        <!-- Restricted Access State (Shown for Admin / Staff) -->
+        <section id="restricted-access-panel" class="hidden bg-surface-container-lowest rounded-xl border border-error/30 p-space-xl text-center shadow-sm">
+          <div class="max-w-md mx-auto space-y-3">
+            <div class="w-12 h-12 rounded-full bg-error-container text-on-error-container flex items-center justify-center mx-auto">
+              <span class="material-symbols-outlined text-2xl">lock</span>
+            </div>
+            <h2 class="text-headline-sm font-bold text-on-surface">Access Restricted — Super Admin Only</h2>
+            <p class="text-body-md text-on-surface-variant">
+              Certificate issuance, revocation, and internal employee or intern certificate records are restricted exclusively to Super Admin accounts.
+            </p>
+            <p class="text-caption text-on-surface-variant">
+              Public credential checks remain available on the Public Certificate Verification page without exposing internal records.
+            </p>
+            <div class="pt-2 flex items-center justify-center gap-3">
+              <button type="button" onclick="setRoleView(&#39;super_admin&#39;)" class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-md font-semibold hover:bg-primary transition-colors">
+                Switch to Super Admin View
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Super Admin Workspace -->
+        <div id="super-admin-workspace" class="space-y-space-lg">
+
+          <!-- 1. Summary Cards -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+            <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between">
+              <div class="space-y-1">
+                <span class="text-label-sm text-on-surface-variant">Total Certificates Issued</span>
+                <p id="stat-total" class="text-headline-lg font-bold text-on-surface tabular-nums">148</p>
+                <span class="inline-flex items-center gap-1 text-caption text-secondary font-semibold">
+                  <span class="material-symbols-outlined text-sm">verified</span>
+                  All registries active
+                </span>
+              </div>
+              <div class="w-10 h-10 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl">workspace_premium</span>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between">
+              <div class="space-y-1">
+                <span class="text-label-sm text-on-surface-variant">Internship Certificates</span>
+                <p id="stat-intern" class="text-headline-lg font-bold text-on-surface tabular-nums">86</p>
+                <span class="text-caption text-on-surface-variant">Cohort &amp; industrial training</span>
+              </div>
+              <div class="w-10 h-10 rounded-lg bg-secondary-fixed/50 text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl">school</span>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between">
+              <div class="space-y-1">
+                <span class="text-label-sm text-on-surface-variant">Employee Certificates</span>
+                <p id="stat-employee" class="text-headline-lg font-bold text-on-surface tabular-nums">42</p>
+                <span class="text-caption text-on-surface-variant">Merit, training &amp; compliance</span>
+              </div>
+              <div class="w-10 h-10 rounded-lg bg-surface-container-high text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl">badge</span>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between">
+              <div class="space-y-1">
+                <span class="text-label-sm text-on-surface-variant">Experience Letters</span>
+                <p id="stat-experience" class="text-headline-lg font-bold text-on-surface tabular-nums">20</p>
+                <span class="text-caption text-on-surface-variant">Official tenure &amp; relieving</span>
+              </div>
+              <div class="w-10 h-10 rounded-lg bg-tertiary-fixed/70 text-tertiary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl">description</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Management Tabs Bar -->
+          <section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden">
+            <div class="px-space-md pt-space-sm border-b border-surface-container flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-1 overflow-x-auto" role="tablist" aria-label="Certificate Management Sections">
+                <button type="button" role="tab" aria-selected="true" data-tab="internship" class="cert-tab-btn px-4 py-2.5 text-label-md font-semibold border-b-2 border-primary text-primary whitespace-nowrap transition-colors">
+                  Internship Certificates
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab="employee" class="cert-tab-btn px-4 py-2.5 text-label-md font-medium border-b-2 border-transparent text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors">
+                  Employee Certificates
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab="experience" class="cert-tab-btn px-4 py-2.5 text-label-md font-medium border-b-2 border-transparent text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors">
+                  Experience Letters
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab="verification" class="cert-tab-btn px-4 py-2.5 text-label-md font-medium border-b-2 border-transparent text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-base">qr_code_scanner</span>
+                  Certificate Verification
+                </button>
+              </div>
+            </div>
+
+            <!-- Loading Skeleton State -->
+            <div id="loading-state" class="hidden p-space-xl text-center space-y-3">
+              <div class="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
+              <p class="text-body-sm text-on-surface-variant font-medium">Synchronizing certificate registry...</p>
+            </div>
+
+            <!-- TAB 1: INTERNSHIP CERTIFICATES -->
+            <div id="panel-internship" class="cert-tab-panel">
+              <div class="p-space-md border-b border-surface-container flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5 flex-1">
+                  <div class="relative flex-1 min-w-[220px] max-w-sm">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+                    <input id="intern-search" type="text" placeholder="Search Certificate ID, Intern Name, Role..." class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg border border-outline-variant/50 focus:outline-none focus:ring-2 focus:ring-primary/20">
+                  </div>
+                  <select id="intern-status-filter" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-3 rounded-lg border border-outline-variant/50 focus:outline-none focus:ring-2 focus:ring-primary/20">
+                    <option value="ALL">All Statuses</option>
+                    <option value="Issued">Issued</option>
+                    <option value="Revoked">Revoked</option>
+                    <option value="Draft">Draft</option>
+                  </select>
+                </div>
+                <button id="btn-open-intern-modal" type="button" class="inline-flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold shadow-sm transition-colors">
+                  <span class="material-symbols-outlined text-base">add_circle</span>
+                  Issue Internship Certificate
+                </button>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-body-sm border-collapse">
+                  <thead>
+                    <tr class="bg-surface-container-low text-on-surface-variant text-label-sm uppercase tracking-wider">
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Certificate ID</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Intern Name</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Internship Role</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Start Date</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Completion Date</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Issue Date</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap text-center">Certificate Status</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="intern-table-body" class="divide-y divide-surface-container"></tbody>
+                </table>
+              </div>
+
+              <div id="intern-empty-state" class="hidden p-space-xl text-center space-y-2">
+                <span class="material-symbols-outlined text-3xl text-outline">school</span>
+                <p class="text-label-md font-semibold text-on-surface">No internship certificates match your filter</p>
+                <p class="text-body-sm text-on-surface-variant">Adjust your search query or clear the status filter to view all records.</p>
+              </div>
+
+              <div class="p-space-md border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p id="intern-pagination-info" class="text-caption text-on-surface-variant tabular-nums">Showing 1–5 of 5 records</p>
+                <div id="intern-pagination-controls" class="flex items-center gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- TAB 2: EMPLOYEE CERTIFICATES -->
+            <div id="panel-employee" class="cert-tab-panel hidden">
+              <div class="p-space-md border-b border-surface-container flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5 flex-1">
+                  <div class="relative flex-1 min-w-[220px] max-w-sm">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+                    <input id="emp-search" type="text" placeholder="Search Certificate ID, Employee Name, Type..." class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg border border-outline-variant/50 focus:outline-none focus:ring-2 focus:ring-primary/20">
+                  </div>
+                  <select id="emp-status-filter" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-3 rounded-lg border border-outline-variant/50 focus:outline-none focus:ring-2 focus:ring-primary/20">
+                    <option value="ALL">All Statuses</option>
+                    <option value="Issued">Issued</option>
+                    <option value="Revoked">Revoked</option>
+                    <option value="Draft">Draft</option>
+                  </select>
+                </div>
+                <button id="btn-open-emp-modal" type="button" class="inline-flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold shadow-sm transition-colors">
+                  <span class="material-symbols-outlined text-base">add_circle</span>
+                  Issue Employee Certificate
+                </button>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-body-sm border-collapse">
+                  <thead>
+                    <tr class="bg-surface-container-low text-on-surface-variant text-label-sm uppercase tracking-wider">
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Certificate ID</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Employee Name</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Designation</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Certificate Type</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Issue Date</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap text-center">Status</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="emp-table-body" class="divide-y divide-surface-container"></tbody>
+                </table>
+              </div>
+
+              <div id="emp-empty-state" class="hidden p-space-xl text-center space-y-2">
+                <span class="material-symbols-outlined text-3xl text-outline">badge</span>
+                <p class="text-label-md font-semibold text-on-surface">No employee certificates match your filter</p>
+                <p class="text-body-sm text-on-surface-variant">Try another keyword or reset the status filter.</p>
+              </div>
+
+              <div class="p-space-md border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p id="emp-pagination-info" class="text-caption text-on-surface-variant tabular-nums">Showing 1–4 of 4 records</p>
+                <div id="emp-pagination-controls" class="flex items-center gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- TAB 3: EXPERIENCE LETTERS -->
+            <div id="panel-experience" class="cert-tab-panel hidden">
+              <div class="p-space-md border-b border-surface-container flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5 flex-1">
+                  <div class="relative flex-1 min-w-[220px] max-w-sm">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+                    <input id="exp-search" type="text" placeholder="Search Letter ID, Employee Name, Designation..." class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg border border-outline-variant/50 focus:outline-none focus:ring-2 focus:ring-primary/20">
+                  </div>
+                </div>
+                <button id="btn-open-exp-modal" type="button" class="inline-flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold shadow-sm transition-colors">
+                  <span class="material-symbols-outlined text-base">post_add</span>
+                  Create Experience Letter
+                </button>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-body-sm border-collapse">
+                  <thead>
+                    <tr class="bg-surface-container-low text-on-surface-variant text-label-sm uppercase tracking-wider">
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Letter ID</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Employee Name</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Designation</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Joining Date</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Last Working Date</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap">Issue Date</th>
+                      <th class="py-2.5 px-2 font-semibold whitespace-nowrap text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="exp-table-body" class="divide-y divide-surface-container"></tbody>
+                </table>
+              </div>
+
+              <div id="exp-empty-state" class="hidden p-space-xl text-center space-y-2">
+                <span class="material-symbols-outlined text-3xl text-outline">description</span>
+                <p class="text-label-md font-semibold text-on-surface">No experience letters found</p>
+                <p class="text-body-sm text-on-surface-variant">Clear your search query or create a new experience letter.</p>
+              </div>
+
+              <div class="p-space-md border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p id="exp-pagination-info" class="text-caption text-on-surface-variant tabular-nums">Showing 1–4 of 4 records</p>
+                <div id="exp-pagination-controls" class="flex items-center gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- TAB 4: CERTIFICATE VERIFICATION -->
+            <div id="panel-verification" class="cert-tab-panel hidden p-space-lg space-y-space-lg">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+                <div class="lg:col-span-5 bg-surface-container-low rounded-xl p-space-md border border-outline-variant/50 space-y-4">
+                  <div class="space-y-1">
+                    <h2 class="text-title-md font-bold text-on-surface">Verify Certificate Authenticity</h2>
+                    <p class="text-body-sm text-on-surface-variant">Enter a Certificate ID or simulate a QR code scan to preview public verification results.</p>
+                  </div>
+                  <div class="space-y-2">
+                    <label for="admin-verify-input" class="block text-label-sm font-semibold text-on-surface">Certificate / Letter ID</label>
+                    <div class="flex items-center gap-2">
+                      <input id="admin-verify-input" type="text" placeholder="e.g. UPAY-INT-2026-084" value="UPAY-INT-2026-084" class="w-full px-3 py-2 bg-surface-container-lowest rounded-lg border border-outline-variant/60 text-body-sm font-mono text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20">
+                      <button id="btn-admin-verify" type="button" class="px-4 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold whitespace-nowrap transition-colors">
+                        Verify
+                      </button>
+                    </div>
+                  </div>
+                  <div class="space-y-2">
+                    <span class="block text-caption font-semibold text-on-surface-variant uppercase tracking-wider">Quick Test States</span>
+                    <div class="flex flex-wrap gap-1.5">
+                      <button type="button" onclick="runAdminVerify(&#39;UPAY-INT-2026-084&#39;)" class="px-2.5 py-1 rounded bg-secondary-fixed/50 text-on-secondary-container text-caption font-semibold hover:bg-secondary-fixed">Valid (UPAY-INT-2026-084)</button>
+                      <button type="button" onclick="runAdminVerify(&#39;UPAY-INT-2026-079&#39;)" class="px-2.5 py-1 rounded bg-error-container text-on-error-container text-caption font-semibold">Revoked (UPAY-INT-2026-079)</button>
+                      <button type="button" onclick="runAdminVerify(&#39;BAD-FORMAT&#39;)" class="px-2.5 py-1 rounded bg-tertiary-fixed text-tertiary-container text-caption font-semibold">Invalid Format</button>
+                      <button type="button" onclick="runAdminVerify(&#39;UPAY-INT-9999-999&#39;)" class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant text-caption font-semibold">Not Found</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="admin-verify-result" class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/50">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: ISSUE / EDIT INTERNSHIP CERTIFICATE -->
+  <div id="modal-intern" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-intern&#39;)">
+    <div class="w-full max-w-4xl bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 flex flex-col max-h-[921px] overflow-hidden" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-6 py-4 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">school</span>
+          </div>
+          <div>
+            <h3 id="modal-intern-title" class="text-title-md font-bold text-on-surface">Issue Internship Certificate</h3>
+            <p class="text-caption text-on-surface-variant">Select an intern record, review details, and preview before issuing</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-intern&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-4">
+          <input type="hidden" id="intern-edit-id" value>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Select Intern</label>
+              <select id="intern-select" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+                <option value>-- Choose Intern --</option>
+                <option value="INT-204">INT-204 — Aarav Kulkarni</option>
+                <option value="INT-209">INT-209 — Sneha Deshmukh</option>
+                <option value="INT-212">INT-212 — Rohan Chatterjee</option>
+                <option value="INT-215">INT-215 — Meera Iyer</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Intern Name</label>
+              <input id="intern-name-input" type="text" placeholder="Auto-filled from selection" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Internship Role</label>
+              <input id="intern-role-input" type="text" placeholder="e.g. FinTech Operations Intern" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Internship Duration</label>
+              <input id="intern-duration-input" type="text" placeholder="e.g. 6 Months" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Start Date</label>
+              <input id="intern-start-input" type="date" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Completion Date</label>
+              <input id="intern-end-input" type="date" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Certificate Issue Date</label>
+              <input id="intern-issue-input" type="date" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Performance / Remarks (Optional)</label>
+            <textarea id="intern-remarks-input" rows="2" placeholder="Commendable analytical accuracy and timely delivery across compliance workflows..." class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">LinkedIn Certificate URL (Optional)</label>
+            <input id="intern-linkedin-input" type="url" placeholder="https://www.linkedin.com/in/..." class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+          </div>
+        </div>
+
+        <!-- Live Inline Certificate Preview -->
+        <div class="lg:col-span-5 bg-surface-container-low rounded-xl p-4 border border-outline-variant/60 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-label-sm font-semibold text-primary uppercase tracking-wider">Certificate Preview</span>
+            <span class="text-caption text-on-surface-variant font-mono" id="intern-preview-id">UPAY-INT-2026-NEW</span>
+          </div>
+          <div class="bg-surface-container-lowest rounded-lg border-2 border-primary/20 p-4 space-y-3 text-center shadow-sm">
+            <div class="flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-primary text-lg">account_balance</span>
+              <span class="text-label-md font-bold text-primary tracking-tight">UPAY SERVICES</span>
+            </div>
+            <p class="text-caption uppercase tracking-widest text-on-surface-variant font-semibold">Certificate of Internship</p>
+            <p class="text-title-md font-bold text-on-surface" id="intern-preview-name">Select or enter Intern Name</p>
+            <p class="text-caption text-on-surface-variant leading-relaxed">
+              Has successfully completed the internship as <span class="font-semibold text-on-surface" id="intern-preview-role">Internship Role</span>
+              (<span id="intern-preview-duration">Duration</span>).
+            </p>
+            <div class="pt-2 border-t border-surface-container flex items-center justify-between text-caption text-on-surface-variant">
+              <span>Issue: <strong id="intern-preview-date" class="text-on-surface">2026-12-02</strong></span>
+              <span>[Authorized Signatory]</span>
+            </div>
+          </div>
+          <p class="text-caption text-on-surface-variant">Full printable layout with QR verification is available after issuing or via View Certificate.</p>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-surface-container-low border-t border-surface-container flex items-center justify-end gap-3">
+        <button type="button" onclick="closeModal(&#39;modal-intern&#39;)" class="px-4 py-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded-lg text-label-md font-semibold transition-colors">Cancel</button>
+        <button type="button" onclick="confirmIssueInternship()" class="px-5 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold shadow-sm transition-colors">Issue Certificate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ISSUE / EDIT EMPLOYEE CERTIFICATE -->
+  <div id="modal-emp" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-emp&#39;)">
+    <div class="w-full max-w-4xl bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 flex flex-col max-h-[921px] overflow-hidden" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-6 py-4 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">badge</span>
+          </div>
+          <div>
+            <h3 id="modal-emp-title" class="text-title-md font-bold text-on-surface">Issue Employee Certificate</h3>
+            <p class="text-caption text-on-surface-variant">Recognize employee milestones, compliance training, or tenure verification</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-emp&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-4">
+          <input type="hidden" id="emp-edit-id" value>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Select Employee</label>
+              <select id="emp-select" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+                <option value>-- Choose Employee --</option>
+                <option value="EMP-101">EMP-101 — Rajesh Varma</option>
+                <option value="EMP-104">EMP-104 — Pooja Nair</option>
+                <option value="EMP-108">EMP-108 — Amit Saxena</option>
+                <option value="EMP-112">EMP-112 — Kavita Menon</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Employee Name</label>
+              <input id="emp-name-input" type="text" placeholder="Auto-filled from selection" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Designation</label>
+              <input id="emp-designation-input" type="text" placeholder="e.g. Senior Compliance Officer" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Certificate Type</label>
+              <select id="emp-type-input" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+                <option value="Excellence Award">Excellence Award</option>
+                <option value="Compliance Training">Compliance Training</option>
+                <option value="Service Appreciation">Service Appreciation</option>
+                <option value="Employment Verification">Employment Verification</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Issue Date</label>
+            <input id="emp-issue-input" type="date" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+          </div>
+
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Description / Remarks</label>
+            <textarea id="emp-remarks-input" rows="3" placeholder="Awarded for exemplary operational leadership and 100% audit compliance..." class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface"></textarea>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-surface-container-low rounded-xl p-4 border border-outline-variant/60 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-label-sm font-semibold text-primary uppercase tracking-wider">Certificate Preview</span>
+            <span class="text-caption text-on-surface-variant font-mono" id="emp-preview-id">UPAY-EMP-2026-NEW</span>
+          </div>
+          <div class="bg-surface-container-lowest rounded-lg border-2 border-primary/20 p-4 space-y-3 text-center shadow-sm">
+            <div class="flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-primary text-lg">account_balance</span>
+              <span class="text-label-md font-bold text-primary tracking-tight">UPAY SERVICES</span>
+            </div>
+            <p class="text-caption uppercase tracking-widest text-on-surface-variant font-semibold" id="emp-preview-type">Excellence Award</p>
+            <p class="text-title-md font-bold text-on-surface" id="emp-preview-name">Select or enter Employee Name</p>
+            <p class="text-caption text-on-surface-variant" id="emp-preview-designation">Designation</p>
+            <div class="pt-2 border-t border-surface-container flex items-center justify-between text-caption text-on-surface-variant">
+              <span>Issue: <strong id="emp-preview-date" class="text-on-surface">2026-12-02</strong></span>
+              <span>[Authorized Signatory]</span>
+            </div>
+          </div>
+          <p class="text-caption text-on-surface-variant">All issued employee certificates include a unique QR verification link.</p>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-surface-container-low border-t border-surface-container flex items-center justify-end gap-3">
+        <button type="button" onclick="closeModal(&#39;modal-emp&#39;)" class="px-4 py-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded-lg text-label-md font-semibold transition-colors">Cancel</button>
+        <button type="button" onclick="confirmIssueEmployee()" class="px-5 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold shadow-sm transition-colors">Issue Certificate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CREATE EXPERIENCE LETTER -->
+  <div id="modal-exp" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-exp&#39;)">
+    <div class="w-full max-w-4xl bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 flex flex-col max-h-[921px] overflow-hidden" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-6 py-4 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">description</span>
+          </div>
+          <div>
+            <h3 id="modal-exp-title" class="text-title-md font-bold text-on-surface">Create Experience Letter</h3>
+            <p class="text-caption text-on-surface-variant">Prepare official employment tenure and experience documentation</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-exp&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Select Employee</label>
+              <select id="exp-select" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+                <option value>-- Choose Employee --</option>
+                <option value="EMP-101">EMP-101 — Rajesh Varma</option>
+                <option value="EMP-104">EMP-104 — Pooja Nair</option>
+                <option value="EMP-108">EMP-108 — Amit Saxena</option>
+                <option value="EMP-112">EMP-112 — Kavita Menon</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Employee Name</label>
+              <input id="exp-name-input" type="text" placeholder="Auto-filled from selection" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Designation</label>
+              <input id="exp-designation-input" type="text" placeholder="e.g. Operations Lead" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Department</label>
+              <input id="exp-dept-input" type="text" placeholder="e.g. Banking &amp; E-Gov Operations" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Joining Date</label>
+              <input id="exp-join-input" type="date" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Last Working Date</label>
+              <input id="exp-last-input" type="date" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+            <div>
+              <label class="block text-label-sm font-semibold text-on-surface mb-1">Issue Date</label>
+              <input id="exp-issue-input" type="date" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Employment Details</label>
+            <input id="exp-details-input" type="text" placeholder="Full-Time Permanent • Employee Code EMP-101" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+          </div>
+
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Experience Description</label>
+            <textarea id="exp-desc-input" rows="3" placeholder="During their tenure, they demonstrated strong professional conduct and ownership across citizen service workflows..." class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface"></textarea>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-surface-container-low rounded-xl p-4 border border-outline-variant/60 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-label-sm font-semibold text-primary uppercase tracking-wider">Letter Preview</span>
+            <span class="text-caption text-on-surface-variant font-mono">UPAY-EXP-2026-NEW</span>
+          </div>
+          <div class="bg-surface-container-lowest rounded-lg border border-outline-variant/60 p-4 space-y-2.5 text-left shadow-sm">
+            <div class="flex items-center justify-between border-b border-surface-container pb-2">
+              <span class="text-label-sm font-bold text-primary">UPAY SERVICES</span>
+              <span class="text-caption text-on-surface-variant" id="exp-preview-date">2026-12-02</span>
+            </div>
+            <p class="text-caption font-bold uppercase tracking-wider text-on-surface">To Whom It May Concern</p>
+            <p class="text-caption text-on-surface-variant leading-relaxed">
+              This is to certify that <strong id="exp-preview-name" class="text-on-surface">Employee Name</strong> served as
+              <strong id="exp-preview-designation" class="text-on-surface">Designation</strong> in <strong id="exp-preview-dept" class="text-on-surface">Department</strong>.
+            </p>
+            <p class="text-caption text-on-surface-variant" id="exp-preview-tenure">Tenure: Joining Date to Last Working Date</p>
+            <div class="pt-3 border-t border-surface-container flex items-center justify-between text-caption text-on-surface-variant">
+              <span>[Authorized Signatory Name]</span>
+              <span>[HR &amp; Admin Seal]</span>
+            </div>
+          </div>
+          <p class="text-caption text-on-surface-variant">Clicking Generate PDF prepares the official letterhead layout for download.</p>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-surface-container-low border-t border-surface-container flex items-center justify-end gap-3">
+        <button type="button" onclick="closeModal(&#39;modal-exp&#39;)" class="px-4 py-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded-lg text-label-md font-semibold transition-colors">Cancel</button>
+        <button type="button" onclick="confirmCreateExperienceLetter()" class="px-5 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold shadow-sm transition-colors">Generate PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: OFFICIAL CERTIFICATE PREVIEW -->
+  <div id="modal-preview" class="fixed inset-0 bg-inverse-surface/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-preview&#39;)">
+    <div class="w-full max-w-3xl bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 flex flex-col max-h-[942px] overflow-hidden" data-stitch-vh="max-h-[942px]===max-h-[92vh]">
+      <div class="px-6 py-3.5 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-xl">verified</span>
+          <h3 class="text-title-md font-bold text-on-surface">Certificate Preview</h3>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-preview&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 bg-surface-container-low">
+        <div class="bg-surface-container-lowest rounded-xl border-4 border-primary/20 p-6 sm:p-8 shadow-md space-y-6">
+          <!-- Certificate Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-surface-container pb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-2xl">account_balance</span>
+              </div>
+              <div>
+                <p class="text-title-md font-bold text-primary tracking-tight">UPAY SERVICES</p>
+                <p class="text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Official Credential &amp; Verification Registry</p>
+              </div>
+            </div>
+            <div class="text-left sm:text-right">
+              <p class="text-caption text-on-surface-variant uppercase font-semibold">Certificate ID</p>
+              <p id="prev-cert-id" class="text-label-md font-mono font-bold text-primary">UPAY-INT-2026-084</p>
+            </div>
+          </div>
+
+          <!-- Certificate Body -->
+          <div class="text-center space-y-3 py-2">
+            <p id="prev-heading" class="text-caption uppercase tracking-[0.2em] text-primary font-bold">Certificate of Internship Completion</p>
+            <p class="text-body-sm text-on-surface-variant">This credential is proudly presented to</p>
+            <h2 id="prev-recipient" class="text-headline-lg font-bold text-on-surface">Aarav Kulkarni</h2>
+            <p id="prev-description" class="text-body-md text-on-surface-variant max-w-xl mx-auto leading-relaxed">
+              For successfully completing the structured program in FinTech Operations &amp; Citizen Portal Compliance at UPAY SERVICES.
+            </p>
+            <div id="prev-details" class="inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-lg bg-surface-container-low text-caption text-on-surface font-medium">
+              <!-- Details injected by JS -->
+            </div>
+          </div>
+
+          <!-- Certificate Footer: Issue Date, Signatory Placeholder, QR Code -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 items-end pt-6 border-t border-surface-container">
+            <div class="space-y-1">
+              <p class="text-caption text-on-surface-variant uppercase font-semibold">Issue Date</p>
+              <p id="prev-issue-date" class="text-label-md font-semibold text-on-surface tabular-nums">2026-11-28</p>
+            </div>
+
+            <div class="text-center space-y-1">
+              <div class="h-10 border-b border-outline-variant/80 flex items-end justify-center pb-1">
+                <span class="text-caption italic text-on-surface-variant">[Authorized Signature Placeholder]</span>
+              </div>
+              <p class="text-caption font-semibold text-on-surface">[Authorized Signatory Name]</p>
+              <p class="text-caption text-on-surface-variant">[Designation &amp; Official Seal]</p>
+            </div>
+
+            <div class="flex sm:justify-end items-center gap-3">
+              <div class="text-right">
+                <p class="text-caption font-semibold text-on-surface">Scan to Verify</p>
+                <p class="text-caption text-on-surface-variant">Public Verification Portal</p>
+              </div>
+              <div class="w-16 h-16 p-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/70 flex items-center justify-center" aria-label="Verification QR Code">
+                <svg viewBox="0 0 36 36" class="w-full h-full text-on-surface" fill="currentColor">
+                  <rect x="2" y="2" width="10" height="10" rx="1"></rect>
+                  <rect x="4" y="4" width="6" height="6" fill="#ffffff"></rect>
+                  <rect x="5.5" y="5.5" width="3" height="3"></rect>
+                  <rect x="24" y="2" width="10" height="10" rx="1"></rect>
+                  <rect x="26" y="4" width="6" height="6" fill="#ffffff"></rect>
+                  <rect x="27.5" y="5.5" width="3" height="3"></rect>
+                  <rect x="2" y="24" width="10" height="10" rx="1"></rect>
+                  <rect x="4" y="26" width="6" height="6" fill="#ffffff"></rect>
+                  <rect x="5.5" y="27.5" width="3" height="3"></rect>
+                  <rect x="15" y="4" width="3" height="3"></rect>
+                  <rect x="19" y="8" width="3" height="3"></rect>
+                  <rect x="14" y="14" width="8" height="8"></rect>
+                  <rect x="16" y="16" width="4" height="4" fill="#ffffff"></rect>
+                  <rect x="4" y="15" width="4" height="3"></rect>
+                  <rect x="26" y="15" width="6" height="3"></rect>
+                  <rect x="15" y="26" width="4" height="4"></rect>
+                  <rect x="24" y="24" width="4" height="4"></rect>
+                  <rect x="30" y="28" width="4" height="6"></rect>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-surface-container-low border-t border-surface-container flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="copyCurrentPreviewLink()" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-surface-container-lowest border border-outline-variant/70 text-on-surface hover:bg-surface-container rounded-lg text-label-md font-semibold transition-colors">
+          <span class="material-symbols-outlined text-base">link</span>
+          Copy Verification Link
+        </button>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded-lg text-label-md font-semibold transition-colors">
+            <span class="material-symbols-outlined text-base">print</span>
+            Print Certificate
+          </button>
+          <button type="button" onclick="showToast(&#39;PDF download started for &#39; + currentPreviewId, &#39;success&#39;)" class="inline-flex items-center gap-1.5 px-4 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold shadow-sm transition-colors">
+            <span class="material-symbols-outlined text-base">download</span>
+            Download PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: CONFIRMATION DIALOG -->
+  <div id="modal-confirm" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-confirm&#39;)">
+    <div class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 p-6 space-y-4">
+      <div class="flex items-start gap-3">
+        <div id="confirm-icon-wrap" class="w-10 h-10 rounded-full bg-primary-fixed text-primary flex items-center justify-center flex-shrink-0">
+          <span id="confirm-icon" class="material-symbols-outlined text-xl">verified_user</span>
+        </div>
+        <div class="space-y-1">
+          <h3 id="confirm-title" class="text-title-md font-bold text-on-surface">Confirm Action</h3>
+          <p id="confirm-message" class="text-body-sm text-on-surface-variant">Are you sure you want to proceed?</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeModal(&#39;modal-confirm&#39;)" class="px-4 py-2 bg-surface-container text-on-surface hover:bg-surface-container-high rounded-lg text-label-md font-semibold transition-colors">Cancel</button>
+        <button id="confirm-proceed-btn" type="button" class="px-4 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold transition-colors">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback Banner -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg bg-inverse-surface text-inverse-on-surface text-label-md">
+    <span id="toast-icon" class="material-symbols-outlined text-lg text-secondary-fixed">check_circle</span>
+    <span id="toast-text">Action completed</span>
+  </div>
+
+  <script>
+    const internPeople = {
+      'INT-204': { name: 'Aarav Kulkarni', role: 'FinTech Operations Intern', duration: '6 Months', start: '2026-05-15', end: '2026-11-15' },
+      'INT-209': { name: 'Sneha Deshmukh', role: 'UI/UX Design Intern', duration: '3 Months', start: '2026-08-01', end: '2026-11-01' },
+      'INT-212': { name: 'Rohan Chatterjee', role: 'Compliance Analyst Intern', duration: '4 Months', start: '2026-07-10', end: '2026-11-10' },
+      'INT-215': { name: 'Meera Iyer', role: 'Full Stack Engineering Intern', duration: '6 Months', start: '2026-05-01', end: '2026-11-01' }
+    };
+
+    const empPeople = {
+      'EMP-101': { name: 'Rajesh Varma', designation: 'Senior Compliance Officer', dept: 'Regulatory & Audit', join: '2022-03-14' },
+      'EMP-104': { name: 'Pooja Nair', designation: 'Lead Operations Manager', dept: 'Citizen Services', join: '2021-07-01' },
+      'EMP-108': { name: 'Amit Saxena', designation: 'Payment Gateway Architect', dept: 'Platform Engineering', join: '2023-01-10' },
+      'EMP-112': { name: 'Kavita Menon', designation: 'HR & Governance Specialist', dept: 'People Operations', join: '2022-09-05' }
+    };
+
+    let internCerts = [
+      { id: 'UPAY-INT-2026-084', name: 'Aarav Kulkarni', role: 'FinTech Operations Intern', duration: '6 Months', start: '2026-05-15', completion: '2026-11-15', issue: '2026-11-28', status: 'Issued', remarks: 'Outstanding accuracy in BBPS reconciliation.' },
+      { id: 'UPAY-INT-2026-083', name: 'Sneha Deshmukh', role: 'UI/UX Design Intern', duration: '3 Months', start: '2026-08-01', completion: '2026-11-01', issue: '2026-11-20', status: 'Issued', remarks: 'Delivered citizen portal accessibility improvements.' },
+      { id: 'UPAY-INT-2026-081', name: 'Rohan Chatterjee', role: 'Compliance Analyst Intern', duration: '4 Months', start: '2026-07-10', completion: '2026-11-10', issue: '2026-11-18', status: 'Issued', remarks: 'Strong KYC audit documentation.' },
+      { id: 'UPAY-INT-2026-079', name: 'Vikramaditya Rao', role: 'Backend API Intern', duration: '3 Months', start: '2026-06-01', completion: '2026-09-01', issue: '2026-09-10', status: 'Revoked', remarks: 'Revoked due to duplicate record correction.' },
+      { id: 'UPAY-INT-2026-078', name: 'Meera Iyer', role: 'Full Stack Engineering Intern', duration: '6 Months', start: '2026-05-01', completion: '2026-11-01', issue: '2026-11-05', status: 'Draft', remarks: 'Pending final mentor sign-off.' }
+    ];
+
+    let empCerts = [
+      { id: 'UPAY-EMP-2026-042', name: 'Rajesh Varma', designation: 'Senior Compliance Officer', type: 'Excellence Award', issue: '2026-11-25', status: 'Issued', remarks: 'Zero-defect quarterly statutory audit.' },
+      { id: 'UPAY-EMP-2026-041', name: 'Pooja Nair', designation: 'Lead Operations Manager', type: 'Service Appreciation', issue: '2026-11-12', status: 'Issued', remarks: '5-year milestone recognition.' },
+      { id: 'UPAY-EMP-2026-039', name: 'Amit Saxena', designation: 'Payment Gateway Architect', type: 'Compliance Training', issue: '2026-10-30', status: 'Issued', remarks: 'Completed PCI-DSS & NPCI Security Certification.' },
+      { id: 'UPAY-EMP-2026-035', name: 'Kavita Menon', designation: 'HR & Governance Specialist', type: 'Employment Verification', issue: '2026-10-18', status: 'Revoked', remarks: 'Superseded by updated designation letter.' }
+    ];
+
+    let expLetters = [
+      { id: 'UPAY-EXP-2026-020', name: 'Ananya Sharma', designation: 'Associate Product Manager', dept: 'Digital Banking', join: '2023-02-01', last: '2026-10-31', issue: '2026-11-04', details: 'Full-Time Permanent', desc: 'Led merchant onboarding and settlement SLA workflows.' },
+      { id: 'UPAY-EXP-2026-019', name: 'Siddharth Malhotra', designation: 'QA Automation Engineer', dept: 'Platform Engineering', join: '2022-06-15', last: '2026-09-30', issue: '2026-10-05', details: 'Full-Time Permanent', desc: 'Built end-to-end regression suites for payment rails.' },
+      { id: 'UPAY-EXP-2026-018', name: 'Neha Krishnan', designation: 'Customer Support Lead', dept: 'Citizen Services', join: '2021-11-01', last: '2026-08-31', issue: '2026-09-03', details: 'Full-Time Permanent', desc: 'Managed escalation desks with 98% resolution SLA.' }
+    ];
+
+    let currentRole = 'super_admin';
+    let currentPreviewId = 'UPAY-INT-2026-084';
+    let pendingConfirmAction = null;
+
+    // Sidebar Mobile Toggle
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('btn-open-sidebar').addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    });
+    const closeSidebar = () => {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    };
+    document.getElementById('btn-close-sidebar').addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+
+    // Role Switcher
+    function setRoleView(role) {
+      currentRole = role;
+      document.querySelectorAll('.role-switch-btn').forEach(btn => {
+        const active = btn.dataset.role === role;
+        btn.classList.toggle('bg-primary-container', active);
+        btn.classList.toggle('text-on-primary', active);
+        btn.classList.toggle('text-on-surface-variant', !active);
+      });
+      const restricted = role !== 'super_admin';
+      document.getElementById('restricted-access-panel').classList.toggle('hidden', !restricted);
+      document.getElementById('super-admin-workspace').classList.toggle('hidden', restricted);
+      document.getElementById('header-role-label').innerText = role === 'super_admin' ? 'Super Admin' : (role === 'admin' ? 'Admin' : 'Staff');
+      document.getElementById('header-role-badge').innerText = role === 'super_admin' ? 'Root' : 'Restricted';
+    }
+    document.querySelectorAll('.role-switch-btn').forEach(btn => {
+      btn.addEventListener('click', () => setRoleView(btn.dataset.role));
+    });
+
+    // Tab Switching
+    document.querySelectorAll('.cert-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.cert-tab-btn').forEach(b => {
+          const isTarget = b.dataset.tab === target;
+          b.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+          b.classList.toggle('border-primary', isTarget);
+          b.classList.toggle('text-primary', isTarget);
+          b.classList.toggle('font-semibold', isTarget);
+          b.classList.toggle('border-transparent', !isTarget);
+          b.classList.toggle('text-on-surface-variant', !isTarget);
+        });
+        document.querySelectorAll('.cert-tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('panel-' + target).classList.remove('hidden');
+      });
+    });
+
+    // Status Badge Helper
+    function statusBadge(status) {
+      if (status === 'Issued') {
+        return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-container text-caption font-semibold">Issued</span>';
+      }
+      if (status === 'Revoked') {
+        return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container text-caption font-semibold">Revoked</span>';
+      }
+      return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-caption font-semibold">Draft</span>';
+    }
+
+    // Render Internship Table
+    function renderInternTable() {
+      const q = document.getElementById('intern-search').value.toLowerCase();
+      const st = document.getElementById('intern-status-filter').value;
+      const filtered = internCerts.filter(c =>
+        (c.id.toLowerCase().includes(q) || c.name.toLowerCase().includes(q) || c.role.toLowerCase().includes(q)) &&
+        (st === 'ALL' || c.status === st)
+      );
+      const tbody = document.getElementById('intern-table-body');
+      const empty = document.getElementById('intern-empty-state');
+      if (!filtered.length) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        tbody.innerHTML = filtered.map(c => `
+          <tr class="hover:bg-surface-container-low/60 transition-colors">
+            <td class="py-2.5 px-2 font-mono text-caption font-bold text-primary whitespace-nowrap">${c.id}</td>
+            <td class="py-2.5 px-2 font-semibold text-on-surface whitespace-nowrap">${c.name}</td>
+            <td class="py-2.5 px-2 text-on-surface-variant whitespace-nowrap">${c.role}</td>
+            <td class="py-2.5 px-2 tabular-nums text-on-surface-variant whitespace-nowrap">${c.start}</td>
+            <td class="py-2.5 px-2 tabular-nums text-on-surface-variant whitespace-nowrap">${c.completion}</td>
+            <td class="py-2.5 px-2 tabular-nums text-on-surface-variant whitespace-nowrap">${c.issue}</td>
+            <td class="py-2.5 px-2 text-center whitespace-nowrap">${statusBadge(c.status)}</td>
+            <td class="py-2.5 px-2 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" onclick="openPreview('intern', '${c.id}')" class="p-1.5 rounded hover:bg-surface-container text-primary" title="View Certificate"><span class="material-symbols-outlined text-base">visibility</span></button>
+                <button type="button" onclick="showToast('Downloading PDF for ${c.id}', 'success')" class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary" title="Download PDF"><span class="material-symbols-outlined text-base">download</span></button>
+                <button type="button" onclick="copyLink('${c.id}')" class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary" title="Copy Verification Link"><span class="material-symbols-outlined text-base">link</span></button>
+                <button type="button" onclick="editInternCert('${c.id}')" class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary" title="Edit Details"><span class="material-symbols-outlined text-base">edit</span></button>
+                ${c.status === 'Issued' ? `<button type="button" onclick="confirmRevoke('intern', '${c.id}')" class="p-1.5 rounded hover:bg-error-container/40 text-error" title="Revoke Certificate"><span class="material-symbols-outlined text-base">block</span></button>` : ''}
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+      document.getElementById('intern-pagination-info').innerText = `Showing ${filtered.length} of ${internCerts.length} records`;
+    }
+
+    // Render Employee Table
+    function renderEmpTable() {
+      const q = document.getElementById('emp-search').value.toLowerCase();
+      const st = document.getElementById('emp-status-filter').value;
+      const filtered = empCerts.filter(c =>
+        (c.id.toLowerCase().includes(q) || c.name.toLowerCase().includes(q) || c.type.toLowerCase().includes(q)) &&
+        (st === 'ALL' || c.status === st)
+      );
+      const tbody = document.getElementById('emp-table-body');
+      const empty = document.getElementById('emp-empty-state');
+      if (!filtered.length) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        tbody.innerHTML = filtered.map(c => `
+          <tr class="hover:bg-surface-container-low/60 transition-colors">
+            <td class="py-2.5 px-2 font-mono text-caption font-bold text-primary whitespace-nowrap">${c.id}</td>
+            <td class="py-2.5 px-2 font-semibold text-on-surface whitespace-nowrap">${c.name}</td>
+            <td class="py-2.5 px-2 text-on-surface-variant whitespace-nowrap">${c.designation}</td>
+            <td class="py-2.5 px-2 text-on-surface whitespace-nowrap">${c.type}</td>
+            <td class="py-2.5 px-2 tabular-nums text-on-surface-variant whitespace-nowrap">${c.issue}</td>
+            <td class="py-2.5 px-2 text-center whitespace-nowrap">${statusBadge(c.status)}</td>
+            <td class="py-2.5 px-2 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" onclick="openPreview('employee', '${c.id}')" class="p-1.5 rounded hover:bg-surface-container text-primary" title="View Certificate"><span class="material-symbols-outlined text-base">visibility</span></button>
+                <button type="button" onclick="showToast('Downloading PDF for ${c.id}', 'success')" class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary" title="Download PDF"><span class="material-symbols-outlined text-base">download</span></button>
+                <button type="button" onclick="copyLink('${c.id}')" class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary" title="Copy Verification Link"><span class="material-symbols-outlined text-base">link</span></button>
+                ${c.status === 'Issued' ? `<button type="button" onclick="confirmRevoke('employee', '${c.id}')" class="p-1.5 rounded hover:bg-error-container/40 text-error" title="Revoke Certificate"><span class="material-symbols-outlined text-base">block</span></button>` : ''}
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+      document.getElementById('emp-pagination-info').innerText = `Showing ${filtered.length} of ${empCerts.length} records`;
+    }
+
+    // Render Experience Letters Table
+    function renderExpTable() {
+      const q = document.getElementById('exp-search').value.toLowerCase();
+      const filtered = expLetters.filter(c =>
+        c.id.toLowerCase().includes(q) || c.name.toLowerCase().includes(q) || c.designation.toLowerCase().includes(q)
+      );
+      const tbody = document.getElementById('exp-table-body');
+      const empty = document.getElementById('exp-empty-state');
+      if (!filtered.length) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        tbody.innerHTML = filtered.map(c => `
+          <tr class="hover:bg-surface-container-low/60 transition-colors">
+            <td class="py-3 px-3 font-mono text-caption font-bold text-primary whitespace-nowrap">${c.id}</td>
+            <td class="py-3 px-3 font-semibold text-on-surface whitespace-nowrap">${c.name}</td>
+            <td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">${c.designation}</td>
+            <td class="py-3 px-3 tabular-nums text-on-surface-variant whitespace-nowrap">${c.join}</td>
+            <td class="py-3 px-3 tabular-nums text-on-surface-variant whitespace-nowrap">${c.last}</td>
+            <td class="py-3 px-3 tabular-nums text-on-surface-variant whitespace-nowrap">${c.issue}</td>
+            <td class="py-3 px-3 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" onclick="openPreview('experience', '${c.id}')" class="p-1.5 rounded hover:bg-surface-container text-primary" title="View Letter"><span class="material-symbols-outlined text-base">visibility</span></button>
+                <button type="button" onclick="showToast('Downloading Experience Letter PDF for ${c.id}', 'success')" class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary" title="Download PDF"><span class="material-symbols-outlined text-base">download</span></button>
+                <button type="button" onclick="copyLink('${c.id}')" class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary" title="Copy Verification Link"><span class="material-symbols-outlined text-base">link</span></button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+      document.getElementById('exp-pagination-info').innerText = `Showing ${filtered.length} of ${expLetters.length} records`;
+    }
+
+    // Modal Helpers
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // Open Issue Modals
+    document.getElementById('btn-open-intern-modal').addEventListener('click', () => {
+      document.getElementById('intern-edit-id').value = '';
+      document.getElementById('modal-intern-title').innerText = 'Issue Internship Certificate';
+      document.getElementById('intern-select').value = '';
+      document.getElementById('intern-name-input').value = '';
+      document.getElementById('intern-role-input').value = '';
+      document.getElementById('intern-duration-input').value = '';
+      document.getElementById('intern-issue-input').value = '2026-12-02';
+      updateInternPreview();
+      openModal('modal-intern');
+    });
+
+    document.getElementById('btn-open-emp-modal').addEventListener('click', () => {
+      document.getElementById('emp-edit-id').value = '';
+      document.getElementById('emp-select').value = '';
+      document.getElementById('emp-name-input').value = '';
+      document.getElementById('emp-designation-input').value = '';
+      document.getElementById('emp-issue-input').value = '2026-12-02';
+      updateEmpPreview();
+      openModal('modal-emp');
+    });
+
+    document.getElementById('btn-open-exp-modal').addEventListener('click', () => {
+      document.getElementById('exp-select').value = '';
+      document.getElementById('exp-name-input').value = '';
+      document.getElementById('exp-designation-input').value = '';
+      document.getElementById('exp-dept-input').value = '';
+      document.getElementById('exp-issue-input').value = '2026-12-02';
+      updateExpPreview();
+      openModal('modal-exp');
+    });
+
+    // Auto-fill Listeners
+    document.getElementById('intern-select').addEventListener('change', (e) => {
+      const p = internPeople[e.target.value];
+      if (p) {
+        document.getElementById('intern-name-input').value = p.name;
+        document.getElementById('intern-role-input').value = p.role;
+        document.getElementById('intern-duration-input').value = p.duration;
+        document.getElementById('intern-start-input').value = p.start;
+        document.getElementById('intern-end-input').value = p.end;
+      }
+      updateInternPreview();
+    });
+
+    ['intern-name-input', 'intern-role-input', 'intern-duration-input', 'intern-issue-input'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateInternPreview);
+    });
+    function updateInternPreview() {
+      document.getElementById('intern-preview-name').innerText = document.getElementById('intern-name-input').value || 'Select or enter Intern Name';
+      document.getElementById('intern-preview-role').innerText = document.getElementById('intern-role-input').value || 'Internship Role';
+      document.getElementById('intern-preview-duration').innerText = document.getElementById('intern-duration-input').value || 'Duration';
+      document.getElementById('intern-preview-date').innerText = document.getElementById('intern-issue-input').value || '2026-12-02';
+    }
+
+    document.getElementById('emp-select').addEventListener('change', (e) => {
+      const p = empPeople[e.target.value];
+      if (p) {
+        document.getElementById('emp-name-input').value = p.name;
+        document.getElementById('emp-designation-input').value = p.designation;
+      }
+      updateEmpPreview();
+    });
+    ['emp-name-input', 'emp-designation-input', 'emp-type-input', 'emp-issue-input'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateEmpPreview);
+    });
+    function updateEmpPreview() {
+      document.getElementById('emp-preview-name').innerText = document.getElementById('emp-name-input').value || 'Select or enter Employee Name';
+      document.getElementById('emp-preview-designation').innerText = document.getElementById('emp-designation-input').value || 'Designation';
+      document.getElementById('emp-preview-type').innerText = document.getElementById('emp-type-input').value || 'Certificate';
+      document.getElementById('emp-preview-date').innerText = document.getElementById('emp-issue-input').value || '2026-12-02';
+    }
+
+    document.getElementById('exp-select').addEventListener('change', (e) => {
+      const p = empPeople[e.target.value];
+      if (p) {
+        document.getElementById('exp-name-input').value = p.name;
+        document.getElementById('exp-designation-input').value = p.designation;
+        document.getElementById('exp-dept-input').value = p.dept;
+        document.getElementById('exp-join-input').value = p.join;
+      }
+      updateExpPreview();
+    });
+    ['exp-name-input', 'exp-designation-input', 'exp-dept-input', 'exp-join-input', 'exp-last-input', 'exp-issue-input'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateExpPreview);
+    });
+    function updateExpPreview() {
+      document.getElementById('exp-preview-name').innerText = document.getElementById('exp-name-input').value || 'Employee Name';
+      document.getElementById('exp-preview-designation').innerText = document.getElementById('exp-designation-input').value || 'Designation';
+      document.getElementById('exp-preview-dept').innerText = document.getElementById('exp-dept-input').value || 'Department';
+      const j = document.getElementById('exp-join-input').value || 'Joining Date';
+      const l = document.getElementById('exp-last-input').value || 'Last Working Date';
+      document.getElementById('exp-preview-tenure').innerText = `Tenure: ${j} to ${l}`;
+      document.getElementById('exp-preview-date').innerText = document.getElementById('exp-issue-input').value || '2026-12-02';
+    }
+
+    // Edit Internship Cert
+    function editInternCert(id) {
+      const c = internCerts.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('intern-edit-id').value = c.id;
+      document.getElementById('modal-intern-title').innerText = 'Edit Internship Certificate';
+      document.getElementById('intern-name-input').value = c.name;
+      document.getElementById('intern-role-input').value = c.role;
+      document.getElementById('intern-duration-input').value = c.duration;
+      document.getElementById('intern-start-input').value = c.start;
+      document.getElementById('intern-end-input').value = c.completion;
+      document.getElementById('intern-issue-input').value = c.issue;
+      document.getElementById('intern-remarks-input').value = c.remarks || '';
+      updateInternPreview();
+      openModal('modal-intern');
+    }
+
+    // Confirmations
+    function openConfirm(title, message, isDestructive, callback) {
+      document.getElementById('confirm-title').innerText = title;
+      document.getElementById('confirm-message').innerText = message;
+      const btn = document.getElementById('confirm-proceed-btn');
+      btn.className = isDestructive
+        ? 'px-4 py-2 bg-error text-on-error hover:opacity-90 rounded-lg text-label-md font-semibold transition-colors'
+        : 'px-4 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold transition-colors';
+      pendingConfirmAction = callback;
+      openModal('modal-confirm');
+    }
+
+    document.getElementById('confirm-proceed-btn').addEventListener('click', () => {
+      closeModal('modal-confirm');
+      if (pendingConfirmAction) pendingConfirmAction();
+      pendingConfirmAction = null;
+    });
+
+    function confirmIssueInternship() {
+      const name = document.getElementById('intern-name-input').value.trim();
+      if (!name) return showToast('Please select or enter an intern name.', 'error');
+      openConfirm('Issue Internship Certificate', `Issue official internship certificate for ${name}?`, false, () => {
+        const editId = document.getElementById('intern-edit-id').value;
+        if (editId) {
+          const item = internCerts.find(x => x.id === editId);
+          if (item) {
+            item.name = name;
+            item.role = document.getElementById('intern-role-input').value || item.role;
+            item.issue = document.getElementById('intern-issue-input').value || item.issue;
+          }
+          showToast(`Updated ${editId}`, 'success');
+        } else {
+          const newId = 'UPAY-INT-2026-0' + (85 + internCerts.length);
+          internCerts.unshift({
+            id: newId,
+            name,
+            role: document.getElementById('intern-role-input').value || 'Operations Intern',
+            duration: document.getElementById('intern-duration-input').value || '3 Months',
+            start: document.getElementById('intern-start-input').value || '2026-08-01',
+            completion: document.getElementById('intern-end-input').value || '2026-11-01',
+            issue: document.getElementById('intern-issue-input').value || '2026-12-02',
+            status: 'Issued',
+            remarks: document.getElementById('intern-remarks-input').value
+          });
+          showToast(`Issued ${newId} for ${name}`, 'success');
+        }
+        closeModal('modal-intern');
+        renderInternTable();
+      });
+    }
+
+    function confirmIssueEmployee() {
+      const name = document.getElementById('emp-name-input').value.trim();
+      if (!name) return showToast('Please select or enter an employee name.', 'error');
+      openConfirm('Issue Employee Certificate', `Issue official employee certificate for ${name}?`, false, () => {
+        const newId = 'UPAY-EMP-2026-0' + (43 + empCerts.length);
+        empCerts.unshift({
+          id: newId,
+          name,
+          designation: document.getElementById('emp-designation-input').value || 'Staff Member',
+          type: document.getElementById('emp-type-input').value,
+          issue: document.getElementById('emp-issue-input').value || '2026-12-02',
+          status: 'Issued',
+          remarks: document.getElementById('emp-remarks-input').value
+        });
+        closeModal('modal-emp');
+        renderEmpTable();
+        showToast(`Issued ${newId} for ${name}`, 'success');
+      });
+    }
+
+    function confirmCreateExperienceLetter() {
+      const name = document.getElementById('exp-name-input').value.trim();
+      if (!name) return showToast('Please select or enter an employee name.', 'error');
+      openConfirm('Generate Experience Letter PDF', `Generate official Experience Letter for ${name}?`, false, () => {
+        const newId = 'UPAY-EXP-2026-0' + (21 + expLetters.length);
+        expLetters.unshift({
+          id: newId,
+          name,
+          designation: document.getElementById('exp-designation-input').value || 'Specialist',
+          dept: document.getElementById('exp-dept-input').value || 'Operations',
+          join: document.getElementById('exp-join-input').value || '2023-01-01',
+          last: document.getElementById('exp-last-input').value || '2026-11-30',
+          issue: document.getElementById('exp-issue-input').value || '2026-12-02',
+          details: document.getElementById('exp-details-input').value || 'Full-Time Permanent',
+          desc: document.getElementById('exp-desc-input').value
+        });
+        closeModal('modal-exp');
+        renderExpTable();
+        showToast(`Generated ${newId} PDF for ${name}`, 'success');
+      });
+    }
+
+    function confirmRevoke(type, id) {
+      openConfirm('Revoke Certificate', `Revoking ${id} will immediately mark it as Revoked on the public verification portal. Continue?`, true, () => {
+        const list = type === 'intern' ? internCerts : empCerts;
+        const item = list.find(x => x.id === id);
+        if (item) item.status = 'Revoked';
+        renderInternTable();
+        renderEmpTable();
+        showToast(`Certificate ${id} has been revoked.`, 'error');
+      });
+    }
+
+    // Official Preview Modal
+    function openPreview(type, id) {
+      currentPreviewId = id;
+      let item;
+      if (type === 'intern') {
+        item = internCerts.find(x => x.id === id);
+        document.getElementById('prev-heading').innerText = 'Certificate of Internship Completion';
+        document.getElementById('prev-description').innerText = `For successfully completing the ${item.duration} internship as ${item.role} at UPAY SERVICES.`;
+        document.getElementById('prev-details').innerHTML = `<span>Role: <strong>${item.role}</strong></span><span>•</span><span>Tenure: <strong>${item.start} to ${item.completion}</strong></span>`;
+      } else if (type === 'employee') {
+        item = empCerts.find(x => x.id === id);
+        document.getElementById('prev-heading').innerText = item.type;
+        document.getElementById('prev-description').innerText = item.remarks || `In recognition of dedicated service as ${item.designation} at UPAY SERVICES.`;
+        document.getElementById('prev-details').innerHTML = `<span>Designation: <strong>${item.designation}</strong></span><span>•</span><span>Type: <strong>${item.type}</strong></span>`;
+      } else {
+        item = expLetters.find(x => x.id === id);
+        document.getElementById('prev-heading').innerText = 'Official Experience Letter';
+        document.getElementById('prev-description').innerText = item.desc || `This certifies that ${item.name} served as ${item.designation} (${item.dept}) at UPAY SERVICES.`;
+        document.getElementById('prev-details').innerHTML = `<span>Designation: <strong>${item.designation}</strong></span><span>•</span><span>Tenure: <strong>${item.join} to ${item.last}</strong></span>`;
+      }
+      document.getElementById('prev-cert-id').innerText = item.id;
+      document.getElementById('prev-recipient').innerText = item.name;
+      document.getElementById('prev-issue-date').innerText = item.issue;
+      openModal('modal-preview');
+    }
+
+    function copyLink(id) {
+      const url = `https://verify.upayservices.com/cert/${id}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      showToast(`Verification link copied for ${id}`, 'success');
+    }
+    function copyCurrentPreviewLink() {
+      copyLink(currentPreviewId);
+    }
+
+    // Verification Tab Lookup
+    function runAdminVerify(idVal) {
+      const id = (idVal || document.getElementById('admin-verify-input').value || '').trim().toUpperCase();
+      document.getElementById('admin-verify-input').value = id;
+      const box = document.getElementById('admin-verify-result');
+
+      if (!/^UPAY-(INT|EMP|EXP)-\d{4}-\d{3}$/.test(id)) {
+        box.innerHTML = `
+          <div class="flex items-start gap-3 p-4 rounded-xl bg-tertiary-fixed/50 border border-tertiary-container/30">
+            <span class="material-symbols-outlined text-2xl text-tertiary-container">warning</span>
+            <div class="space-y-1">
+              <h3 class="text-title-md font-bold text-tertiary-container">Invalid Certificate ID</h3>
+              <p class="text-body-sm text-on-surface-variant">The entered identifier does not match the UPAY SERVICES credential format (e.g. UPAY-INT-2026-084).</p>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const found = internCerts.find(x => x.id === id) || empCerts.find(x => x.id === id) || expLetters.find(x => x.id === id);
+      if (!found) {
+        box.innerHTML = `
+          <div class="flex items-start gap-3 p-4 rounded-xl bg-surface-container-low border border-outline-variant/60">
+            <span class="material-symbols-outlined text-2xl text-outline">search_off</span>
+            <div class="space-y-1">
+              <h3 class="text-title-md font-bold text-on-surface">Certificate Not Found</h3>
+              <p class="text-body-sm text-on-surface-variant">No issued credential matches ID <span class="font-mono font-semibold">${id}</span> in the public registry.</p>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (found.status === 'Revoked') {
+        box.innerHTML = `
+          <div class="flex items-start gap-3 p-4 rounded-xl bg-error-container/60 border border-error/30">
+            <span class="material-symbols-outlined text-2xl text-error">cancel</span>
+            <div class="space-y-1">
+              <h3 class="text-title-md font-bold text-on-error-container">Certificate Revoked</h3>
+              <p class="text-body-sm text-on-error-container">Credential <span class="font-mono font-semibold">${found.id}</span> has been revoked by UPAY SERVICES and is no longer valid.</p>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const certType = found.role ? 'Internship Certificate' : (found.type ? `Employee Certificate (${found.type})` : 'Experience Letter');
+      box.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-3 p-3.5 rounded-xl bg-secondary-fixed/40 border border-secondary/30">
+            <span class="material-symbols-outlined text-2xl text-secondary">verified</span>
+            <div>
+              <h3 class="text-title-md font-bold text-on-secondary-container">Valid Certificate</h3>
+              <p class="text-caption text-on-secondary-container">Verified against UPAY SERVICES official credential registry.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-body-sm">
+            <div class="p-3 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Recipient Name</span><strong class="text-on-surface">${found.name}</strong></div>
+            <div class="p-3 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Certificate Type</span><strong class="text-on-surface">${certType}</strong></div>
+            <div class="p-3 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Issuing Organization</span><strong class="text-on-surface">UPAY SERVICES</strong></div>
+            <div class="p-3 rounded-lg bg-surface-container-low"><span class="block text-caption text-on-surface-variant">Issue Date</span><strong class="text-on-surface tabular-nums">${found.issue}</strong></div>
+          </div>
+        </div>`;
+    }
+    document.getElementById('btn-admin-verify').addEventListener('click', () => runAdminVerify());
+
+    // Loading Simulation
+    document.getElementById('btn-simulate-loading').addEventListener('click', () => {
+      const loader = document.getElementById('loading-state');
+      loader.classList.remove('hidden');
+      setTimeout(() => {
+        loader.classList.add('hidden');
+        showToast('Certificate registry synchronized', 'success');
+      }, 600);
+    });
+
+    // Toast
+    let toastTimer;
+    function showToast(msg, type = 'success') {
+      const banner = document.getElementById('toast-banner');
+      const icon = document.getElementById('toast-icon');
+      document.getElementById('toast-text').innerText = msg;
+      icon.innerText = type === 'error' ? 'error' : 'check_circle';
+      icon.className = type === 'error' ? 'material-symbols-outlined text-lg text-error-container' : 'material-symbols-outlined text-lg text-secondary-fixed';
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 3000);
+    }
+
+    // Search & Filter Listeners
+    document.getElementById('intern-search').addEventListener('input', renderInternTable);
+    document.getElementById('intern-status-filter').addEventListener('change', renderInternTable);
+    document.getElementById('emp-search').addEventListener('input', renderEmpTable);
+    document.getElementById('emp-status-filter').addEventListener('change', renderEmpTable);
+    document.getElementById('exp-search').addEventListener('input', renderExpTable);
+
+    // Initial Render
+    renderInternTable();
+    renderEmpTable();
+    renderExpTable();
+    runAdminVerify('UPAY-INT-2026-084');
+  </script>
+
+
+</body></html>

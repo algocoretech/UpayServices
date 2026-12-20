@@ -1,0 +1,38 @@
+{% extends "website/base.html" %}
+
+{% block content %}
+<section class="section">
+  <div class="container container-xs">
+    <div class="card-elevated" style="text-align:center;">
+      <span class="material-symbols-outlined" style="font-size:48px;color:var(--color-primary);">find_in_page</span>
+      <h1 class="h2 mt-4">No Matching Record Found</h1>
+      <p class="lead">We could not find an application matching the details you entered. Please check your Application Number and registered Mobile Number and try again.</p>
+      <div class="alert alert-info mt-4">
+        For your privacy, we do not indicate which specific detail was incorrect.
+      </div>
+      <div class="flex-row mt-6" style="justify-content:center;">
+        <a class="btn btn-primary" href="{{ retry_url }}">Try Again</a>
+        <a class="btn btn-outline" href="{% url 'home' %}">Return to Homepage</a>
+      </div>
+    </div>
+
+    <div class="grid grid-2 mt-6">
+      <div class="card">
+        <h2 class="h3">Common Reasons &amp; Tips</h2>
+        <ul class="text-muted" style="padding-left:1.1rem;margin:0;">
+          <li>Check the Application Number on your acknowledgement receipt. Pay attention to similar-looking characters such as O and 0, or I and 1.</li>
+          <li>Make sure you entered the same 10-digit mobile number that was provided with the application.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2 class="h3">Need Assistance?</h2>
+        <p class="text-muted">Email: <a href="mailto:{{ site_config.official_email|default:'care@upayservices.com' }}">{{ site_config.official_email|default:'care@upayservices.com' }}</a></p>
+        {% if site_config and site_config.primary_phone %}
+          <p class="text-muted">Phone: <a href="tel:{{ site_config.primary_phone }}">{{ site_config.primary_phone }}</a></p>
+        {% endif %}
+        <a class="btn btn-outline btn-sm mt-2" href="{% url 'contact' %}">Contact Support</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

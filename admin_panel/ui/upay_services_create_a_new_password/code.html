@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_blank" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"surface-bright":"#faf8ff","secondary-container":"#89fb8c","on-surface":"#131b2e","tertiary":"#5f2300","on-background":"#131b2e","primary-fixed":"#d6e3ff","tertiary-fixed":"#ffdbcc","error":"#ba1a1a","inverse-on-surface":"#eef0ff","surface-tint":"#255eaa","error-container":"#ffdad6","surface-container":"#eaedff","on-error-container":"#93000a","surface-container-lowest":"#ffffff","on-secondary-fixed":"#002105","on-tertiary-fixed":"#351000","on-secondary-container":"#007523","on-primary-container":"#99beff","on-primary-fixed":"#001b3e","on-secondary":"#ffffff","primary-fixed-dim":"#a9c7ff","surface-dim":"#d2d9f4","surface-container-low":"#f2f3ff","outline":"#737782","primary-container":"#014b96","on-primary":"#ffffff","on-primary-fixed-variant":"#00468c","background":"#faf8ff","inverse-primary":"#a9c7ff","on-secondary-fixed-variant":"#005316","on-tertiary-fixed-variant":"#7b2f00","tertiary-fixed-dim":"#ffb694","inverse-surface":"#283044","outline-variant":"#c2c6d3","secondary":"#006e20","surface-variant":"#dae2fd","surface":"#faf8ff","secondary-fixed-dim":"#6dde73","on-error":"#ffffff","on-tertiary":"#ffffff","tertiary-container":"#843300","on-tertiary-container":"#ffa87f","surface-container-high":"#e2e7ff","secondary-fixed":"#89fb8c","surface-container-highest":"#dae2fd","primary":"#00356d","on-surface-variant":"#424751"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-2xl":"3rem","margin-mobile":"1rem","space-md":"1rem","space-xl":"2rem","space-xxs":"0.125rem","gutter-mobile":"1rem","gutter":"1.5rem","margin":"2rem","space-lg":"1.5rem","space-xs":"0.25rem","space-sm":"0.5rem"},"fontFamily":{"body-lg":["Inter"],"display-md":["Inter"],"title-md":["Inter"],"headline-sm":["Inter"],"headline-lg":["Inter"],"label-md":["Inter"],"display-lg":["Inter"],"headline-lg-mobile":["Inter"],"caption":["Inter"],"headline-md":["Inter"],"body-sm":["Inter"],"body-md":["Inter"],"label-sm":["Inter"]},"fontSize":{"body-lg":["1.125rem",{"lineHeight":"1.75rem","letterSpacing":"0em","fontWeight":"400"}],"display-md":["2.5rem",{"lineHeight":"3rem","letterSpacing":"-0.02em","fontWeight":"700"}],"title-md":["1rem",{"lineHeight":"1.5rem","letterSpacing":"0em","fontWeight":"600"}],"headline-sm":["1.25rem",{"lineHeight":"1.75rem","letterSpacing":"0em","fontWeight":"600"}],"headline-lg":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.015em","fontWeight":"600"}],"label-md":["0.875rem",{"lineHeight":"1.25rem","letterSpacing":"0.01em","fontWeight":"500"}],"display-lg":["3.5rem",{"lineHeight":"4.25rem","letterSpacing":"-0.025em","fontWeight":"700"}],"headline-lg-mobile":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.01em","fontWeight":"600"}],"caption":["0.6875rem",{"lineHeight":"0.875rem","letterSpacing":"0.03em","fontWeight":"500"}],"headline-md":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.01em","fontWeight":"600"}],"body-sm":["0.75rem",{"lineHeight":"1.125rem","letterSpacing":"0.01em","fontWeight":"400"}],"body-md":["0.875rem",{"lineHeight":"1.375rem","letterSpacing":"0em","fontWeight":"400"}],"label-sm":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.02em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><main class="w-full min-h-[1024px] flex items-center justify-center p-space-md bg-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen"><div class="flex flex-col w-full items-center justify-center">
+<div class="w-full max-w-md flex flex-col gap-space-md">
+<div class="flex items-center justify-center gap-space-xs bg-surface-container p-space-xs rounded-xl self-center shadow-sm">
+<button class="px-space-md py-space-xs rounded-lg font-label-sm text-label-sm transition-all bg-surface-container-lowest text-primary shadow-sm" id="tab-default" onclick="switchState(&#39;default&#39;)" type="button">
+        Create Password
+      </button>
+<button class="px-space-md py-space-xs rounded-lg font-label-sm text-label-sm transition-all text-on-surface-variant hover:text-on-surface" id="tab-success" onclick="switchState(&#39;success&#39;)" type="button">
+        Success State
+      </button>
+<button class="px-space-md py-space-xs rounded-lg font-label-sm text-label-sm transition-all text-on-surface-variant hover:text-on-surface" id="tab-expired" onclick="switchState(&#39;expired&#39;)" type="button">
+        Expired Link
+      </button>
+</div>
+<div class="w-full bg-surface-container-lowest rounded-xl shadow-xl overflow-hidden">
+<div class="h-1.5 w-full flex">
+<div class="h-full w-1/2 bg-primary-container"></div>
+<div class="h-full w-1/4 bg-secondary"></div>
+<div class="h-full w-1/4 bg-tertiary-container"></div>
+</div>
+<div class="p-space-xl flex flex-col gap-space-lg">
+<div class="flex items-center justify-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+<svg fill="none" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 4V13C5 16.866 8.13401 20 12 20C15.866 20 19 16.866 19 13V4" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<circle cx="12" cy="11" fill="currentColor" r="2.5"></circle>
+</svg>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-primary tracking-tight leading-none">UPAY SERVICES</span>
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-widest mt-0.5">Admin Portal</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-lg" id="state-default">
+<div class="flex flex-col gap-space-xs text-center">
+<h1 class="font-headline-md text-headline-md text-on-surface">Create a New Password</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Enter a strong new password for your administrator account.
+            </p>
+</div>
+<form class="flex flex-col gap-space-md" id="reset-form" novalidate onsubmit="handleResetSubmit(event)">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="new-password">
+                New Password
+              </label>
+<div class="relative flex items-center">
+<input class="w-full h-11 pl-space-md pr-11 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container transition-colors" id="new-password" oninput="validatePasswords()" placeholder="Enter new password" type="password">
+<button aria-label="Toggle new password visibility" class="absolute right-3 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center" onclick="toggleVisibility(&#39;new-password&#39;, &#39;eye-new&#39;)" type="button">
+<span class="material-symbols-outlined text-[20px]" id="eye-new">visibility</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-space-xs">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Password Requirements</span>
+<div class="grid grid-cols-2 gap-x-space-sm gap-y-space-xs">
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant transition-colors" id="rule-length">
+<span class="material-symbols-outlined text-[16px]">radio_button_unchecked</span>
+<span>8+ characters</span>
+</div>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant transition-colors" id="rule-upper">
+<span class="material-symbols-outlined text-[16px]">radio_button_unchecked</span>
+<span>Uppercase letter</span>
+</div>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant transition-colors" id="rule-lower">
+<span class="material-symbols-outlined text-[16px]">radio_button_unchecked</span>
+<span>Lowercase letter</span>
+</div>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant transition-colors" id="rule-number">
+<span class="material-symbols-outlined text-[16px]">radio_button_unchecked</span>
+<span>At least 1 number</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="confirm-password">
+                Confirm New Password
+              </label>
+<div class="relative flex items-center">
+<input class="w-full h-11 pl-space-md pr-11 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container transition-colors" id="confirm-password" oninput="validatePasswords()" placeholder="Re-enter new password" type="password">
+<button aria-label="Toggle confirm password visibility" class="absolute right-3 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center" onclick="toggleVisibility(&#39;confirm-password&#39;, &#39;eye-confirm&#39;)" type="button">
+<span class="material-symbols-outlined text-[20px]" id="eye-confirm">visibility</span>
+</button>
+</div>
+<div class="hidden items-center gap-1.5 mt-0.5 px-space-sm py-1.5 rounded-lg bg-error-container text-on-error-container font-body-sm text-body-sm" id="mismatch-error">
+<span class="material-symbols-outlined text-[16px]">error</span>
+<span>Passwords do not match. Please check and try again.</span>
+</div>
+</div>
+<button class="w-full h-11 mt-space-xs rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors shadow-sm flex items-center justify-center gap-space-xs" type="submit">
+<span>Reset Password</span>
+</button>
+</form>
+</div>
+<div class="hidden flex-col items-center text-center gap-space-lg py-space-sm" id="state-success">
+<div class="w-14 h-14 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<h2 class="font-headline-md text-headline-md text-on-surface">Password Updated</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Your password has been changed successfully. Please log in with your new password.
+            </p>
+</div>
+<button class="w-full h-11 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors shadow-sm flex items-center justify-center gap-space-xs" onclick="switchState(&#39;default&#39;)" type="button">
+<span>Back to Admin Login</span>
+</button>
+</div>
+<div class="hidden flex-col items-center text-center gap-space-lg py-space-sm" id="state-expired">
+<div class="w-14 h-14 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: &#39;FILL&#39; 1;">link_off</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<h2 class="font-headline-md text-headline-md text-on-surface">Reset Link Expired</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              This password reset link is invalid or has expired. For your security, reset links are only valid for a limited time.
+            </p>
+</div>
+<div class="w-full flex flex-col gap-space-sm">
+<button class="w-full h-11 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors shadow-sm flex items-center justify-center gap-space-xs" onclick="switchState(&#39;default&#39;)" type="button">
+<span>Request New Reset Link</span>
+</button>
+<button class="w-full h-10 rounded-lg bg-transparent hover:bg-surface-container-low text-on-surface-variant font-label-md text-label-md transition-colors" onclick="switchState(&#39;default&#39;)" type="button">
+              Return to Login
+            </button>
+</div>
+</div>
+</div>
+</div>
+<p class="text-center font-caption text-caption text-on-surface-variant">
+      © UPAY SERVICES. All rights reserved.
+    </p>
+</div>
+</div>
+<script>
+  function switchState(state) {
+    const states = ['default', 'success', 'expired'];
+    states.forEach((s) => {
+      const panel = document.getElementById('state-' + s);
+      const tab = document.getElementById('tab-' + s);
+      if (s === state) {
+        panel.classList.remove('hidden');
+        panel.classList.add('flex');
+        tab.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        tab.classList.remove('text-on-surface-variant', 'hover:text-on-surface');
+      } else {
+        panel.classList.add('hidden');
+        panel.classList.remove('flex');
+        tab.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        tab.classList.add('text-on-surface-variant', 'hover:text-on-surface');
+      }
+    });
+  }
+
+  function toggleVisibility(inputId, iconId) {
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.textContent = 'visibility_off';
+    } else {
+      input.type = 'password';
+      icon.textContent = 'visibility';
+    }
+  }
+
+  function updateRule(id, passed) {
+    const el = document.getElementById(id);
+    const icon = el.querySelector('.material-symbols-outlined');
+    if (passed) {
+      el.classList.remove('text-on-surface-variant');
+      el.classList.add('text-secondary');
+      icon.textContent = 'check_circle';
+      icon.style.fontVariationSettings = "'FILL' 1";
+    } else {
+      el.classList.add('text-on-surface-variant');
+      el.classList.remove('text-secondary');
+      icon.textContent = 'radio_button_unchecked';
+      icon.style.fontVariationSettings = "'FILL' 0";
+    }
+  }
+
+  function validatePasswords() {
+    const newPass = document.getElementById('new-password').value;
+    const confirmPass = document.getElementById('confirm-password').value;
+    const errorEl = document.getElementById('mismatch-error');
+
+    updateRule('rule-length', newPass.length >= 8);
+    updateRule('rule-upper', /[A-Z]/.test(newPass));
+    updateRule('rule-lower', /[a-z]/.test(newPass));
+    updateRule('rule-number', /[0-9]/.test(newPass));
+
+    if (confirmPass.length > 0 && newPass !== confirmPass) {
+      errorEl.classList.remove('hidden');
+      errorEl.classList.add('flex');
+      return false;
+    } else {
+      errorEl.classList.add('hidden');
+      errorEl.classList.remove('flex');
+      return true;
+    }
+  }
+
+  function handleResetSubmit(event) {
+    event.preventDefault();
+    const newPass = document.getElementById('new-password').value;
+    const confirmPass = document.getElementById('confirm-password').value;
+    const errorEl = document.getElementById('mismatch-error');
+
+    const isValidRules =
+      newPass.length >= 8 &&
+      /[A-Z]/.test(newPass) &&
+      /[a-z]/.test(newPass) &&
+      /[0-9]/.test(newPass);
+
+    if (newPass !== confirmPass || confirmPass.length === 0) {
+      errorEl.classList.remove('hidden');
+      errorEl.classList.add('flex');
+      return;
+    }
+
+    if (isValidRules) {
+      switchState('success');
+    }
+  }
+</script></main></body></html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>UPAY SERVICES — Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <script src="config/runtime-config.js"></script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+  <aside id="admin-sidebar" class="fixed left-0 top-0 h-screen w-72 bg-primary text-on-primary z-50 flex flex-col shadow-[0_1px_8px_rgba(0,0,0,0.08)]"></aside>
+  <div class="lg:pl-72">
+    <header id="admin-header" class="fixed top-0 left-0 lg:left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-4 sm:px-space-xl flex items-center justify-between"></header>
+    <main class="relative pt-20 bg-surface min-h-screen px-4 sm:px-space-xl py-space-lg">
+      <div class="flex flex-col w-full space-y-space-lg">
+        <!-- Top Header & Timeframe Bar -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+          <div class="flex flex-col">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-primary-container text-on-primary text-xs font-bold">UP</span>
+              <span class="font-caption text-caption text-primary tracking-widest uppercase font-semibold">Central Administrative Authority</span>
+            </div>
+            <h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight" id="dashboard-heading">Admin Dashboard</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant" id="dashboard-subtitle">Live operational overview from UPAY SERVICES backend</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex p-1 bg-surface-container-low rounded-lg" id="timeframe-tabs">
+              <button class="timeframe-btn px-3 py-1.5 font-label-sm text-label-sm rounded-md text-on-surface-variant hover:text-on-surface" data-tf="today" type="button">Today</button>
+              <button class="timeframe-btn px-3 py-1.5 font-label-sm text-label-sm rounded-md text-on-surface-variant hover:text-on-surface" data-tf="7d" type="button">Last 7 Days</button>
+              <button class="timeframe-btn px-3 py-1.5 font-label-sm text-label-sm rounded-md bg-primary text-on-primary font-semibold shadow-sm" data-tf="30d" type="button">Last 30 Days</button>
+              <button class="timeframe-btn px-3 py-1.5 font-label-sm text-label-sm rounded-md text-on-surface-variant hover:text-on-surface" data-tf="all" type="button">All Time</button>
+            </div>
+            <button id="refresh-dashboard-btn" class="p-2 text-on-surface-variant bg-surface-container-low hover:bg-surface-container rounded-lg flex items-center justify-center" title="Refresh Live Data" type="button">
+              <span class="material-symbols-outlined text-lg">refresh</span>
+            </button>
+            <a id="export-inquiries-link" href="customers.html" class="flex items-center gap-2 px-3.5 py-2 bg-secondary text-on-secondary rounded-lg font-label-md text-label-md font-semibold hover:bg-secondary/90 shadow-sm">
+              <span class="material-symbols-outlined text-lg">group</span>
+              <span>Manage Inquiries</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md" id="kpi-grid"></div>
+
+        <!-- Analytics & Category Breakdown -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+          <div class="lg:col-span-7 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+            <div class="flex items-center justify-between pb-3">
+              <div>
+                <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Inquiry Status Breakdown</h2>
+                <p class="font-body-sm text-body-sm text-on-surface-variant" id="inquiry-breakdown-subtitle">Loading metrics...</p>
+              </div>
+              <span class="material-symbols-outlined text-outline">bar_chart</span>
+            </div>
+            <div id="inquiry-bars" class="space-y-4 mt-4"></div>
+          </div>
+
+          <div class="lg:col-span-5 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+            <div class="flex items-center justify-between pb-3">
+              <div>
+                <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Inquiries by Service Category</h2>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Top requested service categories</p>
+              </div>
+              <span class="material-symbols-outlined text-outline">pie_chart</span>
+            </div>
+            <div id="category-breakdown-list" class="space-y-3 mt-4"></div>
+          </div>
+        </div>
+
+        <!-- Pending Approvals (Super Admin Only) -->
+        <section id="approvals-section" class="hidden bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Pending Approval Requests</h2>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Protected deletion/modification requests awaiting Super Admin action</p>
+            </div>
+            <a href="administrative-control.html" class="text-label-sm font-semibold text-primary hover:underline">View All &rarr;</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-surface-container text-caption uppercase text-on-surface-variant">
+                  <th class="py-3 px-4">Request ID</th>
+                  <th class="py-3 px-4">Requested By</th>
+                  <th class="py-3 px-4">Action</th>
+                  <th class="py-3 px-4">Module</th>
+                  <th class="py-3 px-4 text-right">Decision</th>
+                </tr>
+              </thead>
+              <tbody id="approvals-tbody" class="divide-y divide-surface-container-low text-body-sm"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Recent Customer Inquiries -->
+        <section class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Recent Customer Inquiries</h2>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Latest citizen inquiries submitted through website or admin intake</p>
+            </div>
+            <a href="customers.html" class="text-label-sm font-semibold text-primary hover:underline">Open Customer Management &rarr;</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-surface-container text-caption uppercase text-on-surface-variant">
+                  <th class="py-3 px-4">Inquiry ID</th>
+                  <th class="py-3 px-4">Customer Name</th>
+                  <th class="py-3 px-4">Mobile</th>
+                  <th class="py-3 px-4">Service</th>
+                  <th class="py-3 px-4">Date</th>
+                  <th class="py-3 px-4">Status</th>
+                </tr>
+              </thead>
+              <tbody id="recent-inquiries-tbody" class="divide-y divide-surface-container-low text-body-sm"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Recent Activity & Audit Trail (Super Admin Only) -->
+        <section id="audit-section" class="hidden bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Recent Activity &amp; Audit Trail</h2>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Security and administrative events logged by Django backend</p>
+            </div>
+            <a href="administrative-control.html" class="text-label-sm font-semibold text-primary hover:underline">Full Audit Log &rarr;</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-surface-container text-caption uppercase text-on-surface-variant">
+                  <th class="py-3 px-4">Actor</th>
+                  <th class="py-3 px-4">Action Performed</th>
+                  <th class="py-3 px-4">Module</th>
+                  <th class="py-3 px-4">Timestamp</th>
+                  <th class="py-3 px-4">Outcome</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody" class="divide-y divide-surface-container-low text-body-sm"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="js/pages/dashboard.js"></script>
+</body>
+</html>

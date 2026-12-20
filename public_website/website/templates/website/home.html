@@ -1,0 +1,282 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- 1. Hero Carousel -->
+<section class="hero-section">
+  <div class="container">
+    <div id="heroSlidesTrack">
+      <!-- Approved Slide 1 fallback rendered immediately for fast LCP; replaced dynamically if Admin slides exist -->
+      <div class="hero-slide is-active" data-slide="0">
+        <div>
+          <h1 class="h1">Easy and Reliable Online Services for Everyone</h1>
+          <p>Get help with government documents, Aadhaar and PAN services, bill payments, banking services and more. We make your work simple and easy.</p>
+          <div class="flex-row mt-6">
+            <a class="btn btn-light" href="{% url 'services' %}">View Our Services</a>
+            <a class="btn btn-ghost-light" href="{% url 'tracking:track_entry' %}">Track Application</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="heroControls" class="hero-controls hidden">
+      <div id="heroDots" class="hero-dots"></div>
+      <div class="flex-row">
+        <button type="button" id="heroPrevBtn" class="icon-btn" aria-label="Previous slide" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.25);">
+          <span class="material-symbols-outlined">chevron_left</span>
+        </button>
+        <button type="button" id="heroNextBtn" class="icon-btn" aria-label="Next slide" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.25);">
+          <span class="material-symbols-outlined">chevron_right</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Application Tracking Box (Flow A: Application Number first) -->
+<section id="tracking-panel" class="tracking-panel-wrap">
+  <div class="container container-narrow">
+    <div class="card-elevated">
+      <div class="flex-row mb-4" style="justify-content:space-between;">
+        <span class="badge badge-primary">Step 1: Enter Application Number</span>
+      </div>
+      <h2 class="h2">Track Your Application</h2>
+      <p class="text-muted">Enter your application number below to check your application status.</p>
+
+      <form id="homeTrackStep1Form" class="mt-4" novalidate>
+        {% csrf_token %}
+        <div class="grid grid-2" style="align-items:end;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="homeAppNumberInput">Application Number</label>
+            <input id="homeAppNumberInput" name="application_number" type="text" class="form-control" placeholder="Enter Your Application Number" required>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Continue</button>
+          </div>
+        </div>
+        <div id="homeTrackError" class="alert alert-error mt-4 hidden" role="alert"></div>
+      </form>
+      <p class="text-muted mt-4"><small>Step 1: Enter your application number. On the next page, enter your registered mobile number to check your application status.</small></p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Welcome Section -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Welcome to UPAY SERVICES</span>
+      <h2 class="h2">Your Trusted Place for Online and Government Services</h2>
+      <p class="lead">UPAY SERVICES helps people with different online and government-related services. Whether you need help with documents, certificates, online forms, bill payments or banking services, we are here to make the process easier for you.</p>
+      <p class="text-muted">You do not need to worry if you are not familiar with online services. Our team can guide you through the process and help you complete your work.</p>
+    </div>
+
+    <div class="grid grid-4">
+      <div class="card">
+        <span class="material-symbols-outlined" style="color:var(--color-primary);">bolt</span>
+        <h3 class="h3 mt-2">Quick Service</h3>
+        <p class="text-muted">We try to complete your work as quickly as possible.</p>
+      </div>
+      <div class="card">
+        <span class="material-symbols-outlined" style="color:var(--color-primary);">storefront</span>
+        <h3 class="h3 mt-2">Service Centres</h3>
+        <p class="text-muted">Visit our service centres for help with online work.</p>
+      </div>
+      <div class="card">
+        <span class="material-symbols-outlined" style="color:var(--color-primary);">verified_user</span>
+        <h3 class="h3 mt-2">Trusted Process</h3>
+        <p class="text-muted">We follow the required steps while handling your applications.</p>
+      </div>
+      <div class="card">
+        <span class="material-symbols-outlined" style="color:var(--color-primary);">support_agent</span>
+        <h3 class="h3 mt-2">Customer Support</h3>
+        <p class="text-muted">Contact us whenever you need help.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. About UPAY SERVICES Preview -->
+<section class="section section-muted">
+  <div class="container split-12">
+    <div class="col-7">
+      <span class="eyebrow">About UPAY SERVICES</span>
+      <h2 class="h2">Making Online Services Easy for Everyone</h2>
+      <p class="text-muted">UPAY SERVICES aims to make online and government services easier for everyone. Many people find it difficult to fill online forms, upload documents and use government websites.</p>
+      <p class="text-muted">We help customers with these tasks so they can complete their work without unnecessary difficulty.</p>
+      <h3 class="h3 mt-6">Our Main Focus</h3>
+      <ul class="text-muted">
+        <li><strong>Clear Information:</strong> We explain the process and required documents before starting your work.</li>
+        <li><strong>Reliable Service:</strong> We handle applications carefully and keep customers informed.</li>
+        <li><strong>Help for Everyone:</strong> We assist people who need help with online services.</li>
+      </ul>
+      <div class="mt-6">
+        <a class="btn btn-primary" href="{% url 'about' %}">Know More About Us</a>
+      </div>
+    </div>
+    <div class="col-5">
+      <div class="card">
+        <span class="badge badge-secondary mb-4">Our Service Promise</span>
+        <ul class="text-muted" style="padding-left:1.2rem;margin:0;">
+          <li>Clear information about services</li>
+          <li>Help with forms and documents</li>
+          <li>Support during the application process</li>
+          <li>Clear information about service charges</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Dynamic Featured Services -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">What We Offer</span>
+      <h2 class="h2">Online and Government Services at One Place</h2>
+      <p class="text-muted">Find the service you need. We provide help with government documents, banking, bill payments, vehicle insurance and more.</p>
+    </div>
+
+    <div id="homeServiceTabs" class="filter-bar"></div>
+    <div id="homeFeaturedServices" class="grid grid-3">
+      <div class="card"><p class="text-muted">Loading featured services...</p></div>
+    </div>
+
+    <div class="mt-6">
+      <a class="btn btn-outline" href="{% url 'services' %}">View All Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Dynamic Notices / Announcements -->
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Latest Updates</span>
+      <h2 class="h2">Important News &amp; Updates</h2>
+      <p class="text-muted">Check the latest information about our services, new updates and important announcements.</p>
+    </div>
+    <div id="homeNoticesGrid" class="grid grid-3">
+      <div class="card"><p class="text-muted">Loading announcements...</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Dynamic Special Offers -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Special Offers</span>
+      <h2 class="h2">Offers &amp; Discounts</h2>
+      <p class="text-muted">Check our latest offers and discounts on selected services.</p>
+    </div>
+    <div id="homeOffersGrid" class="grid grid-3">
+      <div class="card"><p class="text-muted">Loading offers...</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Why Choose UPAY SERVICES -->
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Why Choose Us?</span>
+      <h2 class="h2">Why People Choose UPAY SERVICES</h2>
+      <p class="text-muted">We believe that everyone should be able to use online services easily. Our aim is to provide clear information and helpful support at every step.</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card">
+        <h3 class="h3">Safe Handling of Information</h3>
+        <p class="text-muted">We take care while handling your personal details and documents.</p>
+      </div>
+      <div class="card">
+        <h3 class="h3">Application Status Updates</h3>
+        <p class="text-muted">Check your application status online and stay informed about its progress.</p>
+      </div>
+      <div class="card">
+        <h3 class="h3">Easy Access to Services</h3>
+        <p class="text-muted">Get help with different online services from our service centres.</p>
+      </div>
+      <div class="card">
+        <h3 class="h3">Helpful Support Team</h3>
+        <p class="text-muted">Our team helps you understand the process and required documents.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Dynamic Customer Reviews (only shown when consented reviews exist in DB) -->
+<section id="homeTestimonialsSection" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Customer Feedback</span>
+      <h2 class="h2">What Our Customers Say</h2>
+    </div>
+    <div id="homeTestimonialsGrid" class="grid grid-3"></div>
+  </div>
+</section>
+
+<!-- 10. FAQs -->
+<section class="section section-muted">
+  <div class="container container-narrow">
+    <div class="section-header section-header-center">
+      <span class="eyebrow">Help &amp; Support</span>
+      <h2 class="h2">Frequently Asked Questions</h2>
+      <p class="text-muted">Have questions about our services? Find answers to some common questions below.</p>
+    </div>
+    <div id="homeFaqsList">
+      <div class="accordion-item is-open">
+        <button type="button" class="accordion-trigger" aria-expanded="true">
+          <span>How can I check my application status?</span>
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <div class="accordion-panel">You can check your application status in two simple steps: (1) Enter your UPAY application number. (2) Enter your registered mobile number on the next page. After verification, you can see the latest status of your application.</div>
+      </div>
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span>Which documents are required for government certificates?</span>
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <div class="accordion-panel">The required documents depend on the certificate you want to apply for. Generally, you may need: Aadhaar Card, Passport-size Photograph, Address Proof, and other documents required for that certificate. Please contact us to know the exact document list before applying.</div>
+      </div>
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span>Are payments through UPAY SERVICES safe?</span>
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <div class="accordion-panel">We take care while processing payments. Always check your payment details before making a payment and keep your transaction receipt safely.</div>
+      </div>
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span>How can I find my nearest UPAY service centre?</span>
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <div class="accordion-panel">Visit our Contact Us page to check our service centre details. You can also contact our team for help.</div>
+      </div>
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span>What should I do if my application is pending?</span>
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <div class="accordion-panel">If your application is pending or more documents are required, check the application status first. If any document is missing or incorrect, contact our team or visit the service centre where you applied. Our team will guide you on what to do next.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Final Call to Action -->
+<section class="section" style="background:var(--color-primary-deep);color:#fff;">
+  <div class="container section-header-center">
+    <h2 class="h2" style="color:#fff;">Need Help with Online or Government Services?</h2>
+    <p style="color:rgba(255,255,255,0.88);">Do not worry if you find online work difficult. Contact UPAY SERVICES and get help with your required service.</p>
+    <div class="flex-row mt-6" style="justify-content:center;">
+      <a class="btn btn-light" href="{% url 'services' %}">View All Services</a>
+      <a class="btn btn-ghost-light" href="{% url 'tracking:track_entry' %}">Track Your Application</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/tracking.js' %}"></script>
+{% endblock %}

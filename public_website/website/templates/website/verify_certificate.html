@@ -1,0 +1,34 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="breadcrumb-bar">
+  <div class="container">
+    <a href="{% url 'home' %}">Home</a> &rsaquo; Verify Certificate
+  </div>
+</div>
+
+<section class="section">
+  <div class="container container-narrow">
+    <div class="card-elevated">
+      <span class="badge badge-primary mb-4">Official Credential Check</span>
+      <h1 class="h2">Verify a UPAY SERVICES Certificate</h1>
+      <p class="text-muted">Enter the certificate number to check its authenticity and preview or download valid published credentials.</p>
+
+      <form id="certVerifyForm" class="mt-4">
+        <div class="form-group">
+          <label class="form-label" for="certNumberInput">Certificate Number</label>
+          <input id="certNumberInput" type="text" class="form-control" required placeholder="Enter Certificate Number (e.g. UPAY-INT-26001)">
+        </div>
+        <button id="certVerifySubmitBtn" type="submit" class="btn btn-primary">Verify Certificate</button>
+      </form>
+
+      <div id="certResultBox" class="mt-6"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/certificate_export.js' %}?v=1"></script>
+{% endblock %}

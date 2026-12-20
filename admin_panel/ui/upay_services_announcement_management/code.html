@@ -1,0 +1,1157 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="shell-type" content="web_dashboard">
+  <title>UPAY SERVICES — Announcement Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container": "#eaedff",
+            "secondary-fixed": "#89fb8c",
+            "on-primary-fixed": "#001b3e",
+            "tertiary-container": "#843300",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#d6e3ff",
+            "on-secondary-container": "#007523",
+            "outline-variant": "#c2c6d3",
+            "inverse-surface": "#283044",
+            "on-tertiary-fixed": "#351000",
+            "inverse-on-surface": "#eef0ff",
+            "inverse-primary": "#a9c7ff",
+            "on-surface": "#131b2e",
+            "surface-container-highest": "#dae2fd",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#ffb694",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#a9c7ff",
+            "tertiary": "#5f2300",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "outline": "#737782",
+            "surface-variant": "#dae2fd",
+            "surface-container-high": "#e2e7ff",
+            "secondary-container": "#89fb8c",
+            "primary": "#00356d",
+            "surface-tint": "#255eaa",
+            "background": "#faf8ff",
+            "on-tertiary-container": "#ffa87f",
+            "secondary": "#006e20",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#6dde73",
+            "on-secondary-fixed": "#002105",
+            "surface": "#faf8ff",
+            "primary-container": "#014b96",
+            "on-background": "#131b2e",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424751",
+            "surface-container-low": "#f2f3ff",
+            "tertiary-fixed": "#ffdbcc",
+            "surface-dim": "#d2d9f4",
+            "on-primary-container": "#99beff",
+            "on-error-container": "#93000a",
+            "surface-bright": "#faf8ff",
+            "on-primary-fixed-variant": "#00468c",
+            "on-secondary-fixed-variant": "#005316",
+            "on-primary": "#ffffff"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xxs": "0.125rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-2xl": "3rem"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Inter", "sans-serif"],
+            headline: ["Inter", "sans-serif"],
+            title: ["Inter", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+            label: ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "display-md": ["2.25rem", { lineHeight: "2.75rem", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-lg": ["2rem", { lineHeight: "2.5rem", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "headline-md": ["1.5rem", { lineHeight: "2rem", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-sm": ["1.25rem", { lineHeight: "1.75rem", letterSpacing: "0em", fontWeight: "600" }],
+            "title-md": ["1rem", { lineHeight: "1.5rem", letterSpacing: "0em", fontWeight: "600" }],
+            "body-md": ["0.875rem", { lineHeight: "1.375rem", letterSpacing: "0em", fontWeight: "400" }],
+            "body-sm": ["0.75rem", { lineHeight: "1.125rem", letterSpacing: "0.01em", fontWeight: "400" }],
+            "label-md": ["0.875rem", { lineHeight: "1.25rem", letterSpacing: "0.01em", fontWeight: "500" }],
+            "label-sm": ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.02em", fontWeight: "600" }],
+            "caption": ["0.6875rem", { lineHeight: "0.875rem", letterSpacing: "0.03em", fontWeight: "500" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body text-body-md text-on-surface antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-inverse-surface/50 z-40 hidden lg:hidden"></div>
+
+  <!-- Admin Sidebar -->
+  <aside id="admin-sidebar" class="fixed left-0 top-0 min-h-[1024px] w-72 bg-primary text-on-primary z-50 flex flex-col shadow-[0_1px_8px_rgba(0,0,0,0.08)] -translate-x-full lg:translate-x-0 transition-transform duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="h-16 flex items-center justify-between px-6 bg-primary-container/40">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary font-bold shadow-sm flex-shrink-0">
+          <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-title-md font-bold tracking-tight text-on-primary leading-tight">UPAY SERVICES</span>
+          <span class="text-caption text-primary-fixed-dim uppercase tracking-wider font-semibold">Enterprise Portal</span>
+        </div>
+      </div>
+      <button id="btn-close-sidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-primary-fixed hover:bg-primary-container/50" aria-label="Close navigation">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-space-sm py-space-md">
+      <nav class="space-y-space-xs">
+        <div class="px-3 pb-1 pt-2 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Main</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="dashboard" href="#">
+          <span class="material-symbols-outlined text-xl">dashboard</span>
+          <span class="flex-1">Dashboard</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Platform Operations</div>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="website-management" href="#">
+          <span class="material-symbols-outlined text-xl">web</span>
+          <span class="flex-1">Website Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="hero-faq-management" href="#">
+          <span class="material-symbols-outlined text-xl">view_carousel</span>
+          <span class="flex-1">Hero &amp; FAQ Management</span>
+        </a>
+        <a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary font-semibold shadow-sm rounded-lg text-label-md" data-path="announcement-management" href="#">
+          <span class="material-symbols-outlined text-xl">campaign</span>
+          <span class="flex-1">Announcement Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="offers-management" href="#">
+          <span class="material-symbols-outlined text-xl">local_offer</span>
+          <span class="flex-1">Offers Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="testimonials-management" href="#">
+          <span class="material-symbols-outlined text-xl">reviews</span>
+          <span class="flex-1">Testimonials Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="leadership-team-management" href="#">
+          <span class="material-symbols-outlined text-xl">diversity_3</span>
+          <span class="flex-1">Leadership &amp; Team</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="gallery-management" href="#">
+          <span class="material-symbols-outlined text-xl">photo_library</span>
+          <span class="flex-1">Gallery Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="branch-management" href="#">
+          <span class="material-symbols-outlined text-xl">store</span>
+          <span class="flex-1">Branch Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="employee-management" href="#">
+          <span class="material-symbols-outlined text-xl">badge</span>
+          <span class="flex-1">Employee Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="intern-management" href="#">
+          <span class="material-symbols-outlined text-xl">school</span>
+          <span class="flex-1">Intern Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="customer-management" href="#">
+          <span class="material-symbols-outlined text-xl">group</span>
+          <span class="flex-1">Customer Management</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="certificate-management" href="#">
+          <span class="material-symbols-outlined text-xl">verified_user</span>
+          <span class="flex-1">Certificate Management</span>
+        </a>
+
+        <div class="px-3 pb-1 pt-4 text-caption uppercase tracking-wider text-primary-fixed-dim/80 font-semibold">Governance &amp; Controls</div>
+        <a class="flex items-center justify-between gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="user-and-access-roles" href="#">
+          <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+          <span class="flex-1">User &amp; Access Roles</span>
+          <span class="px-1.5 py-0.5 rounded text-caption uppercase tracking-wider font-semibold bg-tertiary-container text-on-primary">Super Admin</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 text-primary-fixed hover:bg-primary-container/50 hover:text-on-primary transition-colors rounded-lg text-label-md" data-path="administrative-control" href="#">
+          <span class="material-symbols-outlined text-xl">tune</span>
+          <span class="flex-1">Administrative Control</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-space-sm bg-primary-container/30">
+      <div class="flex items-center justify-between px-3 py-2 text-primary-fixed-dim text-caption">
+        <span>Node: PROD-IND-01</span>
+        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-caption text-on-secondary font-semibold bg-secondary">ACTIVE</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Shell Wrapper -->
+  <div class="lg:pl-72">
+    <!-- Top Fixed Header -->
+    <header class="fixed top-0 left-0 lg:left-72 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-4 sm:px-space-xl flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-1 max-w-md">
+        <button id="btn-open-sidebar" type="button" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high" aria-label="Open navigation">
+          <span class="material-symbols-outlined text-xl">menu</span>
+        </button>
+        <div class="relative w-full hidden sm:block">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+          <input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg focus:outline-none focus:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-primary/30 placeholder:text-outline transition-colors" placeholder="Search transactions, users, certificates..." type="text">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-space-md">
+        <div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded bg-secondary-fixed/30 text-on-secondary-container text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          <span>Core Banking API: 99.98%</span>
+        </div>
+        <button aria-label="Notifications" class="relative p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" type="button">
+          <span class="material-symbols-outlined text-xl">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-tertiary-container rounded-full"></span>
+        </button>
+        <div class="h-6 w-px bg-outline-variant/60"></div>
+        <div class="flex items-center gap-3 pl-1">
+          <div class="flex flex-col text-right hidden sm:flex">
+            <div class="flex items-center justify-end gap-1.5">
+              <span class="text-label-md text-on-surface font-semibold leading-tight" id="header-role-label">Super Admin</span>
+              <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary text-caption uppercase tracking-wider font-semibold" id="header-role-badge">Root</span>
+            </div>
+            <span class="text-caption text-on-surface-variant leading-none">admin@upayservices.com</span>
+          </div>
+          <div class="relative group">
+            <button class="flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full" type="button">
+              <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary text-label-sm font-bold flex items-center justify-center ring-2 ring-primary/20">SA</div>
+              <span class="material-symbols-outlined text-on-surface-variant text-lg group-hover:text-on-surface transition-colors">expand_more</span>
+            </button>
+            <div class="absolute right-0 mt-2 w-56 bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.08)] py-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+              <div class="px-4 py-2 border-b border-surface-container-low">
+                <div class="flex items-center justify-between mb-0.5">
+                  <p class="text-label-md font-semibold text-on-surface">UPAY Administrator</p>
+                  <span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-primary text-caption font-semibold">Super Admin</span>
+                </div>
+                <p class="text-caption text-on-surface-variant truncate">admin@upayservices.com</p>
+              </div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="profile-settings" href="#">
+                <span class="material-symbols-outlined text-base">manage_accounts</span>Profile Settings
+              </a>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" data-path="user-and-access-roles" href="#">
+                <span class="material-symbols-outlined text-base">security</span>Security Audit &amp; Roles
+              </a>
+              <div class="h-px bg-surface-container-high my-1"></div>
+              <a class="flex items-center gap-2 px-4 py-2 text-label-md text-error hover:bg-error-container/30" data-path="login" href="#">
+                <span class="material-symbols-outlined text-base">logout</span>Sign Out
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative pt-16 bg-surface min-h-[1024px] px-4 sm:px-space-xl py-space-lg pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="max-w-7xl mx-auto space-y-space-lg pt-space-md">
+
+        <!-- Page Title & Actions -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-caption text-on-surface-variant">
+              <span>Portal</span>
+              <span>/</span>
+              <span>Platform Operations</span>
+              <span>/</span>
+              <span class="text-on-surface font-semibold">Announcement Management</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-headline-md font-bold tracking-tight text-on-surface">Home Page Notice / Announcement Management</h1>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-container text-caption font-semibold">
+                <span class="material-symbols-outlined text-sm">sync</span>
+                Auto-Syncs with Home Page
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-surface-container-low border border-outline-variant/60">
+              <span class="text-caption text-on-surface-variant font-semibold px-2">Role View:</span>
+              <button type="button" data-role="super_admin" class="ann-role-btn px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary transition-colors">Super Admin</button>
+              <button type="button" data-role="admin" class="ann-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors">Admin</button>
+              <button type="button" data-role="staff" class="ann-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors">Staff</button>
+            </div>
+            <button id="btn-add-announcement" type="button" class="inline-flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary hover:bg-primary rounded-lg text-label-md font-semibold shadow-sm transition-colors">
+              <span class="material-symbols-outlined text-base">add_alert</span>
+              Add New Announcement
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. Dashboard Summary Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <span class="text-label-sm text-on-surface-variant">Total Announcements</span>
+              <p id="stat-total" class="text-headline-lg font-bold text-on-surface tabular-nums">6</p>
+              <span class="text-caption text-primary font-medium">All notice records</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">campaign</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between">
+            <div class="space-y-1">
+              <span class="text-label-sm text-on-surface-variant">Published</span>
+              <p id="stat-published" class="text-headline-lg font-bold text-secondary tabular-nums">3</p>
+              <span class="text-caption text-secondary font-medium">Live on Home Page</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-secondary-fixed/50 text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">check_circle</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between">
+            <div class="space-y-1">
+              <span class="text-label-sm text-on-surface-variant">Scheduled</span>
+              <p id="stat-scheduled" class="text-headline-lg font-bold text-primary tabular-nums">1</p>
+              <span class="text-caption text-on-surface-variant">Queued for start date</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">schedule</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between">
+            <div class="space-y-1">
+              <span class="text-label-sm text-on-surface-variant">Draft</span>
+              <p id="stat-draft" class="text-headline-lg font-bold text-tertiary tabular-nums">1</p>
+              <span class="text-caption text-on-surface-variant">Pending review</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-tertiary-fixed/70 text-on-tertiary-fixed-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">edit_note</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl p-space-md border border-outline-variant/40 shadow-sm flex items-start justify-between">
+            <div class="space-y-1">
+              <span class="text-label-sm text-on-surface-variant">Expired / Inactive</span>
+              <p id="stat-inactive" class="text-headline-lg font-bold text-error tabular-nums">1</p>
+              <span class="text-caption text-on-surface-variant">Auto-hidden from public</span>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-lg">visibility_off</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Announcement Listing Table -->
+        <section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden">
+          <div class="p-space-md border-b border-surface-container flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1">
+              <div class="relative flex-1 min-w-[200px] max-w-xs">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+                <input id="ann-search" type="text" placeholder="Search by title or ID..." class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low text-on-surface text-body-sm rounded-lg border border-outline-variant/50 focus:outline-none focus:ring-2 focus:ring-primary/20">
+              </div>
+              <select id="ann-status-filter" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-3 rounded-lg border border-outline-variant/50">
+                <option value="ALL">All Statuses</option>
+                <option value="Published">Published</option>
+                <option value="Scheduled">Scheduled</option>
+                <option value="Draft">Draft</option>
+                <option value="Inactive">Expired / Inactive</option>
+              </select>
+              <div class="flex items-center gap-1.5">
+                <label for="ann-date-filter" class="text-caption text-on-surface-variant font-medium">Date:</label>
+                <input id="ann-date-filter" type="date" class="bg-surface-container-low text-on-surface text-body-sm py-1.5 px-2.5 rounded-lg border border-outline-variant/50">
+                <button id="btn-clear-date" type="button" class="hidden text-caption text-primary hover:underline font-semibold">Clear</button>
+              </div>
+            </div>
+            <span id="role-permission-note" class="text-caption text-on-surface-variant font-medium">Super Admin: Full create, edit, order &amp; publish control</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-label-sm border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low text-on-surface-variant text-label-sm uppercase tracking-wider">
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">Announcement ID</th>
+                  <th class="py-2.5 px-1.5 font-semibold">Title</th>
+                  <th class="py-2.5 px-1.5 font-semibold">Short Description</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">Start Date</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap">End Date</th>
+                  <th class="py-2.5 px-1.5 font-semibold">Display Position</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap text-center">Status</th>
+                  <th class="py-2.5 px-1.5 font-semibold whitespace-nowrap text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ann-table-body" class="divide-y divide-surface-container"></tbody>
+            </table>
+          </div>
+
+          <div id="ann-empty-state" class="hidden p-space-xl text-center space-y-2">
+            <span class="material-symbols-outlined text-3xl text-outline">campaign</span>
+            <p class="text-label-md font-semibold text-on-surface">No announcements match your filters</p>
+            <p class="text-body-sm text-on-surface-variant">Adjust your search query, status, or date filter to view announcements.</p>
+          </div>
+
+          <div class="p-space-md border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p id="ann-pagination-info" class="text-caption text-on-surface-variant tabular-nums">Showing 6 of 6 announcements</p>
+            <div class="flex items-center gap-1.5">
+              <button type="button" class="px-2.5 py-1 rounded bg-surface-container text-on-surface text-caption font-semibold cursor-not-allowed" disabled>Previous</button>
+              <button type="button" class="px-2.5 py-1 rounded bg-primary-container text-on-primary text-caption font-bold">1</button>
+              <button type="button" class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high text-caption font-semibold">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Homepage Display Live Preview -->
+        <section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm p-space-md space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-title-md font-bold text-on-surface">Public Home Page — Live Notice &amp; Announcement Preview</h2>
+              <p class="text-caption text-on-surface-variant">Active announcements appear in display order and hide automatically after their end date. Top Notice Bar renders only when assigned.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="inline-flex items-center gap-1 p-1 rounded-lg bg-surface-container-low border border-outline-variant/60">
+                <button type="button" id="btn-mode-slider" onclick="setPreviewMode(&#39;slider&#39;)" class="px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary whitespace-nowrap">Slider</button>
+                <button type="button" id="btn-mode-list" onclick="setPreviewMode(&#39;list&#39;)" class="px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface whitespace-nowrap">Scrolling List</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Notice Bar Preview (shown only when an active announcement is assigned to Top Notice Bar) -->
+          <div id="preview-top-notice-bar" class="hidden rounded-lg bg-primary text-on-primary px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span id="top-bar-type-badge" class="px-2 py-0.5 rounded bg-tertiary-container text-on-primary text-caption font-bold uppercase tracking-wider shrink-0">Important</span>
+              <p id="top-bar-text" class="text-body-sm font-medium text-on-primary truncate"></p>
+            </div>
+            <a id="top-bar-link" href="#" onclick="return false" class="hidden inline-flex items-center gap-1 text-caption font-bold text-primary-fixed hover:underline shrink-0">
+              <span id="top-bar-link-text">Learn More</span>
+              <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- Homepage Announcement Section Preview (hidden when 0 active announcements exist for this position) -->
+          <div id="preview-homepage-section" class="rounded-xl bg-surface-container-low border border-outline-variant/50 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-lg">notifications_active</span>
+                <h3 class="text-label-md font-bold text-on-surface">Latest Notices &amp; Announcements</h3>
+              </div>
+              <div id="slider-controls" class="flex items-center gap-1.5">
+                <span id="slider-counter" class="text-caption font-mono text-on-surface-variant mr-1 tabular-nums">1 / 2</span>
+                <button type="button" onclick="prevSlide()" class="p-1 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-on-surface hover:bg-surface-container" aria-label="Previous announcement">
+                  <span class="material-symbols-outlined text-base">chevron_left</span>
+                </button>
+                <button type="button" onclick="nextSlide()" class="p-1 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-on-surface hover:bg-surface-container" aria-label="Next announcement">
+                  <span class="material-symbols-outlined text-base">chevron_right</span>
+                </button>
+              </div>
+            </div>
+            <div id="homepage-ann-container"></div>
+          </div>
+
+          <!-- Hidden Section Indicator (only for admin clarity when 0 active announcements exist) -->
+          <div id="preview-hidden-note" class="hidden p-4 rounded-xl bg-surface-container-low border border-dashed border-outline-variant text-center text-caption text-on-surface-variant">
+            No active announcements are currently assigned to the Homepage Announcement Section — the section is automatically hidden on the public Home Page.
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: ADD / EDIT ANNOUNCEMENT (Centered Popup Modal) -->
+  <div id="modal-ann-form" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-ann-form&#39;)">
+    <div class="w-full max-w-2xl bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 flex flex-col max-h-[921px] overflow-hidden" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-6 py-4 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">campaign</span>
+          </div>
+          <div>
+            <h3 id="modal-ann-title" class="text-title-md font-bold text-on-surface">Add New Announcement</h3>
+            <p class="text-caption text-on-surface-variant">Configure notice details, display position, schedule, and optional link</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-ann-form&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-5">
+        <input type="hidden" id="edit-ann-id" value>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Announcement Title</label>
+            <input id="f-ann-title" type="text" placeholder="e.g. Digital Citizen Portal Maintenance Window" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Announcement Type</label>
+            <select id="f-ann-type" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+              <option value="General">General</option>
+              <option value="Important">Important</option>
+              <option value="Alert">Alert</option>
+              <option value="Holiday">Holiday</option>
+              <option value="Update">Update</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-label-sm font-semibold text-on-surface mb-1">Short Description</label>
+          <input id="f-ann-short" type="text" placeholder="Brief summary shown on the Home Page notice card or top bar..." class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+        </div>
+
+        <div>
+          <label class="block text-label-sm font-semibold text-on-surface mb-1">Full Description <span class="text-on-surface-variant font-normal">(Optional)</span></label>
+          <textarea id="f-ann-full" rows="3" placeholder="Detailed notice information for internal record or expanded view..." class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Display Position</label>
+            <select id="f-ann-position" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+              <option value="Homepage Announcement Section">Homepage Announcement Section</option>
+              <option value="Top Notice Bar">Top Notice Bar</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Display Order</label>
+            <input id="f-ann-order" type="number" min="1" value="1" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface tabular-nums">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">Start Date &amp; Time</label>
+            <input id="f-ann-start" type="datetime-local" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface tabular-nums">
+          </div>
+          <div>
+            <label class="block text-label-sm font-semibold text-on-surface mb-1">End Date &amp; Time</label>
+            <input id="f-ann-end" type="datetime-local" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface tabular-nums">
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/60 space-y-3">
+          <p class="text-label-sm font-bold text-primary uppercase tracking-wider">Add Link <span class="text-on-surface-variant font-normal normal-case">(Optional)</span></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-caption font-semibold text-on-surface mb-1">Link Text</label>
+              <input id="f-ann-link-text" type="text" placeholder="e.g. Read Circular" class="w-full px-3 py-2 bg-surface-container-lowest rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+            <div>
+              <label class="block text-caption font-semibold text-on-surface mb-1">URL</label>
+              <input id="f-ann-link-url" type="url" placeholder="https://upayservices.com/..." class="w-full px-3 py-2 bg-surface-container-lowest rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-label-sm font-semibold text-on-surface mb-1">Status</label>
+          <select id="f-ann-status" class="w-full px-3 py-2 bg-surface-container-low rounded-lg border border-outline-variant/60 text-body-sm text-on-surface">
+            <option value="Draft">Draft</option>
+            <option value="Published">Published</option>
+            <option value="Scheduled">Scheduled</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-surface-container-low border-t border-surface-container flex items-center justify-end gap-3">
+        <button type="button" onclick="closeModal(&#39;modal-ann-form&#39;)" class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface-variant hover:text-on-surface text-label-md font-semibold">Cancel</button>
+        <button type="button" onclick="saveAnnouncement()" class="px-5 py-2 rounded-lg bg-primary-container text-on-primary hover:bg-primary text-label-md font-semibold shadow-sm">Save Announcement</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: VIEW ANNOUNCEMENT DETAILS (Centered Popup Modal) -->
+  <div id="modal-ann-view" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-ann-view&#39;)">
+    <div class="w-full max-w-xl bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 overflow-hidden">
+      <div class="px-6 py-4 bg-surface-container-low border-b border-surface-container flex items-center justify-between">
+        <div>
+          <h3 id="view-ann-title" class="text-title-md font-bold text-on-surface">Announcement Details</h3>
+          <p id="view-ann-meta" class="text-caption text-on-surface-variant font-mono">ANN-101</p>
+        </div>
+        <button type="button" onclick="closeModal(&#39;modal-ann-view&#39;)" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <div id="view-ann-body" class="p-6 space-y-4 text-body-sm"></div>
+      <div class="px-6 py-4 bg-surface-container-low border-t border-surface-container flex justify-end gap-2">
+        <button type="button" onclick="closeModal(&#39;modal-ann-view&#39;)" class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-md font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CONFIRM DELETE / DEACTIVATE (Centered Popup Modal) -->
+  <div id="modal-ann-confirm" class="fixed inset-0 bg-inverse-surface/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal(&#39;modal-ann-confirm&#39;)">
+    <div class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant/60 overflow-hidden">
+      <div class="p-6 space-y-3">
+        <div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">warning</span>
+        </div>
+        <h3 class="text-title-md font-bold text-on-surface">Deactivate or Delete Announcement?</h3>
+        <p id="confirm-ann-text" class="text-body-sm text-on-surface-variant">Deactivating hides this announcement from the public Home Page immediately. Deleting removes it permanently.</p>
+      </div>
+      <div class="px-6 py-3.5 bg-surface-container-low border-t border-surface-container flex justify-end gap-2.5">
+        <button type="button" onclick="closeModal(&#39;modal-ann-confirm&#39;)" class="px-4 py-1.5 rounded-lg border border-outline-variant text-on-surface-variant text-label-md font-semibold">Cancel</button>
+        <button type="button" id="btn-confirm-deactivate" class="px-4 py-1.5 rounded-lg bg-tertiary-container text-on-primary text-label-md font-semibold">Deactivate</button>
+        <button type="button" id="btn-confirm-delete" class="px-4 py-1.5 rounded-lg bg-error text-on-error text-label-md font-semibold">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="ann-toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl text-body-sm font-medium">
+    <span class="material-symbols-outlined text-secondary-fixed text-lg">check_circle</span>
+    <span id="ann-toast-msg">Announcement saved.</span>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('btn-open-sidebar')?.addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    });
+    const closeSidebar = () => {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    };
+    document.getElementById('btn-close-sidebar')?.addEventListener('click', closeSidebar);
+    backdrop?.addEventListener('click', closeSidebar);
+
+    let currentRole = 'super_admin';
+    let previewMode = 'slider';
+    let currentSlide = 0;
+    let pendingTargetId = null;
+
+    const announcements = [
+      {
+        id: 'ANN-101',
+        title: 'e-KYC & Aadhaar Verification Portal Upgrade',
+        shortDesc: 'Faster instant Aadhaar e-KYC onboarding is now live across all UPAY SERVICES facilitation desks.',
+        fullDesc: 'All branch operators and citizen portals have been upgraded to v4.2 e-KYC verification with sub-second response times and automated receipt generation.',
+        type: 'Update',
+        position: 'Homepage Announcement Section',
+        order: 1,
+        start: '2026-12-01T09:00',
+        end: '2026-12-31T23:59',
+        linkText: 'View Upgrade Notes',
+        linkUrl: 'https://upayservices.com/notices/ekyc-upgrade',
+        status: 'Published'
+      },
+      {
+        id: 'ANN-102',
+        title: 'Scheduled Core Maintenance — Dec 6',
+        shortDesc: 'Online bill payment services will undergo scheduled maintenance on Dec 6 from 01:00 AM to 03:00 AM IST.',
+        fullDesc: 'During this 2-hour window, utility bill settlements and wallet top-ups will be temporarily paused. Application tracking remains unaffected.',
+        type: 'Important',
+        position: 'Top Notice Bar',
+        order: 1,
+        start: '2026-12-01T08:00',
+        end: '2026-12-07T06:00',
+        linkText: 'Service Status',
+        linkUrl: 'https://upayservices.com/status',
+        status: 'Published'
+      },
+      {
+        id: 'ANN-103',
+        title: 'MSME Udyam Registration Camp — December',
+        shortDesc: 'Walk-in MSME Udyam & GST facilitation camps open at Mumbai, Delhi, Bengaluru, and Pune branches.',
+        fullDesc: 'Small business owners can bring PAN and Aadhaar documents for same-day guided registration and certificate download support.',
+        type: 'General',
+        position: 'Homepage Announcement Section',
+        order: 2,
+        start: '2026-12-02T09:30',
+        end: '2026-12-20T18:30',
+        linkText: 'Find Nearest Branch',
+        linkUrl: 'https://upayservices.com/contact',
+        status: 'Published'
+      },
+      {
+        id: 'ANN-104',
+        title: 'Christmas & Year-End Branch Holiday Schedule',
+        shortDesc: 'Physical facilitation centers will remain closed on December 25 for Christmas.',
+        fullDesc: 'Digital self-service tracking and certificate verification portals will operate 24x7 during the holiday.',
+        type: 'Holiday',
+        position: 'Homepage Announcement Section',
+        order: 3,
+        start: '2026-12-20T00:00',
+        end: '2026-12-26T23:59',
+        linkText: '',
+        linkUrl: '',
+        status: 'Scheduled'
+      },
+      {
+        id: 'ANN-105',
+        title: 'Winter Internship Cohort 2027 Applications',
+        shortDesc: 'Draft notice for upcoming fintech operations & citizen services internship applications.',
+        fullDesc: 'Pending final HR approval on stipend structure and regional mentor assignments.',
+        type: 'General',
+        position: 'Homepage Announcement Section',
+        order: 4,
+        start: '2026-12-15T10:00',
+        end: '2027-01-15T18:00',
+        linkText: 'Apply Now',
+        linkUrl: 'https://upayservices.com/careers',
+        status: 'Draft'
+      },
+      {
+        id: 'ANN-106',
+        title: 'November GST Filing Deadline Reminder',
+        shortDesc: 'Last date for November monthly GST facilitation desk submissions was November 20.',
+        fullDesc: 'This notice has passed its end date and is automatically hidden from the public Home Page.',
+        type: 'Alert',
+        position: 'Homepage Announcement Section',
+        order: 5,
+        start: '2026-11-10T09:00',
+        end: '2026-11-20T23:59',
+        linkText: '',
+        linkUrl: '',
+        status: 'Inactive'
+      }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById('ann-toast');
+      document.getElementById('ann-toast-msg').innerText = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 3000);
+    }
+
+    function isExpired(ann) {
+      if (!ann.end) return false;
+      return new Date(ann.end) < new Date('2026-12-02T23:28');
+    }
+
+    function effectiveStatus(ann) {
+      if (ann.status === 'Published' && isExpired(ann)) return 'Inactive';
+      return ann.status;
+    }
+
+    function formatShortDate(dt) {
+      if (!dt) return '—';
+      return dt.replace('T', ' ');
+    }
+
+    function statusBadge(st, expired) {
+      if (st === 'Published') return '<span class="px-2 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-container text-caption font-semibold">Published</span>';
+      if (st === 'Scheduled') return '<span class="px-2 py-0.5 rounded-full bg-primary-fixed/70 text-primary text-caption font-semibold">Scheduled</span>';
+      if (st === 'Draft') return '<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed/70 text-on-tertiary-fixed-variant text-caption font-semibold">Draft</span>';
+      return `<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-caption font-semibold">${expired ? 'Expired' : 'Inactive'}</span>`;
+    }
+
+    function typeBadge(type) {
+      const map = {
+        Important: 'bg-tertiary-fixed/80 text-on-tertiary-fixed-variant',
+        Alert: 'bg-error-container text-on-error-container',
+        Holiday: 'bg-secondary-fixed/50 text-on-secondary-container',
+        Update: 'bg-primary-fixed/70 text-primary',
+        General: 'bg-surface-container text-on-surface-variant'
+      };
+      return `<span class="px-1.5 py-0.5 rounded text-caption font-semibold ${map[type] || map.General}">${type}</span>`;
+    }
+
+    function updateSummaryCards() {
+      const total = announcements.length;
+      const published = announcements.filter(a => effectiveStatus(a) === 'Published').length;
+      const scheduled = announcements.filter(a => effectiveStatus(a) === 'Scheduled').length;
+      const draft = announcements.filter(a => effectiveStatus(a) === 'Draft').length;
+      const inactive = announcements.filter(a => effectiveStatus(a) === 'Inactive').length;
+
+      document.getElementById('stat-total').innerText = total;
+      document.getElementById('stat-published').innerText = published;
+      document.getElementById('stat-scheduled').innerText = scheduled;
+      document.getElementById('stat-draft').innerText = draft;
+      document.getElementById('stat-inactive').innerText = inactive;
+    }
+
+    function renderTable() {
+      const q = document.getElementById('ann-search').value.toLowerCase();
+      const stFilter = document.getElementById('ann-status-filter').value;
+      const dateFilter = document.getElementById('ann-date-filter').value;
+      document.getElementById('btn-clear-date').classList.toggle('hidden', !dateFilter);
+
+      const filtered = announcements
+        .filter(a => {
+          const eff = effectiveStatus(a);
+          const matchQ = a.id.toLowerCase().includes(q) || a.title.toLowerCase().includes(q);
+          const matchSt = stFilter === 'ALL' || eff === stFilter;
+          const matchDate = !dateFilter || (a.start.slice(0, 10) <= dateFilter && a.end.slice(0, 10) >= dateFilter);
+          return matchQ && matchSt && matchDate;
+        })
+        .sort((a, b) => a.order - b.order);
+
+      const tbody = document.getElementById('ann-table-body');
+      const empty = document.getElementById('ann-empty-state');
+
+      if (!filtered.length) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        tbody.innerHTML = filtered.map(a => {
+          const eff = effectiveStatus(a);
+          const expired = isExpired(a);
+          const canManage = currentRole !== 'staff';
+          return `
+            <tr class="hover:bg-surface-container-low/60 transition-colors">
+              <td class="py-2.5 px-1.5 font-mono text-caption font-bold text-primary whitespace-nowrap">${a.id}</td>
+              <td class="py-2.5 px-1.5">
+                <div class="font-semibold text-on-surface">${a.title}</div>
+                <div class="flex items-center gap-1.5 mt-0.5">${typeBadge(a.type)}<span class="text-caption text-on-surface-variant font-mono">Order #${a.order}</span></div>
+              </td>
+              <td class="py-2.5 px-1.5 text-on-surface-variant max-w-xs">${a.shortDesc}</td>
+              <td class="py-2.5 px-1.5 tabular-nums text-caption text-on-surface-variant whitespace-nowrap">${formatShortDate(a.start)}</td>
+              <td class="py-2.5 px-1.5 tabular-nums text-caption text-on-surface-variant whitespace-nowrap">${formatShortDate(a.end)}</td>
+              <td class="py-2.5 px-1.5 text-caption text-on-surface font-medium">${a.position}</td>
+              <td class="py-2.5 px-1.5 text-center whitespace-nowrap">${statusBadge(eff, expired)}</td>
+              <td class="py-2.5 px-1.5 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-0.5">
+                  <button type="button" onclick="openViewModal('${a.id}')" class="p-1 rounded hover:bg-surface-container text-primary" title="View"><span class="material-symbols-outlined text-base">visibility</span></button>
+                  ${canManage ? `
+                    <button type="button" onclick="openEditModal('${a.id}')" class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary" title="Edit"><span class="material-symbols-outlined text-base">edit</span></button>
+                    <button type="button" onclick="openConfirmModal('${a.id}')" class="p-1 rounded hover:bg-error-container/50 text-on-surface-variant hover:text-error" title="Delete / Deactivate"><span class="material-symbols-outlined text-base">delete</span></button>
+                  ` : ''}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('ann-pagination-info').innerText = `Showing ${filtered.length} of ${announcements.length} announcements`;
+      updateSummaryCards();
+      renderHomepagePreview();
+    }
+
+    function renderHomepagePreview() {
+      const topBarItems = announcements
+        .filter(a => effectiveStatus(a) === 'Published' && !isExpired(a) && a.position === 'Top Notice Bar')
+        .sort((a, b) => a.order - b.order);
+
+      const topBarEl = document.getElementById('preview-top-notice-bar');
+      if (topBarItems.length > 0) {
+        const topItem = topBarItems[0];
+        topBarEl.classList.remove('hidden');
+        document.getElementById('top-bar-type-badge').innerText = topItem.type;
+        document.getElementById('top-bar-text').innerText = `${topItem.title} — ${topItem.shortDesc}`;
+        const linkEl = document.getElementById('top-bar-link');
+        if (topItem.linkText && topItem.linkUrl) {
+          linkEl.classList.remove('hidden');
+          document.getElementById('top-bar-link-text').innerText = topItem.linkText;
+        } else {
+          linkEl.classList.add('hidden');
+        }
+      } else {
+        topBarEl.classList.add('hidden');
+      }
+
+      const sectionItems = announcements
+        .filter(a => effectiveStatus(a) === 'Published' && !isExpired(a) && a.position === 'Homepage Announcement Section')
+        .sort((a, b) => a.order - b.order);
+
+      const secEl = document.getElementById('preview-homepage-section');
+      const hiddenNote = document.getElementById('preview-hidden-note');
+      const container = document.getElementById('homepage-ann-container');
+      const sliderControls = document.getElementById('slider-controls');
+
+      if (sectionItems.length === 0) {
+        secEl.classList.add('hidden');
+        hiddenNote.classList.remove('hidden');
+        return;
+      }
+
+      secEl.classList.remove('hidden');
+      hiddenNote.classList.add('hidden');
+
+      if (previewMode === 'slider') {
+        sliderControls.classList.remove('hidden');
+        if (currentSlide >= sectionItems.length) currentSlide = 0;
+        const item = sectionItems[currentSlide];
+        document.getElementById('slider-counter').innerText = `${currentSlide + 1} / ${sectionItems.length}`;
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                ${typeBadge(item.type)}
+                <span class="text-caption font-mono text-primary font-semibold">Order #${item.order}</span>
+              </div>
+              <h4 class="text-label-md font-bold text-on-surface">${item.title}</h4>
+              <p class="text-body-sm text-on-surface-variant">${item.shortDesc}</p>
+            </div>
+            ${item.linkText && item.linkUrl ? `
+              <a href="#" onclick="return false" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary-fixed/60 text-primary hover:bg-primary-fixed text-caption font-bold shrink-0">
+                <span>${item.linkText}</span>
+                <span class="material-symbols-outlined text-sm">open_in_new</span>
+              </a>
+            ` : ''}
+          </div>
+        `;
+      } else {
+        sliderControls.classList.add('hidden');
+        container.innerHTML = `
+          <div class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+            ${sectionItems.map(item => `
+              <div class="p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="space-y-0.5">
+                  <div class="flex items-center gap-2">
+                    ${typeBadge(item.type)}
+                    <span class="text-caption font-mono text-primary font-semibold">Order #${item.order}</span>
+                    <h4 class="text-label-md font-bold text-on-surface">${item.title}</h4>
+                  </div>
+                  <p class="text-body-sm text-on-surface-variant">${item.shortDesc}</p>
+                </div>
+                ${item.linkText && item.linkUrl ? `
+                  <a href="#" onclick="return false" class="inline-flex items-center gap-1 text-caption font-bold text-primary hover:underline shrink-0">
+                    <span>${item.linkText}</span>
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                  </a>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function setPreviewMode(mode) {
+      previewMode = mode;
+      document.getElementById('btn-mode-slider').className = mode === 'slider'
+        ? 'px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary'
+        : 'px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface';
+      document.getElementById('btn-mode-list').className = mode === 'list'
+        ? 'px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary'
+        : 'px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface';
+      renderHomepagePreview();
+    }
+
+    function nextSlide() {
+      const count = announcements.filter(a => effectiveStatus(a) === 'Published' && !isExpired(a) && a.position === 'Homepage Announcement Section').length;
+      if (count > 0) { currentSlide = (currentSlide + 1) % count; renderHomepagePreview(); }
+    }
+    function prevSlide() {
+      const count = announcements.filter(a => effectiveStatus(a) === 'Published' && !isExpired(a) && a.position === 'Homepage Announcement Section').length;
+      if (count > 0) { currentSlide = (currentSlide - 1 + count) % count; renderHomepagePreview(); }
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('btn-add-announcement').addEventListener('click', () => {
+      document.getElementById('edit-ann-id').value = '';
+      document.getElementById('modal-ann-title').innerText = 'Add New Announcement';
+      document.getElementById('f-ann-title').value = '';
+      document.getElementById('f-ann-short').value = '';
+      document.getElementById('f-ann-full').value = '';
+      document.getElementById('f-ann-type').value = 'General';
+      document.getElementById('f-ann-position').value = 'Homepage Announcement Section';
+      document.getElementById('f-ann-order').value = announcements.length + 1;
+      document.getElementById('f-ann-start').value = '2026-12-02T09:00';
+      document.getElementById('f-ann-end').value = '2026-12-31T23:59';
+      document.getElementById('f-ann-link-text').value = '';
+      document.getElementById('f-ann-link-url').value = '';
+      document.getElementById('f-ann-status').value = 'Published';
+      openModal('modal-ann-form');
+    });
+
+    function openEditModal(id) {
+      const a = announcements.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('edit-ann-id').value = a.id;
+      document.getElementById('modal-ann-title').innerText = `Edit Announcement — ${a.id}`;
+      document.getElementById('f-ann-title').value = a.title;
+      document.getElementById('f-ann-short').value = a.shortDesc;
+      document.getElementById('f-ann-full').value = a.fullDesc || '';
+      document.getElementById('f-ann-type').value = a.type;
+      document.getElementById('f-ann-position').value = a.position;
+      document.getElementById('f-ann-order').value = a.order;
+      document.getElementById('f-ann-start').value = a.start;
+      document.getElementById('f-ann-end').value = a.end;
+      document.getElementById('f-ann-link-text').value = a.linkText || '';
+      document.getElementById('f-ann-link-url').value = a.linkUrl || '';
+      document.getElementById('f-ann-status').value = a.status;
+      openModal('modal-ann-form');
+    }
+
+    function saveAnnouncement() {
+      const title = document.getElementById('f-ann-title').value.trim();
+      const shortDesc = document.getElementById('f-ann-short').value.trim();
+      if (!title || !shortDesc) {
+        showToast('Please enter both Title and Short Description.');
+        return;
+      }
+      const editId = document.getElementById('edit-ann-id').value;
+      const payload = {
+        id: editId || `ANN-${101 + announcements.length}`,
+        title,
+        shortDesc,
+        fullDesc: document.getElementById('f-ann-full').value.trim(),
+        type: document.getElementById('f-ann-type').value,
+        position: document.getElementById('f-ann-position').value,
+        order: parseInt(document.getElementById('f-ann-order').value, 10) || 1,
+        start: document.getElementById('f-ann-start').value,
+        end: document.getElementById('f-ann-end').value,
+        linkText: document.getElementById('f-ann-link-text').value.trim(),
+        linkUrl: document.getElementById('f-ann-link-url').value.trim(),
+        status: document.getElementById('f-ann-status').value
+      };
+
+      if (editId) {
+        const idx = announcements.findIndex(x => x.id === editId);
+        if (idx !== -1) announcements[idx] = payload;
+        showToast(`${editId} updated successfully.`);
+      } else {
+        announcements.unshift(payload);
+        showToast(`${payload.id} created successfully.`);
+      }
+      closeModal('modal-ann-form');
+      renderTable();
+    }
+
+    function openViewModal(id) {
+      const a = announcements.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('view-ann-title').innerText = a.title;
+      document.getElementById('view-ann-meta').innerText = `${a.id} • ${a.position} • Order #${a.order}`;
+      document.getElementById('view-ann-body').innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          ${typeBadge(a.type)}
+          ${statusBadge(effectiveStatus(a), isExpired(a))}
+        </div>
+        <div>
+          <p class="text-caption font-semibold text-on-surface-variant uppercase">Short Description</p>
+          <p class="text-on-surface mt-0.5">${a.shortDesc}</p>
+        </div>
+        ${a.fullDesc ? `
+          <div>
+            <p class="text-caption font-semibold text-on-surface-variant uppercase">Full Description</p>
+            <p class="text-on-surface-variant mt-0.5">${a.fullDesc}</p>
+          </div>
+        ` : ''}
+        <div class="grid grid-cols-2 gap-3 p-3 rounded-lg bg-surface-container-low">
+          <div><span class="text-caption text-on-surface-variant block">Start Date &amp; Time</span><span class="font-semibold tabular-nums">${formatShortDate(a.start)}</span></div>
+          <div><span class="text-caption text-on-surface-variant block">End Date &amp; Time</span><span class="font-semibold tabular-nums">${formatShortDate(a.end)}</span></div>
+        </div>
+        ${a.linkText && a.linkUrl ? `
+          <div>
+            <span class="text-caption font-semibold text-on-surface-variant uppercase block">Attached Link</span>
+            <a href="#" onclick="return false" class="text-primary font-semibold hover:underline">${a.linkText} (${a.linkUrl})</a>
+          </div>
+        ` : ''}
+      `;
+      openModal('modal-ann-view');
+    }
+
+    function openConfirmModal(id) {
+      pendingTargetId = id;
+      const a = announcements.find(x => x.id === id);
+      document.getElementById('confirm-ann-text').innerText = `Choose whether to deactivate "${a?.title}" (hides from Home Page) or permanently delete it.`;
+      openModal('modal-ann-confirm');
+    }
+
+    document.getElementById('btn-confirm-deactivate').addEventListener('click', () => {
+      const a = announcements.find(x => x.id === pendingTargetId);
+      if (a) { a.status = 'Inactive'; showToast(`${a.id} deactivated.`); }
+      closeModal('modal-ann-confirm');
+      renderTable();
+    });
+
+    document.getElementById('btn-confirm-delete').addEventListener('click', () => {
+      const idx = announcements.findIndex(x => x.id === pendingTargetId);
+      if (idx !== -1) {
+        const removed = announcements.splice(idx, 1)[0];
+        showToast(`${removed.id} deleted.`);
+      }
+      closeModal('modal-ann-confirm');
+      renderTable();
+    });
+
+    document.querySelectorAll('.ann-role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentRole = btn.dataset.role;
+        document.querySelectorAll('.ann-role-btn').forEach(b => {
+          b.className = b === btn
+            ? 'ann-role-btn px-2.5 py-1 rounded text-caption font-semibold bg-primary-container text-on-primary transition-colors'
+            : 'ann-role-btn px-2.5 py-1 rounded text-caption font-semibold text-on-surface-variant hover:text-on-surface transition-colors';
+        });
+        const addBtn = document.getElementById('btn-add-announcement');
+        const note = document.getElementById('role-permission-note');
+        const headerLabel = document.getElementById('header-role-label');
+        const headerBadge = document.getElementById('header-role-badge');
+        if (currentRole === 'staff') {
+          addBtn.classList.add('hidden');
+          note.innerText = 'Staff: Read-only view (cannot create, edit, or delete announcements)';
+          headerLabel.innerText = 'Staff Member';
+          headerBadge.innerText = 'Staff';
+        } else if (currentRole === 'admin') {
+          addBtn.classList.remove('hidden');
+          note.innerText = 'Admin: Create, edit, schedule & manage display order';
+          headerLabel.innerText = 'Admin';
+          headerBadge.innerText = 'Admin';
+        } else {
+          addBtn.classList.remove('hidden');
+          note.innerText = 'Super Admin: Full create, edit, order & publish control';
+          headerLabel.innerText = 'Super Admin';
+          headerBadge.innerText = 'Root';
+        }
+        renderTable();
+      });
+    });
+
+    document.getElementById('ann-search').addEventListener('input', renderTable);
+    document.getElementById('ann-status-filter').addEventListener('change', renderTable);
+    document.getElementById('ann-date-filter').addEventListener('change', renderTable);
+    document.getElementById('btn-clear-date').addEventListener('click', () => {
+      document.getElementById('ann-date-filter').value = '';
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+
+
+</body></html>

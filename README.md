@@ -44,7 +44,6 @@ upayservices/
 │   ├── portal/                      # Auth, persistent lockouts, internal API, sandbox routes
 │   └── safe/                        # Starter HTML tool sources imported once via import_legacy_tools
 ├── loading/                         # Exported loading-screen HTML design references (non-runtime)
-├── unused/                          # Archived obsolete files retained for review
 ├── *.md                             # Root documentation (README, DEPLOYMENT_GUIDE, DB/API/audit docs)
 └── .gitignore                       # Excludes secrets, .env*, JSON keys, SQLite/dumps, runtime storage
 ```

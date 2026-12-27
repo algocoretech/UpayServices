@@ -4,7 +4,7 @@ services:
   # ==========================================
   public_website:
     build:
-      context: /srv/upayservices/UpayServices-main/public_website
+      context: ./public_website
       dockerfile: Dockerfile
 
     image: upayservices/public_website:latest
@@ -42,7 +42,7 @@ services:
   # ==========================================
   tools:
     build:
-      context: /srv/upayservices/UpayServices-main/tools
+      context: ./tools
       dockerfile: Dockerfile
 
     image: upayservices/tools:latest
@@ -70,7 +70,7 @@ services:
   # ==========================================
   admin_panel:
     build:
-      context: /srv/upayservices/UpayServices-main/admin_panel
+      context: ./admin_panel
       dockerfile: Dockerfile
 
     image: upayservices/admin_panel:latest

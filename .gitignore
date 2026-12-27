@@ -58,6 +58,7 @@ tools/staticfiles/
 public_website/media/
 .upay_tools_storage/
 tools_storage/
+unused/
 
 # OS & Editor metadata
 .DS_Store

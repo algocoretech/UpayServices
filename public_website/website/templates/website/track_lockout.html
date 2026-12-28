@@ -4,19 +4,21 @@
 {% block content %}
 <section class="section">
   <div class="container container-narrow">
-    <div class="card-elevated" style="text-align:center;">
-      <span class="material-symbols-outlined" style="font-size:52px;color:var(--color-warning);">lock_clock</span>
+    <div class="card-elevated accent-card accent-card--orange" style="text-align:center;">
+      <div class="icon-tile icon-tile--orange" style="margin-left:auto;margin-right:auto;width:64px;height:64px;">
+        <span class="material-symbols-outlined" style="font-size:36px;" aria-hidden="true">lock_clock</span>
+      </div>
       {% if lockout_tier == 1 %}
-        <h1 class="h2 mt-4">Too Many Incorrect Attempts</h1>
+        <h1 class="h2 mt-2">Too Many Incorrect Attempts</h1>
         <p class="lead">You have entered incorrect details 5 times. For security reasons, application tracking has been temporarily paused. Please try again after the waiting period.</p>
       {% else %}
-        <h1 class="h2 mt-4">Tracking Temporarily Unavailable</h1>
+        <h1 class="h2 mt-2">Tracking Temporarily Unavailable</h1>
         <p class="lead">Your tracking access has been temporarily paused due to multiple unsuccessful attempts. Please try again after the waiting period.</p>
       {% endif %}
 
-      <div class="alert alert-warning mt-4" style="display:inline-block;min-width:260px;">
+      <div class="alert alert-warning mt-4" style="display:inline-block;min-width:280px;">
         <div><strong>Time Remaining</strong></div>
-        <div id="lockoutCountdown" data-locked-until="{{ locked_until_iso }}" class="h2 mt-2" style="margin-bottom:0;">--:--</div>
+        <div id="lockoutCountdown" data-locked-until="{{ locked_until_iso }}" class="h2 mt-2" style="margin-bottom:0;font-variant-numeric:tabular-nums;">--:--</div>
         <div><small>You can try again when the waiting period ends.</small></div>
       </div>
 
@@ -32,7 +34,7 @@
 
     <div class="grid grid-2 mt-6">
       <div class="card">
-        <h2 class="h3">Helpful Guidance</h2>
+        <div class="flex-row mb-2"><span class="material-symbols-outlined" style="color:var(--color-primary);" aria-hidden="true">lightbulb</span><h2 class="h3" style="margin:0;">Helpful Guidance</h2></div>
         <ul class="text-muted" style="padding-left:1.1rem;margin:0;">
           <li>Check the Application Number on your acknowledgement receipt before trying again.</li>
           <li>Use the mobile number registered with the application.</li>
@@ -40,8 +42,8 @@
         </ul>
       </div>
       <div class="card">
-        <h2 class="h3">Safety Reassurance</h2>
-        <p class="text-muted">Your application remains safe. Only access to application tracking is temporarily paused.</p>
+        <div class="flex-row mb-2"><span class="material-symbols-outlined" style="color:var(--color-secondary);" aria-hidden="true">verified_user</span><h2 class="h3" style="margin:0;">Safety Reassurance</h2></div>
+        <p class="text-muted" style="margin:0;">Your application remains safe. Only access to application tracking is temporarily paused.</p>
       </div>
     </div>
   </div>

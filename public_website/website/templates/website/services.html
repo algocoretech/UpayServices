@@ -7,7 +7,7 @@
   </div>
 </div>
 
-<section class="section section-muted">
+<section class="section section-surface">
   <div class="container">
     <div class="split-12" style="align-items:center;">
       <div class="col-7">
@@ -16,42 +16,79 @@
         <p class="lead">Find the service you need. We provide help with government documents, banking, bill payments, vehicle insurance and more.</p>
       </div>
       <div class="col-5">
-        <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label" for="serviceSearchInput">Search Services</label>
-          <input id="serviceSearchInput" type="search" class="form-control" placeholder="Search by service name or keyword...">
+        <div class="card">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="serviceSearchInput">Search Services</label>
+            <div class="input-icon-wrap">
+              <span class="material-symbols-outlined input-leading-icon" aria-hidden="true">search</span>
+              <input id="serviceSearchInput" type="search" class="form-control" placeholder="Search by service name or keyword...">
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section section-muted">
   <div class="container">
-    <div id="servicesCategoryTabs" class="filter-bar"></div>
-    <div id="servicesCatalogGrid" class="grid grid-3">
-      <div class="card"><p class="text-muted">Loading services...</p></div>
+    <div id="servicesCategoryTabs" class="filter-bar" aria-busy="true">
+      <div class="skeleton-block skeleton-pill"></div>
+      <div class="skeleton-block skeleton-pill"></div>
+      <div class="skeleton-block skeleton-pill"></div>
+    </div>
+    <div id="servicesCatalogGrid" class="grid grid-3" aria-busy="true">
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-media"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line is-short"></div><div class="skeleton-block skeleton-btn"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-media"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line is-short"></div><div class="skeleton-block skeleton-btn"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-media"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line is-short"></div><div class="skeleton-block skeleton-btn"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-media"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line is-short"></div><div class="skeleton-block skeleton-btn"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-media"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line is-short"></div><div class="skeleton-block skeleton-btn"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-media"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line is-short"></div><div class="skeleton-block skeleton-btn"></div></div>
     </div>
   </div>
 </section>
 
-<section class="section section-muted">
+<section class="section">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header section-header-center">
       <span class="eyebrow">How to Avail Our Services</span>
       <h2 class="h2">Simple Service Process</h2>
     </div>
     <div class="grid grid-4">
-      <div class="card"><span class="badge badge-primary mb-4">Step 1</span><h3 class="h3">Choose a Service</h3><p class="text-muted">Browse the available service categories and select the service you need.</p></div>
-      <div class="card"><span class="badge badge-primary mb-4">Step 2</span><h3 class="h3">Check Documents</h3><p class="text-muted">Confirm the required documents, fees, and process with our team.</p></div>
-      <div class="card"><span class="badge badge-primary mb-4">Step 3</span><h3 class="h3">Submit Request</h3><p class="text-muted">Visit a service centre or contact us for assistance with your application.</p></div>
-      <div class="card"><span class="badge badge-primary mb-4">Step 4</span><h3 class="h3">Track Status</h3><p class="text-muted">Check your application progress anytime using Track Application.</p></div>
+      <div class="card card-hover accent-card accent-card--blue">
+        <div class="icon-tile icon-tile--blue"><span class="material-symbols-outlined" aria-hidden="true">explore</span></div>
+        <span class="badge badge-primary mb-4">Step 1</span>
+        <h3 class="h3">Choose a Service</h3>
+        <p class="text-muted" style="margin:0;">Browse the available service categories and select the service you need.</p>
+      </div>
+      <div class="card card-hover accent-card accent-card--blue">
+        <div class="icon-tile icon-tile--blue"><span class="material-symbols-outlined" aria-hidden="true">checklist</span></div>
+        <span class="badge badge-primary mb-4">Step 2</span>
+        <h3 class="h3">Check Documents</h3>
+        <p class="text-muted" style="margin:0;">Confirm the required documents, fees, and process with our team.</p>
+      </div>
+      <div class="card card-hover accent-card accent-card--blue">
+        <div class="icon-tile icon-tile--blue"><span class="material-symbols-outlined" aria-hidden="true">storefront</span></div>
+        <span class="badge badge-primary mb-4">Step 3</span>
+        <h3 class="h3">Submit Request</h3>
+        <p class="text-muted" style="margin:0;">Visit a service centre or contact us for assistance with your application.</p>
+      </div>
+      <div class="card card-hover accent-card accent-card--green">
+        <div class="icon-tile icon-tile--green"><span class="material-symbols-outlined" aria-hidden="true">verified</span></div>
+        <span class="badge badge-success mb-4">Step 4</span>
+        <h3 class="h3">Track Status</h3>
+        <p class="text-muted" style="margin:0;">Check your application progress anytime using Track Application.</p>
+      </div>
     </div>
-    <div class="card mt-6 flex-row" style="justify-content:space-between;">
+    <div class="card-elevated mt-6 flex-row" style="justify-content:space-between;background:var(--color-surface-low);">
       <div>
         <h3 class="h3">Need Help with Any Services?</h3>
         <p class="text-muted" style="margin:0;">Contact UPAY SERVICES for guidance on documents and application steps.</p>
       </div>
-      <a class="btn btn-primary" href="{% url 'contact' %}">Contact Us</a>
+      <a class="btn btn-primary" href="{% url 'contact' %}">
+        <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">support_agent</span>
+        <span>Contact Us</span>
+      </a>
     </div>
   </div>
 </section>

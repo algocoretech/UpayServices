@@ -3,31 +3,64 @@
 {% block content %}
 <section class="section">
   <div class="container">
-    <div class="split-12" style="align-items:center;">
-      <div class="col-7">
-        <span class="badge badge-primary mb-4">
-          <span class="material-symbols-outlined" style="font-size:16px;">{{ error.icon }}</span>
-          HTTP {{ error.code }} &bull; {{ error.subtitle }}
-        </span>
-        <h1 class="h1">{{ error.title }}</h1>
-        <p class="lead">{{ error.description }}</p>
-        <div class="alert alert-info mt-4">
-          {{ error.guidance }}
+    <div class="card-elevated">
+      <div class="split-12" style="align-items:center;">
+        <div class="col-7">
+          <span class="badge badge-primary mb-4">
+            <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">{{ error.icon }}</span>
+            HTTP {{ error.code }} &bull; {{ error.subtitle }}
+          </span>
+          <div class="error-code-display" style="margin-top:0;margin-bottom:0.5rem;">{{ error.code }}</div>
+          <h1 class="h1">{{ error.title }}</h1>
+          <p class="lead">{{ error.description }}</p>
+          <div class="alert alert-info mt-4">
+            {{ error.guidance }}
+          </div>
+          <div class="flex-row mt-6">
+            <a class="btn btn-primary" href="{% url 'home' %}">
+              <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">home</span>
+              <span>Go to Homepage</span>
+            </a>
+            {% if error.secondary_action == 'retry' %}
+              <button type="button" class="btn btn-outline" onclick="window.location.reload()">
+                <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">refresh</span>
+                <span>Try Again</span>
+              </button>
+            {% else %}
+              <button type="button" class="btn btn-outline" onclick="window.history.back()">
+                <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">arrow_back</span>
+                <span>Go Back</span>
+              </button>
+            {% endif %}
+          </div>
+          <p class="text-muted mt-6" style="padding-top:1rem;border-top:1px solid var(--color-border);margin-bottom:0;">
+            <small>Need assistance? <a href="{% url 'contact' %}">Contact Us</a></small>
+          </p>
         </div>
-        <div class="flex-row mt-6">
-          <a class="btn btn-primary" href="{% url 'home' %}">Go to Homepage</a>
-          {% if error.secondary_action == 'retry' %}
-            <button type="button" class="btn btn-outline" onclick="window.location.reload()">Try Again</button>
-          {% else %}
-            <button type="button" class="btn btn-outline" onclick="window.history.back()">Go Back</button>
-          {% endif %}
-        </div>
-        <p class="text-muted mt-4"><small>Need assistance? <a href="{% url 'contact' %}">Contact Us</a></small></p>
-      </div>
-      <div class="col-5">
-        <div class="error-visual-card">
-          <span class="material-symbols-outlined" style="font-size:64px;color:var(--color-primary);">{{ error.icon }}</span>
-          <div class="error-code-display">{{ error.code }}</div>
+        <div class="col-5">
+          <div class="error-illustration-box">
+            <svg aria-labelledby="error-illustration-title" style="width:100%;height:auto;" fill="none" role="img" viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+              <title id="error-illustration-title">HTTP {{ error.code }} status illustration</title>
+              <circle cx="160" cy="130" fill="#eaedff" r="108"></circle>
+              <circle cx="160" cy="130" fill="#ffffff" opacity="0.65" r="82"></circle>
+              <rect fill="#ffffff" height="146" rx="10" stroke="#c2c6d3" stroke-width="2" width="212" x="54" y="46"></rect>
+              <path d="M54 56C54 50.4772 58.4772 46 64 46H256C261.523 46 266 50.4772 266 56V74H54V56Z" fill="#d6e3ff"></path>
+              <circle cx="70" cy="60" fill="#014b96" r="3.5"></circle>
+              <circle cx="82" cy="60" fill="#006e20" r="3.5"></circle>
+              <circle cx="94" cy="60" fill="#737782" r="3.5"></circle>
+              <rect fill="#ffffff" height="12" rx="4" width="136" x="110" y="54"></rect>
+              <rect fill="#c2c6d3" height="4" rx="2" width="76" x="118" y="58"></rect>
+              <rect fill="#f2f3ff" height="86" rx="6" width="176" x="72" y="90"></rect>
+              <rect fill="#ffffff" height="24" rx="12" stroke="#014b96" stroke-width="4" transform="rotate(-14 96 122)" width="46" x="96" y="122"></rect>
+              <rect fill="#ffffff" height="24" rx="12" stroke="#006e20" stroke-width="4" transform="rotate(14 178 112)" width="46" x="178" y="112"></rect>
+              <line stroke="#00356d" stroke-linecap="round" stroke-width="3" x1="158" x2="154" y1="108" y2="96"></line>
+              <line stroke="#00356d" stroke-linecap="round" stroke-width="3" x1="168" x2="176" y1="110" y2="100"></line>
+              <line stroke="#006e20" stroke-linecap="round" stroke-width="3" x1="158" x2="152" y1="148" y2="158"></line>
+              <rect fill="#c2c6d3" height="6" rx="3" width="84" x="118" y="158"></rect>
+              <rect fill="#00356d" height="32" rx="8" width="78" x="206" y="176"></rect>
+              <text fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="700" text-anchor="middle" x="245" y="197">{{ error.code }}</text>
+            </svg>
+          </div>
         </div>
       </div>
     </div>

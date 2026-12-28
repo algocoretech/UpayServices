@@ -9,26 +9,45 @@
 </div>
 
 <!-- 1. Hero -->
-<section class="section section-muted">
-  <div class="container split-12">
+<section class="section section-surface">
+  <div class="container split-12" style="align-items:center;">
     <div class="col-7">
       <span class="eyebrow">Contact UPAY SERVICES</span>
       <h1 class="h1">Contact Us &ndash; We&rsquo;re Here to Help</h1>
       <p class="lead">Have a question about our services or need help with an application? Contact UPAY SERVICES using the details below. You can also submit an inquiry through our contact form. Our team will review your request and respond using the contact information you provide.</p>
     </div>
     <div class="col-5">
-      <div class="card">
-        <h2 class="h3">Primary Contact Details</h2>
-        {% if site_config and site_config.primary_phone %}
-          <p><strong>Phone:</strong> <a href="tel:{{ site_config.primary_phone }}">{{ site_config.primary_phone }}</a></p>
-        {% endif %}
-        <p><strong>Support Email:</strong> <a href="mailto:{{ site_config.official_email|default:'care@upayservices.com' }}">{{ site_config.official_email|default:'care@upayservices.com' }}</a></p>
-        {% if site_config and site_config.working_hours %}
-          <p><strong>Working Hours:</strong> {{ site_config.working_hours }}</p>
-        {% endif %}
-        {% if site_config and site_config.office_address %}
-          <p><strong>Office Address:</strong> {{ site_config.office_address }}</p>
-        {% endif %}
+      <div class="card accent-card accent-card--blue">
+        <div class="flex-row mb-4">
+          <div class="icon-tile icon-tile--blue" style="margin-bottom:0;">
+            <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
+          </div>
+          <h2 class="h3" style="margin:0;">Primary Contact Details</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.65rem;">
+          {% if site_config and site_config.primary_phone %}
+            <div class="surface-subcard" style="padding:0.7rem 0.9rem;">
+              <small class="text-muted" style="display:block;">Phone</small>
+              <strong><a href="tel:{{ site_config.primary_phone }}">{{ site_config.primary_phone }}</a></strong>
+            </div>
+          {% endif %}
+          <div class="surface-subcard" style="padding:0.7rem 0.9rem;">
+            <small class="text-muted" style="display:block;">Support Email</small>
+            <strong><a href="mailto:{{ site_config.official_email|default:'care@upayservices.com' }}">{{ site_config.official_email|default:'care@upayservices.com' }}</a></strong>
+          </div>
+          {% if site_config and site_config.working_hours %}
+            <div class="surface-subcard" style="padding:0.7rem 0.9rem;">
+              <small class="text-muted" style="display:block;">Working Hours</small>
+              <strong>{{ site_config.working_hours }}</strong>
+            </div>
+          {% endif %}
+          {% if site_config and site_config.office_address %}
+            <div class="surface-subcard" style="padding:0.7rem 0.9rem;">
+              <small class="text-muted" style="display:block;">Office Address</small>
+              <strong>{{ site_config.office_address }}</strong>
+            </div>
+          {% endif %}
+        </div>
       </div>
     </div>
   </div>
@@ -42,10 +61,26 @@
       <h2 class="h2">Why Contact Us?</h2>
     </div>
     <div class="grid grid-4">
-      <div class="card"><h3 class="h3">Service Assistance</h3><p class="text-muted">Get help understanding the documents and steps required for a service.</p></div>
-      <div class="card"><h3 class="h3">Application Support</h3><p class="text-muted">Ask questions about an application submitted through UPAY SERVICES.</p></div>
-      <div class="card"><h3 class="h3">Branch Information</h3><p class="text-muted">Find branch addresses, contact details and working hours.</p></div>
-      <div class="card"><h3 class="h3">General Inquiries</h3><p class="text-muted">Contact us for other questions about our services.</p></div>
+      <div class="card card-hover">
+        <div class="icon-tile icon-tile--blue"><span class="material-symbols-outlined" aria-hidden="true">assignment</span></div>
+        <h3 class="h3">Service Assistance</h3>
+        <p class="text-muted" style="margin:0;">Get help understanding the documents and steps required for a service.</p>
+      </div>
+      <div class="card card-hover">
+        <div class="icon-tile icon-tile--blue"><span class="material-symbols-outlined" aria-hidden="true">verified</span></div>
+        <h3 class="h3">Application Support</h3>
+        <p class="text-muted" style="margin:0;">Ask questions about an application submitted through UPAY SERVICES.</p>
+      </div>
+      <div class="card card-hover">
+        <div class="icon-tile icon-tile--green"><span class="material-symbols-outlined" aria-hidden="true">store</span></div>
+        <h3 class="h3">Branch Information</h3>
+        <p class="text-muted" style="margin:0;">Find branch addresses, contact details and working hours.</p>
+      </div>
+      <div class="card card-hover">
+        <div class="icon-tile icon-tile--orange"><span class="material-symbols-outlined" aria-hidden="true">corporate_fare</span></div>
+        <h3 class="h3">General Inquiries</h3>
+        <p class="text-muted" style="margin:0;">Contact us for other questions about our services.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -58,8 +93,10 @@
       <h2 class="h2">Our Branches</h2>
       <p class="text-muted">View available UPAY SERVICES branches and check their address, contact details and working hours before visiting.</p>
     </div>
-    <div id="contactBranchesGrid" class="grid grid-3">
-      <div class="card"><p class="text-muted">Loading branches...</p></div>
+    <div id="contactBranchesGrid" class="grid grid-3" aria-busy="true">
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-media"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-btn"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-media"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-btn"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-media"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-btn"></div></div>
     </div>
   </div>
 </section>
@@ -147,40 +184,58 @@
 </section>
 
 <!-- 5. Contact FAQs -->
-<section class="section section-muted">
+<section class="section faq-moneta-section">
   <div class="container container-narrow">
-    <div class="section-header section-header-center">
-      <span class="eyebrow">FAQs</span>
-      <h2 class="h2">Frequently Asked Questions</h2>
-    </div>
-    <div id="contactFaqsList">
-      <div class="accordion-item is-open">
-        <button type="button" class="accordion-trigger" aria-expanded="true">
-          <span>How can I contact UPAY SERVICES?</span>
-          <span class="material-symbols-outlined">expand_more</span>
-        </button>
-        <div class="accordion-panel">You can contact us using the email or verified phone details shown on this page, or submit an inquiry through the contact form.</div>
+    <div class="faq-moneta-wrap">
+      <div class="faq-moneta-header">
+        <span class="faq-moneta-eyebrow">FAQs</span>
+        <h2 class="faq-moneta-title">Frequently Asked Questions</h2>
       </div>
-      <div class="accordion-item">
-        <button type="button" class="accordion-trigger" aria-expanded="false">
-          <span>What information should I include in my inquiry?</span>
-          <span class="material-symbols-outlined">expand_more</span>
-        </button>
-        <div class="accordion-panel">Provide your name, mobile number, the service you need help with and a clear description of your question. Do not send passwords, OTPs or unnecessary sensitive information.</div>
-      </div>
-      <div class="accordion-item">
-        <button type="button" class="accordion-trigger" aria-expanded="false">
-          <span>How will I know whether my inquiry was submitted?</span>
-          <span class="material-symbols-outlined">expand_more</span>
-        </button>
-        <div class="accordion-panel">After the form is successfully saved, the website will show a confirmation message and the actual inquiry reference generated by the system.</div>
-      </div>
-      <div class="accordion-item">
-        <button type="button" class="accordion-trigger" aria-expanded="false">
-          <span>Are UPAY SERVICES branches government offices?</span>
-          <span class="material-symbols-outlined">expand_more</span>
-        </button>
-        <div class="accordion-panel">UPAY SERVICES provides assistance with selected documentation and digital services. It is not a government office unless a specific official authorization exists and is stated.</div>
+      <div id="contactFaqsList" class="faq-moneta-list">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>How can I contact UPAY SERVICES?</span>
+            <span class="faq-plus-icon" aria-hidden="true"></span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-panel-inner">
+              <div class="accordion-panel-body">You can contact us using the email or verified phone details shown on this page, or submit an inquiry through the contact form.</div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>What information should I include in my inquiry?</span>
+            <span class="faq-plus-icon" aria-hidden="true"></span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-panel-inner">
+              <div class="accordion-panel-body">Provide your name, mobile number, the service you need help with and a clear description of your question. Do not send passwords, OTPs or unnecessary sensitive information.</div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>How will I know whether my inquiry was submitted?</span>
+            <span class="faq-plus-icon" aria-hidden="true"></span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-panel-inner">
+              <div class="accordion-panel-body">After the form is successfully saved, the website will show a confirmation message and the actual inquiry reference generated by the system.</div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Are UPAY SERVICES branches government offices?</span>
+            <span class="faq-plus-icon" aria-hidden="true"></span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-panel-inner">
+              <div class="accordion-panel-body">UPAY SERVICES provides assistance with selected documentation and digital services. It is not a government office unless a specific official authorization exists and is stated.</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>

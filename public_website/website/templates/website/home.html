@@ -38,7 +38,14 @@
   <div class="container container-narrow">
     <div class="card-elevated">
       <div class="flex-row mb-4" style="justify-content:space-between;">
-        <span class="badge badge-primary">Step 1: Enter Application Number</span>
+        <span class="badge badge-primary">
+          <span class="material-symbols-outlined" style="font-size:15px;" aria-hidden="true">lock</span>
+          Step 1: Enter Application Number
+        </span>
+        <div class="track-meta-pills">
+          <span class="track-meta-pill"><span class="material-symbols-outlined" style="font-size:15px;color:var(--color-secondary);" aria-hidden="true">verified_user</span>Encrypted Lookup</span>
+          <span class="track-meta-pill"><span class="material-symbols-outlined" style="font-size:15px;color:var(--color-primary);" aria-hidden="true">fact_check</span>Verified Status</span>
+        </div>
       </div>
       <h2 class="h2">Track Your Application</h2>
       <p class="text-muted">Enter your application number below to check your application status.</p>
@@ -48,15 +55,23 @@
         <div class="grid grid-2" style="align-items:end;">
           <div class="form-group" style="margin-bottom:0;">
             <label class="form-label" for="homeAppNumberInput">Application Number</label>
-            <input id="homeAppNumberInput" name="application_number" type="text" class="form-control" placeholder="Enter Your Application Number" required>
+            <div class="input-icon-wrap">
+              <span class="material-symbols-outlined input-leading-icon" aria-hidden="true">pin</span>
+              <input id="homeAppNumberInput" name="application_number" type="text" class="form-control" placeholder="Enter Your Application Number" required>
+            </div>
           </div>
           <div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Continue</button>
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">travel_explore</span>
+              <span>Continue</span>
+            </button>
           </div>
         </div>
         <div id="homeTrackError" class="alert alert-error mt-4 hidden" role="alert"></div>
       </form>
-      <p class="text-muted mt-4"><small>Step 1: Enter your application number. On the next page, enter your registered mobile number to check your application status.</small></p>
+      <div class="surface-subcard mt-4" style="padding:0.75rem 1rem;">
+        <p class="text-muted" style="margin:0;"><small>Step 1: Enter your application number. On the next page, enter your registered mobile number to check your application status.</small></p>
+      </div>
     </div>
   </div>
 </section>
@@ -72,25 +87,33 @@
     </div>
 
     <div class="grid grid-4">
-      <div class="card">
-        <span class="material-symbols-outlined" style="color:var(--color-primary);">bolt</span>
-        <h3 class="h3 mt-2">Quick Service</h3>
-        <p class="text-muted">We try to complete your work as quickly as possible.</p>
+      <div class="card card-hover accent-card accent-card--blue">
+        <div class="icon-tile icon-tile--blue">
+          <span class="material-symbols-outlined" aria-hidden="true">bolt</span>
+        </div>
+        <h3 class="h3">Quick Service</h3>
+        <p class="text-muted" style="margin:0;">We try to complete your work as quickly as possible.</p>
       </div>
-      <div class="card">
-        <span class="material-symbols-outlined" style="color:var(--color-primary);">storefront</span>
-        <h3 class="h3 mt-2">Service Centres</h3>
-        <p class="text-muted">Visit our service centres for help with online work.</p>
+      <div class="card card-hover accent-card accent-card--green">
+        <div class="icon-tile icon-tile--green">
+          <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+        </div>
+        <h3 class="h3">Service Centres</h3>
+        <p class="text-muted" style="margin:0;">Visit our service centres for help with online work.</p>
       </div>
-      <div class="card">
-        <span class="material-symbols-outlined" style="color:var(--color-primary);">verified_user</span>
-        <h3 class="h3 mt-2">Trusted Process</h3>
-        <p class="text-muted">We follow the required steps while handling your applications.</p>
+      <div class="card card-hover accent-card accent-card--blue">
+        <div class="icon-tile icon-tile--blue">
+          <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+        </div>
+        <h3 class="h3">Trusted Process</h3>
+        <p class="text-muted" style="margin:0;">We follow the required steps while handling your applications.</p>
       </div>
-      <div class="card">
-        <span class="material-symbols-outlined" style="color:var(--color-primary);">support_agent</span>
-        <h3 class="h3 mt-2">Customer Support</h3>
-        <p class="text-muted">Contact us whenever you need help.</p>
+      <div class="card card-hover accent-card accent-card--green">
+        <div class="icon-tile icon-tile--green">
+          <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
+        </div>
+        <h3 class="h3">Customer Support</h3>
+        <p class="text-muted" style="margin:0;">Contact us whenever you need help.</p>
       </div>
     </div>
   </div>
@@ -115,14 +138,17 @@
       </div>
     </div>
     <div class="col-5">
-      <div class="card">
-        <span class="badge badge-secondary mb-4">Our Service Promise</span>
-        <ul class="text-muted" style="padding-left:1.2rem;margin:0;">
-          <li>Clear information about services</li>
-          <li>Help with forms and documents</li>
-          <li>Support during the application process</li>
-          <li>Clear information about service charges</li>
-        </ul>
+      <div class="card accent-card accent-card--green">
+        <div class="flex-row mb-4" style="justify-content:space-between;">
+          <span class="badge badge-success">Our Service Promise</span>
+          <span class="material-symbols-outlined" style="color:var(--color-primary);" aria-hidden="true">fact_check</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.65rem;">
+          <div class="surface-subcard flex-row" style="padding:0.75rem 1rem;"><span class="material-symbols-outlined" style="color:var(--color-secondary);font-size:18px;" aria-hidden="true">check_circle</span><span class="text-muted">Clear information about services</span></div>
+          <div class="surface-subcard flex-row" style="padding:0.75rem 1rem;"><span class="material-symbols-outlined" style="color:var(--color-secondary);font-size:18px;" aria-hidden="true">check_circle</span><span class="text-muted">Help with forms and documents</span></div>
+          <div class="surface-subcard flex-row" style="padding:0.75rem 1rem;"><span class="material-symbols-outlined" style="color:var(--color-secondary);font-size:18px;" aria-hidden="true">check_circle</span><span class="text-muted">Support during the application process</span></div>
+          <div class="surface-subcard flex-row" style="padding:0.75rem 1rem;"><span class="material-symbols-outlined" style="color:var(--color-secondary);font-size:18px;" aria-hidden="true">check_circle</span><span class="text-muted">Clear information about service charges</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -137,9 +163,15 @@
       <p class="text-muted">Find the service you need. We provide help with government documents, banking, bill payments, vehicle insurance and more.</p>
     </div>
 
-    <div id="homeServiceTabs" class="filter-bar"></div>
-    <div id="homeFeaturedServices" class="grid grid-3">
-      <div class="card"><p class="text-muted">Loading featured services...</p></div>
+    <div id="homeServiceTabs" class="filter-bar" aria-busy="true">
+      <div class="skeleton-block skeleton-pill"></div>
+      <div class="skeleton-block skeleton-pill"></div>
+      <div class="skeleton-block skeleton-pill"></div>
+    </div>
+    <div id="homeFeaturedServices" class="grid grid-3" aria-busy="true">
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-media"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line is-short"></div><div class="skeleton-block skeleton-btn"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-media"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line is-short"></div><div class="skeleton-block skeleton-btn"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-media"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line is-short"></div><div class="skeleton-block skeleton-btn"></div></div>
     </div>
 
     <div class="mt-6">
@@ -156,8 +188,10 @@
       <h2 class="h2">Important News &amp; Updates</h2>
       <p class="text-muted">Check the latest information about our services, new updates and important announcements.</p>
     </div>
-    <div id="homeNoticesGrid" class="grid grid-3">
-      <div class="card"><p class="text-muted">Loading announcements...</p></div>
+    <div id="homeNoticesGrid" class="grid grid-3" aria-busy="true">
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-badge"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line is-short"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-badge"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line is-short"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-badge"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line is-short"></div></div>
     </div>
   </div>
 </section>
@@ -170,8 +204,10 @@
       <h2 class="h2">Offers &amp; Discounts</h2>
       <p class="text-muted">Check our latest offers and discounts on selected services.</p>
     </div>
-    <div id="homeOffersGrid" class="grid grid-3">
-      <div class="card"><p class="text-muted">Loading offers...</p></div>
+    <div id="homeOffersGrid" class="grid grid-3" aria-busy="true">
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-badge"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-btn"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-badge"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-btn"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-badge"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-btn"></div></div>
     </div>
   </div>
 </section>
@@ -185,19 +221,31 @@
       <p class="text-muted">We believe that everyone should be able to use online services easily. Our aim is to provide clear information and helpful support at every step.</p>
     </div>
     <div class="grid grid-4">
-      <div class="card">
+      <div class="card card-hover">
+        <div class="icon-tile icon-tile--blue">
+          <span class="material-symbols-outlined" aria-hidden="true">security</span>
+        </div>
         <h3 class="h3">Safe Handling of Information</h3>
         <p class="text-muted">We take care while handling your personal details and documents.</p>
       </div>
-      <div class="card">
+      <div class="card card-hover">
+        <div class="icon-tile icon-tile--green">
+          <span class="material-symbols-outlined" aria-hidden="true">track_changes</span>
+        </div>
         <h3 class="h3">Application Status Updates</h3>
         <p class="text-muted">Check your application status online and stay informed about its progress.</p>
       </div>
-      <div class="card">
+      <div class="card card-hover">
+        <div class="icon-tile icon-tile--blue">
+          <span class="material-symbols-outlined" aria-hidden="true">hub</span>
+        </div>
         <h3 class="h3">Easy Access to Services</h3>
         <p class="text-muted">Get help with different online services from our service centres.</p>
       </div>
-      <div class="card">
+      <div class="card card-hover">
+        <div class="icon-tile icon-tile--orange">
+          <span class="material-symbols-outlined" aria-hidden="true">handshake</span>
+        </div>
         <h3 class="h3">Helpful Support Team</h3>
         <p class="text-muted">Our team helps you understand the process and required documents.</p>
       </div>
@@ -212,63 +260,89 @@
       <span class="eyebrow">Customer Feedback</span>
       <h2 class="h2">What Our Customers Say</h2>
     </div>
-    <div id="homeTestimonialsGrid" class="grid grid-3"></div>
+    <div id="homeTestimonialsGrid" class="grid grid-3" aria-busy="true">
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line is-short"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line is-short"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line"></div><div class="skeleton-block skeleton-line is-short"></div></div>
+    </div>
   </div>
 </section>
 
 <!-- 10. FAQs -->
-<section class="section section-muted">
+<section class="section faq-moneta-section">
   <div class="container container-narrow">
-    <div class="section-header section-header-center">
-      <span class="eyebrow">Help &amp; Support</span>
-      <h2 class="h2">Frequently Asked Questions</h2>
-      <p class="text-muted">Have questions about our services? Find answers to some common questions below.</p>
-    </div>
-    <div id="homeFaqsList">
-      <div class="accordion-item is-open">
-        <button type="button" class="accordion-trigger" aria-expanded="true">
-          <span>How can I check my application status?</span>
-          <span class="material-symbols-outlined">expand_more</span>
-        </button>
-        <div class="accordion-panel">You can check your application status in two simple steps: (1) Enter your UPAY application number. (2) Enter your registered mobile number on the next page. After verification, you can see the latest status of your application.</div>
+    <div class="faq-moneta-wrap">
+      <div class="faq-moneta-header">
+        <span class="faq-moneta-eyebrow">Help &amp; Support</span>
+        <h2 class="faq-moneta-title">Frequently Asked Questions</h2>
+        <p class="faq-moneta-subtitle">Have questions about our services? Find answers to some common questions below.</p>
       </div>
-      <div class="accordion-item">
-        <button type="button" class="accordion-trigger" aria-expanded="false">
-          <span>Which documents are required for government certificates?</span>
-          <span class="material-symbols-outlined">expand_more</span>
-        </button>
-        <div class="accordion-panel">The required documents depend on the certificate you want to apply for. Generally, you may need: Aadhaar Card, Passport-size Photograph, Address Proof, and other documents required for that certificate. Please contact us to know the exact document list before applying.</div>
-      </div>
-      <div class="accordion-item">
-        <button type="button" class="accordion-trigger" aria-expanded="false">
-          <span>Are payments through UPAY SERVICES safe?</span>
-          <span class="material-symbols-outlined">expand_more</span>
-        </button>
-        <div class="accordion-panel">We take care while processing payments. Always check your payment details before making a payment and keep your transaction receipt safely.</div>
-      </div>
-      <div class="accordion-item">
-        <button type="button" class="accordion-trigger" aria-expanded="false">
-          <span>How can I find my nearest UPAY service centre?</span>
-          <span class="material-symbols-outlined">expand_more</span>
-        </button>
-        <div class="accordion-panel">Visit our Contact Us page to check our service centre details. You can also contact our team for help.</div>
-      </div>
-      <div class="accordion-item">
-        <button type="button" class="accordion-trigger" aria-expanded="false">
-          <span>What should I do if my application is pending?</span>
-          <span class="material-symbols-outlined">expand_more</span>
-        </button>
-        <div class="accordion-panel">If your application is pending or more documents are required, check the application status first. If any document is missing or incorrect, contact our team or visit the service centre where you applied. Our team will guide you on what to do next.</div>
+      <div id="homeFaqsList" class="faq-moneta-list">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>How can I check my application status?</span>
+            <span class="faq-plus-icon" aria-hidden="true"></span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-panel-inner">
+              <div class="accordion-panel-body">You can check your application status in two simple steps: (1) Enter your UPAY application number. (2) Enter your registered mobile number on the next page. After verification, you can see the latest status of your application.</div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Which documents are required for government certificates?</span>
+            <span class="faq-plus-icon" aria-hidden="true"></span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-panel-inner">
+              <div class="accordion-panel-body">The required documents depend on the certificate you want to apply for. Generally, you may need: Aadhaar Card, Passport-size Photograph, Address Proof, and other documents required for that certificate. Please contact us to know the exact document list before applying.</div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Are payments through UPAY SERVICES safe?</span>
+            <span class="faq-plus-icon" aria-hidden="true"></span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-panel-inner">
+              <div class="accordion-panel-body">We take care while processing payments. Always check your payment details before making a payment and keep your transaction receipt safely.</div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>How can I find my nearest UPAY service centre?</span>
+            <span class="faq-plus-icon" aria-hidden="true"></span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-panel-inner">
+              <div class="accordion-panel-body">Visit our Contact Us page to check our service centre details. You can also contact our team for help.</div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>What should I do if my application is pending?</span>
+            <span class="faq-plus-icon" aria-hidden="true"></span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-panel-inner">
+              <div class="accordion-panel-body">If your application is pending or more documents are required, check the application status first. If any document is missing or incorrect, contact our team or visit the service centre where you applied. Our team will guide you on what to do next.</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- 11. Final Call to Action -->
-<section class="section" style="background:var(--color-primary-deep);color:#fff;">
+<section class="section footprint-band">
   <div class="container section-header-center">
     <h2 class="h2" style="color:#fff;">Need Help with Online or Government Services?</h2>
-    <p style="color:rgba(255,255,255,0.88);">Do not worry if you find online work difficult. Contact UPAY SERVICES and get help with your required service.</p>
+    <p style="color:rgba(255,255,255,0.9);max-width:640px;margin:0 auto;">Do not worry if you find online work difficult. Contact UPAY SERVICES and get help with your required service.</p>
     <div class="flex-row mt-6" style="justify-content:center;">
       <a class="btn btn-light" href="{% url 'services' %}">View All Services</a>
       <a class="btn btn-ghost-light" href="{% url 'tracking:track_entry' %}">Track Your Application</a>

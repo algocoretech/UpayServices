@@ -10,17 +10,32 @@
 
 <section class="section">
   <div class="container container-narrow">
-    <div class="card-elevated">
-      <span class="badge badge-primary mb-4">Official Credential Check</span>
-      <h1 class="h2">Verify a UPAY SERVICES Certificate</h1>
-      <p class="text-muted">Enter the certificate number to check its authenticity and preview or download valid published credentials.</p>
+    <div class="section-header section-header-center">
+      <span class="badge badge-primary mb-4">
+        <span class="material-symbols-outlined" style="font-size:15px;" aria-hidden="true">qr_code_scanner</span>
+        Official Credential Check
+      </span>
+      <h1 class="h1">Verify a UPAY SERVICES Certificate</h1>
+      <p class="lead">Enter the certificate number to check its authenticity and preview or download valid published credentials.</p>
+    </div>
 
-      <form id="certVerifyForm" class="mt-4">
-        <div class="form-group">
-          <label class="form-label" for="certNumberInput">Certificate Number</label>
-          <input id="certNumberInput" type="text" class="form-control" required placeholder="Enter Certificate Number (e.g. UPAY-INT-26001)">
+    <div class="card-elevated">
+      <form id="certVerifyForm" novalidate>
+        <div class="grid grid-2" style="align-items:end;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="certNumberInput">Certificate Number</label>
+            <div class="input-icon-wrap">
+              <span class="material-symbols-outlined input-leading-icon" aria-hidden="true">search</span>
+              <input id="certNumberInput" type="text" class="form-control" required placeholder="Enter Certificate Number (e.g. UPAY-INT-26001)">
+            </div>
+          </div>
+          <div>
+            <button id="certVerifySubmitBtn" type="submit" class="btn btn-primary" style="width:100%;">
+              <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">verified</span>
+              <span>Verify Certificate</span>
+            </button>
+          </div>
         </div>
-        <button id="certVerifySubmitBtn" type="submit" class="btn btn-primary">Verify Certificate</button>
       </form>
 
       <div id="certResultBox" class="mt-6"></div>

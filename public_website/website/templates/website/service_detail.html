@@ -9,55 +9,77 @@
 
 <section class="section">
   <div class="container container-narrow">
-    <span class="badge badge-primary mb-4">{{ service.category.name }}</span>
-    <h1 class="h1">{{ service.name }}</h1>
-    <p class="lead">{{ service.short_description }}</p>
-
-    {% if service.introduction %}
-      <div class="card mt-6">
-        <h2 class="h3">Overview</h2>
-        <p class="text-muted">{{ service.introduction|linebreaksbr }}</p>
+    <div class="card-elevated">
+      <div class="flex-row mb-4">
+        <span class="badge badge-primary">{{ service.category.name }}</span>
+        {% if service.turnaround_note %}
+          <span class="track-meta-pill"><span class="material-symbols-outlined" style="font-size:15px;" aria-hidden="true">schedule</span>{{ service.turnaround_note }}</span>
+        {% endif %}
       </div>
-    {% endif %}
+      {% if service.resolved_image_url %}
+        <div class="service-media-box img-skeleton-wrap mb-4">
+          <img src="{{ service.resolved_image_url }}" alt="{{ service.name }}" loading="eager" decoding="async">
+        </div>
+      {% endif %}
+      <h1 class="h1">{{ service.name }}</h1>
+      <p class="lead">{{ service.short_description }}</p>
 
-    {% if service.eligibility %}
-      <div class="card mt-4">
-        <h2 class="h3">Eligibility</h2>
-        <p class="text-muted">{{ service.eligibility|linebreaksbr }}</p>
+      {% if service.introduction %}
+        <div class="card mt-6 accent-card accent-card--blue">
+          <div class="flex-row mb-2"><span class="material-symbols-outlined" style="color:var(--color-primary);" aria-hidden="true">info</span><h2 class="h3" style="margin:0;">Overview</h2></div>
+          <p class="text-muted" style="margin:0;">{{ service.introduction|linebreaksbr }}</p>
+        </div>
+      {% endif %}
+
+      {% if service.eligibility %}
+        <div class="card mt-4">
+          <div class="flex-row mb-2"><span class="material-symbols-outlined" style="color:var(--color-secondary);" aria-hidden="true">verified_user</span><h2 class="h3" style="margin:0;">Eligibility</h2></div>
+          <p class="text-muted" style="margin:0;">{{ service.eligibility|linebreaksbr }}</p>
+        </div>
+      {% endif %}
+
+      {% if service.required_documents %}
+        <div class="card mt-4">
+          <div class="flex-row mb-2"><span class="material-symbols-outlined" style="color:var(--color-primary);" aria-hidden="true">folder_open</span><h2 class="h3" style="margin:0;">Required Documents</h2></div>
+          <p class="text-muted" style="margin:0;">{{ service.required_documents|linebreaksbr }}</p>
+        </div>
+      {% endif %}
+
+      {% if service.process_steps %}
+        <div class="card mt-4">
+          <div class="flex-row mb-2"><span class="material-symbols-outlined" style="color:var(--color-primary);" aria-hidden="true">format_list_numbered</span><h2 class="h3" style="margin:0;">Process</h2></div>
+          <p class="text-muted" style="margin:0;">{{ service.process_steps|linebreaksbr }}</p>
+        </div>
+      {% endif %}
+
+      {% if service.fees_note or service.processing_time %}
+        <div class="grid grid-2 mt-4">
+          {% if service.fees_note %}
+            <div class="card">
+              <div class="flex-row mb-2"><span class="material-symbols-outlined" style="color:var(--color-secondary);" aria-hidden="true">payments</span><h2 class="h3" style="margin:0;">Fees</h2></div>
+              <p class="text-muted" style="margin:0;">{{ service.fees_note|linebreaksbr }}</p>
+            </div>
+          {% endif %}
+          {% if service.processing_time %}
+            <div class="card">
+              <div class="flex-row mb-2"><span class="material-symbols-outlined" style="color:var(--color-primary);" aria-hidden="true">schedule</span><h2 class="h3" style="margin:0;">Estimated Processing Time</h2></div>
+              <p class="text-muted" style="margin:0;">{{ service.processing_time }}</p>
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if service.important_notes or service.disclaimer %}
+        <div class="alert alert-info mt-6">
+          {% if service.important_notes %}<p style="margin-top:0;">{{ service.important_notes|linebreaksbr }}</p>{% endif %}
+          {% if service.disclaimer %}<p style="margin-bottom:0;"><small>{{ service.disclaimer }}</small></p>{% endif %}
+        </div>
+      {% endif %}
+
+      <div class="flex-row mt-6">
+        <a class="btn btn-primary" href="{% url 'contact' %}">Enquire / Apply</a>
+        <a class="btn btn-outline" href="{% url 'services' %}">Back to All Services</a>
       </div>
-    {% endif %}
-
-    {% if service.required_documents %}
-      <div class="card mt-4">
-        <h2 class="h3">Required Documents</h2>
-        <p class="text-muted">{{ service.required_documents|linebreaksbr }}</p>
-      </div>
-    {% endif %}
-
-    {% if service.process_steps %}
-      <div class="card mt-4">
-        <h2 class="h3">Process</h2>
-        <p class="text-muted">{{ service.process_steps|linebreaksbr }}</p>
-      </div>
-    {% endif %}
-
-    {% if service.fees_note or service.processing_time %}
-      <div class="grid grid-2 mt-4">
-        {% if service.fees_note %}<div class="card"><h2 class="h3">Fees</h2><p class="text-muted">{{ service.fees_note|linebreaksbr }}</p></div>{% endif %}
-        {% if service.processing_time %}<div class="card"><h2 class="h3">Estimated Processing Time</h2><p class="text-muted">{{ service.processing_time }}</p></div>{% endif %}
-      </div>
-    {% endif %}
-
-    {% if service.important_notes or service.disclaimer %}
-      <div class="alert alert-info mt-6">
-        {% if service.important_notes %}<p>{{ service.important_notes|linebreaksbr }}</p>{% endif %}
-        {% if service.disclaimer %}<p><small>{{ service.disclaimer }}</small></p>{% endif %}
-      </div>
-    {% endif %}
-
-    <div class="flex-row mt-6">
-      <a class="btn btn-primary" href="{% url 'contact' %}">Enquire / Apply</a>
-      <a class="btn btn-outline" href="{% url 'services' %}">Back to All Services</a>
     </div>
   </div>
 </section>

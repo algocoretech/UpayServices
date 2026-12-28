@@ -203,6 +203,16 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    const mobileEl = document.getElementById('trackMobileInput');
+    const counterEl = document.getElementById('trackMobileCounter');
+    if (mobileEl && counterEl) {
+      const updateCounter = () => {
+        const len = (mobileEl.value || '').replace(/\D/g, '').length;
+        counterEl.textContent = `${len} / 10 digits`;
+      };
+      mobileEl.addEventListener('input', updateCounter);
+      updateCounter();
+    }
     initHomeTrackingForm();
     initVerificationForm();
     initLockoutCountdown();

@@ -11,30 +11,30 @@
   <div class="container">
     <div class="stepper">
       <div class="step-item is-done">
-        <span class="material-symbols-outlined">check_circle</span>
+        <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
         <div><strong>Step 1</strong><div><small>Application Number Verified</small></div></div>
       </div>
       <div class="step-item is-done">
-        <span class="material-symbols-outlined">check_circle</span>
+        <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
         <div><strong>Step 2</strong><div><small>Mobile Verified ({{ application.masked_mobile }})</small></div></div>
       </div>
       <div class="step-item is-current">
-        <span class="material-symbols-outlined">verified</span>
+        <span class="material-symbols-outlined" aria-hidden="true">verified</span>
         <div><strong>Step 3</strong><div><small>Application Status</small></div></div>
       </div>
     </div>
 
-    <div class="card mb-6">
+    <div class="card-elevated accent-card accent-card--blue mb-6">
       <div class="flex-row" style="justify-content:space-between;">
         <div>
           <span class="badge badge-success mb-2">Application Status</span>
           <h1 class="h2">{{ application.status }}</h1>
           {% if application.status_label %}<p class="text-muted"><strong>{{ application.status_label }}</strong></p>{% endif %}
-          {% if application.status_message %}<p class="text-muted">{{ application.status_message }}</p>{% endif %}
+          {% if application.status_message %}<p class="text-muted" style="margin-bottom:0;">{{ application.status_message }}</p>{% endif %}
         </div>
-        <div>
-          <small class="text-muted">Application Reference</small>
-          <div class="h3">{{ application.application_number }}</div>
+        <div class="surface-subcard">
+          <small class="text-muted" style="display:block;">Application Reference</small>
+          <div class="h3" style="margin-bottom:0.25rem;">{{ application.application_number }}</div>
           <small class="text-muted">Last Updated: {{ application.last_updated_at }}</small>
         </div>
       </div>
@@ -43,35 +43,62 @@
     <div class="split-12">
       <div class="col-8">
         <div class="card">
-          <h2 class="h3 mb-4">Application Details</h2>
+          <div class="flex-row mb-4">
+            <span class="material-symbols-outlined" style="color:var(--color-primary);" aria-hidden="true">assignment</span>
+            <h2 class="h3" style="margin:0;">Application Details</h2>
+          </div>
           <div class="grid grid-2">
-            <div><small class="text-muted">Service Name</small><div><strong>{{ application.service_name|default:"Not available" }}</strong></div></div>
-            <div><small class="text-muted">Sub-Service</small><div><strong>{{ application.sub_service_name|default:"Not available" }}</strong></div></div>
-            <div><small class="text-muted">Entry Date</small><div><strong>{{ application.entry_date|default:"—" }}</strong></div></div>
+            <div class="dossier-field">
+              <span class="dossier-label"><span class="material-symbols-outlined" aria-hidden="true">category</span>Service Name</span>
+              <div><strong>{{ application.service_name|default:"Not available" }}</strong></div>
+            </div>
+            <div class="dossier-field">
+              <span class="dossier-label"><span class="material-symbols-outlined" aria-hidden="true">subdirectory_arrow_right</span>Sub-Service</span>
+              <div><strong>{{ application.sub_service_name|default:"Not available" }}</strong></div>
+            </div>
+            <div class="dossier-field">
+              <span class="dossier-label"><span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>Entry Date</span>
+              <div><strong>{{ application.entry_date|default:"—" }}</strong></div>
+            </div>
             {% if application.department_office %}
-              <div><small class="text-muted">Department / Processing Office</small><div><strong>{{ application.department_office }}</strong></div></div>
+              <div class="dossier-field">
+                <span class="dossier-label"><span class="material-symbols-outlined" aria-hidden="true">account_balance</span>Department / Processing Office</span>
+                <div><strong>{{ application.department_office }}</strong></div>
+              </div>
             {% endif %}
             {% if application.expected_completion_date %}
-              <div><small class="text-muted">Expected Completion Date</small><div><strong>{{ application.expected_completion_date }}</strong></div></div>
+              <div class="dossier-field">
+                <span class="dossier-label"><span class="material-symbols-outlined" aria-hidden="true">event_available</span>Expected Completion Date</span>
+                <div><strong>{{ application.expected_completion_date }}</strong></div>
+              </div>
             {% endif %}
             {% if application.mode_of_payment %}
-              <div><small class="text-muted">Mode of Payment</small><div><strong>{{ application.mode_of_payment }}</strong></div></div>
+              <div class="dossier-field">
+                <span class="dossier-label"><span class="material-symbols-outlined" aria-hidden="true">payments</span>Mode of Payment</span>
+                <div><strong>{{ application.mode_of_payment }}</strong></div>
+              </div>
             {% endif %}
             {% if application.payment_reference_masked %}
-              <div><small class="text-muted">Payment Reference</small><div><strong>{{ application.payment_reference_masked }}</strong></div></div>
+              <div class="dossier-field">
+                <span class="dossier-label"><span class="material-symbols-outlined" aria-hidden="true">receipt</span>Payment Reference</span>
+                <div><strong>{{ application.payment_reference_masked }}</strong></div>
+              </div>
             {% endif %}
           </div>
           {% if application.service_description %}
-            <div class="mt-4">
-              <small class="text-muted">Service Description</small>
-              <p class="text-muted">{{ application.service_description }}</p>
+            <div class="dossier-field mt-4">
+              <span class="dossier-label"><span class="material-symbols-outlined" aria-hidden="true">description</span>Service Description</span>
+              <p class="text-muted" style="margin:0;">{{ application.service_description }}</p>
             </div>
           {% endif %}
         </div>
       </div>
 
       <div class="col-4">
-        <div class="card">
+        <div class="card accent-card accent-card--green">
+          <div class="icon-tile icon-tile--green">
+            <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
+          </div>
           <h2 class="h3">Need Help with This Application?</h2>
           <p class="text-muted">If you have a question about this application, contact UPAY SERVICES and quote your application reference number.</p>
           <div class="flex-row mt-4">

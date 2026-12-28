@@ -1,4 +1,6 @@
 import json
+import re
+from pathlib import Path
 from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
@@ -10,6 +12,21 @@ from .captcha import generate_captcha
 from .context_processors import get_active_site_config
 from .middleware import render_http_error
 from .models import LegalPolicy, SEOMetadata, Service
+
+CUSTOM_SERVICES_TEMPLATE_DIR = Path(settings.BASE_DIR) / 'website' / 'templates' / 'website' / 'services'
+SAFE_SERVICE_SLUG_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
+
+
+def _get_custom_service_template(slug: str) -> str | None:
+    """Return relative template path if a dedicated `<slug>.html` exists safely."""
+    clean_slug = (slug or '').strip()
+    if not SAFE_SERVICE_SLUG_RE.match(clean_slug):
+        return None
+    base_dir = CUSTOM_SERVICES_TEMPLATE_DIR.resolve()
+    candidate = (base_dir / f'{clean_slug}.html').resolve()
+    if candidate.parent != base_dir or not candidate.is_file():
+        return None
+    return f'website/services/{clean_slug}.html'
 
 
 def public_base_url(request) -> str:
@@ -138,7 +155,6 @@ def service_detail_view(request, slug):
         Service.objects.select_related('category'),
         slug=slug,
         is_active=True,
-        has_detail_page=True,
         category__is_active=True,
     )
     seo = build_seo_context(
@@ -157,9 +173,10 @@ def service_detail_view(request, slug):
         'provider': _organization_schema(request),
         'areaServed': {'@type': 'Country', 'name': 'India'},
     })
+    template_name = _get_custom_service_template(service.slug) or 'website/service_detail.html'
     return render(
         request,
-        'website/service_detail.html',
+        template_name,
         {'page_key': 'service_detail', 'active_nav': 'services', 'service': service, 'seo': seo, 'json_ld': json_ld},
     )
 
@@ -256,7 +273,7 @@ def sitemap_xml_view(request):
     today = timezone.localdate().isoformat()
     for p in static_paths:
         urls.append(f'<url><loc>{base}{p}</loc><lastmod>{today}</lastmod></url>')
-    for svc in Service.objects.filter(is_active=True, has_detail_page=True, category__is_active=True):
+    for svc in Service.objects.filter(is_active=True, category__is_active=True):
         loc = f"{base}{reverse('service_detail', args=[svc.slug])}"
         urls.append(f'<url><loc>{loc}</loc><lastmod>{svc.updated_at.date().isoformat()}</lastmod></url>')
     legal_route_map = {

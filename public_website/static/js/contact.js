@@ -15,6 +15,7 @@
       const data = await res.json();
 
       if (branchesGrid) {
+        branchesGrid.setAttribute('aria-busy', 'false');
         const branches = data.branches || [];
         if (!branches.length) {
           branchesGrid.innerHTML = '<div class="card"><p class="text-muted">Branch directory details will appear here once published in the Admin Panel.</p></div>';
@@ -24,20 +25,40 @@
             .map((b) => {
               const addrParts = [b.address_line, b.locality, b.city, b.state, b.pin_code].filter(Boolean).join(', ');
               return `
-              <article class="card">
-                ${b.photo_url ? `<img src="${esc(b.photo_url)}" alt="${esc(b.name)}" loading="lazy" style="width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:1rem;">` : ''}
-                <h3 class="h3">${esc(b.name)}${b.code ? ` <small class="text-muted">(${esc(b.code)})</small>` : ''}</h3>
-                <p class="text-muted">${esc(addrParts)}</p>
-                ${b.working_hours ? `<p class="mt-2"><small><strong>Hours:</strong> ${esc(b.working_hours)}${b.weekly_off ? ` (Closed: ${esc(b.weekly_off)})` : ''}</small></p>` : ''}
-                ${b.public_contact_person ? `<p class="mt-2"><small><strong>Contact Person:</strong> ${esc(b.public_contact_person)}</small></p>` : ''}
-                <div class="flex-row mt-4">
-                  ${b.map_url ? `<a class="btn btn-outline btn-sm" href="${esc(b.map_url)}" target="_blank" rel="noopener noreferrer">Map</a>` : ''}
-                  ${b.phone ? `<a class="btn btn-primary btn-sm" href="tel:${esc(b.phone)}">Call</a>` : ''}
-                  ${b.whatsapp ? `<a class="btn btn-secondary btn-sm" href="https://wa.me/${esc(b.whatsapp.replace(/\D/g, ''))}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ''}
+              <article class="card branch-card">
+                ${
+                  b.photo_url
+                    ? `<div class="branch-media-box img-skeleton-wrap">
+                         <img src="${esc(b.photo_url)}" alt="${esc(b.name)}" loading="lazy" decoding="async">
+                         <span class="branch-status-tag"><span class="material-symbols-outlined" style="font-size:14px;" aria-hidden="true">check_circle</span>Authorized Centre</span>
+                       </div>`
+                    : ''
+                }
+                <div class="branch-card-body">
+                  <div>
+                    <h3 class="h3">${esc(b.name)}${b.code ? ` <small class="text-muted">(${esc(b.code)})</small>` : ''}</h3>
+                    <p class="text-muted">${esc(addrParts)}</p>
+                    ${
+                      b.working_hours || b.public_contact_person
+                        ? `<div class="branch-info-box">
+                             ${b.working_hours ? `<div><strong>Hours:</strong> ${esc(b.working_hours)}${b.weekly_off ? ` (Closed: ${esc(b.weekly_off)})` : ''}</div>` : ''}
+                             ${b.public_contact_person ? `<div><strong>Contact Person:</strong> ${esc(b.public_contact_person)}</div>` : ''}
+                           </div>`
+                        : ''
+                    }
+                  </div>
+                  <div class="branch-actions-row">
+                    ${b.map_url ? `<a class="btn btn-outline btn-sm" href="${esc(b.map_url)}" target="_blank" rel="noopener noreferrer">Map</a>` : ''}
+                    ${b.phone ? `<a class="btn btn-primary btn-sm" href="tel:${esc(b.phone)}">Call</a>` : ''}
+                    ${b.whatsapp ? `<a class="btn btn-secondary btn-sm" href="https://wa.me/${esc(b.whatsapp.replace(/\D/g, ''))}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ''}
+                  </div>
                 </div>
               </article>`;
             })
             .join('');
+          if (window.UPAY && window.UPAY.wireImageSkeletons) {
+            window.UPAY.wireImageSkeletons(branchesGrid);
+          }
         }
       }
 
@@ -46,6 +67,7 @@
       }
     } catch (err) {
       if (branchesGrid) {
+        branchesGrid.setAttribute('aria-busy', 'false');
         branchesGrid.innerHTML = '<div class="alert alert-error">Unable to load branch directory right now.</div>';
       }
     }
@@ -73,16 +95,37 @@
     const btn = document.getElementById('refreshCaptchaBtn');
     const wrap = document.getElementById('captchaSvgWrap');
     if (!btn || !wrap) return;
+    const defaultLabel = btn.textContent;
 
     btn.addEventListener('click', async () => {
+      if (btn.disabled) return;
+      const previousSvg = wrap.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Refreshing...';
+      wrap.classList.add('is-optimistic-pending');
+      wrap.setAttribute('aria-busy', 'true');
+
       try {
         const res = await fetch('/api/captcha/');
+        if (!res.ok) throw new Error('Refresh failed');
         const data = await res.json();
         if (data.ok && data.svg) {
           wrap.innerHTML = data.svg;
+        } else {
+          throw new Error('Invalid CAPTCHA payload');
         }
       } catch (err) {
-        console.error(err);
+        wrap.innerHTML = previousSvg;
+        const statusBox = document.getElementById('inquiryStatusBox');
+        if (statusBox) {
+          statusBox.className = 'alert alert-warning mt-4';
+          statusBox.textContent = 'Could not refresh the verification code right now. Please try again.';
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = defaultLabel;
+        wrap.classList.remove('is-optimistic-pending');
+        wrap.setAttribute('aria-busy', 'false');
       }
     });
   }

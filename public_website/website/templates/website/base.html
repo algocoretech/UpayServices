@@ -31,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500;600&display=block" rel="stylesheet">
 
-  <link rel="stylesheet" href="{% static 'css/main.css' %}?v=5">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}?v=8">
   <script src="{% static 'js/theme.js' %}"></script>
   {% if json_ld %}<script type="application/ld+json">{{ json_ld|safe }}</script>{% endif %}
 </head>
@@ -104,11 +104,33 @@
             UPAY SERVICES helps people with online forms, government documents, certificates, bill payments, banking and other digital services. Our aim is to make these services easier and more accessible for everyone.
           </p>
           {% if site_config %}
-            {% if site_config.office_address %}<p class="text-muted"><small>{{ site_config.office_address }}</small></p>{% endif %}
-            {% if site_config.primary_phone %}<p class="text-muted"><small>Phone: <a href="tel:{{ site_config.primary_phone }}">{{ site_config.primary_phone }}</a></small></p>{% endif %}
-            {% if site_config.official_email %}<p class="text-muted"><small>Email: <a href="mailto:{{ site_config.official_email }}">{{ site_config.official_email }}</a></small></p>{% endif %}
+            <div class="footer-contact-list">
+              {% if site_config.office_address %}
+                <div class="footer-contact-item">
+                  <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                  <span><small>{{ site_config.office_address }}</small></span>
+                </div>
+              {% endif %}
+              {% if site_config.primary_phone %}
+                <div class="footer-contact-item">
+                  <span class="material-symbols-outlined" aria-hidden="true">call</span>
+                  <span><small>Phone: <a href="tel:{{ site_config.primary_phone }}">{{ site_config.primary_phone }}</a></small></span>
+                </div>
+              {% endif %}
+              {% if site_config.official_email %}
+                <div class="footer-contact-item">
+                  <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+                  <span><small>Email: <a href="mailto:{{ site_config.official_email }}">{{ site_config.official_email }}</a></small></span>
+                </div>
+              {% endif %}
+            </div>
           {% else %}
-            <p class="text-muted"><small>Email: <a href="mailto:care@upayservices.com">care@upayservices.com</a></small></p>
+            <div class="footer-contact-list">
+              <div class="footer-contact-item">
+                <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+                <span><small>Email: <a href="mailto:care@upayservices.com">care@upayservices.com</a></small></span>
+              </div>
+            </div>
           {% endif %}
         </div>
 
@@ -164,9 +186,20 @@
     </div>
   </footer>
 
+  <button
+    type="button"
+    id="backToTopBtn"
+    class="back-to-top-btn"
+    aria-label="Back to top"
+    title="Back to top"
+    hidden
+  >
+    <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
+  </button>
+
   {% include "website/_loading_overlay.html" %}
   <script src="{% static 'js/loading.js' %}?v=1"></script>
-  <script src="{% static 'js/main.js' %}?v=5"></script>
+  <script src="{% static 'js/main.js' %}?v=9"></script>
   {% block extra_scripts %}{% endblock %}
 </body>
 </html>

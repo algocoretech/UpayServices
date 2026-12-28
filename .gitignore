@@ -59,6 +59,8 @@ public_website/media/
 .upay_tools_storage/
 tools_storage/
 unused/
+design_public_website/
+Design_Public_website/
 
 # OS & Editor metadata
 .DS_Store

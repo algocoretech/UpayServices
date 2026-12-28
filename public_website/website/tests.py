@@ -471,3 +471,52 @@ class PublicWebsiteTests(TestCase):
             sitemap = self.client.get('/sitemap.xml', secure=True)
             self.assertContains(sitemap, '<loc>https://upayservices.com/track/</loc>')
             self.assertNotContains(sitemap, '/track/status/')
+
+    def test_custom_service_html_template_fallback_and_sitemap(self):
+        import tempfile
+        from pathlib import Path
+
+        # 1. Service card without custom HTML and has_detail_page=False falls back to service_detail.html card details
+        card_svc = Service.objects.create(
+            category=self.cat_active,
+            name='Passport Seva Help',
+            slug='passport-seva-help',
+            short_description='Guided assistance for fresh passport and renewal applications.',
+            turnaround_note='Estimated 3-5 Working Days',
+            has_detail_page=False,
+            is_active=True,
+        )
+        fallback_res = self.client.get(f'/services/{card_svc.slug}/')
+        self.assertEqual(fallback_res.status_code, 200)
+        self.assertContains(fallback_res, 'Passport Seva Help')
+        self.assertContains(fallback_res, 'Guided assistance for fresh passport and renewal applications.')
+        self.assertContains(fallback_res, 'Estimated 3-5 Working Days')
+
+        # 2. Dedicated <slug>.html inside templates/website/services/ takes priority when present
+        with tempfile.TemporaryDirectory() as tpl_root:
+            services_dir = Path(tpl_root) / 'website' / 'services'
+            services_dir.mkdir(parents=True)
+            (services_dir / f'{card_svc.slug}.html').write_text(
+                '<!DOCTYPE html><html><body><h1>DEDICATED_CUSTOM_SERVICE_HTML</h1></body></html>',
+                encoding='utf-8',
+            )
+            from django.conf import settings as dj_settings
+            updated_tpl = [dict(t, DIRS=[tpl_root] + list(t.get('DIRS', []))) for t in dj_settings.TEMPLATES]
+            with patch('website.views.CUSTOM_SERVICES_TEMPLATE_DIR', services_dir), \
+                 override_settings(TEMPLATES=updated_tpl):
+                custom_res = self.client.get(f'/services/{card_svc.slug}/')
+                self.assertEqual(custom_res.status_code, 200)
+                self.assertContains(custom_res, 'DEDICATED_CUSTOM_SERVICE_HTML')
+
+                # Inactive service must still return 404 even if custom HTML exists
+                card_svc.is_active = False
+                card_svc.save()
+                inactive_res = self.client.get(f'/services/{card_svc.slug}/')
+                self.assertEqual(inactive_res.status_code, 404)
+
+        # Reactivate and confirm sitemap automatically includes active services
+        card_svc.is_active = True
+        card_svc.save()
+        sitemap_res = self.client.get('/sitemap.xml')
+        self.assertEqual(sitemap_res.status_code, 200)
+        self.assertContains(sitemap_res, f'/services/{card_svc.slug}/')

@@ -8,16 +8,44 @@
 </div>
 
 <!-- 1. About UPAY SERVICES -->
-<section class="section">
+<section class="section section-surface">
   <div class="container">
-    <div class="section-header">
-      <span class="eyebrow">Digital Services &amp; Documentation Support</span>
-      <h1 class="h1">Making Digital and Documentation Services Easier</h1>
-      <p class="lead">UPAY SERVICES helps individuals and businesses with documentation, online applications, registration assistance, utility payments and other digital services. Our aim is to make these services easier to access through clear guidance and convenient support.</p>
-      <p class="text-muted">We assist customers with the information and steps required for their applications. Depending on the service, the application may be processed by the concerned government department, bank, utility provider or other authorised organisation.</p>
-      <div class="flex-row mt-6">
-        <a class="btn btn-primary" href="{% url 'services' %}">Explore Our Services</a>
-        <a class="btn btn-outline" href="{% url 'contact' %}">Contact Us</a>
+    <div class="split-12" style="align-items:center;">
+      <div class="col-7">
+        <span class="badge badge-primary mb-4">
+          <span class="material-symbols-outlined" style="font-size:15px;" aria-hidden="true">account_balance</span>
+          Digital Services &amp; Documentation Support
+        </span>
+        <h1 class="h1">Making Digital and Documentation Services Easier</h1>
+        <p class="lead">UPAY SERVICES helps individuals and businesses with documentation, online applications, registration assistance, utility payments and other digital services. Our aim is to make these services easier to access through clear guidance and convenient support.</p>
+        <p class="text-muted">We assist customers with the information and steps required for their applications. Depending on the service, the application may be processed by the concerned government department, bank, utility provider or other authorised organisation.</p>
+        <div class="flex-row mt-6">
+          <a class="btn btn-primary" href="{% url 'services' %}">
+            <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">apps</span>
+            <span>Explore Our Services</span>
+          </a>
+          <a class="btn btn-outline" href="{% url 'contact' %}">
+            <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">support_agent</span>
+            <span>Contact Us</span>
+          </a>
+        </div>
+      </div>
+      <div class="col-5">
+        <div class="card accent-card accent-card--blue">
+          <div class="icon-tile icon-tile--blue">
+            <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+          </div>
+          <span class="eyebrow">Statutory Transparency</span>
+          <h2 class="h3">Registered &amp; Structured Facilitation</h2>
+          <p class="text-muted">Registered under MSME Udyam and Goods &amp; Services Tax with guided workflow steps and clear customer communication.</p>
+          <div class="track-meta-pills mt-4">
+            <span class="track-meta-pill"><span class="material-symbols-outlined" style="font-size:15px;color:var(--color-secondary);" aria-hidden="true">check_circle</span>MSME Udyam</span>
+            <span class="track-meta-pill"><span class="material-symbols-outlined" style="font-size:15px;color:var(--color-primary);" aria-hidden="true">receipt_long</span>GST Registered</span>
+          </div>
+          <div class="card-footer-meta mt-4">
+            <a href="#statutory-details">View Registrations &rarr;</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -31,7 +59,11 @@
       <h2 class="h2">The People Behind UPAY SERVICES</h2>
       <p class="text-muted">Our team works to guide customers through documentation and digital service processes. We focus on clear communication, responsible handling of information and helpful customer support.</p>
     </div>
-    <div id="aboutTeamGrid" class="grid grid-3"></div>
+    <div id="aboutTeamGrid" class="grid grid-3" aria-busy="true">
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-media"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-badge"></div><div class="skeleton-block skeleton-line is-short"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-media"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-badge"></div><div class="skeleton-block skeleton-line is-short"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-media"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-badge"></div><div class="skeleton-block skeleton-line is-short"></div></div>
+    </div>
   </div>
 </section>
 
@@ -469,15 +501,19 @@
       <h2 class="h2">A Look at Our Work</h2>
       <p class="text-muted">Explore photos of our service centre, team, customer assistance activities and other genuine work-related moments.</p>
     </div>
-    <div id="aboutGalleryGrid" class="grid grid-3"></div>
+    <div id="aboutGalleryGrid" class="grid grid-3" aria-busy="true">
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-media"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line is-short"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-media"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line is-short"></div></div>
+      <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-media"></div><div class="skeleton-block skeleton-line is-title"></div><div class="skeleton-block skeleton-line is-short"></div></div>
+    </div>
   </div>
 </section>
 
 <!-- 11. Closing CTA -->
-<section class="section" style="background:var(--color-primary-deep);color:#fff;">
+<section class="section footprint-band">
   <div class="container section-header-center">
     <h2 class="h2" style="color:#fff;">Need Help With a Digital or Documentation Service?</h2>
-    <p style="color:rgba(255,255,255,0.88);">Our team is here to guide you through the available services. Contact UPAY SERVICES to understand the process and the documents required for your request.</p>
+    <p style="color:rgba(255,255,255,0.9);max-width:640px;margin:0 auto;">Our team is here to guide you through the available services. Contact UPAY SERVICES to understand the process and the documents required for your request.</p>
     <div class="mt-6">
       <a class="btn btn-light" href="{% url 'contact' %}">Contact UPAY SERVICES</a>
     </div>
